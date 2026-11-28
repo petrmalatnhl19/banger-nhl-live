@@ -1,0 +1,29 @@
+name: LINEUPS alias diagnostic
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'scripts/diagnose_lineup_alias_replay.py'
+      - 'scripts/update_lineups.py'
+      - '.github/workflows/lineup-alias-diagnostic.yml'
+permissions:
+  contents: read
+jobs:
+  isolated-replay:
+    if: github.event.pull_request.number == 456
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare imports without publishing
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python scripts/diagnose_lineup_alias_replay.py

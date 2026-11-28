@@ -26,6 +26,22 @@ class NameNormalizationTests(unittest.TestCase):
   self.assertFalse(resolve("NYI", {"forwards":[player]}))
   self.assertFalse(resolve("NYI", {"defensemen":[dict(player,id=1)]}))
   self.assertFalse(resolve("MTL", {"defensemen":[player]}))
+ def test_multiple_aliases_and_identity_guards(self):
+  resolve = namespace["projection_aliases"]
+  def player(i, first, last):
+   return {"id":i,"firstName":{"default":first},"lastName":{"default":last}}
+  wood=player(8484241,"Matthew","Wood")
+  mahura=player(8479372,"Josh","Mahura")
+  ritchie=player(8484221,"Calum","Ritchie")
+  kessel=player(8482516,"Matthew","Kessel")
+  roster={"forwards":[wood],"defensemen":[mahura]}
+  self.assertEqual(resolve("SEA",roster),{"Mathew Wood":"Matthew Wood","Joshua Mahura":"Josh Mahura"})
+  self.assertEqual(resolve("NYI",{"forwards":[ritchie],"defensemen":[kessel]}),{"Cal Ritchie":"Calum Ritchie","Matt Kessel":"Matthew Kessel"})
+  self.assertFalse(resolve("SEA",{"forwards":[mahura],"defensemen":[wood]}))
+  self.assertFalse(resolve("SEA",{"forwards":[dict(wood,id=1)],"defensemen":[dict(mahura,id=2)]}))
+  self.assertFalse(resolve("SEA",{"forwards":[player(8484241,"Other","Wood")]}))
+  self.assertFalse(resolve("NYI",roster))
+  self.assertFalse(resolve("SEA",{}))
  def test_projected_line_heading_variants(self):
   headings = ["Blackhawks projected lines", "Bruins projected lineup"]
   for heading in headings:
