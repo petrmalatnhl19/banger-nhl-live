@@ -408,4 +408,35 @@ IF EXISTS ((SELECT * FROM public.core43_shadow_preview_v1 EXCEPT ALL SELECT * FR
 IF EXISTS ((SELECT * FROM public.nhl_core43_public_schedule_evidence EXCEPT ALL SELECT * FROM expected_acl_nhl_core43_public_schedule_evidence) UNION ALL (SELECT * FROM expected_acl_nhl_core43_public_schedule_evidence EXCEPT ALL SELECT * FROM public.nhl_core43_public_schedule_evidence)) THEN RAISE EXCEPTION 'ACL parity service_role nhl_core43_public_schedule_evidence'; END IF;
 END $$;
 RESET ROLE;
+
+-- Isolated scheduler execution contract; no production job is installed.
+CREATE ROLE projection_scheduler NOLOGIN;
+GRANT USAGE ON SCHEMA publication,public TO projection_scheduler;
+GRANT SELECT ON public.nhl_core43_schedule_snapshots,public.nhl_core43_shadow_inputs,public.nhl_core43_starter_evidence,public.nhl_prediction_archive TO projection_scheduler;
+-- SHARE locks require UPDATE, DELETE or TRUNCATE privilege in PostgreSQL.
+-- Keep the scheduler unprivileged: a narrowly scoped owner-executed entry point.
+REVOKE SELECT ON public.nhl_core43_schedule_snapshots,public.nhl_core43_shadow_inputs,public.nhl_core43_starter_evidence,public.nhl_prediction_archive FROM projection_scheduler;
+CREATE PROCEDURE publication.run_scheduled_refresh()
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public, publication, pg_temp AS $job$
+BEGIN
+  PERFORM set_config('lock_timeout','2s',true);
+  CALL publication.refresh_all();
+END;
+$job$;
+REVOKE ALL ON PROCEDURE publication.run_scheduled_refresh() FROM PUBLIC,anon,authenticated,service_role;
+GRANT EXECUTE ON PROCEDURE publication.run_scheduled_refresh() TO projection_scheduler;
+CREATE TEMP TABLE scheduler_before AS SELECT generation FROM publication.refresh_state;
+SET LOCAL ROLE projection_scheduler;
+CALL publication.run_scheduled_refresh();
+RESET ROLE;
+DO $test$
+DECLARE r text;
+BEGIN
+ IF (SELECT generation FROM publication.refresh_state) <> (SELECT generation+1 FROM scheduler_before) THEN RAISE EXCEPTION 'scheduled refresh failed'; END IF;
+ FOREACH r IN ARRAY ARRAY['anon','authenticated','service_role'] LOOP
+  IF has_function_privilege(r,'publication.run_scheduled_refresh()','EXECUTE') THEN RAISE EXCEPTION 'unexpected scheduler execution %',r; END IF;
+ END LOOP;
+ IF has_table_privilege('projection_scheduler','public.nhl_core43_shadow_inputs','SELECT,INSERT,UPDATE,DELETE,TRUNCATE') OR has_function_privilege('projection_scheduler','publication.refresh_all()','EXECUTE') THEN RAISE EXCEPTION 'scheduler excessive grants'; END IF;
+END $test$;
+
 ROLLBACK;
