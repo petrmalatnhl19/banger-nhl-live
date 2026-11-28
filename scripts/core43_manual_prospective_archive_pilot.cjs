@@ -4,6 +4,7 @@ const {fetchRows}=require("./core43_supabase_readonly_report.cjs");
 const {discoverUpcomingGames}=require("./core43_scheduled_pregame_monitor.cjs");
 const {inspectLiveShadowGame}=require("./core43_live_shadow_source_reader.cjs");
 const {insertOnce}=require("./core43_append_only_capture_writer.cjs");
+const {archiveGate}=require("./core43_archive_safety_gate.cjs");
 const {explain}=require("./core43_pilot_readiness_explainer.cjs");
 async function pilot({url,key,gameId,enabled=false,now=()=>new Date().toISOString(),fetchImpl=fetch}={}){
  if(!/^\d+$/.test(String(gameId??"")))throw Error("invalid_game_id");
@@ -21,6 +22,8 @@ async function pilot({url,key,gameId,enabled=false,now=()=>new Date().toISOStrin
  const game=matches[0];
  const result=await inspectLiveShadowGame({url,key,gameId:game.gameId,awayTeam:game.awayTeam,homeTeam:game.homeTeam,asOf:timestamp,now:timestamp,fetchImpl});
  if(!result.captured)return {inserted:false,reason:result.reason,mode:"manual_pilot"};
+ const blocked=archiveGate(result,timestamp);
+ if(blocked)return {inserted:false,reason:blocked,mode:"manual_pilot"};
  if(!enabled)return {inserted:false,reason:"dry_run_ready",mode:"manual_pilot",captureSha256:result.sha256};
  // Recheck wall clock immediately before the only allowed write.
  const writeTime=now();

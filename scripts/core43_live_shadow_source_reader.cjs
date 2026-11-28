@@ -3,6 +3,7 @@
 const {fetchRows}=require("./core43_supabase_readonly_report.cjs");
 const {prepareLiveShadowCapture}=require("./core43_prepare_live_shadow_capture.cjs");
 const TABLES={
+ starterEvidence:["core43_verified_starter_evidence","game_id,team_code,goalie_id,evidence_status,source_published_at,verified_at"],
  schedules:["nhl_core43_schedule_snapshots","game_id,away_team,home_team,kickoff_at,fetched_at"],
  predictions:["nhl_prediction_archive","game_id,away_team,home_team,core42_predicted_at,core42_away,core42_home"],
  observations:["nhl_core43_rotowire_observations","game_id,team_code,goalie_name,observed_status,observed_at,source_snapshot_at"],
@@ -19,7 +20,7 @@ async function loadLiveShadowSources({url,key,gameId,fetchImpl=fetch}={}){
 async function inspectLiveShadowGame({url,key,gameId,awayTeam,homeTeam,asOf,now,fetchImpl=fetch}={}){
  const data=await loadLiveShadowSources({url,key,gameId,fetchImpl});
  // Do not substitute the wall clock for a previously archived prediction time.
- return prepareLiveShadowCapture({...data,gameId,awayTeam,homeTeam,asOf,now});
+ return {...prepareLiveShadowCapture({...data,gameId,awayTeam,homeTeam,asOf,now}),starterEvidence:data.starterEvidence};
 }
 if(require.main===module){
  const [gameId,awayTeam,homeTeam,asOf]=process.argv.slice(2);
