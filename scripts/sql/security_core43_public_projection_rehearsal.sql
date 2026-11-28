@@ -439,4 +439,124 @@ BEGIN
  IF has_table_privilege('projection_scheduler','public.nhl_core43_shadow_inputs','SELECT,INSERT,UPDATE,DELETE,TRUNCATE') OR has_function_privilege('projection_scheduler','publication.refresh_all()','EXECUTE') THEN RAISE EXCEPTION 'scheduler excessive grants'; END IF;
 END $test$;
 
+
+-- Fail closed for missing, stale or future-dated publication generations.
+CREATE OR REPLACE VIEW public.core43_projection_health WITH (security_invoker=true) AS
+SELECT s.refreshed_at,s.generation,
+CASE WHEN s.generation IS NULL THEN 'missing'
+WHEN s.refreshed_at > statement_timestamp() THEN 'invalid_clock'
+WHEN statement_timestamp()-s.refreshed_at > interval '5 minutes' THEN 'stale'
+ELSE 'fresh' END AS freshness
+FROM (VALUES(true)) AS anchor(singleton)
+LEFT JOIN publication.refresh_state s USING(singleton);
+CREATE OR REPLACE VIEW public.core43_shadow_predictions_v1 WITH (security_invoker=true) AS
+SELECT p.* FROM publication.core43_shadow_predictions_v1 p
+WHERE EXISTS (SELECT 1 FROM public.core43_projection_health WHERE freshness='fresh');
+CREATE OR REPLACE VIEW public.core43_shadow_preview_v1 WITH (security_invoker=true) AS
+SELECT p.* FROM publication.core43_shadow_preview_v1 p
+WHERE EXISTS (SELECT 1 FROM public.core43_projection_health WHERE freshness='fresh');
+CREATE OR REPLACE VIEW public.nhl_core43_public_schedule_evidence WITH (security_invoker=true) AS
+SELECT p.* FROM publication.nhl_core43_public_schedule_evidence p
+WHERE EXISTS (SELECT 1 FROM public.core43_projection_health WHERE freshness='fresh');
+UPDATE publication.refresh_state SET refreshed_at=statement_timestamp()-interval '6 minutes';
+SET LOCAL ROLE anon;
+DO $guard$ BEGIN
+IF (SELECT freshness FROM public.core43_projection_health) IS DISTINCT FROM 'stale' THEN RAISE EXCEPTION 'health stale anon'; END IF;
+IF EXISTS (SELECT 1 FROM public.core43_shadow_predictions_v1) THEN RAISE EXCEPTION 'unsafe stale core43_shadow_predictions_v1 anon'; END IF;
+IF EXISTS (SELECT 1 FROM public.core43_shadow_preview_v1) THEN RAISE EXCEPTION 'unsafe stale core43_shadow_preview_v1 anon'; END IF;
+IF EXISTS (SELECT 1 FROM public.nhl_core43_public_schedule_evidence) THEN RAISE EXCEPTION 'unsafe stale nhl_core43_public_schedule_evidence anon'; END IF;
+END $guard$;
+RESET ROLE;
+SET LOCAL ROLE authenticated;
+DO $guard$ BEGIN
+IF (SELECT freshness FROM public.core43_projection_health) IS DISTINCT FROM 'stale' THEN RAISE EXCEPTION 'health stale authenticated'; END IF;
+IF EXISTS (SELECT 1 FROM public.core43_shadow_predictions_v1) THEN RAISE EXCEPTION 'unsafe stale core43_shadow_predictions_v1 authenticated'; END IF;
+IF EXISTS (SELECT 1 FROM public.core43_shadow_preview_v1) THEN RAISE EXCEPTION 'unsafe stale core43_shadow_preview_v1 authenticated'; END IF;
+IF EXISTS (SELECT 1 FROM public.nhl_core43_public_schedule_evidence) THEN RAISE EXCEPTION 'unsafe stale nhl_core43_public_schedule_evidence authenticated'; END IF;
+END $guard$;
+RESET ROLE;
+SET LOCAL ROLE service_role;
+DO $guard$ BEGIN
+IF (SELECT freshness FROM public.core43_projection_health) IS DISTINCT FROM 'stale' THEN RAISE EXCEPTION 'health stale service_role'; END IF;
+IF EXISTS (SELECT 1 FROM public.core43_shadow_predictions_v1) THEN RAISE EXCEPTION 'unsafe stale core43_shadow_predictions_v1 service_role'; END IF;
+IF EXISTS (SELECT 1 FROM public.core43_shadow_preview_v1) THEN RAISE EXCEPTION 'unsafe stale core43_shadow_preview_v1 service_role'; END IF;
+IF EXISTS (SELECT 1 FROM public.nhl_core43_public_schedule_evidence) THEN RAISE EXCEPTION 'unsafe stale nhl_core43_public_schedule_evidence service_role'; END IF;
+END $guard$;
+RESET ROLE;
+UPDATE publication.refresh_state SET refreshed_at=statement_timestamp()+interval '1 hour';
+SET LOCAL ROLE anon;
+DO $guard$ BEGIN
+IF (SELECT freshness FROM public.core43_projection_health) IS DISTINCT FROM 'invalid_clock' THEN RAISE EXCEPTION 'health invalid_clock anon'; END IF;
+IF EXISTS (SELECT 1 FROM public.core43_shadow_predictions_v1) THEN RAISE EXCEPTION 'unsafe invalid_clock core43_shadow_predictions_v1 anon'; END IF;
+IF EXISTS (SELECT 1 FROM public.core43_shadow_preview_v1) THEN RAISE EXCEPTION 'unsafe invalid_clock core43_shadow_preview_v1 anon'; END IF;
+IF EXISTS (SELECT 1 FROM public.nhl_core43_public_schedule_evidence) THEN RAISE EXCEPTION 'unsafe invalid_clock nhl_core43_public_schedule_evidence anon'; END IF;
+END $guard$;
+RESET ROLE;
+SET LOCAL ROLE authenticated;
+DO $guard$ BEGIN
+IF (SELECT freshness FROM public.core43_projection_health) IS DISTINCT FROM 'invalid_clock' THEN RAISE EXCEPTION 'health invalid_clock authenticated'; END IF;
+IF EXISTS (SELECT 1 FROM public.core43_shadow_predictions_v1) THEN RAISE EXCEPTION 'unsafe invalid_clock core43_shadow_predictions_v1 authenticated'; END IF;
+IF EXISTS (SELECT 1 FROM public.core43_shadow_preview_v1) THEN RAISE EXCEPTION 'unsafe invalid_clock core43_shadow_preview_v1 authenticated'; END IF;
+IF EXISTS (SELECT 1 FROM public.nhl_core43_public_schedule_evidence) THEN RAISE EXCEPTION 'unsafe invalid_clock nhl_core43_public_schedule_evidence authenticated'; END IF;
+END $guard$;
+RESET ROLE;
+SET LOCAL ROLE service_role;
+DO $guard$ BEGIN
+IF (SELECT freshness FROM public.core43_projection_health) IS DISTINCT FROM 'invalid_clock' THEN RAISE EXCEPTION 'health invalid_clock service_role'; END IF;
+IF EXISTS (SELECT 1 FROM public.core43_shadow_predictions_v1) THEN RAISE EXCEPTION 'unsafe invalid_clock core43_shadow_predictions_v1 service_role'; END IF;
+IF EXISTS (SELECT 1 FROM public.core43_shadow_preview_v1) THEN RAISE EXCEPTION 'unsafe invalid_clock core43_shadow_preview_v1 service_role'; END IF;
+IF EXISTS (SELECT 1 FROM public.nhl_core43_public_schedule_evidence) THEN RAISE EXCEPTION 'unsafe invalid_clock nhl_core43_public_schedule_evidence service_role'; END IF;
+END $guard$;
+RESET ROLE;
+DELETE FROM publication.refresh_state;
+SET LOCAL ROLE anon;
+DO $guard$ BEGIN
+IF (SELECT freshness FROM public.core43_projection_health) IS DISTINCT FROM 'missing' THEN RAISE EXCEPTION 'health missing anon'; END IF;
+IF EXISTS (SELECT 1 FROM public.core43_shadow_predictions_v1) THEN RAISE EXCEPTION 'unsafe missing core43_shadow_predictions_v1 anon'; END IF;
+IF EXISTS (SELECT 1 FROM public.core43_shadow_preview_v1) THEN RAISE EXCEPTION 'unsafe missing core43_shadow_preview_v1 anon'; END IF;
+IF EXISTS (SELECT 1 FROM public.nhl_core43_public_schedule_evidence) THEN RAISE EXCEPTION 'unsafe missing nhl_core43_public_schedule_evidence anon'; END IF;
+END $guard$;
+RESET ROLE;
+SET LOCAL ROLE authenticated;
+DO $guard$ BEGIN
+IF (SELECT freshness FROM public.core43_projection_health) IS DISTINCT FROM 'missing' THEN RAISE EXCEPTION 'health missing authenticated'; END IF;
+IF EXISTS (SELECT 1 FROM public.core43_shadow_predictions_v1) THEN RAISE EXCEPTION 'unsafe missing core43_shadow_predictions_v1 authenticated'; END IF;
+IF EXISTS (SELECT 1 FROM public.core43_shadow_preview_v1) THEN RAISE EXCEPTION 'unsafe missing core43_shadow_preview_v1 authenticated'; END IF;
+IF EXISTS (SELECT 1 FROM public.nhl_core43_public_schedule_evidence) THEN RAISE EXCEPTION 'unsafe missing nhl_core43_public_schedule_evidence authenticated'; END IF;
+END $guard$;
+RESET ROLE;
+SET LOCAL ROLE service_role;
+DO $guard$ BEGIN
+IF (SELECT freshness FROM public.core43_projection_health) IS DISTINCT FROM 'missing' THEN RAISE EXCEPTION 'health missing service_role'; END IF;
+IF EXISTS (SELECT 1 FROM public.core43_shadow_predictions_v1) THEN RAISE EXCEPTION 'unsafe missing core43_shadow_predictions_v1 service_role'; END IF;
+IF EXISTS (SELECT 1 FROM public.core43_shadow_preview_v1) THEN RAISE EXCEPTION 'unsafe missing core43_shadow_preview_v1 service_role'; END IF;
+IF EXISTS (SELECT 1 FROM public.nhl_core43_public_schedule_evidence) THEN RAISE EXCEPTION 'unsafe missing nhl_core43_public_schedule_evidence service_role'; END IF;
+END $guard$;
+RESET ROLE;
+CALL publication.run_scheduled_refresh();
+SET LOCAL ROLE anon;
+DO $guard$ BEGIN
+IF (SELECT freshness FROM public.core43_projection_health) IS DISTINCT FROM 'fresh' THEN RAISE EXCEPTION 'health fresh anon'; END IF;
+IF EXISTS ((SELECT * FROM public.core43_shadow_predictions_v1 EXCEPT ALL SELECT * FROM expected_acl_core43_shadow_predictions_v1) UNION ALL (SELECT * FROM expected_acl_core43_shadow_predictions_v1 EXCEPT ALL SELECT * FROM public.core43_shadow_predictions_v1)) THEN RAISE EXCEPTION 'fresh parity core43_shadow_predictions_v1 anon'; END IF;
+IF EXISTS ((SELECT * FROM public.core43_shadow_preview_v1 EXCEPT ALL SELECT * FROM expected_acl_core43_shadow_preview_v1) UNION ALL (SELECT * FROM expected_acl_core43_shadow_preview_v1 EXCEPT ALL SELECT * FROM public.core43_shadow_preview_v1)) THEN RAISE EXCEPTION 'fresh parity core43_shadow_preview_v1 anon'; END IF;
+IF EXISTS ((SELECT * FROM public.nhl_core43_public_schedule_evidence EXCEPT ALL SELECT * FROM expected_acl_nhl_core43_public_schedule_evidence) UNION ALL (SELECT * FROM expected_acl_nhl_core43_public_schedule_evidence EXCEPT ALL SELECT * FROM public.nhl_core43_public_schedule_evidence)) THEN RAISE EXCEPTION 'fresh parity nhl_core43_public_schedule_evidence anon'; END IF;
+END $guard$;
+RESET ROLE;
+SET LOCAL ROLE authenticated;
+DO $guard$ BEGIN
+IF (SELECT freshness FROM public.core43_projection_health) IS DISTINCT FROM 'fresh' THEN RAISE EXCEPTION 'health fresh authenticated'; END IF;
+IF EXISTS ((SELECT * FROM public.core43_shadow_predictions_v1 EXCEPT ALL SELECT * FROM expected_acl_core43_shadow_predictions_v1) UNION ALL (SELECT * FROM expected_acl_core43_shadow_predictions_v1 EXCEPT ALL SELECT * FROM public.core43_shadow_predictions_v1)) THEN RAISE EXCEPTION 'fresh parity core43_shadow_predictions_v1 authenticated'; END IF;
+IF EXISTS ((SELECT * FROM public.core43_shadow_preview_v1 EXCEPT ALL SELECT * FROM expected_acl_core43_shadow_preview_v1) UNION ALL (SELECT * FROM expected_acl_core43_shadow_preview_v1 EXCEPT ALL SELECT * FROM public.core43_shadow_preview_v1)) THEN RAISE EXCEPTION 'fresh parity core43_shadow_preview_v1 authenticated'; END IF;
+IF EXISTS ((SELECT * FROM public.nhl_core43_public_schedule_evidence EXCEPT ALL SELECT * FROM expected_acl_nhl_core43_public_schedule_evidence) UNION ALL (SELECT * FROM expected_acl_nhl_core43_public_schedule_evidence EXCEPT ALL SELECT * FROM public.nhl_core43_public_schedule_evidence)) THEN RAISE EXCEPTION 'fresh parity nhl_core43_public_schedule_evidence authenticated'; END IF;
+END $guard$;
+RESET ROLE;
+SET LOCAL ROLE service_role;
+DO $guard$ BEGIN
+IF (SELECT freshness FROM public.core43_projection_health) IS DISTINCT FROM 'fresh' THEN RAISE EXCEPTION 'health fresh service_role'; END IF;
+IF EXISTS ((SELECT * FROM public.core43_shadow_predictions_v1 EXCEPT ALL SELECT * FROM expected_acl_core43_shadow_predictions_v1) UNION ALL (SELECT * FROM expected_acl_core43_shadow_predictions_v1 EXCEPT ALL SELECT * FROM public.core43_shadow_predictions_v1)) THEN RAISE EXCEPTION 'fresh parity core43_shadow_predictions_v1 service_role'; END IF;
+IF EXISTS ((SELECT * FROM public.core43_shadow_preview_v1 EXCEPT ALL SELECT * FROM expected_acl_core43_shadow_preview_v1) UNION ALL (SELECT * FROM expected_acl_core43_shadow_preview_v1 EXCEPT ALL SELECT * FROM public.core43_shadow_preview_v1)) THEN RAISE EXCEPTION 'fresh parity core43_shadow_preview_v1 service_role'; END IF;
+IF EXISTS ((SELECT * FROM public.nhl_core43_public_schedule_evidence EXCEPT ALL SELECT * FROM expected_acl_nhl_core43_public_schedule_evidence) UNION ALL (SELECT * FROM expected_acl_nhl_core43_public_schedule_evidence EXCEPT ALL SELECT * FROM public.nhl_core43_public_schedule_evidence)) THEN RAISE EXCEPTION 'fresh parity nhl_core43_public_schedule_evidence service_role'; END IF;
+END $guard$;
+RESET ROLE;
+
 ROLLBACK;
