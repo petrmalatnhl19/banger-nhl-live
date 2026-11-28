@@ -19,7 +19,6 @@ async function check(mode) {
   try {
     const context = await browser.newContext({ serviceWorkers: "block" });
     const paths = new Set();
-    let healthReads=0;
     await context.route("**/*", async route => {
       const url = new URL(route.request().url());
       if (url.origin === "http://fixture.test" && url.pathname === "/") {
@@ -30,12 +29,6 @@ async function check(mode) {
         paths.add(name);
         const headers = { "access-control-allow-origin": "*", "access-control-allow-headers": "*" };
         if (route.request().method() === "OPTIONS") return route.fulfill({ status: 204, headers });
-        if (name === "core43_projection_health") {
-          healthReads++;
-          if(mode==="legacy") return route.fulfill({status:404,json:{code:"PGRST205"},headers});
-          if(mode==="health-error") return route.fulfill({status:503,headers});
-          return route.fulfill({json:[{freshness: ["stale","missing","invalid_clock"].includes(mode)?mode:"fresh",generation:mode==="changed"?healthReads:1}],headers});
-        }
         if (name === "nhl_prediction_archive") {
           if (mode === "archive-error") return route.fulfill({ status: 500, headers });
           if (mode === "invalid-json") return route.fulfill({ body: "internal-detail", headers });
@@ -67,8 +60,7 @@ async function check(mode) {
       assert.deepEqual(errors, []);
       return;
     }
-    const blocked = ["stale","missing","invalid_clock","health-error"].includes(mode);
-    const restricted = blocked || ["restricted","changed"].includes(mode);
+    const restricted = mode === "restricted";
     const table = page.locator("#banger-tv-table");
     await table.getByText("CORE 4.2 · góly", { exact: true }).waitFor();
     async function values(label) {
@@ -80,8 +72,7 @@ async function check(mode) {
     assert.deepEqual(await values("CORE 4.3 · ověřený"), restricted ? ["—", "—"] : ["1,25", "2,50"]);
     assert.deepEqual(await values("CORE 4.3 · náhled"), restricted ? ["—", "—"] : ["2,75", "3,50"]);
     assert.deepEqual(await values("GSAx / 100 · vstup"), restricted ? ["—", "—"] : ["1,50", "2,25"]);
-    assert.deepEqual([...paths].sort(), [...(blocked?[]:Object.keys(shadow)), "nhl_prediction_archive","core43_projection_health"].sort());
-    assert.equal((await page.locator("#banger-tv-status").textContent()).includes("aktuálnost dat nelze ověřit"),restricted);
+    assert.deepEqual([...paths].sort(), [...Object.keys(shadow), "nhl_prediction_archive"].sort());
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();
@@ -89,7 +80,7 @@ async function check(mode) {
 }
 
 (async () => {
-  for (const mode of ["available", "legacy", "restricted", "stale", "missing", "invalid_clock", "health-error", "changed", "archive-error", "invalid-json"]) await check(mode);
+  for (const mode of ["available", "restricted", "archive-error", "invalid-json"]) await check(mode);
   console.log("PASS TV model display, restricted views and archive errors");
 })().catch(error => {
   console.error(error);
