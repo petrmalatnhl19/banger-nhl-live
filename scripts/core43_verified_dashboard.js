@@ -37,17 +37,6 @@ function calculate(archive,schedules){
  return {core41:metrics("core41",false),core42:metrics("core42",false),
   paired41:metrics("core41",true),paired42:metrics("core42",true),pairedGames:paired.size};
 }
-
-// Health endpoint is optional only until the projection migration is installed.
-async function projectionHealth(base,headers){
- const r=await fetch(base+'core43_projection_health?select=freshness,generation',{headers,cache:'no-store',signal:AbortSignal.timeout(9000)});
- if(r.status===404){const e=await r.json().catch(()=>null);if(e?.code==='PGRST205')return null;}
- if(!r.ok)throw Error('projection_health_unavailable');
- const rows=await r.json();
- if(!Array.isArray(rows)||rows.length!==1||rows[0].freshness!=='fresh'||rows[0].generation==null)throw Error('projection_not_fresh');
- return String(rows[0].generation);
-}
-
 function mount(){
  const panel=document.querySelector(".analyst-accuracy-panel .analyst-fold-body");
  if(!panel||panel.querySelector("#core43VerifiedMetrics"))return false;
@@ -68,12 +57,10 @@ function mount(){
     if(!Array.isArray(rows))throw Error("invalid_rows");
     return rows;
    };
-   const before=await projectionHealth(url,headers);
    const [archive,schedules]=await Promise.all([
     fetchRows("nhl_prediction_archive?select=game_id,status,away_team,home_team,actual_away,actual_home,core41_away,core41_home,core41_predicted_at,core42_away,core42_home,core42_predicted_at&status=eq.final&limit=1000"),
     fetchRows("nhl_core43_public_schedule_evidence?select=game_id,away_team,home_team,kickoff_at&limit=1000")
    ]);
-   if(before!==await projectionHealth(url,headers))throw Error('projection_changed');
    if(archive.length===1000||schedules.length===1000)throw Error("pagination_required");
    const result=calculate(archive,schedules);
    const render=(label,r)=>'<div style="display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #ffffff20"><span>'+label+'</span><strong>'+(r.calls?(100*r.correct/r.calls).toFixed(1)+' % ('+r.correct+'/'+r.calls+')':'—')+'</strong><span style="color:#a9c7d9">MAE '+(r.mae===null?'—':r.mae.toFixed(3))+'</span></div>';
@@ -82,7 +69,7 @@ function mount(){
     '<p class="analysis-small" style="margin:12px 0 4px">Férové srovnání: '+result.pairedGames+' společných zápasů</p>'+
     render("CORE 4.1 · společné",result.paired41)+render("CORE 4.2 · společné",result.paired42);
   }catch(e){
-   status.textContent=String(e.message).startsWith("projection_")?"Aktuálnost podkladů nelze ověřit. Ověřená přesnost je dočasně skrytá.":"Ověřená přesnost momentálně není dostupná. Nezobrazujeme neověřená čísla.";
+   status.textContent="Ověřená přesnost momentálně není dostupná. Nezobrazujeme neověřená čísla.";
    out.textContent="";
    console.warn("CORE verified accuracy unavailable",e.message);
   }
