@@ -37,6 +37,20 @@ def validate(root, now, expected_teams):
                 if not isinstance(line,list) or len(line)!=size or any(not isinstance(p,str) or not p.strip() for p in line):
                     raise ValueError("malformed formation")
                 players.extend(p.strip().casefold() for p in line)
+        alignment = team.get("projectedAlignment")
+        if alignment:
+            if (alignment.get("forwards"), alignment.get("defense")) != (11,7) or len(team["forwards"]) != 3 or len(team["defense"]) != 3:
+                raise ValueError("invalid alternative alignment")
+            if alignment != d.get("alternativeFormation"):
+                raise ValueError("alignment mismatch")
+            for field, count in (("extraForwardUnit",2),("extraDefenders",1)):
+                unit=alignment.get(field)
+                if not isinstance(unit,list) or len(unit)!=count or any(not isinstance(p,str) or not p.strip() for p in unit):
+                    raise ValueError("invalid extra unit")
+                players.extend(p.strip().casefold() for p in unit)
+        expected_complete = bool(alignment) or (len(team["forwards"])==4 and len(team["defense"])==3)
+        if d["complete"] is not expected_complete or len(team["forwards"])>4 or len(team["defense"])>3:
+            raise ValueError("incorrect completeness")
         if len(players)!=len(set(players)) or d.get("duplicatePlayers") or d.get("malformedForwardLines") or d.get("malformedDefensePairs"):
             raise ValueError("duplicate or malformed player")
         if d["forwardLines"] != len(team["forwards"]) or d["defensePairs"] != len(team["defense"]):
@@ -55,6 +69,33 @@ def validate(root, now, expected_teams):
 def scope(paths):
     if not paths or not set(paths) <= ALLOWED:
         raise ValueError("unexpected changed path")
+
+def backup_decision(last_success, active, now):
+    if active:
+        return "wait"
+    return "dispatch_candidate" if age(last_success,now)>=30 else "wait"
+
+def merge_candidate(pr, paths, checks, policy, head, base):
+    # Pure decision only. Policy must be independently verified by administrator.
+    if not policy.get("verified") or not policy.get("required_checks") or not policy.get("actor_id"):
+        return False
+    if pr.get("draft") or pr.get("state")!="open" or pr.get("mergeable") is not True:
+        return False
+    if pr.get("actor_id")!=policy["actor_id"] or pr.get("repository")!=policy.get("repository") or pr.get("branch")!="automation/refresh-nhl-lineups" or pr.get("base_branch")!="main":
+        return False
+    if pr.get("head")!=head or pr.get("base")!=base or not pr.get("data_validated"):
+        return False
+    try:
+        scope([p["filename"] for p in paths])
+    except (ValueError, KeyError):
+        return False
+    if any(p.get("status")!="modified" or p.get("previous_filename") for p in paths):
+        return False
+    for name, app in policy["required_checks"].items():
+        matches=[c for c in checks if c.get("name")==name]
+        if len(matches)!=1 or matches[0].get("app_id")!=app or matches[0].get("head")!=head or matches[0].get("conclusion")!="success":
+            return False
+    return True
 
 def main():
     p=argparse.ArgumentParser()
