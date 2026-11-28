@@ -62,16 +62,26 @@ def projection_aliases(abbr, roster):
   "CGY": ("defensemen", 8478136, "Jacob Middleton", "Jake Middleton"),
   "CHI": ("forwards", 8476822, "Lucas Glendening", "Luke Glendening"),
  }
- if abbr not in known:
-  return {}
- group, player_id, article_name, official_name = known[abbr]
- for player in roster.get(group, []):
-  if player.get("id") != player_id:
-   continue
-  name = " ".join(player.get(key, {}).get("default", "") for key in ("firstName", "lastName"))
-  if name == official_name:
-   return {article_name: official_name}
- return {}
+ # Preserve existing single-entry mappings and support multiple per club.
+ entries = {
+  "SEA": [
+   ("forwards", 8484241, "Mathew Wood", "Matthew Wood"),
+   ("defensemen", 8479372, "Joshua Mahura", "Josh Mahura"),
+  ],
+ }
+ if abbr in known:
+  entries.setdefault(abbr, []).append(known[abbr])
+ if abbr == "NYI":
+  entries[abbr].append(("forwards", 8484221, "Cal Ritchie", "Calum Ritchie"))
+ aliases = {}
+ for group, player_id, article_name, official_name in entries.get(abbr, []):
+  for player in roster.get(group, []):
+   if player.get("id") != player_id:
+    continue
+   name = " ".join(player.get(key, {}).get("default", "") for key in ("firstName", "lastName"))
+   if name == official_name:
+    aliases[article_name] = official_name
+ return aliases
 
 # Also collect individual NHL.com matchup previews, but only those published
 # within the last 36 hours. Never mix historical lineups into today's games.
