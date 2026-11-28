@@ -4,6 +4,17 @@ const base='https://xxwqeiuyislnoxsmjuul.supabase.co/rest/v1/';
 const headers={apikey:'sb_publishable_SfeHMIvUkYTuD3jCrWub8w_fPIY0B-G'};
 const fmt=v=>v==null||!Number.isFinite(Number(v))?'—':Number(v).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2});
 const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Health endpoint is optional only until the projection migration is installed.
+async function projectionHealth(base,headers){
+ const r=await fetch(base+'core43_projection_health?select=freshness,generation',{headers,cache:'no-store',signal:AbortSignal.timeout(9000)});
+ if(r.status===404){const e=await r.json().catch(()=>null);if(e?.code==='PGRST205')return null;}
+ if(!r.ok)throw Error('projection_health_unavailable');
+ const rows=await r.json();
+ if(!Array.isArray(rows)||rows.length!==1||rows[0].freshness!=='fresh'||rows[0].generation==null)throw Error('projection_not_fresh');
+ return String(rows[0].generation);
+}
+
 async function fetchRows(q){const r=await fetch(base+q,{headers});if(!r.ok)throw Error('HTTP '+r.status);return r.json();}
 
 // Browser-safe NHL requests use the existing, allowlisted Supabase Edge proxy.
@@ -70,11 +81,14 @@ function mount(){
  hub.appendChild(el);
  const status=el.querySelector('#banger-tv-status'),board=el.querySelector('#banger-tv-board');
  (async()=>{try{
-  const [archive,shadow,preview]=await Promise.all([
-   fetchRows('nhl_prediction_archive?select=game_id,game_date,away_team,home_team,status,core41_away,core41_home,core42_away,core42_home,advanced_away,advanced_home,experimental_away,experimental_home&status=eq.pending&order=game_date.asc&limit=40'),
-   fetchRows('core43_shadow_predictions_v1?select=game_id,core42_away,core42_home,core43_away,core43_home,experiment_status&limit=100').catch(()=>[]),
-   fetchRows('core43_shadow_preview_v1?select=game_id,core43_preview_away,core43_preview_home,away_gsax_per100,home_gsax_per100,preview_status&limit=100').catch(()=>[])
-  ]);
+  const archive=await fetchRows('nhl_prediction_archive?select=game_id,game_date,away_team,home_team,status,core41_away,core41_home,core42_away,core42_home,advanced_away,advanced_home,experimental_away,experimental_home&status=eq.pending&order=game_date.asc&limit=40');
+  let shadow=[],preview=[],projectionWarning='';
+  try{const before=await projectionHealth(base,headers);
+  [shadow,preview]=await Promise.all([
+   fetchRows('core43_shadow_predictions_v1?select=game_id,core42_away,core42_home,core43_away,core43_home,experiment_status&limit=100'),
+   fetchRows('core43_shadow_preview_v1?select=game_id,core43_preview_away,core43_preview_home,away_gsax_per100,home_gsax_per100,preview_status&limit=100')
+  ]);if(before!==await projectionHealth(base,headers))throw Error('projection_changed');
+  }catch(e){shadow=[];preview=[];projectionWarning=' · CORE 4.3: aktuálnost dat nelze ověřit, výsledky jsou dočasně skryté.';}
   if(!archive.length){status.textContent='Žádné neodehrané zápasy v archivu.';return;}
   const byId=rows=>new Map(rows.map(x=>[String(x.game_id),x]));
   const s=byId(shadow),p=byId(preview);
@@ -114,7 +128,7 @@ function mount(){
      '</tbody></table><p style="font-size:11px;color:#9dbed2">Vzorek týmových boxscore: '+away.n+' / '+home.n+' zápasů. Úspěšnost brankářů vychází ze startujících brankářů v posledních zápasech, nikoliv z potvrzené sestavy příštího utkání. U speciálních týmů je požadováno alespoň 3 utkání. Historické průměry nejsou predikce CORE. Nedostupné hodnoty zobrazujeme jako pomlčku.</p>';
    }catch(e){if(token===generation&&section.isConnected)section.textContent='Historické statistiky se nepodařilo načíst. Predikce CORE zůstávají dostupné.';}
   }
-  sel.addEventListener('change',drawHistory);drawHistory();status.textContent='Modelové predikce Supabase + historické statistiky NHL';
+  sel.addEventListener('change',drawHistory);drawHistory();status.textContent='Modelové predikce Supabase + historické statistiky NHL'+projectionWarning;
  }catch(e){status.textContent='Načtení TV statistik se nepodařilo. Zkuste to později.';}})();
 }
 const obs=new MutationObserver(()=>{if(document.getElementById('banger-prediction-hub')&&!document.getElementById('banger-tv-stats'))mount();});
