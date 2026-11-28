@@ -100,3 +100,44 @@ class IntegrationTests(MergeTests):
         self.assertLess(workflow.index("Require successful goalie publication before opening data PR"),workflow.index("Validate generated data before opening data PR"))
         self.assertLess(workflow.index("Validate generated data before opening data PR"),workflow.index("Open or update lineup refresh pull request"))
         self.assertIn("cancel-in-progress: false",workflow)
+
+class PublicationGateTests(SnapshotTests):
+    def setUp(self):
+        super().setUp()
+        import copy
+        self.baseline=copy.deepcopy(self.snapshot["lineups"]["teams"])
+    def run_gate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for filename,key in [("lineups.json","lineups"),("lineup_core_report.json","report"),("starting_goalies.json","goalies"),("rotowire_goalies.json","rotowire")]:
+                (root/filename).write_text(json.dumps(self.snapshot[key]))
+            return validate(root,self.now,self.expected,self.baseline)
+    def test_coverage_regression(self):
+        t=self.snapshot["lineups"]["teams"]["jets"]
+        del t["projectedAlignment"]
+        d=self.snapshot["report"]["teams"]["jets"]
+        d["complete"]=False
+        del d["alternativeFormation"]
+        self.snapshot["report"]["summary"].update(complete=29,incomplete=3)
+        with self.assertRaisesRegex(ValueError,"coverage regression"): self.run_gate()
+    def test_historical_unchanged(self):
+        stamp=(self.now-timedelta(hours=73)).isoformat()
+        self.snapshot["lineups"]["teams"]["jets"]["publishedAt"]=stamp
+        self.baseline["jets"]["publishedAt"]=stamp
+        self.snapshot["report"]["teams"]["jets"]["freshness"]="historical_over_72h"
+        self.assertEqual(self.run_gate(),30)
+    def test_historical_new(self):
+        self.snapshot["lineups"]["teams"]["jets"]["publishedAt"]=(self.now-timedelta(hours=73)).isoformat()
+        self.snapshot["report"]["teams"]["jets"]["freshness"]="historical_over_72h"
+        with self.assertRaisesRegex(ValueError,"stale source"): self.run_gate()
+    def test_shell_publication_barrier(self):
+        import subprocess, os, sys
+        workflow=(Path(__file__).resolve().parents[1]/".github/workflows/lineups.yml").read_text()
+        command=workflow.split("Require successful goalie publication before opening data PR",1)[1].split("run: ",1)[1].splitlines()[0]
+        for status, valid, expected in [("true",True,True),("false",True,False),("",True,False),("true",False,False)]:
+            with tempfile.TemporaryDirectory() as tmp:
+                marker=Path(tmp)/"published"
+                env=dict(os.environ,CORE43_ROTOWIRE_PUBLISH_OK=status)
+                result=subprocess.run(["bash","-e","-c",command+"\n"+("true" if valid else "false")+"\ntouch published"],cwd=tmp,env=env,capture_output=True)
+                self.assertEqual(marker.exists(),expected)
+                self.assertEqual(result.returncode==0,expected)
