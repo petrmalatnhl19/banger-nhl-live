@@ -1,16 +1,5 @@
 {
   "teams": {
-    "flames": {
-      "players": [
-        {
-          "sourceName": "Sam Morton",
-          "expectedRole": "forwards",
-          "sameSurnameInRoster": [],
-          "classification": "not_on_current_roster",
-          "automaticApproval": false
-        }
-      ]
-    },
     "jets": {
       "players": [
         {
@@ -27,38 +16,11 @@
         }
       ]
     },
-    "islanders": {
-      "players": [
-        {
-          "sourceName": "Cal Ritchie",
-          "expectedRole": "forwards",
-          "sameSurnameInRoster": [
-            {
-              "name": "Calum Ritchie",
-              "role": "forwards"
-            }
-          ],
-          "classification": "possible_name_variant_needs_review",
-          "automaticApproval": false
-        }
-      ]
-    },
     "devils": {
       "players": [
         {
           "sourceName": "Vladislav Kolyachonok",
           "expectedRole": "defense",
-          "sameSurnameInRoster": [],
-          "classification": "not_on_current_roster",
-          "automaticApproval": false
-        }
-      ]
-    },
-    "senators": {
-      "players": [
-        {
-          "sourceName": "Sammy Blais",
-          "expectedRole": "forwards",
           "sameSurnameInRoster": [],
           "classification": "not_on_current_roster",
           "automaticApproval": false
@@ -93,30 +55,13 @@
         }
       ]
     },
-    "kraken": {
+    "ducks": {
       "players": [
         {
-          "sourceName": "Mathew Wood",
+          "sourceName": "Nico Myatovic",
           "expectedRole": "forwards",
-          "sameSurnameInRoster": [
-            {
-              "name": "Matthew Wood",
-              "role": "forwards"
-            }
-          ],
-          "classification": "possible_name_variant_needs_review",
-          "automaticApproval": false
-        },
-        {
-          "sourceName": "Joshua Mahura",
-          "expectedRole": "defense",
-          "sameSurnameInRoster": [
-            {
-              "name": "Josh Mahura",
-              "role": "defense"
-            }
-          ],
-          "classification": "possible_name_variant_needs_review",
+          "sameSurnameInRoster": [],
+          "classification": "not_on_current_roster",
           "automaticApproval": false
         }
       ]

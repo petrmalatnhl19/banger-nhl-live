@@ -1,9 +1,9 @@
 {
-  "teamsWithRejectedLines": 7,
+  "teamsWithRejectedLines": 4,
   "teams": {
     "devils": {
       "team": "NJD",
-      "rosterUpdatedAt": "2026-11-28T11:40:33.553369+00:00",
+      "rosterUpdatedAt": "2026-11-28T18:14:48.067788+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -28,9 +28,9 @@
         }
       ]
     },
-    "flames": {
-      "team": "CGY",
-      "rosterUpdatedAt": "2026-11-28T11:40:32.969953+00:00",
+    "ducks": {
+      "team": "ANA",
+      "rosterUpdatedAt": "2026-11-28T18:14:46.520457+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -41,41 +41,13 @@
           "group": "forwards",
           "sourceLineNumber": 4,
           "sourceLine": [
-            "Brennan Othmann",
-            "Sam Morton",
-            "Maxim Tsyplakov"
+            "Frank Vatrano",
+            "Nikita Nesterenko",
+            "Nico Myatovic"
           ],
           "unverifiedPlayers": [
             {
-              "name": "Sam Morton",
-              "reason": "not_in_current_roster",
-              "inLocalCurrentRoster": false,
-              "requiresIndependentGameEvidence": true
-            }
-          ]
-        }
-      ]
-    },
-    "islanders": {
-      "team": "NYI",
-      "rosterUpdatedAt": "2026-11-28T11:40:33.666069+00:00",
-      "rosterSnapshotPresent": true,
-      "candidateForwardLines": 4,
-      "candidateDefensePairs": 3,
-      "validatedForwardLines": 3,
-      "validatedDefensePairs": 3,
-      "rejected": [
-        {
-          "group": "forwards",
-          "sourceLineNumber": 3,
-          "sourceLine": [
-            "Anthony Duclair",
-            "Jean-Gabriel Pageau",
-            "Cal Ritchie"
-          ],
-          "unverifiedPlayers": [
-            {
-              "name": "Cal Ritchie",
+              "name": "Nico Myatovic",
               "reason": "not_in_current_roster",
               "inLocalCurrentRoster": false,
               "requiresIndependentGameEvidence": true
@@ -86,7 +58,7 @@
     },
     "jets": {
       "team": "WPG",
-      "rosterUpdatedAt": "2026-11-28T11:40:34.203199+00:00",
+      "rosterUpdatedAt": "2026-11-28T18:14:49.417794+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -112,53 +84,9 @@
         }
       ]
     },
-    "kraken": {
-      "team": "SEA",
-      "rosterUpdatedAt": "2026-11-28T11:40:33.885425+00:00",
-      "rosterSnapshotPresent": true,
-      "candidateForwardLines": 4,
-      "candidateDefensePairs": 3,
-      "validatedForwardLines": 3,
-      "validatedDefensePairs": 2,
-      "rejected": [
-        {
-          "group": "forwards",
-          "sourceLineNumber": 3,
-          "sourceLine": [
-            "Bobby McMann",
-            "Frederick Gaudreau",
-            "Mathew Wood"
-          ],
-          "unverifiedPlayers": [
-            {
-              "name": "Mathew Wood",
-              "reason": "not_in_current_roster",
-              "inLocalCurrentRoster": false,
-              "requiresIndependentGameEvidence": true
-            }
-          ]
-        },
-        {
-          "group": "defense",
-          "sourceLineNumber": 3,
-          "sourceLine": [
-            "Ryan Lindgren",
-            "Joshua Mahura"
-          ],
-          "unverifiedPlayers": [
-            {
-              "name": "Joshua Mahura",
-              "reason": "not_in_current_roster",
-              "inLocalCurrentRoster": false,
-              "requiresIndependentGameEvidence": true
-            }
-          ]
-        }
-      ]
-    },
     "sabres": {
       "team": "BUF",
-      "rosterUpdatedAt": "2026-11-28T11:40:32.779657+00:00",
+      "rosterUpdatedAt": "2026-11-28T18:14:46.747005+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 3,
       "candidateDefensePairs": 4,
@@ -183,34 +111,6 @@
               "name": "Sam Carrick",
               "reason": "other_position_group",
               "inLocalCurrentRoster": true,
-              "requiresIndependentGameEvidence": true
-            }
-          ]
-        }
-      ]
-    },
-    "senators": {
-      "team": "OTT",
-      "rosterUpdatedAt": "2026-11-28T11:40:33.742576+00:00",
-      "rosterSnapshotPresent": true,
-      "candidateForwardLines": 4,
-      "candidateDefensePairs": 3,
-      "validatedForwardLines": 3,
-      "validatedDefensePairs": 3,
-      "rejected": [
-        {
-          "group": "forwards",
-          "sourceLineNumber": 4,
-          "sourceLine": [
-            "Sammy Blais",
-            "Stephen Halliday",
-            "Nick Cousins"
-          ],
-          "unverifiedPlayers": [
-            {
-              "name": "Sammy Blais",
-              "reason": "not_in_current_roster",
-              "inLocalCurrentRoster": false,
               "requiresIndependentGameEvidence": true
             }
           ]
