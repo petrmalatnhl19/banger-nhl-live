@@ -193,6 +193,15 @@ jobs:
           # Existing bot PRs may still carry previously committed UI/markdown edits.
           # Restore these files to main before create-pull-request recalculates its diff.
           git restore --source=HEAD -- index.html lineups_diagnostics.md
+      - name: Require successful goalie publication before opening data PR
+        run: test "$CORE43_ROTOWIRE_PUBLISH_OK" = true
+      - name: Validate generated data before opening data PR
+        shell: bash
+        run: |
+          baseline=$(mktemp)
+          git show HEAD:lineups.json > "$baseline"
+          python scripts/lineups_reliability.py validate --baseline "$baseline"
+          rm -f "$baseline"
       - name: Open or update lineup refresh pull request
         uses: peter-evans/create-pull-request@v7
         with:

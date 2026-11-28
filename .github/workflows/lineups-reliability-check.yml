@@ -1,0 +1,28 @@
+name: LINEUPS reliability preflight
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/lineups_reliability.py'
+      - 'scripts/lineups_reliability_plan.py'
+      - 'scripts/fixtures/lineups_reliability_snapshot.json'
+      - '.github/workflows/lineups.yml'
+      - 'scripts/test_lineups_reliability.py'
+      - '.github/workflows/lineups-reliability-check.yml'
+permissions:
+  contents: read
+concurrency:
+  group: lineups-reliability-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v scripts.test_lineups_reliability

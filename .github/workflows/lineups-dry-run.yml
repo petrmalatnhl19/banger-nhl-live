@@ -1,0 +1,43 @@
+name: LINEUPS DRY RUN
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    types: [labeled]
+permissions:
+  contents: read
+concurrency:
+  group: lineups-dry-run
+  cancel-in-progress: false
+jobs:
+  dry-run:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'lineups-dry-run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Save published baseline
+        run: cp lineups.json "$RUNNER_TEMP/lineups-baseline.json"
+      - name: Run real public-source import in temporary checkout
+        shell: bash
+        run: |
+          python scripts/update_rosters.py
+          python scripts/update_lineups.py
+          python scripts/lineup_core_v2.py
+          python scripts/update_starting_goalies.py
+          rm -f rotowire_goalies_diagnostic.json
+          python scripts/parse_rotowire_goalies.py
+          python scripts/publish_rotowire_goalies.py
+          python scripts/check_rotowire_publisher_health.py
+      - name: Run exact candidate validation
+        run: python scripts/lineups_reliability.py validate --baseline "$RUNNER_TEMP/lineups-baseline.json"
+      - name: Report local results only
+        if: always()
+        run: |
+          git status --short
+          echo "No data PR, push, database write or deployment step exists in this workflow." >> "$GITHUB_STEP_SUMMARY"
