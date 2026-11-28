@@ -2,10 +2,9 @@ name: CORE43 public projection isolated rehearsal
 on:
   pull_request:
     paths:
-      - scripts/sql/security_core43_live_owner_migration_review.sql
-      - scripts/sql/security_core43_live_owner_rollback_review.sql
-      - scripts/sql/security_core43_restricted_live_owner.sql
       - scripts/sql/security_core43_minimal_live_grants.sql
+      - scripts/sql/security_core43_minimal_grants_migration_review.sql
+      - scripts/sql/security_core43_minimal_grants_rollback_review.sql
       - .github/workflows/security-core43-public-projection.yml
 permissions:
   contents: read
@@ -25,35 +24,23 @@ jobs:
       - uses: actions/checkout@v4
       - name: Minimal live grants without scheduler
         run: docker exec -i ${{ job.services.postgres.id }} psql -X -v ON_ERROR_STOP=1 -U postgres -d projection_fixture < scripts/sql/security_core43_minimal_live_grants.sql
-      - name: Restricted live view owner without scheduler
-        run: docker exec -i ${{ job.services.postgres.id }} psql -X -v ON_ERROR_STOP=1 -U postgres -d projection_fixture < scripts/sql/security_core43_restricted_live_owner.sql
-      - name: Live owner migration and rollback roundtrip
+      - name: Minimal grants migration rollback roundtrip
         env:
           PG_CONTAINER: ${{ job.services.postgres.id }}
         shell: bash
         run: |
           set -euo pipefail
-          docker exec "$PG_CONTAINER" createdb -U postgres live_owner_roundtrip
-          sql() { docker exec -i "$PG_CONTAINER" psql -X -qAt -v ON_ERROR_STOP=1 -U postgres -d live_owner_roundtrip "$@"; }
-          # Commit only in this disposable database, never against production.
+          sql() { docker exec -i "$PG_CONTAINER" psql -X -qAt -v ON_ERROR_STOP=1 -U postgres -d projection_fixture "$@"; }
           sed '/^ROLLBACK;$/s//COMMIT;/' scripts/sql/security_core43_minimal_live_grants.sql | sql
-          sql -c "GRANT SELECT,INSERT,UPDATE,DELETE,REFERENCES,TRIGGER ON public.nhl_core43_shadow_inputs TO anon,authenticated"
-          snapshot() {
-            sql -c "SELECT relname,pg_get_userbyid(relowner),relacl::text,reloptions::text FROM pg_class WHERE relname IN ('core43_verified_starter_evidence','core43_verified_shadow_inputs','core43_shadow_predictions_v1','core43_shadow_preview_v1','nhl_core43_public_schedule_evidence','nhl_core43_shadow_inputs') ORDER BY relname"
-          }
-          snapshot > /tmp/live-before
-          sql < scripts/sql/security_core43_live_owner_migration_review.sql
-          snapshot > /tmp/live-dryrun
-          diff -u /tmp/live-before /tmp/live-dryrun
-          sed '/^ROLLBACK;$/s//COMMIT;/' scripts/sql/security_core43_live_owner_migration_review.sql | sql
-          test "$(sql -c "SELECT count(*) FROM pg_class WHERE relowner=(SELECT oid FROM pg_roles WHERE rolname='core43_view_reader') AND relkind='v'")" = 5
-          test "$(sql -c "SELECT has_table_privilege('anon','public.nhl_core43_shadow_inputs','SELECT')")" = f
-          sql < scripts/sql/security_core43_live_owner_rollback_review.sql
-          test "$(sql -c "SELECT count(*) FROM pg_roles WHERE rolname='core43_view_reader'")" = 1
-          sed '/^ROLLBACK;$/s//COMMIT;/' scripts/sql/security_core43_live_owner_rollback_review.sql | sql
-          snapshot > /tmp/live-after
-          diff -u /tmp/live-before /tmp/live-after
-          test "$(sql -c "SELECT count(*) FROM pg_roles WHERE rolname='core43_view_reader'")" = 0
-          docker exec "$PG_CONTAINER" dropdb -U postgres live_owner_roundtrip
-          docker exec "$PG_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U postgres -d projection_fixture -c 'DROP ROLE anon,authenticated,service_role'
-          echo 'Live owner migration rollback roundtrip passed'
+          sql -c "GRANT SELECT,INSERT,UPDATE,DELETE,REFERENCES,TRIGGER,MAINTAIN ON public.nhl_core43_shadow_inputs TO anon,authenticated"
+          snapshot() { sql -c "SELECT relname,relacl::text,reloptions::text,pg_get_userbyid(relowner) FROM pg_class WHERE relname IN ('nhl_core43_shadow_inputs','core43_verified_starter_evidence','core43_verified_shadow_inputs','core43_shadow_predictions_v1','core43_shadow_preview_v1','nhl_core43_public_schedule_evidence') ORDER BY relname"; }
+          snapshot > /tmp/grants-before
+          sql < scripts/sql/security_core43_minimal_grants_migration_review.sql
+          snapshot > /tmp/grants-dry
+          diff -u /tmp/grants-before /tmp/grants-dry
+          sed '/^ROLLBACK;$/s//COMMIT;/' scripts/sql/security_core43_minimal_grants_migration_review.sql | sql
+          sql < scripts/sql/security_core43_minimal_grants_rollback_review.sql
+          sed '/^ROLLBACK;$/s//COMMIT;/' scripts/sql/security_core43_minimal_grants_rollback_review.sql | sql
+          snapshot > /tmp/grants-after
+          diff -u /tmp/grants-before /tmp/grants-after
+          echo 'Minimal grants migration rollback roundtrip passed'
