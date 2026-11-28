@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - 'scripts/lineups_reliability.py'
+      - 'scripts/lineups_reliability_plan.py'
+      - 'scripts/fixtures/lineups_reliability_snapshot.json'
+      - '.github/workflows/lineups.yml'
       - 'scripts/test_lineups_reliability.py'
       - '.github/workflows/lineups-reliability-check.yml'
 permissions:
