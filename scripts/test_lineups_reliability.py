@@ -83,3 +83,20 @@ class MergeTests(unittest.TestCase):
     def test_failed_check(self):
         self.checks[0]["conclusion"]="failure"
         self.assertFalse(self.decision())
+
+class IntegrationTests(MergeTests):
+    def test_observation_only(self):
+        from scripts.lineups_reliability_plan import plan
+        now=datetime(2026,11,28,18,16,tzinfo=timezone.utc)
+        evidence=dict(pr=self.pr,paths=self.paths,checks=self.checks,policy=self.policy,head="h",base="b",runs=dict(complete=True,last_success=(now-timedelta(minutes=31)).isoformat(),active_or_queued=False))
+        result=plan(evidence,now)
+        self.assertEqual(result,dict(mode="observe_only",backup="dispatch_candidate",merge_candidate=True,actions_executed=0))
+        evidence["runs"]["active_or_queued"]=True
+        self.assertEqual(plan(evidence,now)["backup"],"wait")
+        evidence["runs"]["complete"]=False
+        self.assertEqual(plan(evidence,now)["backup"],"unknown")
+    def test_workflow_gate_order(self):
+        workflow=(Path(__file__).resolve().parents[1]/".github/workflows/lineups.yml").read_text()
+        self.assertLess(workflow.index("Require successful goalie publication before opening data PR"),workflow.index("Validate generated data before opening data PR"))
+        self.assertLess(workflow.index("Validate generated data before opening data PR"),workflow.index("Open or update lineup refresh pull request"))
+        self.assertIn("cancel-in-progress: false",workflow)
