@@ -2,6 +2,7 @@ name: CORE43 public projection isolated rehearsal
 on:
   pull_request:
     paths:
+      - scripts/sql/security_core43_minimal_live_grants.sql
       - scripts/sql/security_core43_public_projection_rehearsal.sql
       - scripts/sql/security_core43_projection_cron_rehearsal.sql
       - .github/workflows/security-core43-public-projection.yml
@@ -21,6 +22,8 @@ jobs:
           --health-interval 2s --health-timeout 3s --health-retries 20
     steps:
       - uses: actions/checkout@v4
+      - name: Minimal live grants without scheduler
+        run: docker exec -i ${{ job.services.postgres.id }} psql -X -v ON_ERROR_STOP=1 -U postgres -d projection_fixture < scripts/sql/security_core43_minimal_live_grants.sql
       - name: Isolated synthetic projection parity
         run: docker exec -i ${{ job.services.postgres.id }} psql -X -v ON_ERROR_STOP=1 -U postgres -d projection_fixture < scripts/sql/security_core43_public_projection_rehearsal.sql
 
