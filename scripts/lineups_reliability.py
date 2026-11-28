@@ -1,0 +1,75 @@
+"""Fail-closed, read-only publication preflight. Never merges or dispatches."""
+import argparse
+import json
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+
+ALLOWED = frozenset("""nhl_news.json lineups.json lineups_archive.json nhl_rosters.json lineups_coverage.json starting_goalies.json nhl_goalies.json rotowire_goalies.json rotowire_goalies_diagnostic.json lineups_changes.json lineups_source_diagnostics.json lineups_discovery_diagnostics.json lineup_free_sources_probe.json lineup_source_usage_report.json lineup_core_report.json lineup_rejections_report.json lineup_recovery_plan.json ottawa_game_roster_diagnostic.json dallas_game_roster_diagnostic.json utah_game_roster_diagnostic.json detroit_game_roster_diagnostic.json lineup_identity_audit.json tampa_source_excerpt.json""".split())
+
+def age(value, now):
+    stamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if stamp.tzinfo is None or stamp > now + timedelta(minutes=2):
+        raise ValueError("invalid timestamp")
+    return max(0, (now-stamp).total_seconds()/60)
+
+def health(value, now):
+    minutes = age(value, now)
+    return "alert" if minutes >= 60 else "backup_due" if minutes >= 30 else "healthy"
+
+def validate(root, now, expected_teams):
+    def load(name):
+        return json.loads((root/name).read_text())
+    lineup, report = load("lineups.json"), load("lineup_core_report.json")
+    teams, diagnostics = lineup["teams"], report["teams"]
+    if len(expected_teams) != 32 or set(teams) != expected_teams or set(diagnostics) != expected_teams:
+        raise ValueError("team coverage mismatch")
+    if lineup.get("rosterValidated") is not True:
+        raise ValueError("roster validation missing")
+    if any(age(v, now) >= 30 for v in (lineup["fetchedAt"], report["generatedAt"])):
+        raise ValueError("stale export")
+    complete = 0
+    for key, team in teams.items():
+        d = diagnostics[key]
+        players = []
+        for group, size in (("forwards",3), ("defense",2)):
+            lines = team[group]
+            for line in lines:
+                if not isinstance(line,list) or len(line)!=size or any(not isinstance(p,str) or not p.strip() for p in line):
+                    raise ValueError("malformed formation")
+                players.extend(p.strip().casefold() for p in line)
+        if len(players)!=len(set(players)) or d.get("duplicatePlayers") or d.get("malformedForwardLines") or d.get("malformedDefensePairs"):
+            raise ValueError("duplicate or malformed player")
+        if d["forwardLines"] != len(team["forwards"]) or d["defensePairs"] != len(team["defense"]):
+            raise ValueError("report mismatch")
+        if age(team["publishedAt"],now) > 72*60:
+            raise ValueError("stale source")
+        complete += d["complete"] is True
+    s=report["summary"]
+    if (s["teams"],s["complete"],s["incomplete"],s["missing"]) != (32,complete,32-complete,0):
+        raise ValueError("summary mismatch")
+    for name in ("starting_goalies.json","rotowire_goalies.json"):
+        if age(load(name)["updatedAt"],now)>=30:
+            raise ValueError("stale goalie export")
+    return complete
+
+def scope(paths):
+    if not paths or not set(paths) <= ALLOWED:
+        raise ValueError("unexpected changed path")
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("mode",choices=["health","validate"])
+    p.add_argument("--root",type=Path,default=Path("."))
+    p.add_argument("--baseline",type=Path)
+    args=p.parse_args()
+    now=datetime.now(timezone.utc)
+    if args.mode=="health":
+        stamp=json.loads((args.root/"lineup_core_report.json").read_text())["generatedAt"]
+        print(health(stamp,now))
+    else:
+        if args.baseline is None:
+            p.error("baseline required")
+        expected=set(json.loads(args.baseline.read_text())["teams"])
+        print(validate(args.root,now,expected))
+if __name__=="__main__":
+    main()
