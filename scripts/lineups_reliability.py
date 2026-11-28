@@ -16,7 +16,7 @@ def health(value, now):
     minutes = age(value, now)
     return "alert" if minutes >= 60 else "backup_due" if minutes >= 30 else "healthy"
 
-def validate(root, now, expected_teams):
+def validate(root, now, expected_teams, baseline=None):
     def load(name):
         return json.loads((root/name).read_text())
     lineup, report = load("lineups.json"), load("lineup_core_report.json")
@@ -56,8 +56,20 @@ def validate(root, now, expected_teams):
         if d["forwardLines"] != len(team["forwards"]) or d["defensePairs"] != len(team["defense"]):
             raise ValueError("report mismatch")
         if age(team["publishedAt"],now) > 72*60:
-            raise ValueError("stale source")
+            # Permit unchanged historical projections only; never accept newly
+            # introduced stale data or silently upgrade their freshness.
+            if baseline is None or team != baseline.get(key) or d.get("freshness") != "historical_over_72h":
+                raise ValueError("new or mislabelled stale source")
         complete += d["complete"] is True
+    if baseline is not None:
+        previous_complete = sum(
+            (len(t["forwards"]) == 4 and len(t["defense"]) == 3)
+            or (len(t["forwards"]) == 3 and len(t["defense"]) == 3
+                and t.get("projectedAlignment", {}).get("forwards") == 11
+                and t.get("projectedAlignment", {}).get("defense") == 7)
+            for t in baseline.values())
+        if complete < previous_complete:
+            raise ValueError("coverage regression")
     s=report["summary"]
     if (s["teams"],s["complete"],s["incomplete"],s["missing"]) != (32,complete,32-complete,0):
         raise ValueError("summary mismatch")
@@ -110,7 +122,7 @@ def main():
     else:
         if args.baseline is None:
             p.error("baseline required")
-        expected=set(json.loads(args.baseline.read_text())["teams"])
-        print(validate(args.root,now,expected))
+        baseline=json.loads(args.baseline.read_text())["teams"]
+        print(validate(args.root,now,set(baseline),baseline))
 if __name__=="__main__":
     main()
