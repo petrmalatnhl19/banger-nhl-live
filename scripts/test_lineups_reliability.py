@@ -14,3 +14,72 @@ class ReliabilityTests(unittest.TestCase):
         scope(["lineups.json"])
         for paths in [[],["lineups.json","index.html"],["scripts/update_lineups.py"],["other.json"]]:
             with self.assertRaises(ValueError): scope(paths)
+
+import json
+import tempfile
+from pathlib import Path
+from scripts.lineups_reliability import validate, backup_decision, merge_candidate
+
+class SnapshotTests(unittest.TestCase):
+    def setUp(self):
+        self.snapshot=json.loads((Path(__file__).parent/"fixtures/lineups_reliability_snapshot.json").read_text())
+        self.now=datetime.fromisoformat("2026-11-28T18:16:00+00:00")
+        self.expected=set(self.snapshot["lineups"]["teams"])
+    def run_gate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for filename,key in [("lineups.json","lineups"),("lineup_core_report.json","report"),("starting_goalies.json","goalies"),("rotowire_goalies.json","rotowire")]:
+                (root/filename).write_text(json.dumps(self.snapshot[key]))
+            return validate(root,self.now,self.expected)
+    def test_real_snapshot(self):
+        self.assertEqual(self.run_gate(),30)
+        for key in ("jets","sabres"):
+            self.assertEqual(self.snapshot["lineups"]["teams"][key]["projectedAlignment"]["forwards"],11)
+            self.assertFalse(self.snapshot["report"]["teams"][key]["alternativeFormationVerified"])
+    def test_missing_team(self):
+        del self.snapshot["lineups"]["teams"]["jets"]
+        with self.assertRaises(ValueError): self.run_gate()
+    def test_duplicate_extra(self):
+        t=self.snapshot["lineups"]["teams"]["jets"]
+        t["projectedAlignment"]["extraDefenders"]=[t["forwards"][0][0]]
+        self.snapshot["report"]["teams"]["jets"]["alternativeFormation"]=t["projectedAlignment"]
+        with self.assertRaises(ValueError): self.run_gate()
+    def test_stale(self):
+        self.now+=timedelta(hours=1)
+        with self.assertRaises(ValueError): self.run_gate()
+    def test_false_completeness(self):
+        self.snapshot["report"]["teams"]["jets"]["complete"]=False
+        with self.assertRaises(ValueError): self.run_gate()
+    def test_backup(self):
+        stamp=(self.now-timedelta(minutes=31)).isoformat()
+        self.assertEqual(backup_decision(stamp,True,self.now),"wait")
+        self.assertEqual(backup_decision(stamp,False,self.now),"dispatch_candidate")
+
+class MergeTests(unittest.TestCase):
+    def setUp(self):
+        self.policy=dict(verified=True,required_checks={"gate":123},actor_id=42,repository="owner/repo")
+        self.pr=dict(draft=False,state="open",mergeable=True,actor_id=42,repository="owner/repo",branch="automation/refresh-nhl-lineups",base_branch="main",head="h",base="b",data_validated=True)
+        self.paths=[dict(filename="lineups.json",status="modified")]
+        self.checks=[dict(name="gate",app_id=123,head="h",conclusion="success")]
+    def decision(self):
+        return merge_candidate(self.pr,self.paths,self.checks,self.policy,"h","b")
+    def test_positive(self):
+        self.assertTrue(self.decision())
+    def test_unverified_policy(self):
+        self.policy["verified"]=False
+        self.assertFalse(self.decision())
+    def test_wrong_actor(self):
+        self.pr["actor_id"]=43
+        self.assertFalse(self.decision())
+    def test_wrong_app(self):
+        self.checks[0]["app_id"]=124
+        self.assertFalse(self.decision())
+    def test_old_head(self):
+        self.checks[0]["head"]="old"
+        self.assertFalse(self.decision())
+    def test_rename(self):
+        self.paths[0]["previous_filename"]="index.html"
+        self.assertFalse(self.decision())
+    def test_failed_check(self):
+        self.checks[0]["conclusion"]="failure"
+        self.assertFalse(self.decision())
