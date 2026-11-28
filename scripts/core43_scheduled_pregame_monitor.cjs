@@ -5,6 +5,7 @@ const {inspectLiveShadowGame}=require("./core43_live_shadow_source_reader.cjs");
 const {diagnoseGoalies}=require("./core43_goalie_readiness_diagnostics.cjs");
 const {summarizeReadiness}=require("./core43_readiness_summary.cjs");
 const {classifyMonitor}=require("./core43_pregame_decision.cjs");
+const {archiveGate}=require("./core43_archive_safety_gate.cjs");
 const valid=x=>typeof x==="string"&&Number.isFinite(Date.parse(x));
 function discoverUpcomingGames({schedules=[],predictions=[],now,horizonMinutes=180}={}){
  if(!valid(now)||!Number.isInteger(horizonMinutes)||horizonMinutes<1||horizonMinutes>360)throw Error("invalid_window");
@@ -37,11 +38,12 @@ async function run({url,key,now=new Date().toISOString(),fetchImpl=fetch}={}){
    fetchRows({url,key,table:"core43_verified_starter_evidence",select:"game_id,team_code,goalie_id,evidence_status,source_published_at,verified_at",gameId:game.gameId,fetchImpl})
   ]);
   const goalieDiagnostics=diagnoseGoalies({gameId:game.gameId,awayTeam:game.awayTeam,homeTeam:game.homeTeam,asOf:now,observations,identities,starterEvidence});
-  if(!game.baselineReady){const entry={...game,ready:false,reason:game.reason,goalieDiagnostics};
+  if(!game.baselineReady){const entry={...game,ready:false,archiveEligible:false,archiveBlockReason:game.reason,reason:game.reason,goalieDiagnostics};
    results.push({...entry,readinessSummary:summarizeReadiness(entry)});continue;}
   // asOf is NOW for a prospective experimental calculation, not a historical forecast timestamp.
   const result=await inspectLiveShadowGame({url,key,gameId:game.gameId,awayTeam:game.awayTeam,homeTeam:game.homeTeam,asOf:now,now,fetchImpl});
-  const entry={...game,ready:result.captured===true,reason:result.reason||null,experimental:true,archived:false,goalieDiagnostics};
+  const blocked=archiveGate(result,now);
+  const entry={...game,archiveEligible:!blocked,archiveBlockReason:blocked,ready:result.captured===true,reason:result.reason||null,experimental:true,archived:false,goalieDiagnostics};
   results.push({...entry,readinessSummary:summarizeReadiness(entry)});
  }
  return classifyMonitor({mode:"read_only_pregame_monitor",generatedAt:now,checked:results.length,ready:results.filter(r=>r.ready).length,archived:0,results});
