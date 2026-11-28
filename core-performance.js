@@ -48,6 +48,17 @@ function renderTrend(panel){
  box.querySelector('select').addEventListener('change',e=>{panel.dataset.trendModel=e.target.value;renderTrend(panel)});
 }
 
+
+// Health endpoint is optional only until the projection migration is installed.
+async function projectionHealth(base,headers){
+ const r=await fetch(base+'core43_projection_health?select=freshness,generation',{headers,cache:'no-store',signal:AbortSignal.timeout(9000)});
+ if(r.status===404){const e=await r.json().catch(()=>null);if(e?.code==='PGRST205')return null;}
+ if(!r.ok)throw Error('projection_health_unavailable');
+ const rows=await r.json();
+ if(!Array.isArray(rows)||rows.length!==1||rows[0].freshness!=='fresh'||rows[0].generation==null)throw Error('projection_not_fresh');
+ return String(rows[0].generation);
+}
+
 async function loadVerified(panel){
  const box=panel.querySelector('[data-core-verified]');
  if(!box)return;
@@ -60,10 +71,12 @@ async function loadVerified(panel){
    if(!Array.isArray(data)||data.length>=1000)throw Error('data_incomplete');
    return data;
   };
+  const before=await projectionHealth(ROOT,{apikey:APIKEY});
   const [archive,schedules]=await Promise.all([
    get('nhl_prediction_archive?select=game_id,status,away_team,home_team,actual_away,actual_home,core41_away,core41_home,core41_predicted_at,core42_away,core42_home,core42_predicted_at&status=eq.final&limit=1000'),
    get('nhl_core43_public_schedule_evidence?select=game_id,away_team,home_team,kickoff_at&limit=1000')
   ]);
+  if(before!==await projectionHealth(ROOT,{apikey:APIKEY}))throw Error('projection_changed');
   if(!panel.isConnected)return;
   const calculate=window.BangerVerifiedAccuracyCalculate;
   if(typeof calculate!=='function')throw Error('verified_calculator_unavailable');
@@ -75,7 +88,7 @@ async function loadVerified(panel){
    '<p class="core-note">Společný vzorek obou modelů: '+result.pairedGames+' zápasů.</p>'+
    '<table><tbody>'+fmtRow('CORE 4.1',result.paired41)+fmtRow('CORE 4.2',result.paired42)+'</tbody></table>';
  }catch(e){
-  box.textContent='Ověřená data CORE 4.1 / 4.2 momentálně nejsou dostupná. Nezobrazujeme neověřená čísla.';
+  box.textContent=String(e.message).startsWith('projection_')?'Aktuálnost podkladů nelze ověřit. Ověřená přesnost je dočasně skrytá.':'Ověřená data CORE 4.1 / 4.2 momentálně nejsou dostupná. Nezobrazujeme neověřená čísla.';
   console.warn('CORE performance verified data:',e.message);
  }
 }
