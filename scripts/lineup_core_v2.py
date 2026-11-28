@@ -77,18 +77,31 @@ for slug, team in sorted(teams.items()):
     freshness, age_hours = source_freshness(team.get("publishedAt"))
     freshness_counts[freshness] += 1
     source_config = source_diagnostics.get(slug, {}).get("rosterConfiguration", {})
-    alternative = (slug == "lightning" and not complete
-                   and source_config.get("formation") == "11F+7D"
-                   and source_config.get("verified") == "source_lists_11_forwards_and_7_defensemen"
+    alignment = team.get("projectedAlignment")
+    alignment = alignment if isinstance(alignment, dict) else {}
+    extra_f = alignment.get("extraForwardUnit")
+    extra_d = alignment.get("extraDefenders")
+    extras_valid = (isinstance(extra_f, list) and len(extra_f) == 2
+                    and isinstance(extra_d, list) and len(extra_d) == 1
+                    and all(isinstance(p, str) and p.strip() for p in extra_f + extra_d))
+    alternative = (alignment.get("forwards") == 11 and alignment.get("defense") == 7
                    and len(forwards) == 3 and all(f_valid)
-                   and len(defense) == 3 and all(d_valid) and not duplicate)
-    if alternative:
+                   and len(defense) == 3 and all(d_valid)
+                   and extras_valid and not team.get("partialFormations")
+                   and len(set(players + [p.casefold().strip() for p in extra_f + extra_d])) == 18)
+    possible_alternative = (not alternative and not complete
+                            and source_config.get("formation") == "11F+7D"
+                            and source_config.get("verified") == "source_lists_11_forwards_and_7_defensemen"
+                            and len(forwards) == 3 and all(f_valid)
+                            and len(defense) == 3 and all(d_valid) and not duplicate)
+    if possible_alternative:
         alternative_count += 1
+    complete = complete or alternative
     counts["complete" if complete else "incomplete"] += 1
     report["teams"][slug] = {
         "name": team.get("name", slug), "complete": complete,
         "forwardLines": len(forwards), "defensePairs": len(defense),
-        "missingForwardLines": max(0, 4 - len(forwards)),
+        "missingForwardLines": 0 if alternative else max(0, 4 - len(forwards)),
         "missingDefensePairs": max(0, 3 - len(defense)),
         "malformedForwardLines": [i + 1 for i, ok in enumerate(f_valid) if not ok],
         "malformedDefensePairs": [i + 1 for i, ok in enumerate(d_valid) if not ok],
@@ -96,9 +109,9 @@ for slug, team in sorted(teams.items()):
         "publishedAt": team.get("publishedAt"),
         "freshness": freshness, "sourceAgeHours": age_hours,
         "freshnessNote": "Publication age only; not confirmation of next-game lineup.",
-        "status": "complete_projection" if complete else ("possible_11F_7D" if alternative else "incomplete_projection"),
-        "alternativeFormation": source_config if alternative else None,
-        "alternativeFormationVerified": False if alternative else None,
+        "status": "complete_projection_11F_7D" if alternative else ("complete_projection" if complete else ("possible_11F_7D" if possible_alternative else "incomplete_projection")),
+        "alternativeFormation": alignment if alternative else (source_config if possible_alternative else None),
+        "alternativeFormationVerified": False if alternative or possible_alternative else None,
     }
 for abbreviation, slug in EXPECTED.items():
     if slug not in teams:

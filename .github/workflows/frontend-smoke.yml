@@ -56,6 +56,8 @@ jobs:
 
       - name: DATA-12 source health summary regressions
         run: python -m unittest scripts/test_data_12_source_health_report.py
+      - name: LINEUPS alignment and isolated 32-team snapshot regression
+        run: python -m unittest -v scripts/test_lineup_core_alignment.py
       - name: VIDEO-03 official highlights metadata regression
         run: node --test tests/video-03-live-highlights.test.cjs
       - name: VIDEO-05 official highlight link UI regression
