@@ -22,11 +22,11 @@ test('preview is isolated and uses text rendering',()=>{
  assert.match(script,/url\.protocol!=='https:'/);
 });
 
-function harness(fetch){
+function harness(fetch,stored='DAL'){
  const panels=Array.from({length:11},()=>({textContent:''}));
  const select={value:'DAL',append(){},addEventListener(){}};
  const nodes={team:select,name:{},tagline:{}};
- const context=vm.createContext({document:{getElementById:k=>nodes[k],querySelector:()=>({dataset:{},style:{setProperty(){}}}),querySelectorAll:()=>panels,createElement:()=>({})},BangerArenaThemes:{codes:['DAL','BOS'],get:code=>({code})},fetch,URL,AbortController,setTimeout,clearTimeout});
+ const context=vm.createContext({document:{getElementById:k=>nodes[k],querySelector:()=>({dataset:{},style:{setProperty(){},removeProperty(){}}}),querySelectorAll:()=>panels,createElement:()=>({})},BangerArenaThemes:{codes:['DAL','BOS'],get:code=>({code})},localStorage:{getItem:()=>stored},fetch,URL,AbortController,setTimeout,clearTimeout});
  vm.runInContext(script.replace(/loadClub\(\);\s*$/,''),context);
  return {panels,select,load:()=>vm.runInContext('loadClub()',context)};
 }
@@ -63,4 +63,12 @@ test('official NHL goalie savePercentage and legacy fallback preserve valid zero
  });
  await h.load();
  assert.equal(h.panels[5].textContent,'Official · 5 V · SV% 92.3 % | Legacy · 2 V · SV% 0.0 % | Missing · 1 V · SV% —');
+});
+
+test('neutral entry does not request club data',async()=>{
+ let calls=0;
+ const h=harness(async()=>{calls++;throw Error('unexpected request')},'');
+ assert.equal(h.select.value,'');
+ await h.load();
+ assert.equal(calls,0);
 });
