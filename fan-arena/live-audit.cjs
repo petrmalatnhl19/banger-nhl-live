@@ -24,7 +24,7 @@ async function read(input,opts){
  const r=await cache.get(key);
  return {ok:r.ok,status:r.status,json:async()=>JSON.parse(r.body),text:async()=>r.body};
 }
-const ctx=vm.createContext({document:{getElementById:k=>nodes[k],querySelector:()=>({dataset:{},style:{setProperty(){}}}),querySelectorAll:()=>panels,createElement:node},BangerArenaThemes:{codes,get:code=>({code})},URL,AbortController,fetch:read,setTimeout,clearTimeout});
+const ctx=vm.createContext({document:{getElementById:k=>nodes[k],querySelector:()=>({dataset:{},style:{setProperty(){},removeProperty(){}}}),querySelectorAll:()=>panels,createElement:node},BangerArenaThemes:{codes,get:code=>({code})},URL,AbortController,fetch:read,setTimeout,clearTimeout});
 vm.runInContext(script.replace(/loadClub\(\);\s*$/,''),ctx);
 (async()=>{
  const report=[];const assert=require('node:assert/strict');let checked=0;const mismatches=[];
