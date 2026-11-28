@@ -153,7 +153,7 @@ CREATE VIEW public.nhl_core43_public_schedule_evidence WITH (security_barrier=tr
   WHERE game_id IS NOT NULL AND kickoff_at IS NOT NULL AND away_team IS NOT NULL AND home_team IS NOT NULL;
 GRANT SELECT ON public.nhl_core43_public_schedule_evidence TO anon,authenticated,service_role;
 ALTER ROLE service_role BYPASSRLS;
-GRANT SELECT,INSERT,UPDATE,DELETE,REFERENCES,TRIGGER ON public.nhl_core43_shadow_inputs TO anon,authenticated;
+GRANT SELECT,INSERT,UPDATE,DELETE,REFERENCES,TRIGGER,MAINTAIN ON public.nhl_core43_shadow_inputs TO anon,authenticated;
 GRANT ALL ON public.nhl_core43_shadow_inputs TO service_role;
 GRANT SELECT ON public.core43_verified_shadow_inputs,public.core43_verified_starter_evidence TO service_role;
 CREATE TEMP TABLE baseline_core43_shadow_predictions_v1 AS SELECT * FROM public.core43_shadow_predictions_v1;
@@ -169,7 +169,7 @@ DO $$ BEGIN
 IF EXISTS ((SELECT * FROM public.core43_shadow_predictions_v1 EXCEPT ALL SELECT * FROM baseline_core43_shadow_predictions_v1) UNION ALL (SELECT * FROM baseline_core43_shadow_predictions_v1 EXCEPT ALL SELECT * FROM public.core43_shadow_predictions_v1)) THEN RAISE EXCEPTION 'parity anon core43_shadow_predictions_v1'; END IF;
 IF EXISTS ((SELECT * FROM public.core43_shadow_preview_v1 EXCEPT ALL SELECT * FROM baseline_core43_shadow_preview_v1) UNION ALL (SELECT * FROM baseline_core43_shadow_preview_v1 EXCEPT ALL SELECT * FROM public.core43_shadow_preview_v1)) THEN RAISE EXCEPTION 'parity anon core43_shadow_preview_v1'; END IF;
 IF EXISTS ((SELECT * FROM public.nhl_core43_public_schedule_evidence EXCEPT ALL SELECT * FROM baseline_nhl_core43_public_schedule_evidence) UNION ALL (SELECT * FROM baseline_nhl_core43_public_schedule_evidence EXCEPT ALL SELECT * FROM public.nhl_core43_public_schedule_evidence)) THEN RAISE EXCEPTION 'parity anon nhl_core43_public_schedule_evidence'; END IF;
-IF EXISTS (SELECT 1 FROM unnest(ARRAY['SELECT','INSERT','UPDATE','DELETE','REFERENCES','TRIGGER','TRUNCATE']) p WHERE has_table_privilege(current_user,'public.nhl_core43_shadow_inputs',p)) THEN RAISE EXCEPTION 'unexpected raw grant'; END IF;
+IF EXISTS (SELECT 1 FROM unnest(ARRAY['SELECT','INSERT','UPDATE','DELETE','REFERENCES','TRIGGER','MAINTAIN','TRUNCATE']) p WHERE has_table_privilege(current_user,'public.nhl_core43_shadow_inputs',p)) THEN RAISE EXCEPTION 'unexpected raw grant'; END IF;
 BEGIN PERFORM count(*) FROM public.nhl_core43_shadow_inputs; RAISE EXCEPTION 'raw read allowed'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
 BEGIN UPDATE public.nhl_core43_shadow_inputs SET gsax=0; RAISE EXCEPTION 'raw update allowed'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
 END $$;
@@ -179,7 +179,7 @@ DO $$ BEGIN
 IF EXISTS ((SELECT * FROM public.core43_shadow_predictions_v1 EXCEPT ALL SELECT * FROM baseline_core43_shadow_predictions_v1) UNION ALL (SELECT * FROM baseline_core43_shadow_predictions_v1 EXCEPT ALL SELECT * FROM public.core43_shadow_predictions_v1)) THEN RAISE EXCEPTION 'parity authenticated core43_shadow_predictions_v1'; END IF;
 IF EXISTS ((SELECT * FROM public.core43_shadow_preview_v1 EXCEPT ALL SELECT * FROM baseline_core43_shadow_preview_v1) UNION ALL (SELECT * FROM baseline_core43_shadow_preview_v1 EXCEPT ALL SELECT * FROM public.core43_shadow_preview_v1)) THEN RAISE EXCEPTION 'parity authenticated core43_shadow_preview_v1'; END IF;
 IF EXISTS ((SELECT * FROM public.nhl_core43_public_schedule_evidence EXCEPT ALL SELECT * FROM baseline_nhl_core43_public_schedule_evidence) UNION ALL (SELECT * FROM baseline_nhl_core43_public_schedule_evidence EXCEPT ALL SELECT * FROM public.nhl_core43_public_schedule_evidence)) THEN RAISE EXCEPTION 'parity authenticated nhl_core43_public_schedule_evidence'; END IF;
-IF EXISTS (SELECT 1 FROM unnest(ARRAY['SELECT','INSERT','UPDATE','DELETE','REFERENCES','TRIGGER','TRUNCATE']) p WHERE has_table_privilege(current_user,'public.nhl_core43_shadow_inputs',p)) THEN RAISE EXCEPTION 'unexpected raw grant'; END IF;
+IF EXISTS (SELECT 1 FROM unnest(ARRAY['SELECT','INSERT','UPDATE','DELETE','REFERENCES','TRIGGER','MAINTAIN','TRUNCATE']) p WHERE has_table_privilege(current_user,'public.nhl_core43_shadow_inputs',p)) THEN RAISE EXCEPTION 'unexpected raw grant'; END IF;
 BEGIN PERFORM count(*) FROM public.nhl_core43_shadow_inputs; RAISE EXCEPTION 'raw read allowed'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
 BEGIN UPDATE public.nhl_core43_shadow_inputs SET gsax=0; RAISE EXCEPTION 'raw update allowed'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
 END $$;
