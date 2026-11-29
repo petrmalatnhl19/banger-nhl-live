@@ -8,9 +8,13 @@ jobs:
   isolated-sql:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        postgres: ['16', '17.11']
     services:
       postgres:
-        image: postgres:16
+        image: postgres:${{ matrix.postgres }}
         env:
           POSTGRES_PASSWORD: isolated_test
           POSTGRES_DB: core43_test
@@ -26,6 +30,8 @@ jobs:
       CORE43_ISOLATED_SQL_TEST: "yes"
     steps:
       - uses: actions/checkout@v4
+      - name: Verify database version
+        run: psql -X -v ON_ERROR_STOP=1 -c 'SHOW server_version;'
       - name: Initialize disposable schema
         run: |
           psql -X -v ON_ERROR_STOP=1 -c 'CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role;'
