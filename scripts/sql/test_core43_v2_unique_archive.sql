@@ -29,3 +29,27 @@ END $$;
 \i docs/sql/core43-v2-unique-archive-migration.sql
 
 DO $$ BEGIN IF has_function_privilege('anon','public.core43_v2_archive_guard()','EXECUTE') OR has_function_privilege('authenticated','public.core43_v2_archive_guard()','EXECUTE') THEN RAISE EXCEPTION 'guard exposed'; END IF; END $$;
+
+DO $rpc_test$
+DECLARE r jsonb;
+BEGIN
+ r := jsonb_build_object('game_id','rpc-test','model_version','m','predicted_at',now(),'frozen_at',now(),'kickoff_at',now()+interval '60 minutes','capture_sha256',repeat('a',64),'source_archive_id','test','payload',jsonb_build_object('serializationVersion','rfc8785-v2'),'production',false,'experimental',true);
+ IF public.core43_v2_archive_insert(r) IS DISTINCT FROM true THEN RAISE EXCEPTION 'first RPC insert failed'; END IF;
+ IF public.core43_v2_archive_insert(r) IS DISTINCT FROM false THEN RAISE EXCEPTION 'duplicate RPC accepted'; END IF;
+ IF (SELECT count(*) FROM public.nhl_core43_shadow_capture_archive WHERE game_id='rpc-test')<>1 THEN RAISE EXCEPTION 'RPC row count mismatch'; END IF;
+ IF has_function_privilege('anon','public.core43_v2_archive_insert(jsonb)','EXECUTE') OR has_function_privilege('authenticated','public.core43_v2_archive_insert(jsonb)','EXECUTE') THEN RAISE EXCEPTION 'RPC exposed'; END IF;
+END;
+$rpc_test$;
+BEGIN;
+DROP INDEX public.core43_shadow_archive_one_v2_per_game_model;
+DO $missing$
+BEGIN
+ BEGIN
+ PERFORM public.core43_v2_archive_insert('{}'::jsonb);
+ RAISE EXCEPTION 'missing guard accepted';
+ EXCEPTION WHEN raise_exception THEN
+ IF SQLERRM <> 'archive_database_guard_unverified' THEN RAISE; END IF;
+ END;
+END;
+$missing$;
+ROLLBACK;
