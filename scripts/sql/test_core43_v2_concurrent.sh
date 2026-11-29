@@ -4,7 +4,7 @@ set -euo pipefail
 test "${CORE43_ISOLATED_SQL_TEST:-}" = "yes"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-insert="INSERT INTO public.nhl_core43_shadow_capture_archive(game_id,model_version,predicted_at,frozen_at,kickoff_at,capture_sha256,source_archive_id,payload) SELECT 'race-test','m',clock_timestamp()-interval '1 second',clock_timestamp(),clock_timestamp()+interval '60 minutes',repeat('a',64),'test','{\"serializationVersion\":\"rfc8785-v2\"}'::jsonb;"
+insert="INSERT INTO public.nhl_core43_shadow_capture_archive(game_id,model_version,predicted_at,frozen_at,kickoff_at,capture_sha256,source_archive_id,payload) SELECT 'race-test','m',now()-interval '1 second',now(),now()+interval '60 minutes',repeat('a',64),'test','{\"serializationVersion\":\"rfc8785-v2\"}'::jsonb;"
 # Use a session-level advisory lock as a readiness signal after the first insert.
 psql -X -v ON_ERROR_STOP=1 -c "BEGIN; $insert SELECT pg_advisory_lock(430043); SELECT pg_sleep(5); COMMIT;" >"$tmp/first" 2>&1 &
 first=$!
