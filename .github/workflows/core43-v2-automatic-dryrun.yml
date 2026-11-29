@@ -2,7 +2,9 @@ name: CORE 4.3 V2 automatic dry-run
 
 on:
   schedule:
-    - cron: '15,45 * * * *'
+    # Stagger from the 15-minute starter feed; three nominal checks per 30-minute gate.
+    # GitHub scheduling and feed completion are not guaranteed.
+    - cron: '7,17,27,37,47,57 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -33,7 +35,7 @@ jobs:
       - name: Inspect prospective V2 without archive writes
         run: |
           node scripts/core43_v2_automatic_dryrun.cjs > core43-v2-dryrun.json
-          node -e 'const fs=require("fs");const r=require("./core43-v2-dryrun.json");fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,"V2 dry-run: "+r.ready+"/"+r.checked+" eligible; archive writes: 0\\n")'
+          node -e 'const fs=require("fs");const r=require("./core43-v2-dryrun.json");fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,"V2 dry-run: "+r.ready+"/"+r.checked+" ready; "+r.archiveEligible+"/"+r.checked+" eligible; archive writes: "+r.archived+"\\n")'
       - name: Upload short-lived diagnostic
         uses: actions/upload-artifact@v4
         with:

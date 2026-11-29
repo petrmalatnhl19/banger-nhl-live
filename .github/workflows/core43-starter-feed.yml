@@ -22,14 +22,12 @@ jobs:
           CORE43_STARTER_FEED_TOKEN: ${{ secrets.CORE43_STARTER_FEED_TOKEN }}
         run: |
           if [ -z "$CORE43_STARTER_FEED_URL" ] || [ -z "$CORE43_STARTER_FEED_TOKEN" ]; then
-            python scripts/update_rosters.py
-            python scripts/parse_rotowire_goalies.py
-            python scripts/publish_rotowire_goalies.py
+            time python scripts/update_rosters.py
+            time python scripts/parse_rotowire_goalies.py
+            time python scripts/publish_rotowire_goalies.py
           fi
       - name: Test starter evidence provenance contract
         run: python -m unittest scripts.test_core43_source_provenance scripts.test_core43_legacy_evidence scripts.test_core43_rotowire_publisher_provenance scripts.test_core43_goalie_id_validation scripts.test_core43_schedule_pagination scripts.test_core43_conflicting_starters
-      - name: Audit native RotoWire evidence coverage
-        run: python scripts/audit_core43_rotowire_evidence.py
       - name: Check confirmed-starter feed configuration
         env:
           CORE43_STARTER_FEED_URL: ${{ secrets.CORE43_STARTER_FEED_URL }}
@@ -43,15 +41,20 @@ jobs:
             echo '### CORE 4.3 confirmed starter feed: CONFIGURED' >> "$GITHUB_STEP_SUMMARY"
             echo 'Feed ingestion will run. Configuration does not guarantee valid confirmed reports; check ingestion output.' >> "$GITHUB_STEP_SUMMARY"
           fi
-      - name: Audit historical starter evidence provenance
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-        run: python scripts/audit_core43_legacy_evidence.py
       - name: Import pregame confirmed starter evidence
         env:
           CORE43_STARTER_FEED_URL: ${{ secrets.CORE43_STARTER_FEED_URL }}
           CORE43_STARTER_FEED_TOKEN: ${{ secrets.CORE43_STARTER_FEED_TOKEN }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-        run: python scripts/ingest_core43_starter_feed.py
+        run: time python scripts/ingest_core43_starter_feed.py
+      # Informational audits must not delay the time-sensitive validated import.
+      - name: Audit native RotoWire evidence coverage
+        if: ${{ always() }}
+        run: python scripts/audit_core43_rotowire_evidence.py
+      - name: Audit historical starter evidence provenance
+        if: ${{ always() }}
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python scripts/audit_core43_legacy_evidence.py
