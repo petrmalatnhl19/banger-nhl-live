@@ -113,3 +113,28 @@ test("scheduled V2 monitor covers each 30-minute gate with at least three nomina
  }
  assert.ok(minutes.every(m=>m%15!==0));
 });
+
+test("starter feed preserves fail-closed tests before import and informational audits after import",()=>{
+ const fs=require("node:fs"),path=require("node:path");
+ const workflow=fs.readFileSync(path.join(__dirname,"../.github/workflows/core43-starter-feed.yml"),"utf8");
+ const steps=workflow.split(/^      - name: /m).slice(1);
+ const find=name=>{const matches=steps.filter(s=>s.startsWith(name+"\n"));assert.equal(matches.length,1,name);return matches[0];};
+ const refresh=find("Refresh native RotoWire data if external feed is absent");
+ const tests=find("Test starter evidence provenance contract");
+ const ingest=find("Import pregame confirmed starter evidence");
+ const native=find("Audit native RotoWire evidence coverage");
+ const history=find("Audit historical starter evidence provenance");
+ assert.ok(steps.indexOf(refresh)<steps.indexOf(tests));
+ assert.ok(steps.indexOf(tests)<steps.indexOf(ingest));
+ for(const audit of [native,history]){
+  assert.ok(steps.indexOf(ingest)<steps.indexOf(audit));
+  assert.match(audit,/if: .*always\(\)/);
+ }
+ for(const step of [refresh,tests,ingest])assert.doesNotMatch(step,/continue-on-error:|^        if:/m);
+ for(const module of ["source_provenance","legacy_evidence","rotowire_publisher_provenance","goalie_id_validation","schedule_pagination","conflicting_starters"])assert.ok(tests.includes("scripts.test_core43_"+module));
+ for(const script of ["update_rosters","parse_rotowire_goalies","publish_rotowire_goalies"])assert.ok(refresh.includes("time python scripts/"+script+".py"));
+ assert.ok(ingest.includes("time python scripts/ingest_core43_starter_feed.py"));
+ assert.ok(native.includes("python scripts/audit_core43_rotowire_evidence.py"));
+ assert.ok(history.includes("python scripts/audit_core43_legacy_evidence.py"));
+ assert.doesNotMatch(workflow,/^  pull_request(?:_target)?:/m);
+});
