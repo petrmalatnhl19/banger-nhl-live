@@ -1,0 +1,23 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const html=fs.readFileSync('index.html','utf8');
+const line=html.split('\n').find(l=>l.startsWith('function advComparisonChart('));
+assert.ok(line,'chart renderer exists');
+const ctx={safe:s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))};
+vm.createContext(ctx);vm.runInContext(line,ctx);
+const render=ctx.advComparisonChart;
+const e=(value,name='Player')=>({value,name,display:String(value)});
+assert.equal(render([], 'Metric','NHL'),'');
+assert.equal(render([e(NaN),e(Infinity),e(null)],'Metric','NHL'),'');
+const mixed=render([e(-5),e(0),e(5)],'Metric','NHL');
+assert.match(mixed,/class="negative" style="left:0%;width:50%"/);
+assert.match(mixed,/class="positive" style="left:50%;width:50%"/);
+assert.match(mixed,/class="positive" style="left:50%;width:0%"/);
+assert.match(render([e(0)],'Metric','NHL'),/width:0%/);
+assert.match(render([e(-5)],'Metric','NHL'),/left:0%;width:100%/);
+assert.match(render([e(5)],'Metric','NHL'),/left:0%;width:100%/);
+assert.match(render([e(1,'<script>')],'Metric','MoneyPuck.com'),/&lt;script&gt;/);
+assert.match(render([e(1)],'Metric','MoneyPuck.com'),/MoneyPuck.com/);
+for(const fn of ['renderAdvanced','mpRender']){const src=html.split('\n').find(l=>l.startsWith('function '+fn+'('));assert.ok(src.includes('advComparisonChart('),fn+' uses chart');new vm.Script(src);}
+console.log('ANALYTICS-01 chart regression passed');
