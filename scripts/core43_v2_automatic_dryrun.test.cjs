@@ -65,3 +65,39 @@ test("diagnostics distinguish ready, eligible and archived",async()=>{
  assert.equal(result.ready,2);assert.equal(result.archiveEligible,1);assert.equal(result.archived,0);
  assert.equal(result.games[0].archiveBlockReason,null);assert.equal(result.games[1].archiveEligible,false);assert.equal(result.games[2].archiveBlockReason,"missing_baseline");assert.ok(result.games.every(g=>g.archived===false));
 });
+
+test("controlled monitor uses real writer only for explicitly enabled valid fresh V2",async()=>{
+ for(const scenario of [
+  {name:"default",expected:0},
+  {name:"disabled",enabled:false,expected:0},
+  {name:"nonboolean",enabled:"true",expected:0},
+  {name:"missing evidence",enabled:true,capture:fixture(now,[]),expected:0},
+  {name:"stale",enabled:true,time:"2026-11-27T19:01:01Z",expected:0},
+  {name:"clock reversed",enabled:true,time:"2026-11-27T18:59:59Z",expected:0},
+  {name:"wrong game",enabled:true,gameId:"999",expected:0},
+  {name:"valid",enabled:true,expected:1},
+  {name:"duplicate",enabled:true,status:409,expected:1}
+ ]){
+  let posts=0;
+  const capture=scenario.capture||fixture();
+  const result=await run({url:"https://example.supabase.co",key:"test",now,enabled:scenario.enabled,
+   clock:()=>scenario.time||now,
+   monitorImpl:async()=>({results:[{gameId:scenario.gameId||"123",ready:true}]}),
+   inspectImpl:async()=>capture,
+   fetchImpl:async(url,opts)=>{
+    posts++;assert.equal(opts.method,"POST");assert.match(url,/\/nhl_core43_shadow_capture_archive$/);
+    const row=JSON.parse(opts.body);assert.equal(row.capture_sha256,hashRecord(row.payload));assert.equal(row.payload.serializationVersion,VERSION);
+    return {status:scenario.status||201};
+   }});
+  assert.equal(posts,scenario.expected,scenario.name);
+  assert.equal(result.archived,scenario.expected&&scenario.status!==409?1:0,scenario.name);
+  if(scenario.status===409)assert.equal(result.games[0].writeReason,"duplicate_capture");
+ }
+});
+test("controlled monitor rechecks closing boundary immediately before write",async()=>{
+ const at="2026-11-27T19:15:00Z";
+ const result=await run({url:"https://example.supabase.co",key:"test",now:at,enabled:true,clock:()=>"2026-11-27T19:15:01Z",
+ monitorImpl:async()=>({results:[{gameId:"123",ready:true}]}),inspectImpl:async()=>fixture(at),
+ fetchImpl:async()=>{throw Error("unexpected POST");}});
+ assert.equal(result.archiveEligible,1);assert.equal(result.archived,0);assert.equal(result.games[0].writeReason,"outside_archive_window");
+});
