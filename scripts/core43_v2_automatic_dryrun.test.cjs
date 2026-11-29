@@ -53,7 +53,7 @@ test("missing, late, conflicting and tampered evidence",()=>{
 });
 test("writer blocks POST on invalid input and preserves hashed evidence on valid input",async()=>{
  let posts=0;
- const opts={url:"https://example.supabase.co",key:"test",enabled:true,now,fetchImpl:async(url,o)=>{if(o.method==="GET")return {status:200,json:async()=>true};posts++;const row=JSON.parse(o.body);assert.equal(row.capture_sha256,hashRecord(row.payload));assert.equal(row.payload.starterEvidence.length,2);return {status:201};}};
+ const opts={url:"https://example.supabase.co",key:"test",enabled:true,now,fetchImpl:async(url,o)=>{posts++;const row=JSON.parse(o.body).archive_row;assert.equal(row.capture_sha256,hashRecord(row.payload));assert.equal(row.payload.starterEvidence.length,2);return {status:200,json:async()=>true};}};
  await assert.rejects(insertOnce({...opts,result:fixture(now,[])}),/missing_verified_starter/);
  assert.equal(posts,0);
  assert.equal((await insertOnce({...opts,result:fixture()})).inserted,true);
@@ -85,9 +85,9 @@ test("controlled monitor uses real writer only for explicitly enabled valid fres
    monitorImpl:async()=>({results:[{gameId:scenario.gameId||"123",ready:true}]}),
    inspectImpl:async()=>capture,
    fetchImpl:async(url,opts)=>{
-    if(opts.method==="GET")return {status:200,json:async()=>true};posts++;assert.equal(opts.method,"POST");assert.match(url,/\/nhl_core43_shadow_capture_archive$/);
-    const row=JSON.parse(opts.body);assert.equal(row.capture_sha256,hashRecord(row.payload));assert.equal(row.payload.serializationVersion,VERSION);
-    return {status:scenario.status||201};
+    posts++;assert.equal(opts.method,"POST");assert.match(url,/\/rpc\/core43_v2_archive_insert$/);
+    const row=JSON.parse(opts.body).archive_row;assert.equal(row.capture_sha256,hashRecord(row.payload));assert.equal(row.payload.serializationVersion,VERSION);
+    return {status:200,json:async()=>scenario.status!==409};
    }});
   assert.equal(posts,scenario.expected,scenario.name);
   assert.equal(result.archived,scenario.expected&&scenario.status!==409?1:0,scenario.name);
@@ -139,10 +139,10 @@ test("starter feed preserves fail-closed tests before import and informational a
  assert.doesNotMatch(workflow,/^  pull_request(?:_target)?:/m);
 });
 
-test("database guard fails closed before archive POST",async()=>{
- for(const guard of [{status:404},{status:200,json:async()=>false},{status:200,json:async()=>"true"},{status:500}]){
-  let posts=0;
-  await assert.rejects(insertOnce({url:"https://example.supabase.co",key:"test",enabled:true,now,result:fixture(),fetchImpl:async(u,o)=>{if(o.method==="POST")posts++;return guard;}}),/archive_database_guard_unverified/);
-  assert.equal(posts,0);
+test("atomic archive RPC fails closed on unavailable guard or malformed response",async()=>{
+ for(const response of [{status:404},{status:400},{status:500},{status:200,json:async()=>"true"}]){
+  let calls=0;
+  await assert.rejects(insertOnce({url:"https://example.supabase.co",key:"test",enabled:true,now,result:fixture(),fetchImpl:async(u,o)=>{calls++;assert.match(u,/rpc\/core43_v2_archive_insert$/);assert.equal(o.method,"POST");return response;}}),/atomic_archive_/);
+  assert.equal(calls,1);
  }
 });
