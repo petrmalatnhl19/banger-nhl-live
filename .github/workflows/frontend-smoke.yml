@@ -239,6 +239,15 @@ jobs:
         run: node .github/scripts/browser-favorite-team.cjs
       - name: Test UX-03 mobile Statistics search, sorting and categories
         run: node .github/scripts/browser-mobile-statistics.cjs
+      - name: ANALYTICS-01 mobile visual audit
+        run: node .github/scripts/browser-expanded-stats-visual.cjs
+      - name: Upload expanded statistics visual screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: expanded-stats-screenshots
+          path: expanded-stats-screenshots/
+          if-no-files-found: warn
       - name: Test UX-04 mobile analytics and report dialog
         run: node .github/scripts/browser-mobile-analytics.cjs
       - name: Test UX-05 request deduplication and fresh live scores
