@@ -34,3 +34,5 @@ jobs:
         run: psql -X -v ON_ERROR_STOP=1 -f scripts/sql/test_core43_v2_unique_archive.sql
       - name: Verify concurrent inserts
         run: bash scripts/sql/test_core43_v2_concurrent.sh
+      - name: Verify V2 diagnostic regressions
+        run: node --test scripts/core43_v2_automatic_dryrun.test.cjs
