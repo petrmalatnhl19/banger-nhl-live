@@ -33,7 +33,7 @@ jobs:
       - name: Inspect prospective V2 without archive writes
         run: |
           node scripts/core43_v2_automatic_dryrun.cjs > core43-v2-dryrun.json
-          node -e 'const fs=require("fs");const r=require("./core43-v2-dryrun.json");fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,"V2 dry-run: "+r.ready+"/"+r.checked+" eligible; archive writes: 0\\n")'
+          node -e 'const fs=require("fs");const r=require("./core43-v2-dryrun.json");fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,"V2 dry-run: "+r.ready+"/"+r.checked+" ready; "+r.archiveEligible+"/"+r.checked+" eligible; archive writes: "+r.archived+"\\n")'
       - name: Upload short-lived diagnostic
         uses: actions/upload-artifact@v4
         with:
