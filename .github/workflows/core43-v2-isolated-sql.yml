@@ -1,0 +1,36 @@
+name: CORE43 V2 isolated SQL
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolated-sql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: isolated_test
+          POSTGRES_DB: core43_test
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: isolated_test
+      PGDATABASE: core43_test
+      CORE43_ISOLATED_SQL_TEST: "yes"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Initialize disposable schema
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -c 'CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role;'
+          psql -X -v ON_ERROR_STOP=1 -f docs/sql/core43-shadow-capture-archive-review.sql
+      - name: Verify migration and rollback
+        run: psql -X -v ON_ERROR_STOP=1 -f scripts/sql/test_core43_v2_unique_archive.sql
+      - name: Verify concurrent inserts
+        run: bash scripts/sql/test_core43_v2_concurrent.sh
