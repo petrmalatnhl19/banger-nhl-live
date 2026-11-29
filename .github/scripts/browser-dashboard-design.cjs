@@ -30,6 +30,19 @@ const badge=await page.locator('.dash-games-unified .dash-game-live .dash-game-s
 const card=await page.locator('.dash-games-unified .dash-game-live').boundingBox();
 assert(badge&&card&&badge.width<card.width*.8,'LIVE badge must not span card');
 }
+await page.locator('#dashTeamRows .dash-row-button img').first().waitFor();
+const assets=await page.evaluate(async()=>{
+const imgs=[...document.querySelectorAll('.dash-games-unified .dash-game-teams img,#dashTeamRows img,#dashPlayerRows .dash-portrait')];
+return Promise.all(imgs.map(async img=>{
+img.loading='eager';
+await Promise.race([img.decode().catch(()=>{}),new Promise(r=>setTimeout(r,5000))]);
+const r=img.getBoundingClientRect(),c=getComputedStyle(img);
+return {src:img.currentSrc||img.src,group:img.closest('#dashTeamRows')?'team':img.classList.contains('dash-portrait')?'portrait':'game',width:r.width,height:r.height,naturalWidth:img.naturalWidth,naturalHeight:img.naturalHeight,objectFit:c.objectFit,loaded:img.complete&&img.naturalWidth>0};
+}));
+});
+fs.writeFileSync(dir+'/'+width+'-assets.json',JSON.stringify(assets,null,2));
+console.log('ASSET GEOMETRY '+width+' '+JSON.stringify(assets));
+for(const a of assets.filter(a=>a.group==='team'))assert(a.width>=Math.min(width===1280?86:64,50)&&a.height>=(width===1280?76:58),'standings crest legacy size override');
 await page.evaluate(()=>window.scrollTo(0,0));
 await page.screenshot({path:dir+'/'+width+'-viewport.png',animations:'disabled'});
 await page.screenshot({path:dir+'/'+width+'-full.png',fullPage:true,animations:'disabled'});
