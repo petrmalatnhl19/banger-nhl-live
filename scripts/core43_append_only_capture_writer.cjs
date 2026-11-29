@@ -15,9 +15,11 @@ function prepareArchiveRow(result,{now=new Date().toISOString()}={}){
  return {game_id:String(r.gameId),model_version:"core43_gsax_sensitivity_v0",predicted_at:r.predictedAt,frozen_at:r.frozenAt,kickoff_at:r.kickoffAt,capture_sha256:digest,source_archive_id:result.provenance.gsaxArchiveId,payload:r,production:false,experimental:true};
 }
 async function insertOnce({url,key,result,now,enabled=false,fetchImpl=fetch}={}){
- if(!enabled)throw Error("archive_writer_disabled");
+ if(enabled!==true)throw Error("archive_writer_disabled");
  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url||"")||!key)throw Error("missing_server_credentials");
  const row=prepareArchiveRow(result,{now});
+ const guard=await fetchImpl(url+"/rest/v1/rpc/core43_v2_archive_guard",{method:"GET",headers:{apikey:key,Authorization:"Bearer "+key}});
+ if(guard.status!==200||await guard.json()!==true)throw Error("archive_database_guard_unverified");
  const response=await fetchImpl(url+"/rest/v1/nhl_core43_shadow_capture_archive",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(row)});
  if(response.status===409)return {inserted:false,reason:"duplicate_capture",archive:"experimental_only"};
  if(response.status!==201)throw Error("append_only_archive_insert_failed_http_"+response.status);
