@@ -2,7 +2,9 @@ name: CORE 4.3 V2 automatic dry-run
 
 on:
   schedule:
-    - cron: '15,45 * * * *'
+    # Stagger from the 15-minute starter feed; three nominal checks per 30-minute gate.
+    # GitHub scheduling and feed completion are not guaranteed.
+    - cron: '7,17,27,37,47,57 * * * *'
   workflow_dispatch:
 
 permissions:
