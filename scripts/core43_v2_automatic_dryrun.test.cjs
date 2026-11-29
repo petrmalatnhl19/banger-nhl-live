@@ -59,3 +59,9 @@ test("writer blocks POST on invalid input and preserves hashed evidence on valid
  assert.equal((await insertOnce({...opts,result:fixture()})).inserted,true);
  assert.equal(posts,1);
 });
+
+test("diagnostics distinguish ready, eligible and archived",async()=>{
+ const result=await run({key:"test",now,monitorImpl:async()=>({results:[{gameId:"123",ready:true},{gameId:"456",ready:true},{gameId:"789",ready:false,reason:"missing_baseline"}]}),inspectImpl:async({gameId})=>gameId==="123"?fixture():fixture(now,[])});
+ assert.equal(result.ready,2);assert.equal(result.archiveEligible,1);assert.equal(result.archived,0);
+ assert.equal(result.games[0].archiveBlockReason,null);assert.equal(result.games[1].archiveEligible,false);assert.equal(result.games[2].archiveBlockReason,"missing_baseline");assert.ok(result.games.every(g=>g.archived===false));
+});
