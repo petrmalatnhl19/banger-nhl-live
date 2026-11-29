@@ -101,3 +101,15 @@ test("controlled monitor rechecks closing boundary immediately before write",asy
  fetchImpl:async()=>{throw Error("unexpected POST");}});
  assert.equal(result.archiveEligible,1);assert.equal(result.archived,0);assert.equal(result.games[0].writeReason,"outside_archive_window");
 });
+
+test("scheduled V2 monitor covers each 30-minute gate with at least three nominal checks",()=>{
+ const fs=require("node:fs"),path=require("node:path");
+ const workflow=fs.readFileSync(path.join(__dirname,"../.github/workflows/core43-v2-automatic-dryrun.yml"),"utf8");
+ const match=workflow.match(/cron: '([0-9,]+) \* \* \* \*'/);assert.ok(match);
+ const minutes=match[1].split(",").map(Number);
+ for(let start=0;start<60;start++){
+  const count=Array.from({length:30},(_,i)=>(start+i)%60).filter(m=>minutes.includes(m)).length;
+  assert.ok(count>=3,"window starting "+start);
+ }
+ assert.ok(minutes.every(m=>m%15!==0));
+});
