@@ -18,11 +18,11 @@ async function insertOnce({url,key,result,now,enabled=false,fetchImpl=fetch}={})
  if(enabled!==true)throw Error("archive_writer_disabled");
  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url||"")||!key)throw Error("missing_server_credentials");
  const row=prepareArchiveRow(result,{now});
- const guard=await fetchImpl(url+"/rest/v1/rpc/core43_v2_archive_guard",{method:"GET",headers:{apikey:key,Authorization:"Bearer "+key}});
- if(guard.status!==200||await guard.json()!==true)throw Error("archive_database_guard_unverified");
- const response=await fetchImpl(url+"/rest/v1/nhl_core43_shadow_capture_archive",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(row)});
- if(response.status===409)return {inserted:false,reason:"duplicate_capture",archive:"experimental_only"};
- if(response.status!==201)throw Error("append_only_archive_insert_failed_http_"+response.status);
+ const response=await fetchImpl(url+"/rest/v1/rpc/core43_v2_archive_insert",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({archive_row:row})});
+ if(response.status!==200)throw Error("atomic_archive_insert_failed_http_"+response.status);
+ const inserted=await response.json();
+ if(inserted===false)return {inserted:false,reason:"duplicate_capture",archive:"experimental_only"};
+ if(inserted!==true)throw Error("atomic_archive_invalid_response");
  return {inserted:true,archive:"experimental_only",captureSha256:row.capture_sha256};
 }
 module.exports={prepareArchiveRow,insertOnce};
