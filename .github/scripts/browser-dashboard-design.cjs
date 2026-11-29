@@ -22,6 +22,14 @@ assert.equal(await page.locator('.dash-games-unified .dash-game').count(),2);
 assert.equal(await page.locator('.dash-games-unified .dash-game-live').count(),1);
 assert.equal(await page.locator('.dash-games-unified .dash-game').first().evaluate(e=>e.style.getPropertyValue('--dash-away')),'#154734');
 assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+if(width!==1280){
+const logo=page.locator('.dash-games-unified .dash-game-teams img').first();
+const size=await logo.boundingBox();
+assert(size&&size.width>=29&&size.height>=29,'club logo must be at least 29px');
+const badge=await page.locator('.dash-games-unified .dash-game-live .dash-game-state').boundingBox();
+const card=await page.locator('.dash-games-unified .dash-game-live').boundingBox();
+assert(badge&&card&&badge.width<card.width*.8,'LIVE badge must not span card');
+}
 await page.evaluate(()=>window.scrollTo(0,0));
 await page.screenshot({path:dir+'/'+width+'-viewport.png',animations:'disabled'});
 await page.screenshot({path:dir+'/'+width+'-full.png',fullPage:true,animations:'disabled'});
