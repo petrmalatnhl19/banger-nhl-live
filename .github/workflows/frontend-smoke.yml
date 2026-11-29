@@ -239,6 +239,15 @@ jobs:
         run: node .github/scripts/browser-favorite-team.cjs
       - name: Test UX-03 mobile Statistics search, sorting and categories
         run: node .github/scripts/browser-mobile-statistics.cjs
+      - name: DESIGN-02 dashboard visual audit
+        run: node .github/scripts/browser-dashboard-design.cjs
+      - name: Upload dashboard design screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dashboard-design-screenshots
+          path: dashboard-design-screenshots/
+          if-no-files-found: warn
       - name: ANALYTICS-01 mobile visual audit
         run: node .github/scripts/browser-expanded-stats-visual.cjs
       - name: Upload expanded statistics visual screenshots
