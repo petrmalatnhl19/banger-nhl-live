@@ -12,7 +12,7 @@ await page.route('**/rest/v1/**',r=>r.fulfill({json:[]}));
 await page.route('**/functions/v1/nhl-feed?**',r=>{
 const p=new URL(r.request().url()).searchParams,k=p.get('kind');
 if(k==='score')return r.fulfill({json:{games:p.get('date')===day?[{id:2026020100,gameState:'LIVE',startTimeUTC:day+'T16:00:00Z',awayTeam:{abbrev:'MIN',score:2},homeTeam:{abbrev:'CHI',score:1}},{id:2026020101,gameState:'FUT',startTimeUTC:day+'T22:00:00Z',awayTeam:{abbrev:'VAN'},homeTeam:{abbrev:'BOS'}}]:[]}});
-if(k==='skaters')return r.fulfill({json:{total:5,data:['Connor McDavid','Nathan MacKinnon','Jason Robertson','Leon Draisaitl','David Pastrnak'].map((name,i)=>({playerId:i+1,skaterFullName:name,teamAbbrevs:['EDM','COL','DAL','EDM','BOS'][i],points:40-i}))}});
+if(k==='skaters')return r.fulfill({json:{total:5,data:['Connor McDavid','Nathan MacKinnon','Jason Robertson','Leon Draisaitl','David Pastrnak'].map((name,i)=>({playerId:[8478402,8477492,8480027,8477934,8477956][i],skaterFullName:name,teamAbbrevs:['EDM','COL','DAL','EDM','BOS'][i],points:40-i}))}});
 return r.fulfill({json:{standings:['DAL','COL','CAR','BOS','MIN'].map((c,i)=>({teamAbbrev:{default:c},teamName:{default:c},points:35-i})),data:[]}});
 });
 await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
@@ -22,10 +22,10 @@ assert.equal(await page.locator('.dash-games-unified .dash-game').count(),2);
 assert.equal(await page.locator('.dash-games-unified .dash-game-live').count(),1);
 assert.equal(await page.locator('.dash-games-unified .dash-game').first().evaluate(e=>e.style.getPropertyValue('--dash-away')),'#154734');
 assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
-if(width!==1280){
+{
 const logo=page.locator('.dash-games-unified .dash-game-teams img').first();
 const size=await logo.boundingBox();
-assert(size&&size.width>=29&&size.height>=29,'club logo must be at least 29px');
+assert(size&&size.width>=(width===1280?46:29)&&size.height>=(width===1280?46:29),'club logo must be at least 29px');
 const badge=await page.locator('.dash-games-unified .dash-game-live .dash-game-state').boundingBox();
 const card=await page.locator('.dash-games-unified .dash-game-live').boundingBox();
 assert(badge&&card&&badge.width<card.width*.8,'LIVE badge must not span card');
