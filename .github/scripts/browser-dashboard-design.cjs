@@ -31,6 +31,13 @@ const card=await page.locator('.dash-games-unified .dash-game-live').boundingBox
 assert(badge&&card&&badge.width<card.width*.8,'LIVE badge must not span card');
 }
 await page.locator('#dashTeamRows .dash-row-button img').first().waitFor();
+assert.equal(await page.locator('#dashTeamRows .dash-row-button').count(),5);
+assert.equal(await page.locator('#dashTeamRows .dash-row-button').nth(3).evaluate(e=>getComputedStyle(e).gridColumnStart),'2');
+assert.equal(await page.locator('#dashTeamRows .dash-row-button').nth(4).evaluate(e=>getComputedStyle(e).gridColumnStart),'4');
+assert.equal(await page.locator('#dashPlayerRows .dash-leader-logo').first().evaluate(e=>getComputedStyle(e).width),'24px');
+assert.ok(await page.locator('#dashPlayerRows .dash-leader-row').first().evaluate(e=>e.style.getPropertyValue('--dash-club')));
+assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+
 const assets=await page.evaluate(async()=>{
 const imgs=[...document.querySelectorAll('.dash-games-unified .dash-game-teams img,#dashTeamRows img,#dashPlayerRows .dash-portrait')];
 return Promise.all(imgs.map(async img=>{
