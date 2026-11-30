@@ -42,10 +42,18 @@ assert.ok(await page.locator('#dashPlayerRows .dash-leader-row').first().evaluat
 assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
 
 if(width!==1280){
-for(const selector of ['.dash-games-unified .dash-game','#dashPlayerRows .dash-leader-row','#dashTeamRows .dash-row-button']){
+for(const selector of ['.dash-games-unified .dash-game:not(.dash-game-live)','#dashPlayerRows .dash-leader-row','#dashTeamRows .dash-row-button']){
  const heights=await page.locator(selector).evaluateAll(es=>es.map(e=>e.getBoundingClientRect().height));
  assert(heights.length&&heights.every(h=>h>=40&&h<=46),selector+' compact height: '+heights.join(','));
 }
+const liveGeometry=await page.locator('.dash-games-unified .dash-game-live').evaluate(e=>{
+ const card=e.getBoundingClientRect();
+ const parts=[...e.querySelectorAll('.dash-game-state,.dash-game-teams,.dash-game-teams img,.dash-game-teams strong,.dash-game-hint')].map(n=>n.getBoundingClientRect());
+ const badge=e.querySelector('.dash-game-state').getBoundingClientRect(),teams=e.querySelector('.dash-game-teams').getBoundingClientRect();
+ return {height:card.height,contained:parts.every(r=>r.top>=card.top-0.5&&r.bottom<=card.bottom+0.5&&r.left>=card.left-0.5&&r.right<=card.right+0.5),separate:badge.bottom<=teams.top+0.5};
+});
+assert(liveGeometry.height>=68&&liveGeometry.height<=96,'LIVE card height: '+JSON.stringify(liveGeometry));
+assert(liveGeometry.contained&&liveGeometry.separate,'LIVE card contents must remain inside without overlapping: '+JSON.stringify(liveGeometry));
 for(const selector of ['header.top .fan-team-picker summary','header.top #bangerLanguageBox']){
  const frame=page.locator(selector);await frame.waitFor({state:'visible'});
  assert(await frame.evaluate(e=>{const c=getComputedStyle(e);return parseFloat(c.borderTopWidth)>=1&&c.borderTopStyle!=='none'&&parseFloat(c.borderTopLeftRadius)>=8}),selector+' visible frame');
