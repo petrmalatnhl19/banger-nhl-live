@@ -1,4 +1,13 @@
 import unittest
+import base64
+import json
+import os
+import io
+from pathlib import Path
+from unittest.mock import patch
+from scripts import auto_merge_lineup_data as merger
+import datetime as dt
+from scripts.auto_merge_lineup_data import freshness
 from scripts.auto_merge_lineup_data import eligible, wait_for_mergeability, REPO, BRANCH, TITLE, REQUIRED
 
 def sample():
@@ -68,6 +77,79 @@ class TestAutoMerge(unittest.TestCase):
         p, f, c = sample()
         p["changed_files"] = 101
         self.assertFalse(eligible(p, f, c)[0])
+
+class TestFreshness(unittest.TestCase):
+    def test_publication_race_and_fresh_retry(self):
+        now = dt.datetime(2026, 11, 30, 1, 29, 35, tzinfo=dt.timezone.utc)
+        old = {"updatedAt": (now - dt.timedelta(hours=4)).isoformat(), "games": [1]}
+        new = {"updatedAt": "2026-11-30T01:29:39.309327+00:00", "games": [1]}
+        self.assertEqual(freshness(old, now), (False, "stale", 14400))
+        self.assertEqual(freshness(new, now + dt.timedelta(seconds=60))[0:2], (True, "fresh"))
+
+    def test_freshness_boundaries(self):
+        now = dt.datetime(2026, 11, 30, tzinfo=dt.timezone.utc)
+        for age, expected in [(10800, "fresh"), (10801, "stale"), (-300, "fresh"), (-301, "future_dated")]:
+            with self.subTest(age=age):
+                feed = {"updatedAt": (now - dt.timedelta(seconds=age)).isoformat(), "games": [1]}
+                self.assertEqual(freshness(feed, now)[1], expected)
+        self.assertEqual(freshness({"updatedAt": now.isoformat(), "games": []}, now)[1], "empty")
+        self.assertEqual(freshness({"updatedAt": "bad"}, now)[1], "invalid_timestamp")
+        self.assertEqual(freshness({"updatedAt": "2026-11-30T00:00:00"}, now)[1], "missing_timezone")
+
+
+class TestPublicationIntegration(unittest.TestCase):
+    def test_stale_then_fresh_and_head_change(self):
+        pr, files, checks = sample()
+        pr["number"] = 460
+        pr["head"]["sha"] = "old"
+        now = dt.datetime.now(dt.timezone.utc)
+        feed = {"updatedAt": (now - dt.timedelta(hours=4)).isoformat(),
+                "games": list(range(10)), "goalieCount": 10}
+        writes = []
+        def api(path, token, method="GET", payload=None):
+            if method == "PUT":
+                writes.append(payload)
+                return {"merged": payload["sha"] == pr["head"]["sha"]}
+            if path.startswith("/pulls?"):
+                return [pr]
+            if path == "/pulls/460":
+                return pr
+            if path.startswith("/pulls/460/files"):
+                return files
+            if path.startswith("/commits/"):
+                return {"check_runs": checks}
+            if path.startswith("/contents/"):
+                data = feed if "diagnostic" not in path else {"candidateCount": 10, "matchedCount": 10}
+                return {"content": base64.b64encode(json.dumps(data).encode()).decode()}
+            self.fail(path)
+        with patch.dict(os.environ, {"GITHUB_TOKEN": "fake", "LINEUPS_PR_TOKEN": "fake"}), patch.object(merger, "api", side_effect=api), patch.object(merger.urllib.request, "urlopen", side_effect=lambda *a, **k: io.BytesIO(b"{}")):
+            merger.main()
+            self.assertEqual(writes, [])
+            feed["updatedAt"] = now.isoformat()
+            pr["head"]["sha"] = "new"
+            merger.main()
+            self.assertEqual([w["sha"] for w in writes], ["new"])
+            original = api
+            def racing_api(path, token, method="GET", payload=None):
+                if method == "PUT":
+                    pr["head"]["sha"] = "changed"
+                return original(path, token, method, payload)
+            with patch.object(merger, "api", side_effect=racing_api):
+                merger.main()
+            self.assertEqual(writes[-1]["sha"], "new")
+            self.assertNotEqual(writes[-1]["sha"], pr["head"]["sha"])
+
+    def test_workflow_trust_configuration(self):
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/lineups-auto-merge.yml").read_text()
+        for required in ("workflows: ['Frontend smoke checks']", "types: [completed]",
+                         "branches: ['automation/refresh-nhl-lineups']",
+                         "github.event.workflow_run.conclusion == 'success'",
+                         "github.event.workflow_run.event == 'pull_request'",
+                         "github.event.workflow_run.head_repository.full_name == github.repository",
+                         "ref: main", "cancel-in-progress: false"):
+            self.assertIn(required, workflow)
+        self.assertNotIn("ref: ${{ github.event.workflow_run.head_sha }}", workflow)
+
 
 if __name__ == "__main__":
     unittest.main()

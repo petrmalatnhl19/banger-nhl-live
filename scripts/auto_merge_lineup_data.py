@@ -71,6 +71,23 @@ def wait_for_mergeability(fetch, number, attempts=8, delay=3, sleep=time.sleep):
     return pr
 
 
+def freshness(feed, now):
+    try:
+        updated = dt.datetime.fromisoformat(feed["updatedAt"].replace("Z", "+00:00"))
+    except (KeyError, ValueError, TypeError, AttributeError):
+        return False, "invalid_timestamp", None
+    if updated.tzinfo is None:
+        return False, "missing_timezone", None
+    age = (now - updated).total_seconds()
+    if age < -300:
+        return False, "future_dated", age
+    if age > 3 * 3600:
+        return False, "stale", age
+    if not feed.get("games"):
+        return False, "empty", age
+    return True, "fresh", age
+
+
 def main():
     read_token = os.environ["GITHUB_TOKEN"]
     write_token = os.environ["LINEUPS_PR_TOKEN"]
@@ -100,13 +117,13 @@ def main():
     goalie = api("/contents/rotowire_goalies.json?ref=" + sha, read_token)
     import base64
     feed = json.loads(base64.b64decode(goalie["content"]))
-    updated = dt.datetime.fromisoformat(feed["updatedAt"].replace("Z", "+00:00"))
-    if updated.tzinfo is None:
-        print("Missing feed timezone; skipping")
-        return
-    age = (dt.datetime.now(dt.timezone.utc) - updated).total_seconds()
-    if age < -300 or age > 3 * 3600 or not feed.get("games"):
-        print("RotoWire data stale, future-dated, or empty; skipping")
+    now = dt.datetime.now(dt.timezone.utc)
+    fresh, reason, age = freshness(feed, now)
+    print(json.dumps({"pr": number, "head": sha, "checkedAt": now.isoformat(),
+                      "updatedAt": feed.get("updatedAt"), "ageSeconds": age,
+                      "freshness": reason, "maxAgeSeconds": 10800,
+                      "maxFutureSeconds": 300}))
+    if not fresh:
         return
     diagnostic_file = api("/contents/rotowire_goalies_diagnostic.json?ref=" + sha, read_token)
     diagnostic = json.loads(base64.b64decode(diagnostic_file["content"]))
