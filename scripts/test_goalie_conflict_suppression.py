@@ -5,19 +5,22 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from zoneinfo import ZoneInfo
 from scripts import publish_rotowire_goalies as publisher
 
 
 class GoalieConflictSuppressionTests(unittest.TestCase):
     def run_case(self, existing, incoming, conflicts=None):
-        today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+        now = datetime.datetime(2026, 11, 30, 0, 10, tzinfo=datetime.timezone.utc)
+        today = now.astimezone(ZoneInfo('America/New_York')).date().isoformat()
         incoming = {"date": today, "team": "DAL", "gameId": 2026020001,
-                    "goalie": "Goalie B", "status": "confirmed", **incoming}
+                    "goalie": "Goalie B", "status": "confirmed",
+                    "startTimeUTC": "2026-11-30T03:00:00Z", **incoming}
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             fixtures = {
                 "rotowire_goalies_diagnostic.json": {"matchedCount": 10,
-                    "source": "https://example.org/goalies", "matches": [incoming]},
+                    "source": "https://example.org/goalies", "checkedAt": now.isoformat(), "matches": [incoming]},
                 "nhl_rosters.json": {"teams": {"stars": {"abbrev": "DAL",
                     "goalies": ["Goalie A", "Goalie B"], "playerIds": {}}}},
                 "starting_goalies.json": {"date": today, "teams": {"DAL": {
@@ -26,7 +29,8 @@ class GoalieConflictSuppressionTests(unittest.TestCase):
             }
             for name, data in fixtures.items():
                 (root / name).write_text(json.dumps(data), encoding="utf-8")
-            with patch.object(publisher, "ROOT", root):
+            with patch.object(publisher, "ROOT", root), patch.object(publisher.datetime, "datetime", wraps=datetime.datetime) as clock:
+                clock.now.return_value = now
                 publisher.main()
             return json.loads((root / "starting_goalies.json").read_text(encoding="utf-8"))
 
