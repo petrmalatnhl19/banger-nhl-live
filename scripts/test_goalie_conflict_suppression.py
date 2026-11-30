@@ -5,14 +5,13 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from zoneinfo import ZoneInfo
 from scripts import publish_rotowire_goalies as publisher
 
 
 class GoalieConflictSuppressionTests(unittest.TestCase):
-    def run_case(self, existing, incoming, conflicts=None):
-        now = datetime.datetime(2026, 11, 30, 0, 10, tzinfo=datetime.timezone.utc)
-        today = now.astimezone(ZoneInfo('America/New_York')).date().isoformat()
+    def run_case(self, existing, incoming, conflicts=None, now=None, return_both=False):
+        now = now or datetime.datetime(2026, 11, 30, 0, 10, tzinfo=datetime.timezone.utc)
+        today = now.date().isoformat()
         incoming = {"date": today, "team": "DAL", "gameId": 2026020001,
                     "goalie": "Goalie B", "status": "confirmed",
                     "startTimeUTC": "2026-11-30T03:00:00Z", **incoming}
@@ -32,7 +31,26 @@ class GoalieConflictSuppressionTests(unittest.TestCase):
             with patch.object(publisher, "ROOT", root), patch.object(publisher.datetime, "datetime", wraps=datetime.datetime) as clock:
                 clock.now.return_value = now
                 publisher.main()
-            return json.loads((root / "starting_goalies.json").read_text(encoding="utf-8"))
+            shared = json.loads((root / "starting_goalies.json").read_text(encoding="utf-8"))
+            future = json.loads((root / "rotowire_goalies.json").read_text(encoding="utf-8"))
+            return (shared, future) if return_both else shared
+
+    def test_previous_nhl_day_stays_in_future_feed_not_shared_utc_day(self):
+        for clock, day, kickoff in (
+            ("2026-03-08T00:10:00Z", "2026-03-07", "2026-03-08T03:00:00Z"),
+            ("2026-03-09T00:10:00Z", "2026-03-08", "2026-03-09T03:00:00Z"),
+            ("2026-11-01T00:10:00Z", "2026-10-31", "2026-11-01T03:00:00Z"),
+            ("2026-11-02T00:10:00Z", "2026-11-01", "2026-11-02T03:00:00Z"),
+        ):
+            with self.subTest(clock=clock):
+                now = datetime.datetime.fromisoformat(clock)
+                shared, future = self.run_case({}, {"date": day, "startTimeUTC": kickoff},
+                                               now=now, return_both=True)
+                self.assertEqual(shared["date"], now.date().isoformat())
+                self.assertEqual(shared["teams"]["DAL"]["name"], "Goalie A")
+                self.assertEqual(future["goalieCount"], 1)
+                self.assertEqual(future["games"][0]["date"], day)
+                self.assertEqual(future["games"][0]["status"], "projected")
 
     def test_conflicting_confirmed_incoming_does_not_override_projection(self):
         output = self.run_case({}, {"confirmationBasis": "explicit_pregame_report",
