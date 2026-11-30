@@ -2,7 +2,6 @@
 import datetime
 import json
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 try:
     from scripts.data_13_game_identity import reconcile_source_claims
@@ -53,7 +52,8 @@ def main():
              for name in team.get("goalies", []) if team.get("playerIds", {}).get(name)}
            for team in catalog.values()}
     now = datetime.datetime.now(datetime.timezone.utc)
-    today = now.astimezone(ZoneInfo("America/New_York")).date().isoformat()
+    # Shared starter feed is owned by the UTC-day collector.
+    today = now.date().isoformat()
     by_game = {}
     for item in diagnostic["matches"]:
         if item["goalie"].casefold() not in names.get(item["team"], set()):
