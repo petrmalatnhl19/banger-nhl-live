@@ -2682,12 +2682,13 @@ function newsArticleCard(article){
  const description=teaser?'<p class="banger-news-description">'+newsEscape(teaser)+'</p>':'';
  const teams=newsArticleTeams(article,verifiedHeadline||headline);
  const crest=teams.length?teams.map(team=>'<img class="banger-news-crest" src="'+teamLogo(team)+'" alt="'+newsEscape(team)+'" loading="lazy">').join(''):'<span class="banger-news-league-logo" aria-label="NHL">NHL</span>';
+ const artwork='<span class="banger-news-artwork" style="--news-art-color:'+dashClubColor(teams[0]||'')+';--news-art-secondary:'+dashClubColor(teams[1]||teams[0]||'')+'">'+crest+'</span>';
  const published=article.publishedAt||article.published_at||article.published;
  const validPublished=published&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(String(published))&&Number.isFinite(Date.parse(published));
  const date=validPublished?new Intl.DateTimeFormat(article.language==='cs'?'cs-CZ':'en-GB',{timeZone:'Europe/Prague',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(published)):(dateMatch?Number(dateMatch[1])+'. '+dateMatch[2].toLowerCase()+'. '+dateMatch[3]:'');
  const fresh=validPublished && Date.now()>=Date.parse(published) && Date.now()-Date.parse(published)<6*60*60*1000;
  const body=description?'<details class="banger-news-details"><summary><strong>'+title+'</strong><span class="banger-news-expand"></span></summary>'+description+'</details>':'<strong>'+title+'</strong>';
- return '<article class="banger-news-card"><div class="banger-news-meta"><span class="banger-news-source">NHL.com · '+(article.language==='cs'?'Česky':'English')+'</span>'+(fresh?'<span class="banger-news-fresh">NOVÉ</span>':'')+(date?'<time class="banger-news-date">'+newsEscape(date)+'</time>':'')+'</div><div class="banger-news-title-row">'+crest+body+'</div><a class="banger-news-open" href="'+newsEscape(url.href)+'" target="_blank" rel="noopener noreferrer">Přečíst originál ↗</a></article>';
+ return '<article class="banger-news-card"><div class="banger-news-meta"><span class="banger-news-source">NHL.com · '+(article.language==='cs'?'Česky':'English')+'</span>'+(fresh?'<span class="banger-news-fresh">NOVÉ</span>':'')+(date?'<time class="banger-news-date">'+newsEscape(date)+'</time>':'')+'</div><div class="banger-news-title-row">'+artwork+body+'</div><a class="banger-news-open" href="'+newsEscape(url.href)+'" target="_blank" rel="noopener noreferrer">Přečíst originál ↗</a></article>';
 }
 function newsPublishedTime(article){
  const iso=article.publishedAt||article.published_at||article.published||'';
@@ -5087,5 +5088,19 @@ html body #content #dashTeamRows .dash-team-columns{grid-template-columns:20px m
 html body #content #dashTeamRows .dash-row-button .dash-player{line-height:1.15!important}
 html body #bangerNewsPreview .banger-news-card:not(:first-child){padding:6px 9px!important;margin-block:4px!important}
 html body #bangerNewsPreview .banger-news-card:first-child{border:1px solid #78cde5!important;border-left:3px solid #78e8fa!important;background:linear-gradient(125deg,#19455e,#091d31)!important}
+}
+</style><style id="banger-home-22">
+#content .dash-layout .dash-panel .dash-panel-title h3{font-size:clamp(16px,4.5vw,20px)!important;font-weight:850!important;line-height:1.2!important}
+#bangerNewsPreview{gap:5px!important}
+#bangerNewsPreview .banger-news-card:nth-child(n){margin:0!important;padding:7px 9px!important;gap:3px!important}
+#bangerNewsPreview .banger-news-title-row{gap:9px!important;align-items:center}
+#bangerNewsPreview .banger-news-open{padding:2px 0!important}
+.banger-news-artwork{display:flex;align-items:center;justify-content:center;gap:2px;flex:none;width:64px;height:48px;border-radius:8px;border:1px solid #78cde577;background:repeating-linear-gradient(155deg,transparent 0 15px,#ffffff0b 16px 17px),linear-gradient(125deg,var(--news-art-color,#19455e),#081b2c 60%,var(--news-art-secondary,#19455e));overflow:hidden}
+.banger-news-artwork .banger-news-crest{width:30px!important;height:30px!important;min-width:0;object-fit:contain;filter:drop-shadow(0 2px 3px #0009)}
+#bangerNewsPreview .banger-news-card:first-child .banger-news-artwork{width:78px;height:58px}
+#bangerNewsPreview .banger-news-card:first-child .banger-news-artwork .banger-news-crest:only-child{width:44px!important;height:44px!important}
+@media(max-width:760px){
+html body #content .dash-layout>.dash-panel.dash-wide button.dash-game-done{grid-template-columns:61px minmax(0,1fr) 11px!important;column-gap:5px!important}
+html body #content .dash-layout>.dash-panel.dash-wide button.dash-game-done>.dash-game-state{min-width:0!important;width:100%!important;font-size:9px!important;padding-inline:2px!important;text-align:center}
 }
 </style></body></html>
