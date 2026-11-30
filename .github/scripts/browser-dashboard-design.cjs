@@ -41,6 +41,16 @@ assert.equal(await page.locator('#dashPlayerRows .dash-leader-logo').first().eva
 assert.ok(await page.locator('#dashPlayerRows .dash-leader-row').first().evaluate(e=>e.style.getPropertyValue('--dash-club')));
 assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
 
+if(width!==1280){
+for(const selector of ['.dash-games-unified .dash-game','#dashPlayerRows .dash-leader-row','#dashTeamRows .dash-row-button']){
+ const heights=await page.locator(selector).evaluateAll(es=>es.map(e=>e.getBoundingClientRect().height));
+ assert(heights.length&&heights.every(h=>h>=40&&h<=46),selector+' compact height: '+heights.join(','));
+}
+for(const selector of ['header.top .fan-team-picker summary','header.top #bangerLanguageBox']){
+ const frame=page.locator(selector);await frame.waitFor({state:'visible'});
+ assert(await frame.evaluate(e=>{const c=getComputedStyle(e);return parseFloat(c.borderTopWidth)>=1&&c.borderTopStyle!=='none'&&parseFloat(c.borderTopLeftRadius)>=8}),selector+' visible frame');
+}
+}
 const assets=await page.evaluate(async()=>{
 const imgs=[...document.querySelectorAll('.dash-games-unified .dash-game-teams img,#dashTeamRows img,#dashPlayerRows .dash-portrait')];
 return Promise.all(imgs.map(async img=>{
