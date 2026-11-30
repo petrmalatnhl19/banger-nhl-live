@@ -5039,7 +5039,7 @@ body:has(#dashRefresh) header.top .brand-mark{font-size:clamp(30px,5vw,56px)!imp
 body:has(#dashRefresh) header.top .brand-mark{font-size:clamp(36px,6vw,67px)!important}
 @media(max-width:760px){body:has(#dashRefresh) header.top .brand-mark{font-size:clamp(28px,8.4vw,38px)!important}}
 #dashPlayerRows .dash-leader-row{background:linear-gradient(110deg,color-mix(in srgb,var(--dash-club,#387a9e) 30%,#12334d),#0a1b2d 78%)}
-#dashPlayerRows .dash-leader-logo{width:24px!important;height:24px!important;object-fit:contain;flex:0 0 24px}
+#content .dash-panel:has(#dashAllPlayers) #dashPlayerRows .dash-leader-row .dash-leader-logo{width:24px!important;height:24px!important;min-width:24px!important;max-width:24px!important;object-fit:contain;flex:0 0 24px!important}
 #dashTeamRows{grid-template-columns:repeat(6,minmax(0,1fr))}
 #dashTeamRows .dash-row-button{grid-column:span 2}
 #dashTeamRows:has(>.dash-row-button:nth-child(5):last-child)>.dash-row-button:nth-child(4){grid-column:2/span 2}
