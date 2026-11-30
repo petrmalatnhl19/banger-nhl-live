@@ -13,7 +13,7 @@ await page.route('**/functions/v1/nhl-feed?**',r=>{
 const p=new URL(r.request().url()).searchParams,k=p.get('kind');
 if(k==='score')return r.fulfill({json:{games:p.get('date')===day?[{id:2026020100,gameState:'LIVE',startTimeUTC:day+'T16:00:00Z',awayTeam:{abbrev:'MIN',score:2},homeTeam:{abbrev:'CHI',score:1}},{id:2026020101,gameState:'FUT',startTimeUTC:day+'T22:00:00Z',awayTeam:{abbrev:'VAN'},homeTeam:{abbrev:'BOS'}}]:[]}});
 if(k==='skaters')return r.fulfill({json:{total:5,data:['Connor McDavid','Nathan MacKinnon','Jason Robertson','Leon Draisaitl','David Pastrnak'].map((name,i)=>({playerId:[8478402,8477492,8480027,8477934,8477956][i],skaterFullName:name,teamAbbrevs:['EDM','COL','DAL','EDM','BOS'][i],points:40-i}))}});
-return r.fulfill({json:{standings:['DAL','COL','CAR','BOS','MIN'].map((c,i)=>({teamAbbrev:{default:c},teamName:{default:c},points:35-i})),data:[]}});
+return r.fulfill({json:{standings:['DAL','COL','CAR','BOS','MIN'].map((c,i)=>({teamAbbrev:{default:c},teamName:{default:c},points:35-i,gamesPlayed:25-i})),data:[]}});
 });
 await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
 await page.locator('.dash-games-unified .dash-game').first().waitFor();
@@ -32,8 +32,11 @@ assert(badge&&card&&badge.width<card.width*.8,'LIVE badge must not span card');
 }
 await page.locator('#dashTeamRows .dash-row-button img').first().waitFor();
 assert.equal(await page.locator('#dashTeamRows .dash-row-button').count(),5);
-assert.equal(await page.locator('#dashTeamRows .dash-row-button').nth(3).evaluate(e=>getComputedStyle(e).gridColumnStart),'2');
-assert.equal(await page.locator('#dashTeamRows .dash-row-button').nth(4).evaluate(e=>getComputedStyle(e).gridColumnStart),'4');
+const teamRows=page.locator('#dashTeamRows .dash-row-button');
+const boxes=await teamRows.evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,height:r.height}}));
+assert(boxes.every((b,i)=>b.x===boxes[0].x&&(!i||b.y>=boxes[i-1].y+boxes[i-1].height)),'teams stack vertically without overlap');
+assert.deepEqual(await teamRows.locator('.dash-team-gp').allTextContents(),['25','24','23','22','21']);
+assert.deepEqual(await teamRows.locator('b').allTextContents(),['35','34','33','32','31']);
 assert.equal(await page.locator('#dashPlayerRows .dash-leader-logo').first().evaluate(e=>getComputedStyle(e).width),'24px');
 assert.ok(await page.locator('#dashPlayerRows .dash-leader-row').first().evaluate(e=>e.style.getPropertyValue('--dash-club')));
 assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
@@ -49,7 +52,7 @@ return {src:img.currentSrc||img.src,group:img.closest('#dashTeamRows')?'team':im
 });
 fs.writeFileSync(dir+'/'+width+'-assets.json',JSON.stringify(assets,null,2));
 console.log('ASSET GEOMETRY '+width+' '+JSON.stringify(assets));
-for(const a of assets.filter(a=>a.group==='team'))assert(a.width>=Math.min(width===1280?86:64,50)&&a.height>=(width===1280?76:58),'standings crest legacy size override');
+for(const a of assets.filter(a=>a.group==='team'))assert(a.width>=26&&a.height>=26,'compact standings crest remains readable');
 await page.evaluate(()=>window.scrollTo(0,0));
 await page.screenshot({path:dir+'/'+width+'-viewport.png',animations:'disabled'});
 await page.screenshot({path:dir+'/'+width+'-full.png',fullPage:true,animations:'disabled'});
