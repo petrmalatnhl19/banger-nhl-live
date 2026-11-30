@@ -735,6 +735,26 @@
       }
     }
   `;
+  /* HOME-20: visible header controls, preserving native selection. */
+  style.textContent += `
+    @media(max-width:600px){
+      body header.top .fan-team-picker summary,
+      body[data-fan-team] header.top .fan-team-picker summary,
+      body header.top #bangerLanguageBox,
+      body[data-fan-team] header.top #bangerLanguageBox{
+        border:1px solid #78cde5!important;border-radius:14px!important;
+        background:linear-gradient(145deg,#173e54dd,#071827ee)!important;
+        box-shadow:inset 0 0 8px #6de8ff33!important;
+      }
+      body header.top .fan-team-picker summary:focus-visible,
+      body header.top #bangerLanguageBox:focus-within{
+        outline:2px solid #79e8ff!important;outline-offset:2px!important;
+      }
+      header.top .fan-team-picker summary::after,
+      header.top #bangerLanguageBox::after{content:'⌄';color:#bcecff;font-size:12px;pointer-events:none}
+      header.top .fan-header-club-logo{width:44px;height:40px}
+    }
+  `;
   /* FAN-17: consistent two-color team identity across interactive controls.
      Preserve neutral inactive controls and distinct live/error states. */
   style.textContent += `
