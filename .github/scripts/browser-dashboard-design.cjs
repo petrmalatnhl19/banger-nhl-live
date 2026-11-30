@@ -47,7 +47,7 @@ await page.evaluate(()=>window.scrollTo(0,0));
 await page.screenshot({path:dir+'/'+width+'-viewport.png',animations:'disabled'});
 await page.screenshot({path:dir+'/'+width+'-full.png',fullPage:true,animations:'disabled'});
 console.log('PASS dashboard visual fixture '+width);
-await page.locator('#dashAllGames').click();
+await page.locator('#tabGames').click();
 const cards=page.locator('#content .game.analyst-list-card[data-game-phase]');
 await cards.first().waitFor();
 assert.equal(await cards.count(),2);
