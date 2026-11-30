@@ -47,6 +47,20 @@ await page.evaluate(()=>window.scrollTo(0,0));
 await page.screenshot({path:dir+'/'+width+'-viewport.png',animations:'disabled'});
 await page.screenshot({path:dir+'/'+width+'-full.png',fullPage:true,animations:'disabled'});
 console.log('PASS dashboard visual fixture '+width);
+await page.locator('#dashAllGames').click();
+const cards=page.locator('#content .game.analyst-list-card[data-game-phase]');
+await cards.first().waitFor();
+assert.equal(await cards.count(),2);
+assert.equal(await cards.filter({has:page.locator('[data-game-score="2026020100"]')}).getAttribute('data-game-phase'),'live');
+assert.equal(await cards.first().evaluate(e=>e.style.getPropertyValue('--match-away')),'#154734');
+const matchLogo=await cards.first().locator('.analyst-teams img').first().boundingBox();
+assert(matchLogo&&matchLogo.width>=(width===1280?64:52),'match center crest size');
+assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+await page.evaluate(()=>window.scrollTo(0,0));
+await page.screenshot({path:dir+'/'+width+'-match-center-viewport.png',animations:'disabled'});
+await page.screenshot({path:dir+'/'+width+'-match-center-full.png',fullPage:true,animations:'disabled'});
+console.log('PASS match center visual fixture '+width);
+
 }finally{await context.close();}
 }
 }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
