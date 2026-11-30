@@ -3,7 +3,7 @@ import datetime
 import unittest
 
 from scripts.parse_rotowire_goalies import match_report
-from scripts.publish_rotowire_goalies import preserve_explicit_confirmation
+from scripts.publish_rotowire_goalies import preserve_explicit_confirmation, is_upcoming
 
 
 class ExplicitConfirmationBasisTests(unittest.TestCase):
@@ -95,6 +95,24 @@ class PublishedReportTests(unittest.TestCase):
         observed = datetime.datetime.fromisoformat("2026-11-24T20:55:00Z")
         self.assertIsNotNone(match_report(article, row, ["Canucks", "Vancouver"], observed))
         self.assertIsNone(match_report(article, row, ["Oilers", "Edmonton"], observed))
+
+
+class DateAlignmentTests(unittest.TestCase):
+    def test_previous_calendar_day_future_kickoff(self):
+        row = {"date": "2026-11-29", "startTimeUTC": "2026-11-30T03:00:00Z"}
+        observed = "2026-11-30T00:10:00Z"
+        now = datetime.datetime.fromisoformat("2026-11-30T00:11:00Z")
+        self.assertLess(row["date"], now.date().isoformat())
+        self.assertTrue(is_upcoming(row, observed, now))
+
+    def test_kickoff_and_invalid_clocks_fail_closed(self):
+        row = {"startTimeUTC": "2026-11-30T03:00:00Z"}
+        now = datetime.datetime.fromisoformat("2026-11-30T03:00:00Z")
+        self.assertFalse(is_upcoming(row, "2026-11-30T02:00:00Z", now))
+        now = datetime.datetime.fromisoformat("2026-11-30T02:30:00Z")
+        for observed in (None, "bad", "2026-11-30T02:00:00", "2026-11-30T02:31:00Z"):
+            self.assertFalse(is_upcoming(row, observed, now))
+        self.assertFalse(is_upcoming({}, "2026-11-30T02:00:00Z", now))
 
 
 if __name__ == "__main__":
