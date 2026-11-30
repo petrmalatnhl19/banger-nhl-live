@@ -1,269 +1,114 @@
 {
-  "date": "2026-11-28",
-  "updatedAt": "2026-11-28T18:15:16.810841+00:00",
+  "date": "2026-11-30",
+  "updatedAt": "2026-11-30T10:32:26.027242+00:00",
   "teams": {
-    "DAL": {
-      "name": "Jake Oettinger",
-      "status": "projected",
-      "date": "2026-11-28",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8479979",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-11-28T18:15:12.446952+00:00",
-      "gameId": 2026020424
-    },
-    "FLA": {
-      "name": "Akira Schmid",
-      "status": "projected",
-      "date": "2026-11-28",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8481033",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-11-28T18:15:12.446952+00:00",
-      "gameId": 2026020416
-    },
-    "NJD": {
-      "name": "Connor Hellebuyck",
-      "status": "projected",
-      "date": "2026-11-28",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8476945",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-11-28T18:15:12.446952+00:00",
-      "gameId": 2026020418
-    },
-    "NSH": {
-      "name": "Justus Annunen",
-      "status": "projected",
-      "date": "2026-11-28",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8481020",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-11-28T18:15:12.446952+00:00",
-      "gameId": 2026020417
-    },
-    "NYI": {
-      "name": "Ilya Sorokin",
-      "status": "projected",
-      "date": "2026-11-28",
-      "source": "https://themorningpuck.com/starting-goalies",
-      "sourceLabel": "The Morning Puck",
-      "goalieId": "8478009",
-      "checkedAt": "2026-11-28T18:15:11.108446+00:00",
-      "sourceEvidence": {
-        "dateHeader": "Starting Goalies | The Morning Puck menu The Morning Puck Starting Goalies Line Combinations Anaheim Ducks Boston Bruins Buffalo Sabres Calgary Flames Carolina Hurricanes Chicago Blackhawks Colorado Avalanche Columbus Blue Jackets Dallas Stars Detroit Red Wings Edmonton Oilers Florida Panthers Los Angeles Kings Minnesota Wild Montréal Canadiens Nashville Predators New Jersey Devils New York Islanders New York Rangers Ottawa Senators Philadelphia Flyers Pittsburgh Penguins San Jose Sharks Seattle Kraken St. Louis Blues Tampa Bay Lightning Toronto Maple Leafs Utah Mammoth Vancouver Canucks Vegas Golden Knights Washington Capitals Winnipeg Jets Stats The Morning Puck Starting Goalies Line Combinations Stats Starting Goalies chevron_left Previous DayNext Day chevron_right 2026-11-28 Vegas Golden Knights Hart79 Carter Hart LIKELY vs Montréal Canadiens Dobes75 Jakub Dobes LIKELY Florida Panthers Schmid40 Akira Schmid LIKELY vs Tampa Bay Lightning Hildeby35 Dennis Hildeby PROJECTED Detroit Red Wings Gibson36 John Gibson PROJECTED vs Nashville Predators Annunen29 Justus Annunen LIKELY New Jersey Devils Hellebuyck37 Connor Hellebuyck PROJECTED vs Winnipeg Jets Skinner74 Stuart Skinner PROJECTED New York Rangers Korpisalo70 Joonas Korpisalo LIKELY vs Calgary Flames Wolf32 Dustin Wolf LIKELY Pittsburgh Penguins Silovs37 Arturs Silovs LIKELY vs Toronto Maple Leafs Bobrovsky72 Sergei Bobrovsky LIKELY Carolina Hurricanes Kochetkov52 Pyotr Kochetkov LIKELY vs Ottawa Senators Ersson30 Samuel Ersson LIKELY St. Louis Blues Binnington50 Jordan Binnington LIKELY vs Washington Capitals Lindgren79 Charlie Lindgren LIKELY Philadelphia Flyers Woll53 Joseph Woll LIKELY vs New York Islanders Sorokin30 Ilya Sorokin LIKELY Dallas Stars Oettinger29 Jake Oettinger LIKELY vs Utah Mammoth Cossa33 Sebastian Cossa LIKELY Colorado Avalanche Blackwood39 Mackenzie Blackwood LIKELY vs San Jose Sharks Askarov30 Yaroslav Askarov LIKELY Los Angeles Kings Kuemper35 Darcy Kuemper LIKELY vs Anaheim Ducks",
-        "teamContext": "Philadelphia Flyers Woll53 Joseph Woll LIKELY vs New York Islanders Sorokin30",
-        "goalieText": "Ilya Sorokin",
-        "statusContext": "LIKELY DALLAS STARS OETTINGER29",
-        "team": "NYI",
-        "date": "2026-11-28",
-        "gameId": 2026020423,
-        "startTimeUTC": "2026-11-29T00:30:00Z"
-      },
-      "gameId": 2026020423
-    },
-    "OTT": {
-      "name": "Samuel Ersson",
-      "status": "projected",
-      "date": "2026-11-28",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8481035",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-11-28T18:15:12.446952+00:00",
-      "gameId": 2026020421
-    },
-    "PHI": {
-      "name": "Joseph Woll",
-      "status": "projected",
-      "date": "2026-11-28",
-      "source": "https://themorningpuck.com/starting-goalies",
-      "sourceLabel": "The Morning Puck",
-      "goalieId": "8479361",
-      "checkedAt": "2026-11-28T18:15:11.110370+00:00",
-      "sourceEvidence": {
-        "dateHeader": "Starting Goalies | The Morning Puck menu The Morning Puck Starting Goalies Line Combinations Anaheim Ducks Boston Bruins Buffalo Sabres Calgary Flames Carolina Hurricanes Chicago Blackhawks Colorado Avalanche Columbus Blue Jackets Dallas Stars Detroit Red Wings Edmonton Oilers Florida Panthers Los Angeles Kings Minnesota Wild Montréal Canadiens Nashville Predators New Jersey Devils New York Islanders New York Rangers Ottawa Senators Philadelphia Flyers Pittsburgh Penguins San Jose Sharks Seattle Kraken St. Louis Blues Tampa Bay Lightning Toronto Maple Leafs Utah Mammoth Vancouver Canucks Vegas Golden Knights Washington Capitals Winnipeg Jets Stats The Morning Puck Starting Goalies Line Combinations Stats Starting Goalies chevron_left Previous DayNext Day chevron_right 2026-11-28 Vegas Golden Knights Hart79 Carter Hart LIKELY vs Montréal Canadiens Dobes75 Jakub Dobes LIKELY Florida Panthers Schmid40 Akira Schmid LIKELY vs Tampa Bay Lightning Hildeby35 Dennis Hildeby PROJECTED Detroit Red Wings Gibson36 John Gibson PROJECTED vs Nashville Predators Annunen29 Justus Annunen LIKELY New Jersey Devils Hellebuyck37 Connor Hellebuyck PROJECTED vs Winnipeg Jets Skinner74 Stuart Skinner PROJECTED New York Rangers Korpisalo70 Joonas Korpisalo LIKELY vs Calgary Flames Wolf32 Dustin Wolf LIKELY Pittsburgh Penguins Silovs37 Arturs Silovs LIKELY vs Toronto Maple Leafs Bobrovsky72 Sergei Bobrovsky LIKELY Carolina Hurricanes Kochetkov52 Pyotr Kochetkov LIKELY vs Ottawa Senators Ersson30 Samuel Ersson LIKELY St. Louis Blues Binnington50 Jordan Binnington LIKELY vs Washington Capitals Lindgren79 Charlie Lindgren LIKELY Philadelphia Flyers Woll53 Joseph Woll LIKELY vs New York Islanders Sorokin30 Ilya Sorokin LIKELY Dallas Stars Oettinger29 Jake Oettinger LIKELY vs Utah Mammoth Cossa33 Sebastian Cossa LIKELY Colorado Avalanche Blackwood39 Mackenzie Blackwood LIKELY vs San Jose Sharks Askarov30 Yaroslav Askarov LIKELY Los Angeles Kings Kuemper35 Darcy Kuemper LIKELY vs Anaheim Ducks",
-        "teamContext": "vs Washington Capitals Lindgren79 Charlie Lindgren LIKELY Philadelphia Flyers Woll53",
-        "goalieText": "Joseph Woll",
-        "statusContext": "LIKELY VS NEW YORK ISLANDERS",
-        "team": "PHI",
-        "date": "2026-11-28",
-        "gameId": 2026020423,
-        "startTimeUTC": "2026-11-29T00:30:00Z"
-      },
-      "gameId": 2026020423
-    },
-    "SEA": {
-      "name": "Joey Daccord",
-      "status": "projected",
-      "date": "2026-11-28",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8478916",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-11-28T18:15:12.446952+00:00",
-      "gameId": 2026020427
-    },
-    "UTA": {
-      "name": "Sebastian Cossa",
-      "status": "projected",
-      "date": "2026-11-28",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8482657",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-11-28T18:15:12.446952+00:00",
-      "gameId": 2026020424
-    },
     "CAR": {
       "name": "Pyotr Kochetkov",
-      "status": "confirmed",
-      "date": "2026-11-28",
-      "source": "https://www.rotowire.com/hockey/headlines/pyotr-kochetkov-news-tending-twine-saturday-601504",
+      "status": "projected",
+      "date": "2026-11-30",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8481611",
-      "sourcePublishedAt": "2026-11-28T16:19:57Z",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-11-28T18:15:12.446952+00:00",
-      "gameId": 2026020421,
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Kochetkov will defend the home net in Saturday's clash against the Senators, per Cory Lavalette of the North State Journal."
+      "checkedAt": "2026-11-30T10:32:24.583852+00:00",
+      "gameId": 2026020431
     },
-    "STL": {
-      "name": "Jordan Binnington",
-      "status": "confirmed",
-      "date": "2026-11-28",
-      "source": "https://www.rotowire.com/hockey/headlines/jordan-binnington-news-facing-caps-on-saturday-601519",
-      "goalieId": "8476412",
-      "sourcePublishedAt": "2026-11-28T17:57:26Z",
+    "CBJ": {
+      "name": "Cam Talbot",
+      "status": "projected",
+      "date": "2026-11-30",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8475660",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-11-28T18:15:12.446952+00:00",
-      "gameId": 2026020422,
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Binnington will defend the home net in Saturday's clash against the Capitals, per Lou Korac of NHL.com."
+      "checkedAt": "2026-11-30T10:32:24.583852+00:00",
+      "gameId": 2026020432
     },
-    "WPG": {
-      "name": "Nico Daws",
-      "status": "confirmed",
-      "date": "2026-11-28",
-      "source": "https://www.rotowire.com/hockey/headlines/nico-daws-news-set-to-face-devils-601520",
-      "goalieId": "8482076",
-      "sourcePublishedAt": "2026-11-28T17:58:30Z",
+    "NSH": {
+      "name": "Juuse Saros",
+      "status": "projected",
+      "date": "2026-11-30",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8477424",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-11-28T18:15:12.446952+00:00",
-      "gameId": 2026020418,
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Daws will defend the road net against New Jersey on Saturday, according to Ken Wiebe of the Winnipeg Free Press."
+      "checkedAt": "2026-11-30T10:32:24.583852+00:00",
+      "gameId": 2026020430
+    },
+    "OTT": {
+      "name": "Linus Ullmark",
+      "status": "projected",
+      "date": "2026-11-30",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8476999",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-11-30T10:32:24.583852+00:00",
+      "gameId": 2026020430
+    },
+    "PIT": {
+      "name": "Arturs Silovs",
+      "status": "projected",
+      "date": "2026-11-30",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8481668",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-11-30T10:32:24.583852+00:00",
+      "gameId": 2026020432
     }
   },
   "conflicts": [
     {
-      "date": "2026-11-28",
-      "gameId": 2026020416,
-      "team": "TBL",
-      "specialist": "Dennis Hildeby",
-      "nhl": "Andrei Vasilevskiy",
-      "nhlSource": "https://www.nhl.com/news/tampa-bay-lightning-florida-panthers-game-preview-november-28-2026"
+      "date": "2026-11-30",
+      "team": "CHI",
+      "gameId": 2026020434,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Spencer Knight",
+      "rotowire": "Drew Commesso"
     },
     {
-      "date": "2026-11-28",
-      "gameId": 2026020415,
-      "team": "VGK",
-      "specialist": "Carter Hart",
-      "nhl": "Adin Hill",
-      "nhlSource": "https://www.nhl.com/news/montreal-canadiens-vegas-golden-knights-game-preview-november-28-2026"
-    },
-    {
-      "date": "2026-11-28",
-      "gameId": 2026020415,
+      "date": "2026-11-30",
       "team": "MTL",
-      "specialist": "Jacob Fowler",
-      "nhl": "Jakub Dobes",
-      "nhlSource": "https://www.nhl.com/news/montreal-canadiens-vegas-golden-knights-game-preview-november-28-2026"
-    },
-    {
-      "date": "2026-11-28",
-      "team": "ANA",
-      "gameId": 2026020426,
+      "gameId": 2026020435,
       "reason": "cross_source_conflicting_goalies",
-      "previous": "Laurent Brossoit",
-      "rotowire": "Lukas Dostal"
+      "previous": "Jakub Dobes",
+      "rotowire": "Jacob Fowler"
     },
     {
-      "date": "2026-11-28",
-      "team": "CGY",
-      "gameId": 2026020419,
-      "reason": "cross_source_conflicting_goalies",
-      "previous": "Devin Cooley",
-      "rotowire": "Dustin Wolf"
-    },
-    {
-      "date": "2026-11-28",
-      "team": "COL",
-      "gameId": 2026020425,
-      "reason": "cross_source_conflicting_goalies",
-      "previous": "Mackenzie Blackwood",
-      "rotowire": "Scott Wedgewood"
-    },
-    {
-      "date": "2026-11-28",
-      "team": "DET",
-      "gameId": 2026020417,
-      "reason": "cross_source_conflicting_goalies",
-      "previous": "John Gibson",
-      "rotowire": "Daniil Tarasov"
-    },
-    {
-      "date": "2026-11-28",
-      "team": "EDM",
-      "gameId": 2026020427,
-      "reason": "cross_source_conflicting_goalies",
-      "previous": "Tristan Jarry",
-      "rotowire": "Devon Levi"
-    },
-    {
-      "date": "2026-11-28",
-      "team": "LAK",
-      "gameId": 2026020426,
-      "reason": "cross_source_conflicting_goalies",
-      "previous": "Darcy Kuemper",
-      "rotowire": "Anton Forsberg"
-    },
-    {
-      "date": "2026-11-28",
+      "date": "2026-11-30",
       "team": "NYR",
-      "gameId": 2026020419,
+      "gameId": 2026020431,
       "reason": "cross_source_conflicting_goalies",
-      "previous": "Dylan Garand",
-      "rotowire": "Joonas Korpisalo"
+      "previous": "Joonas Korpisalo",
+      "rotowire": "Dylan Garand"
     },
     {
-      "date": "2026-11-28",
-      "team": "PIT",
-      "gameId": 2026020420,
+      "date": "2026-11-30",
+      "team": "PHI",
+      "gameId": 2026020433,
       "reason": "cross_source_conflicting_goalies",
-      "previous": "Sergei Murashov",
-      "rotowire": "Arturs Silovs"
+      "previous": "Joseph Woll",
+      "rotowire": "Dan Vladar"
     },
     {
-      "date": "2026-11-28",
-      "team": "SJS",
-      "gameId": 2026020425,
-      "reason": "cross_source_conflicting_goalies",
-      "previous": "Yaroslav Askarov",
-      "rotowire": "Alex Nedeljkovic"
-    },
-    {
-      "date": "2026-11-28",
+      "date": "2026-11-30",
       "team": "TOR",
-      "gameId": 2026020420,
+      "gameId": 2026020433,
       "reason": "cross_source_conflicting_goalies",
-      "previous": "Anthony Stolarz",
-      "rotowire": "Sergei Bobrovsky"
+      "previous": "Sergei Bobrovsky",
+      "rotowire": "Anthony Stolarz"
     },
     {
-      "date": "2026-11-28",
-      "team": "WSH",
-      "gameId": 2026020422,
+      "date": "2026-11-30",
+      "team": "UTA",
+      "gameId": 2026020435,
       "reason": "cross_source_conflicting_goalies",
-      "previous": "Logan Thompson",
-      "rotowire": "Charlie Lindgren"
+      "previous": "Sebastian Cossa",
+      "rotowire": "Karel Vejmelka"
+    },
+    {
+      "date": "2026-11-30",
+      "team": "WPG",
+      "gameId": 2026020434,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Nico Daws",
+      "rotowire": "Stuart Skinner"
     }
   ],
   "sourceErrors": [],

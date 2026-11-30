@@ -1,9 +1,9 @@
 {
-  "teamsWithRejectedLines": 4,
+  "teamsWithRejectedLines": 3,
   "teams": {
     "devils": {
       "team": "NJD",
-      "rosterUpdatedAt": "2026-11-28T18:14:48.067788+00:00",
+      "rosterUpdatedAt": "2026-11-30T10:31:55.708006+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -14,7 +14,7 @@
           "group": "defense",
           "sourceLineNumber": 3,
           "sourceLine": [
-            "Anton Silaev",
+            "Declan Chisholm",
             "Vladislav Kolyachonok"
           ],
           "unverifiedPlayers": [
@@ -28,37 +28,9 @@
         }
       ]
     },
-    "ducks": {
-      "team": "ANA",
-      "rosterUpdatedAt": "2026-11-28T18:14:46.520457+00:00",
-      "rosterSnapshotPresent": true,
-      "candidateForwardLines": 4,
-      "candidateDefensePairs": 3,
-      "validatedForwardLines": 3,
-      "validatedDefensePairs": 3,
-      "rejected": [
-        {
-          "group": "forwards",
-          "sourceLineNumber": 4,
-          "sourceLine": [
-            "Frank Vatrano",
-            "Nikita Nesterenko",
-            "Nico Myatovic"
-          ],
-          "unverifiedPlayers": [
-            {
-              "name": "Nico Myatovic",
-              "reason": "not_in_current_roster",
-              "inLocalCurrentRoster": false,
-              "requiresIndependentGameEvidence": true
-            }
-          ]
-        }
-      ]
-    },
     "jets": {
       "team": "WPG",
-      "rosterUpdatedAt": "2026-11-28T18:14:49.417794+00:00",
+      "rosterUpdatedAt": "2026-11-30T10:31:56.883292+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -86,7 +58,7 @@
     },
     "sabres": {
       "team": "BUF",
-      "rosterUpdatedAt": "2026-11-28T18:14:46.747005+00:00",
+      "rosterUpdatedAt": "2026-11-30T10:31:54.697767+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 3,
       "candidateDefensePairs": 4,
