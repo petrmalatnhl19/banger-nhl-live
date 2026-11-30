@@ -1,4 +1,6 @@
 import unittest
+import datetime as dt
+from scripts.auto_merge_lineup_data import freshness
 from scripts.auto_merge_lineup_data import eligible, wait_for_mergeability, REPO, BRANCH, TITLE, REQUIRED
 
 def sample():
@@ -68,6 +70,25 @@ class TestAutoMerge(unittest.TestCase):
         p, f, c = sample()
         p["changed_files"] = 101
         self.assertFalse(eligible(p, f, c)[0])
+
+class TestFreshness(unittest.TestCase):
+    def test_publication_race_and_fresh_retry(self):
+        now = dt.datetime(2026, 11, 30, 1, 29, 35, tzinfo=dt.timezone.utc)
+        old = {"updatedAt": (now - dt.timedelta(hours=4)).isoformat(), "games": [1]}
+        new = {"updatedAt": "2026-11-30T01:29:39.309327+00:00", "games": [1]}
+        self.assertEqual(freshness(old, now), (False, "stale", 14400))
+        self.assertEqual(freshness(new, now + dt.timedelta(seconds=60))[0:2], (True, "fresh"))
+
+    def test_freshness_boundaries(self):
+        now = dt.datetime(2026, 11, 30, tzinfo=dt.timezone.utc)
+        for age, expected in [(10800, "fresh"), (10801, "stale"), (-300, "fresh"), (-301, "future_dated")]:
+            with self.subTest(age=age):
+                feed = {"updatedAt": (now - dt.timedelta(seconds=age)).isoformat(), "games": [1]}
+                self.assertEqual(freshness(feed, now)[1], expected)
+        self.assertEqual(freshness({"updatedAt": now.isoformat(), "games": []}, now)[1], "empty")
+        self.assertEqual(freshness({"updatedAt": "bad"}, now)[1], "invalid_timestamp")
+        self.assertEqual(freshness({"updatedAt": "2026-11-30T00:00:00"}, now)[1], "missing_timezone")
+
 
 if __name__ == "__main__":
     unittest.main()
