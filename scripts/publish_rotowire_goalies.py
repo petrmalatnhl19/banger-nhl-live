@@ -30,6 +30,16 @@ def preserve_explicit_confirmation(record):
     return record
 
 
+def is_upcoming(item, checked_at, now):
+    """Use absolute kickoff, not a calendar-day cutoff."""
+    try:
+        start = datetime.datetime.fromisoformat(item["startTimeUTC"].replace("Z", "+00:00"))
+        observed = datetime.datetime.fromisoformat(checked_at.replace("Z", "+00:00"))
+        return all(t.tzinfo is not None for t in (start, observed, now)) and observed <= now < start
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return False
+
+
 def main():
     diagnostic = read("rotowire_goalies_diagnostic.json")
     catalog = read("nhl_rosters.json")["teams"]
@@ -42,18 +52,16 @@ def main():
              for name in team.get("goalies", []) if team.get("playerIds", {}).get(name)}
            for team in catalog.values()}
     now = datetime.datetime.now(datetime.timezone.utc)
+    # Shared starter feed is owned by the UTC-day collector.
     today = now.date().isoformat()
     by_game = {}
     for item in diagnostic["matches"]:
         if item["goalie"].casefold() not in names.get(item["team"], set()):
             continue
-        if item["date"] < today or item["status"] not in ("confirmed", "projected"):
+        if item["status"] not in ("confirmed", "projected"):
             continue
-        if item.get("startTimeUTC") and diagnostic.get("checkedAt"):
-            start = datetime.datetime.fromisoformat(item["startTimeUTC"].replace("Z", "+00:00"))
-            observed = datetime.datetime.fromisoformat(diagnostic["checkedAt"].replace("Z", "+00:00"))
-            if observed >= start:
-                continue
+        if not is_upcoming(item, diagnostic.get("checkedAt"), now):
+            continue
         key = (item["date"], item["team"], item["gameId"])
         by_game.setdefault(key, []).append(item)
     valid = []

@@ -209,7 +209,7 @@ def main():
     with (ROOT / "nhl_rosters.json").open(encoding="utf-8") as handle:
         rosters = json.load(handle)["teams"]
     now = datetime.datetime.now(datetime.timezone.utc)
-    schedule = json.loads(load("https://api-web.nhle.com/v1/schedule/" + now.date().isoformat()))
+    schedule = json.loads(load("https://api-web.nhle.com/v1/schedule/" + now.astimezone(ZoneInfo("America/New_York")).date().isoformat()))
     candidates = extract(load(URL), rosters)
     schedule_matches = match_schedule(candidates, schedule)
     games = [
