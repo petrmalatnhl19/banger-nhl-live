@@ -1,6 +1,11 @@
 """CORE 4.3 RotoWire publishing must preserve provenance without inventing it."""
 import datetime
 import unittest
+import json
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
+from scripts import parse_rotowire_goalies as parser
 
 from scripts.parse_rotowire_goalies import match_report
 from scripts.publish_rotowire_goalies import preserve_explicit_confirmation, is_upcoming
@@ -113,6 +118,29 @@ class DateAlignmentTests(unittest.TestCase):
         for observed in (None, "bad", "2026-11-30T02:00:00", "2026-11-30T02:31:00Z"):
             self.assertFalse(is_upcoming(row, observed, now))
         self.assertFalse(is_upcoming({}, "2026-11-30T02:00:00Z", now))
+
+
+class ParserScheduleDateTests(unittest.TestCase):
+    def test_schedule_request_uses_eastern_day_across_dst(self):
+        cases = [
+            ("2026-03-08T04:30:00Z", "2026-03-07"),
+            ("2026-03-09T04:30:00Z", "2026-03-09"),
+            ("2026-11-01T04:30:00Z", "2026-11-01"),
+            ("2026-11-02T04:30:00Z", "2026-11-01"),
+        ]
+        for stamp, expected in cases:
+            with self.subTest(stamp=stamp), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                (root / "nhl_rosters.json").write_text(json.dumps({"teams": {}}))
+                now = datetime.datetime.fromisoformat(stamp)
+                with patch.object(parser, "ROOT", root), patch.object(parser.datetime, "datetime", wraps=datetime.datetime) as clock, patch.object(parser, "load", side_effect=[json.dumps({"gameWeek": []}), ""]), patch.object(parser, "extract", return_value=[]) as extract:
+                    clock.now.return_value = now
+                    parser.main()
+                    self.assertEqual(parser.load.call_args_list[0].args[0],
+                                     "https://api-web.nhle.com/v1/schedule/" + expected)
+                output = json.loads((root / "rotowire_goalies_diagnostic.json").read_text())
+                self.assertEqual(output["checkedAt"], now.isoformat())
+                self.assertEqual(output["matches"], [])
 
 
 if __name__ == "__main__":
