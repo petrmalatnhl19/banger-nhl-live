@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-11-28T18:15:16.928438+00:00",
-  "rostersUpdatedAt": "2026-11-28T18:14:49.519157+00:00",
-  "projectionDate": "2026-11-28",
+  "updatedAt": "2026-11-30T10:32:26.138277+00:00",
+  "rostersUpdatedAt": "2026-11-30T10:31:56.960239+00:00",
+  "projectionDate": "2026-11-30",
   "teamCount": 32,
   "goalieCount": 74,
   "goalies": [
@@ -10,14 +10,6 @@
       "team": "COL",
       "teamKey": "avalanche",
       "playerId": 8478406,
-      "starterStatus": "unknown",
-      "starterGameDate": null
-    },
-    {
-      "name": "Trent Miner",
-      "team": "COL",
-      "teamKey": "avalanche",
-      "playerId": 8481529,
       "starterStatus": "unknown",
       "starterGameDate": null
     },
@@ -58,17 +50,17 @@
       "team": "CBJ",
       "teamKey": "blue jackets",
       "playerId": 8475660,
-      "starterStatus": "unknown",
-      "starterGameDate": null
+      "starterStatus": "projected",
+      "starterGameDate": "2026-11-30",
+      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
       "name": "Jordan Binnington",
       "team": "STL",
       "teamKey": "blues",
       "playerId": 8476412,
-      "starterStatus": "confirmed",
-      "starterGameDate": "2026-11-28",
-      "starterSource": "https://www.rotowire.com/hockey/headlines/jordan-binnington-news-facing-caps-on-saturday-601519"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Joel Hofer",
@@ -143,6 +135,14 @@
       "starterGameDate": null
     },
     {
+      "name": "Clay Stevenson",
+      "team": "WSH",
+      "teamKey": "capitals",
+      "playerId": 8483532,
+      "starterStatus": "unknown",
+      "starterGameDate": null
+    },
+    {
       "name": "Logan Thompson",
       "team": "WSH",
       "teamKey": "capitals",
@@ -163,9 +163,8 @@
       "team": "NJD",
       "teamKey": "devils",
       "playerId": 8476945,
-      "starterStatus": "projected",
-      "starterGameDate": "2026-11-28",
-      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Laurent Brossoit",
@@ -220,9 +219,8 @@
       "team": "PHI",
       "teamKey": "flyers",
       "playerId": 8479361,
-      "starterStatus": "projected",
-      "starterGameDate": "2026-11-28",
-      "starterSource": "https://themorningpuck.com/starting-goalies"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Carter Hart",
@@ -253,18 +251,17 @@
       "team": "CAR",
       "teamKey": "hurricanes",
       "playerId": 8481611,
-      "starterStatus": "confirmed",
-      "starterGameDate": "2026-11-28",
-      "starterSource": "https://www.rotowire.com/hockey/headlines/pyotr-kochetkov-news-tending-twine-saturday-601504"
+      "starterStatus": "projected",
+      "starterGameDate": "2026-11-30",
+      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
       "name": "Ilya Sorokin",
       "team": "NYI",
       "teamKey": "islanders",
       "playerId": 8478009,
-      "starterStatus": "projected",
-      "starterGameDate": "2026-11-28",
-      "starterSource": "https://themorningpuck.com/starting-goalies"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Semyon Varlamov",
@@ -279,9 +276,8 @@
       "team": "WPG",
       "teamKey": "jets",
       "playerId": 8482076,
-      "starterStatus": "confirmed",
-      "starterGameDate": "2026-11-28",
-      "starterSource": "https://www.rotowire.com/hockey/headlines/nico-daws-news-set-to-face-devils-601520"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Stuart Skinner",
@@ -312,9 +308,8 @@
       "team": "SEA",
       "teamKey": "kraken",
       "playerId": 8478916,
-      "starterStatus": "projected",
-      "starterGameDate": "2026-11-28",
-      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Philipp Grubauer",
@@ -353,9 +348,8 @@
       "team": "UTA",
       "teamKey": "mammoth",
       "playerId": 8482657,
-      "starterStatus": "projected",
-      "starterGameDate": "2026-11-28",
-      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Karel Vejmelka",
@@ -426,9 +420,8 @@
       "team": "FLA",
       "teamKey": "panthers",
       "playerId": 8481033,
-      "starterStatus": "projected",
-      "starterGameDate": "2026-11-28",
-      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Sergei Murashov",
@@ -443,25 +436,26 @@
       "team": "PIT",
       "teamKey": "penguins",
       "playerId": 8481668,
-      "starterStatus": "unknown",
-      "starterGameDate": null
+      "starterStatus": "projected",
+      "starterGameDate": "2026-11-30",
+      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
       "name": "Justus Annunen",
       "team": "NSH",
       "teamKey": "predators",
       "playerId": 8481020,
-      "starterStatus": "projected",
-      "starterGameDate": "2026-11-28",
-      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Juuse Saros",
       "team": "NSH",
       "teamKey": "predators",
       "playerId": 8477424,
-      "starterStatus": "unknown",
-      "starterGameDate": null
+      "starterStatus": "projected",
+      "starterGameDate": "2026-11-30",
+      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
       "name": "Dylan Garand",
@@ -540,17 +534,17 @@
       "team": "OTT",
       "teamKey": "senators",
       "playerId": 8481035,
-      "starterStatus": "projected",
-      "starterGameDate": "2026-11-28",
-      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Linus Ullmark",
       "team": "OTT",
       "teamKey": "senators",
       "playerId": 8476999,
-      "starterStatus": "unknown",
-      "starterGameDate": null
+      "starterStatus": "projected",
+      "starterGameDate": "2026-11-30",
+      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
       "name": "Yaroslav Askarov",
@@ -581,9 +575,8 @@
       "team": "DAL",
       "teamKey": "stars",
       "playerId": 8479979,
-      "starterStatus": "projected",
-      "starterGameDate": "2026-11-28",
-      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Filip Gustavsson",
