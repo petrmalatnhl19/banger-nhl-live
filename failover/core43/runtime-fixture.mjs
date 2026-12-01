@@ -4,6 +4,7 @@ export class TestLedger extends Ledger {
   async fetch(request){
     const path=new URL(request.url).pathname;
     if(path==='/test-report')return Response.json(await this.storage.get('latest-shadow') ?? null);
+    if(path==='/test-ticks')return Response.json([...this.storage.sql.exec('SELECT * FROM shadow_ticks ORDER BY scheduled')]);
     if(path==='/test-reserve'){
       const {event,now,enabled}=await request.json();
       return Response.json(reserve(this.storage,event,now,enabled));
