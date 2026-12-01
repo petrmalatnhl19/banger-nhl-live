@@ -7,7 +7,7 @@ from . import test_local_archive as fixtures
 
 class ReadinessTests(unittest.TestCase):
     def test_empty(self):
-        r=audit([]); self.assertEqual(r['registered'],40); self.assertEqual(r['statuses']['registered_only'],4); self.assertEqual(r['statuses']['implemented_no_accepted_archive_evidence'],36)
+        r=audit([]); self.assertEqual(r['registered'],40); self.assertEqual(r['statuses']['registered_only'],2); self.assertEqual(r['statuses']['implemented_no_accepted_archive_evidence'],38)
     def test_categories_separate(self):
         f=fixtures.ArchiveTests(); f.setUp(); self.addCleanup(f.doCleanups)
         r=audit([f.row,{**f.row,'data_category':'RECONSTRUCTED'}]); self.assertEqual(r['factors']['home_advantage']['status'],'reconstructed_example_only'); self.assertEqual(r['factors']['home_advantage']['valid_by_category']['SIMULATED'],1)

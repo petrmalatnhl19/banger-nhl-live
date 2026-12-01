@@ -1,6 +1,6 @@
 """Versioned research inventory. Registration is not statistical validation."""
 
-REGISTRY_VERSION = '1.5.2'
+REGISTRY_VERSION = '1.5.3'
 # id, Czech label, type, unit, bounds, primary, fallback, priority, history, max age hours
 _ROWS = (
  ('season_gf','Sezonní vstřelené góly','number','goals',(0,None),'nhl','archive','P1','partial',48),
@@ -51,7 +51,8 @@ TEAM_FACTORS = {'season_gf','season_ga','special_teams','shots','faceoffs','last
 ADVANCED_FACTORS = {'xg_5v5','corsi','fenwick','xg_long','xg_short','high_danger','finishing','special_xg'}
 PLAYER_FACTORS = {'player_impact','new_line_performance'}
 LINEUP_FACTORS = {'pp_units','pk_units','key_absences','lineup_stability'} | PLAYER_FACTORS
-IMPLEMENTED = {'home_advantage','goalie_identity','lineup'} | SCHEDULE_FACTORS | GOALIE_FACTORS | TEAM_FACTORS | ADVANCED_FACTORS | LINEUP_FACTORS
+CONTEXT_FACTORS = {'coach_change','altitude'}
+IMPLEMENTED = {'home_advantage','goalie_identity','lineup'} | SCHEDULE_FACTORS | GOALIE_FACTORS | TEAM_FACTORS | ADVANCED_FACTORS | LINEUP_FACTORS | CONTEXT_FACTORS
 DEPENDENCIES = {'gsax':['goalie_identity'], 'gsax_100':['goalie_identity','gsax'],
  'back_to_back':['rest_days'], 'three_in_four':['rest_days'], 'opponent_strength':['elo'],
  'lineup_stability':['lineup'], 'new_line_performance':['lineup','player_impact'],

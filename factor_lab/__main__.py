@@ -15,6 +15,7 @@ from .team_intelligence import TeamStandings, TeamSummary, TeamForm, TeamEvents
 from .team_advanced import AdvancedTeam
 from .lineup_intelligence import LineupEvidence
 from .player_intelligence import PlayerHistory
+from .context_intelligence import ContextEvidence
 from .local_archive import LocalArchive
 
 def run(games, sources, captured_at, code_sha, category='RECONSTRUCTED'):
@@ -95,6 +96,7 @@ def main():
     p.add_argument('--team-events-file',type=Path,help='Official realtime, penalties and powerplay responses with observed_at')
     p.add_argument('--lineup-evidence-file',type=Path,help='Reviewed game-specific projection manifests, local only')
     p.add_argument('--player-history-file',type=Path,help='Reviewed game-level player and shared-unit manifests, local only')
+    p.add_argument('--context-file',type=Path,help='Reviewed game-specific coach and elevation evidence')
     p.add_argument('--local-archive',type=Path,help='Explicit opt-in local SQLite research archive; no authentic capture')
     p.add_argument('--output',type=Path,required=True); p.add_argument('--limit',type=int,default=5)
     args=p.parse_args()
@@ -137,7 +139,8 @@ def main():
             adapter=PlayerHistory(row); team=adapter.payload['team_id']
             if team in player_history: p.error('duplicate player history')
             player_history[team]=adapter
-    report=run(games,Sources(root,archive,history,workload,standings,summary,forms,advanced,events,lineup,player_history),now(),code_sha)
+    context=ContextEvidence(json.loads(args.context_file.read_text())) if args.context_file else None
+    report=run(games,Sources(root,archive,history,workload,standings,summary,forms,advanced,events,lineup,player_history,context),now(),code_sha)
     if args.local_archive:
         eligible={s['snapshot_id'] for s in report['snapshots'] if s['window_status']=='missed'}
         rows=[r for r in report['records'] if r['snapshot_id'] in eligible]

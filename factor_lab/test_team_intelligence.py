@@ -4,6 +4,7 @@ from .test_factor_lab import GAME,NOW,CUT,SHA
 from .planner import evaluate,plan
 from .team_advanced import AdvancedTeam
 from .planner import digest,utc,iso
+from .context_intelligence import ContextEvidence
 
 class TeamTests(unittest.TestCase):
     def setUp(self):
@@ -60,6 +61,21 @@ class TeamTests(unittest.TestCase):
         for g in p['games'][:5]: g['awayTeam']['id']=21
         self.assertEqual(TeamForm(p,NOW,17).head_to_head(self.game,'home',CUT)['rejection'],'source_unavailable')
     def test_head_to_head_late(self): self.assertEqual(TeamForm(self.form(),NOW,17).head_to_head(self.game,'home','2026-12-01T22:00:00Z')['rejection'],'future_information')
+    def test_coach_context(self):
+        form=TeamForm(self.form(),NOW,17)
+        p=dict(kind='coach_change',game_id=GAME['game_id'],team_id=17,scheduled_start_at=GAME['scheduled_start_at'],observed_at=NOW,reviewed_at=NOW,source_url='https://example.test/fixture',license='test fixture',review_status='reviewed_game_context',current_coach_id='B',previous_coach_id='A',previous_game_id=5,previous_observed_at='2026-11-30T00:00:00Z')
+        self.assertTrue(ContextEvidence([{'manifest':p,'manifest_sha256':digest(p)}]).collect(self.game,'home',CUT,form)['coach_change']['value'])
+        p['previous_game_id']=4
+        self.assertEqual(ContextEvidence([{'manifest':p,'manifest_sha256':digest(p)}]).collect(self.game,'home',CUT,form)['coach_change']['rejection'],'coverage_unverified')
+    def test_altitude_context(self):
+        from .schedule_intelligence import ScheduleHistory
+        from . import test_factor_lab as fixtures
+        h=ScheduleHistory(fixtures.FactorTests().venue_history(),NOW)
+        target=h.by_id[GAME['game_id']]
+        p=dict(kind='altitude',game_id=GAME['game_id'],team_id=17,scheduled_start_at=GAME['scheduled_start_at'],observed_at=NOW,reviewed_at=NOW,source_url='https://example.test/fixture',license='test fixture',review_status='reviewed_game_context',elevation_m=123,datum='mean_sea_level',venue=target['venue'],zone=target['zone'])
+        self.assertEqual(ContextEvidence([{'manifest':p,'manifest_sha256':digest(p)}]).collect(self.game,'home',CUT,history=h)['altitude']['value'],123)
+        p['venue']='wrong venue'
+        self.assertEqual(ContextEvidence([{'manifest':p,'manifest_sha256':digest(p)}]).collect(self.game,'home',CUT,history=h)['altitude']['rejection'],'coverage_unverified')
     def advanced(self):
         from datetime import timedelta
         form=TeamForm(self.form(),NOW,17)
