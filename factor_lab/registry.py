@@ -1,6 +1,6 @@
 """Versioned research inventory. Registration is not statistical validation."""
 
-REGISTRY_VERSION = '1.3.1'
+REGISTRY_VERSION = '1.4.0'
 # id, Czech label, type, unit, bounds, primary, fallback, priority, history, max age hours
 _ROWS = (
  ('season_gf','Sezonní vstřelené góly','number','goals',(0,None),'nhl','archive','P1','partial',48),
@@ -46,12 +46,13 @@ _ROWS = (
 )
 SCHEDULE_FACTORS = {'rest_days','back_to_back','three_in_four','timezones','travel'}
 GOALIE_FACTORS = {'goalie_sv','gsax','gsax_100','goalie_workload'}
-IMPLEMENTED = {'home_advantage','goalie_identity','lineup'} | SCHEDULE_FACTORS | GOALIE_FACTORS
+TEAM_FACTORS = {'season_gf','season_ga'}
+IMPLEMENTED = {'home_advantage','goalie_identity','lineup'} | SCHEDULE_FACTORS | GOALIE_FACTORS | TEAM_FACTORS
 DEPENDENCIES = {'gsax':['goalie_identity'], 'gsax_100':['goalie_identity','gsax'],
  'back_to_back':['rest_days'], 'three_in_four':['rest_days'], 'opponent_strength':['elo'],
  'lineup_stability':['lineup'], 'new_line_performance':['lineup','player_impact'],
  'pp_units':['lineup'], 'pk_units':['lineup'], 'key_absences':['lineup']}
-REGISTRY = {key: dict(factor_id=key, factor_version='1.3.0' if key in GOALIE_FACTORS else '1.2.0' if key in {'timezones','travel'} else '1.1.0' if key in SCHEDULE_FACTORS else '1.0.0', name=name,
+REGISTRY = {key: dict(factor_id=key, factor_version='1.4.0' if key in TEAM_FACTORS else '1.3.1' if key=='goalie_workload' else '1.3.0' if key in GOALIE_FACTORS else '1.2.0' if key in {'timezones','travel'} else '1.1.0' if key in SCHEDULE_FACTORS else '1.0.0', name=name,
  description=({'travel':'Přímá vzdálenost mezi doloženými halami předchozího a cílového utkání (nikoli skutečná trasa).','timezones':'Rozdíl UTC offsetů hal ve stejném referenčním okamžiku, cílový minus předchozí.'}.get(key,name)) + ' — samostatná veličina pro výzkum NHL; bez kalibrace nebo statistického ověření.',
  data_type=kind, unit=unit, valid_range=bounds, primary_source=source, fallback_source=fallback,
  priority=priority, implementation='implemented' if key in IMPLEMENTED else 'registered_only',

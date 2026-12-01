@@ -42,6 +42,7 @@ def normalize_schedule(payload, observed):
             row=dict(game_id=g['id'], scheduled_start_at=iso(utc(g['startTimeUTC'])),
                 schedule_state=g['gameScheduleState'],game_state=g['gameState'],neutral_site=g.get('neutralSite'), teams=teams,
                 observed_at=observed)
+            if 'season' in g: row['season_id']=g['season']
             if row['game_id'] in found and found[row['game_id']]!=row: raise ValueError('schedule conflict')
             found[row['game_id']]=row
     return list(found.values())
@@ -53,7 +54,7 @@ def evidence(value,source,observed,published,raw,**extra):
         source_published_at=published,source_sha256=digest(raw),**extra)
 
 class Sources:
-    def __init__(self, root, archive=None, history=None, workload=None):
+    def __init__(self, root, archive=None, history=None, workload=None, standings=None):
         self.data={}
         self.errors={}
         for name in ('lineups','starting_goalies','rotowire_goalies'):
@@ -63,6 +64,7 @@ class Sources:
         self.archive=self.archive_source.rows
         self.history=history
         self.workload=workload
+        self.standings=standings
 
     def collect(self,game,side,cutoff):
         team=game['teams'][side]['code']; result={}
@@ -105,5 +107,6 @@ class Sources:
             result['lineup']=evidence({'forwards':row['forwards'],'defense':row['defense']},'lineups',doc.get('fetchedAt'),row.get('publishedAt'),{'row':row,'fetchedAt':doc.get('fetchedAt')})
         result.update(collect_goalie_stats(self.archive['goalies'],result.get('goalie_identity'),team,cutoff))
         if self.workload is not None: result['goalie_workload']=self.workload.collect(game,side,cutoff,result.get('goalie_identity'),self.history)
+        if self.standings is not None: result.update(self.standings.collect(game,side,cutoff))
         if self.history is not None: result.update(self.history.collect(game,side,cutoff))
         return result

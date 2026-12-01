@@ -27,6 +27,10 @@ If the live source is inaccessible, an existing official response can be provide
 
 ## Audit and next stages
 
+### Stage 04 — official team standings
+
+Registry 1.4.0 adds regular-season goals for and against from a complete 32-team official NHL standings response. Pass `--standings-file` and the real UTC receipt time `--standings-observed-at`. Source snapshot timestamp must not follow receipt; matching season and team are mandatory, and the target must remain pregame. The source response timestamp is not treated as an independently verified publication timestamp, so values remain reconstructed. The aggregate coverage upper bound is the observed source snapshot time, not evidence of individual game membership. The 10-game standings form is not substituted for five-game form; advanced xG and other team inputs remain registered only here. No new importers or production writes.
+
 ### Stage 03 — goalie season statistics
 
 Registry 1.3.0 adds conditional extractors for save fraction, GSAx and GSAx per 100 on-goal shots from exact goalie/team/all-situations rows. The formula uses `(shots_against - goals_against) / shots_against`, `x_goals_against - goals_against`, and the latter multiplied by 100 / shots_against. These are source-specific research metrics, not official NHL equivalence claims. Zero shots, inconsistent totals, conflicting snapshot copies and uncertain starter identities are rejected. The existing archived goalie rows lack independently established coverage end: the extractors require an explicitly reviewed export containing `coverage_end_at`, `source_published_at`, `coverage_verified_at` and `coverage_source_sha256`. These fields must be supplied by a trusted evidence review, never synthesized from a fetch timestamp. Existing real archive is expected to yield no accepted season metric until provenance is available.
