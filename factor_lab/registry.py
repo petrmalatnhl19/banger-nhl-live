@@ -1,6 +1,6 @@
 """Versioned research inventory. Registration is not statistical validation."""
 
-REGISTRY_VERSION = '1.2.0'
+REGISTRY_VERSION = '1.3.1'
 # id, Czech label, type, unit, bounds, primary, fallback, priority, history, max age hours
 _ROWS = (
  ('season_gf','Sezonní vstřelené góly','number','goals',(0,None),'nhl','archive','P1','partial',48),
@@ -8,7 +8,7 @@ _ROWS = (
  ('home_advantage','Domácí výhoda','boolean','flag',None,'nhl_schedule','schedule_archive','P1','partial',24),
  ('last5_form','Forma posledních pěti zápasů','number','points_fraction',(0,1),'nhl','archive','P1','partial',48),
  ('xg_5v5','xGF a xGA 5v5','object','goals_per_60',None,'moneypuck','archive','P1','partial',48),
- ('goalie_sv','Úspěšnost brankářů','number','fraction',(0,1),'nhl','archive','P1','partial',48),
+ ('goalie_sv','Úspěšnost brankářů','number','fraction',(0,1),'goalie_archive','nhl','P1','partial',48),
  ('special_teams','PP a PK','object','fraction',None,'nhl','archive','P1','partial',48),
  ('goalie_identity','Aktuální identita brankáře','object','identity',None,'starter_evidence','rotowire','P1','partial',12),
  ('gsax','GSAx','number','goals',None,'goalie_archive','moneypuck','P1','partial',48),
@@ -45,12 +45,13 @@ _ROWS = (
  ('altitude','Vliv nadmořské výšky haly','number','m',(0,None),'venue_catalog',None,'P3','unverified',8760),
 )
 SCHEDULE_FACTORS = {'rest_days','back_to_back','three_in_four','timezones','travel'}
-IMPLEMENTED = {'home_advantage','goalie_identity','lineup'} | SCHEDULE_FACTORS
+GOALIE_FACTORS = {'goalie_sv','gsax','gsax_100','goalie_workload'}
+IMPLEMENTED = {'home_advantage','goalie_identity','lineup'} | SCHEDULE_FACTORS | GOALIE_FACTORS
 DEPENDENCIES = {'gsax':['goalie_identity'], 'gsax_100':['goalie_identity','gsax'],
  'back_to_back':['rest_days'], 'three_in_four':['rest_days'], 'opponent_strength':['elo'],
  'lineup_stability':['lineup'], 'new_line_performance':['lineup','player_impact'],
  'pp_units':['lineup'], 'pk_units':['lineup'], 'key_absences':['lineup']}
-REGISTRY = {key: dict(factor_id=key, factor_version='1.2.0' if key in {'timezones','travel'} else '1.1.0' if key in SCHEDULE_FACTORS else '1.0.0', name=name,
+REGISTRY = {key: dict(factor_id=key, factor_version='1.3.0' if key in GOALIE_FACTORS else '1.2.0' if key in {'timezones','travel'} else '1.1.0' if key in SCHEDULE_FACTORS else '1.0.0', name=name,
  description=({'travel':'Přímá vzdálenost mezi doloženými halami předchozího a cílového utkání (nikoli skutečná trasa).','timezones':'Rozdíl UTC offsetů hal ve stejném referenčním okamžiku, cílový minus předchozí.'}.get(key,name)) + ' — samostatná veličina pro výzkum NHL; bez kalibrace nebo statistického ověření.',
  data_type=kind, unit=unit, valid_range=bounds, primary_source=source, fallback_source=fallback,
  priority=priority, implementation='implemented' if key in IMPLEMENTED else 'registered_only',

@@ -2,6 +2,7 @@
 from collections import Counter
 import math
 from .planner import utc, digest
+from .goalie_coverage import coverage_verified
 
 CONTRACTS = {
     'schedules': ('game_id','fetched_at','kickoff_at','away_team','home_team'),
@@ -49,6 +50,10 @@ class ArchiveSources:
         # Neither existing cumulative contract proves the end of the underlying
         # games used. Do not equate time of import with statistical coverage.
         self.diagnostics['goalies']['value_gate']='coverage_end_missing'
+        verified=sum(coverage_verified(r) for r in self.rows['goalies'])
+        self.diagnostics['goalies']['coverage_reconciled_rows']=verified
+        self.diagnostics['goalies']['coverage_unverified_rows']=len(self.rows['goalies'])-verified
+        if verified: self.diagnostics['goalies']['value_gate']='conditional_reconciled_coverage'
         self.diagnostics['predictions']['value_gate']='per_factor_provenance_missing'
 
     def goalie_observation(self,game_id,team,cutoff):

@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from .planner import digest, utc, iso
 from .archive_sources import ArchiveSources
+from .goalie_intelligence import collect_goalie_stats
 
 def now(): return iso(datetime.now(timezone.utc))
 
@@ -52,7 +53,7 @@ def evidence(value,source,observed,published,raw,**extra):
         source_published_at=published,source_sha256=digest(raw),**extra)
 
 class Sources:
-    def __init__(self, root, archive=None, history=None):
+    def __init__(self, root, archive=None, history=None, workload=None):
         self.data={}
         self.errors={}
         for name in ('lineups','starting_goalies','rotowire_goalies'):
@@ -61,6 +62,7 @@ class Sources:
         self.archive_source=ArchiveSources(archive)
         self.archive=self.archive_source.rows
         self.history=history
+        self.workload=workload
 
     def collect(self,game,side,cutoff):
         team=game['teams'][side]['code']; result={}
@@ -101,7 +103,7 @@ class Sources:
         doc=self.data.get('lineups',{}); row=doc.get('teams',{}).get(TEAM_KEYS.get(team),{})
         if row.get('forwards') and row.get('defense') and not row.get('partialFormations'):
             result['lineup']=evidence({'forwards':row['forwards'],'defense':row['defense']},'lineups',doc.get('fetchedAt'),row.get('publishedAt'),{'row':row,'fetchedAt':doc.get('fetchedAt')})
-        # No verified coverage-end timestamp exists in the archived MoneyPuck contract.
-        # Do not infer it from fetched_at or silently substitute final-game statistics.
+        result.update(collect_goalie_stats(self.archive['goalies'],result.get('goalie_identity'),team,cutoff))
+        if self.workload is not None: result['goalie_workload']=self.workload.collect(game,side,cutoff,result.get('goalie_identity'),self.history)
         if self.history is not None: result.update(self.history.collect(game,side,cutoff))
         return result
