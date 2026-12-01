@@ -10,6 +10,7 @@ from unittest.mock import patch, MagicMock
 from urllib.error import URLError
 from .sources import fetch_schedule
 from .schedule_intelligence import ScheduleHistory
+from .venue_intelligence import VenueCatalog, timezone_change, great_circle_km
 
 NOW='2026-12-01T22:58:00Z'; CUT='2026-12-01T23:00:00Z'; SHA='a'*40
 GAME=dict(game_id=2026020436,scheduled_start_at='2026-12-02T00:00:00Z',schedule_state='OK',game_state='FUT',neutral_site=False,observed_at=NOW,teams={'home':{'team_id':17,'code':'DET'},'away':{'team_id':20,'code':'CGY'}})
@@ -142,5 +143,39 @@ class FactorTests(unittest.TestCase):
     def test_schedule_truncated_response(self):
         h=self.schedule_history(); h['numberOfGames']=4
         with self.assertRaises(ValueError): ScheduleHistory(h,NOW)
+    def venue_history(self):
+        h=self.schedule_history()
+        for day in h['gameWeek']:
+            for g in day['games']:
+                previous=g['id']!=GAME['game_id']
+                g.update(venue={'default':'West rink' if previous else 'East rink'},venueTimezone='America/Los_Angeles' if previous else 'America/New_York',venueUTCOffset='-08:00' if previous else '-05:00')
+        return h
+    def catalog(self,observed=NOW):
+        common=dict(source_url='https://example.test/fixture',license='test fixture',observed_at=observed,valid_from='2026-01-01',valid_to='2026-12-31')
+        return {'venues':[{**common,'venue':'West rink','zone':'America/Los_Angeles','latitude':34,'longitude':-118},
+            {**common,'venue':'East rink','zone':'America/New_York','latitude':40,'longitude':-74}]}
+    def test_timezone_eastward(self):
+        result=ScheduleHistory(self.venue_history(),NOW).collect(GAME,'home',CUT)
+        self.assertEqual(result['timezones']['value'],3); self.assertEqual(result['travel']['rejection'],'venue_coordinates_unverified')
+    def test_timezone_dst_same_zone(self):
+        a={'zone':'America/New_York','offset':'-04:00','start':'2026-10-31T23:00:00Z'}
+        b={'zone':'America/New_York','offset':'-05:00','start':'2026-11-02T00:00:00Z'}
+        self.assertEqual(timezone_change(a,b),0)
+    def test_timezone_mismatched_offset(self):
+        h=self.venue_history(); h['gameWeek'][-1]['games'][0]['venueUTCOffset']='-04:00'
+        self.assertEqual(ScheduleHistory(h,NOW).collect(GAME,'home',CUT)['timezones']['rejection'],'venue_timezone_unverified')
+    def test_travel_catalog(self):
+        result=ScheduleHistory(self.venue_history(),NOW,VenueCatalog(self.catalog())).collect(GAME,'home',CUT)
+        self.assertGreater(result['travel']['value'],3500); self.assertLess(result['travel']['value'],4500)
+        self.assertEqual(great_circle_km((0,0),(0,0)),0)
+    def test_travel_late_catalog(self):
+        c=VenueCatalog(self.catalog('2026-12-01T23:01:00Z'))
+        self.assertEqual(ScheduleHistory(self.venue_history(),NOW,c).collect(GAME,'home',CUT)['travel']['rejection'],'venue_coordinates_unverified')
+    def test_travel_invalid_coordinates(self):
+        c=self.catalog(); c['venues'][0]['latitude']=100
+        with self.assertRaises(ValueError): VenueCatalog(c)
+    def test_travel_invalid_validity(self):
+        c=self.catalog(); c['venues'][0]['valid_to']='2026-11-01'
+        self.assertEqual(ScheduleHistory(self.venue_history(),NOW,VenueCatalog(c)).collect(GAME,'home',CUT)['travel']['rejection'],'venue_coordinates_unverified')
 
 if __name__=='__main__': unittest.main()

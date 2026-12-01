@@ -5,12 +5,14 @@ Only previously completed games count; uncertainty never becomes a negative flag
 """
 from datetime import date,timedelta
 from .planner import utc,digest
+from .venue_intelligence import timezone_change
 
-FACTORS=('rest_days','back_to_back','three_in_four')
+FACTORS=('rest_days','back_to_back','three_in_four','timezones','travel')
 
 class ScheduleHistory:
-    def __init__(self,payload,observed_at):
+    def __init__(self,payload,observed_at,venue_catalog=None):
         self.observed_at=observed_at; utc(observed_at)
+        self.venue_catalog=venue_catalog
         self.days={}; self.by_id={}
         for day in payload['gameWeek']:
             d=date.fromisoformat(day['date'])
@@ -22,7 +24,8 @@ class ScheduleHistory:
                 teams=tuple(g[s+'Team']['id'] for s in ('home','away'))
                 if any(type(t) is not int or t<=0 for t in teams) or teams[0]==teams[1]: raise ValueError('invalid teams')
                 row=dict(game_id=g['id'],day=d.isoformat(),start=g['startTimeUTC'],teams=teams,
-                    state=g['gameState'],schedule_state=g['gameScheduleState']); utc(row['start'])
+                    state=g['gameState'],schedule_state=g['gameScheduleState'],venue=(g.get('venue') or {}).get('default'),
+                    zone=g.get('venueTimezone'),offset=g.get('venueUTCOffset')); utc(row['start'])
                 if row['game_id'] in self.by_id: raise ValueError('duplicate game in history')
                 self.by_id[row['game_id']]=row; rows.append(row)
             self.days[d]=rows
@@ -54,7 +57,18 @@ class ScheduleHistory:
         if known: value('back_to_back',bool(known[0]))
         if len(known)>=3: value('three_in_four',sum(len(r) for r in known[:3])>=2)
         for i,rows in enumerate(known):
-            if rows: value('rest_days',i); break
+            if rows:
+                value('rest_days',i)
+                if len(rows)==1:
+                    previous=rows[0]; change=timezone_change(previous,target)
+                    if change is not None: value('timezones',change)
+                    else: result['timezones']={'source':'nhl_schedule','rejection':'venue_timezone_unverified'}
+                    distance=self.venue_catalog.distance(previous,target,cutoff) if self.venue_catalog else None
+                    if distance is not None:
+                        value('travel',distance['value']); result['travel']['source_observed_at']=max((self.observed_at,distance['observed_at']),key=utc)
+                        result['travel']['source_sha256']=digest([self.sha,distance['source_sha256']])
+                    else: result['travel']={'source':'nhl_schedule','rejection':'venue_coordinates_unverified'}
+                break
         for f in FACTORS:
             if f not in result: result[f]={'source':'nhl_schedule','rejection':'schedule_history_incomplete'}
         return result
