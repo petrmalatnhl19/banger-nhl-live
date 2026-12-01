@@ -1,5 +1,6 @@
 """Read-only official NHL standings snapshot adapter for descriptive team totals."""
 from .planner import utc,digest
+import math
 
 FACTORS=('season_gf','season_ga')
 
@@ -26,3 +27,56 @@ class TeamStandings:
         common=dict(source='nhl',source_observed_at=self.observed_at,source_published_at=None,
             coverage_end_at=self.snapshot_at,source_sha256=digest({'row':r,'snapshot_at':self.snapshot_at,'observed_at':self.observed_at}))
         return {f:dict(common,value=r[k]) for f,k in zip(FACTORS,('goalFor','goalAgainst'))}
+
+class TeamSummary:
+    """Official regular-season team summary, explicitly observed before cutoff."""
+    factors=('special_teams','shots','faceoffs')
+    def __init__(self,payload,observed_at):
+        self.observed_at=observed_at; utc(observed_at); self.rows={}
+        if payload['total']!=32 or len(payload['data'])!=32: raise ValueError('incomplete summary')
+        for r in payload['data']:
+            key=(r['teamId'],r['seasonId'])
+            if any(type(x) is not int or x<=0 for x in key) or key in self.rows: raise ValueError('invalid team summary identity')
+            if type(r['gamesPlayed']) is not int or r['gamesPlayed']<=0: raise ValueError('invalid games played')
+            self.rows[key]=r
+        if len({s for _,s in self.rows})!=1: raise ValueError('mixed seasons')
+    def collect(self,game,side,cutoff):
+        def missing(reason): return {f:{'source':'nhl','rejection':reason} for f in self.factors}
+        if utc(self.observed_at)>utc(cutoff): return missing('future_information')
+        if game.get('game_state') not in {'FUT','PRE'} or game.get('schedule_state')!='OK' or utc(self.observed_at)>=utc(game['scheduled_start_at']): return missing('schedule_target_unverified')
+        r=self.rows.get((game['teams'][side]['team_id'],game.get('season_id')))
+        if not r: return missing('source_unavailable')
+        common=dict(source='nhl',source_observed_at=self.observed_at,source_published_at=None,coverage_end_at=self.observed_at,source_sha256=digest([r,self.observed_at]))
+        def number(k,maximum=None):
+            x=r.get(k); return x if type(x) in (int,float) and math.isfinite(x) and x>=0 and (maximum is None or x<=maximum) else None
+        pp,pk=number('powerPlayPct',1),number('penaltyKillPct',1)
+        values={'special_teams':{'pp':pp,'pk':pk} if pp is not None and pk is not None else None,'shots':number('shotsForPerGame'),'faceoffs':number('faceoffWinPct',1)}
+        return {f:dict(common,value=v) if v is not None else {'source':'nhl','rejection':'invalid_value'} for f,v in values.items()}
+
+class TeamForm:
+    """Exact last five regular-season results from complete club schedule."""
+    def __init__(self,payload,observed_at,team_id):
+        self.observed_at=observed_at; self.team_id=team_id; utc(observed_at)
+        self.season=payload['currentSeason']; self.games={}
+        for g in payload['games']:
+            if g.get('gameType')!=2: continue
+            if g['season']!=self.season or g['id'] in self.games or team_id not in {g['homeTeam']['id'],g['awayTeam']['id']}: raise ValueError('invalid club schedule')
+            utc(g['startTimeUTC']); self.games[g['id']]=g
+        # 2026/27 is an expanded 84-game season. Do not silently assume 82.
+        expected={20252026:82,20262027:84}.get(self.season)
+        if expected is None or len(self.games)!=expected: raise ValueError('incomplete or unsupported regular season schedule')
+    def collect(self,game,side,cutoff):
+        def missing(reason): return {'source':'nhl','rejection':reason}
+        if utc(self.observed_at)>utc(cutoff): return missing('future_information')
+        target=self.games.get(game['game_id'])
+        if not target or target['season']!=game.get('season_id') or self.team_id!=game['teams'][side]['team_id'] or target['gameState'] not in {'FUT','PRE'} or target['gameScheduleState']!='OK' or utc(target['startTimeUTC'])!=utc(game['scheduled_start_at']) or utc(self.observed_at)>=utc(target['startTimeUTC']): return missing('schedule_target_unverified')
+        previous=sorted((g for g in self.games.values() if utc(g['startTimeUTC'])<utc(target['startTimeUTC'])),key=lambda g:utc(g['startTimeUTC']),reverse=True)[:5]
+        if len(previous)!=5: return missing('schedule_history_incomplete')
+        points=0
+        for g in previous:
+            if g['gameState'] not in {'OFF','FINAL'} or g['gameScheduleState']!='OK' or utc(g['startTimeUTC'])>=utc(self.observed_at): return missing('schedule_history_incomplete')
+            a,b=g['homeTeam'],g['awayTeam']; ours,theirs=(a,b) if a['id']==self.team_id else (b,a)
+            x,y=ours.get('score'),theirs.get('score'); period=g.get('gameOutcome',{}).get('lastPeriodType')
+            if type(x) is not int or type(y) is not int or min(x,y)<0 or x==y or period not in {'REG','OT','SO'}: return missing('invalid_value')
+            points+=2 if x>y else int(period in {'OT','SO'})
+        return dict(value=points/10,source='nhl',source_observed_at=self.observed_at,source_published_at=None,coverage_end_at=self.observed_at,source_sha256=digest([previous,self.observed_at]))

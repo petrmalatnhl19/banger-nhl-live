@@ -11,7 +11,7 @@ from .sources import Sources, fetch_schedule, normalize_schedule, now
 from .schedule_intelligence import ScheduleHistory
 from .venue_intelligence import VenueCatalog
 from .goalie_workload import GoalieWorkload
-from .team_intelligence import TeamStandings
+from .team_intelligence import TeamStandings, TeamSummary, TeamForm
 
 def run(games, sources, captured_at, code_sha, category='RECONSTRUCTED'):
     records=RecordSet(); snapshots=[]; errors=Counter()
@@ -84,6 +84,9 @@ def main():
     p.add_argument('--goalie-finals-observed-at',help='Documented UTC receipt/completion time of final export')
     p.add_argument('--standings-file',type=Path,help='Existing official NHL standings response')
     p.add_argument('--standings-observed-at',help='Documented UTC receipt time')
+    p.add_argument('--team-summary-file',type=Path,help='Official regular-season team summary response')
+    p.add_argument('--team-summary-observed-at')
+    p.add_argument('--club-form-file',type=Path,help='JSON bundle of club schedules with team_id and observed_at')
     p.add_argument('--output',type=Path,required=True); p.add_argument('--limit',type=int,default=5)
     args=p.parse_args()
     if not 1<=args.limit<=30: p.error('limit must be 1..30')
@@ -103,7 +106,14 @@ def main():
     workload=GoalieWorkload(json.loads(args.goalie_finals.read_text()),args.goalie_finals_observed_at) if args.goalie_finals else None
     if args.standings_file and not args.standings_observed_at: p.error('standings require observed timestamp')
     standings=TeamStandings(json.loads(args.standings_file.read_text()),args.standings_observed_at) if args.standings_file else None
-    report=run(games,Sources(root,archive,history,workload,standings),now(),code_sha)
+    if args.team_summary_file and not args.team_summary_observed_at: p.error('team summary requires observed timestamp')
+    summary=TeamSummary(json.loads(args.team_summary_file.read_text()),args.team_summary_observed_at) if args.team_summary_file else None
+    forms={}
+    if args.club_form_file:
+        for row in json.loads(args.club_form_file.read_text()):
+            if row['team_id'] in forms: p.error('duplicate club form')
+            forms[row['team_id']]=TeamForm(row['payload'],row['observed_at'],row['team_id'])
+    report=run(games,Sources(root,archive,history,workload,standings,summary,forms),now(),code_sha)
     args.output.mkdir(parents=True,exist_ok=True)
     (args.output/'report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False))
     (args.output/'report.md').write_text(markdown(report))
