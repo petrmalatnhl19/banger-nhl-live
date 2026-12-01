@@ -115,7 +115,9 @@ class Sources:
         if self.standings is not None: result.update(self.standings.collect(game,side,cutoff))
         if self.summary is not None: result.update(self.summary.collect(game,side,cutoff))
         form=self.forms.get(game['teams'][side]['team_id'])
-        if form is not None: result['last5_form']=form.collect(game,side,cutoff)
+        if form is not None:
+            result['last5_form']=form.collect(game,side,cutoff)
+            result['head_to_head']=form.head_to_head(game,side,cutoff)
         advanced=self.advanced.get(game['teams'][side]['team_id'])
         if advanced is not None: result.update(advanced.collect(game,side,cutoff,form))
         if self.events is not None: result.update(self.events.collect(game,side,cutoff))

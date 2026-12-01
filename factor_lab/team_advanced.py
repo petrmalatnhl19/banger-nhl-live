@@ -5,7 +5,7 @@ No live source downloads; complete club schedule and explicit provenance require
 import math
 from .planner import utc,digest
 
-FACTORS=('xg_5v5','corsi','fenwick','xg_long','xg_short','high_danger','finishing')
+FACTORS=('xg_5v5','corsi','fenwick','xg_long','xg_short','high_danger','finishing','special_xg')
 FIELDS=('ice_seconds','xgf','xga','corsi_for','corsi_against','fenwick_for','fenwick_against','high_danger_for','goals_for')
 
 class AdvancedTeam:
@@ -23,6 +23,12 @@ class AdvancedTeam:
             if not utc(r['completed_at'])<=utc(r['observed_at'])<=utc(self.observed) or utc(r['completed_at'])>utc(self.coverage): raise ValueError('future row')
             if any(type(r[k]) not in (int,float) or not math.isfinite(r[k]) or r[k]<0 for k in FIELDS): raise ValueError('invalid metric')
             if not 0<r['ice_seconds']<=3900 or r['fenwick_for']>r['corsi_for'] or r['fenwick_against']>r['corsi_against'] or r['high_danger_for']>r['fenwick_for'] or r['goals_for']>r['fenwick_for']: raise ValueError('inconsistent metric')
+            if 'special_teams' in r:
+                special=r['special_teams']
+                for situation in ('pp','pk'):
+                    s=special[situation]
+                    if any(type(s[k]) not in (int,float) or not math.isfinite(s[k]) or s[k]<0 for k in ('ice_seconds','xgf','xga')) or s['ice_seconds']>3900 or (s['ice_seconds']==0 and (s['xgf'] or s['xga'])): raise ValueError('invalid special teams metrics')
+                if r['ice_seconds']+sum(special[k]['ice_seconds'] for k in ('pp','pk'))>3900: raise ValueError('overlapping situation minutes')
             self.rows[r['game_id']]=r
         if not 1<=len(self.rows)<=84: raise ValueError('invalid manifest length')
 
@@ -47,6 +53,11 @@ class AdvancedTeam:
         values={'xg_5v5':xg(rows),'corsi':fraction('corsi_for','corsi_against'),'fenwick':fraction('fenwick_for','fenwick_against'),
             'xg_long':xg(rows[-20:]) if len(rows)>=20 else None,'xg_short':xg(rows[-5:]) if len(rows)>=5 else None,
             'high_danger':sum(r['high_danger_for'] for r in rows),'finishing':sum(r['goals_for']-r['xgf'] for r in rows)}
+        values['special_xg']=None
+        if all('special_teams' in r for r in rows):
+            pp=[r['special_teams']['pp'] for r in rows]; pk=[r['special_teams']['pk'] for r in rows]
+            if sum(r['ice_seconds'] for r in pp)>0 and sum(r['ice_seconds'] for r in pk)>0:
+                values['special_xg']={'pp':xg(pp),'pk':xg(pk)}
         common=dict(source='moneypuck',source_observed_at=max((self.reviewed,form.observed_at),key=utc),source_published_at=None,
             coverage_end_at=self.coverage,source_sha256=digest([self.sha,previous,form.observed_at]))
         return {f:dict(common,value=v) if v is not None else {'source':'moneypuck','rejection':'coverage_unverified'} for f,v in values.items()}

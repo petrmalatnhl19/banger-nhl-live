@@ -52,6 +52,14 @@ class TeamTests(unittest.TestCase):
     def test_form_incomplete_schedule(self):
         p=self.form(); p['games'].pop()
         with self.assertRaises(ValueError): TeamForm(p,NOW,17)
+    def test_head_to_head_prior_only(self):
+        r=TeamForm(self.form(),NOW,17).head_to_head(self.game,'home',CUT)
+        self.assertEqual(r['value']['count'],5); self.assertNotIn(GAME['game_id'],[g['game_id'] for g in r['value']['games']])
+    def test_head_to_head_no_history(self):
+        p=self.form()
+        for g in p['games'][:5]: g['awayTeam']['id']=21
+        self.assertEqual(TeamForm(p,NOW,17).head_to_head(self.game,'home',CUT)['rejection'],'source_unavailable')
+    def test_head_to_head_late(self): self.assertEqual(TeamForm(self.form(),NOW,17).head_to_head(self.game,'home','2026-12-01T22:00:00Z')['rejection'],'future_information')
     def advanced(self):
         from datetime import timedelta
         form=TeamForm(self.form(),NOW,17)
@@ -77,6 +85,13 @@ class TeamTests(unittest.TestCase):
     def test_advanced_inconsistent(self):
         _,p=self.advanced(); p['manifest']['games'][0]['fenwick_for']=61; p['manifest_sha256']=digest(p['manifest'])
         with self.assertRaises(ValueError): AdvancedTeam(p)
+    def test_special_xg_complete(self):
+        form,p=self.advanced()
+        for g in p['manifest']['games']: g['special_teams']={'pp':{'ice_seconds':300,'xgf':.5,'xga':.1},'pk':{'ice_seconds':300,'xgf':.1,'xga':.5}}
+        p['manifest_sha256']=digest(p['manifest']); r=AdvancedTeam(p).collect(self.game,'home',CUT,form)
+        self.assertEqual(r['special_xg']['value']['pp']['xgf'],6); self.assertEqual(r['special_xg']['value']['pk']['xga'],6)
+    def test_special_xg_missing(self):
+        form,p=self.advanced(); self.assertEqual(AdvancedTeam(p).collect(self.game,'home',CUT,form)['special_xg']['rejection'],'coverage_unverified')
     def event_reports(self):
         return [{'total':32,'data':[dict(teamId=i,seasonId=20262027,gamesPlayed=10,**fields) for i in range(1,33)]} for fields in ({'blockedShots':100,'giveaways':50,'takeaways':30},{'penalties':40,'totalPenaltiesDrawn':42},{'ppOpportunities':35})]
     def test_team_events(self):

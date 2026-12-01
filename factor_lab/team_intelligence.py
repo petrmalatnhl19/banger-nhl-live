@@ -81,6 +81,23 @@ class TeamForm:
             points+=2 if x>y else int(period in {'OT','SO'})
         return dict(value=points/10,source='nhl',source_observed_at=self.observed_at,source_published_at=None,coverage_end_at=self.observed_at,source_sha256=digest([previous,self.observed_at]))
 
+    def head_to_head(self,game,side,cutoff):
+        """Describe prior meetings in this regular season, not a forecast."""
+        def missing(reason): return {'source':'nhl','rejection':reason}
+        if utc(self.observed_at)>utc(cutoff): return missing('future_information')
+        target=self.games.get(game['game_id']); opponent=game['teams']['away' if side=='home' else 'home']['team_id']
+        if not target or self.team_id!=game['teams'][side]['team_id'] or self.season!=game.get('season_id') or game.get('game_state') not in {'FUT','PRE'} or game['schedule_state']!='OK' or target['gameState'] not in {'FUT','PRE'} or target['gameScheduleState']!='OK' or utc(target['startTimeUTC'])!=utc(game['scheduled_start_at']) or utc(cutoff)>=utc(target['startTimeUTC']) or {target['homeTeam']['id'],target['awayTeam']['id']}!={self.team_id,opponent}: return missing('schedule_target_unverified')
+        prior=sorted((g for g in self.games.values() if utc(g['startTimeUTC'])<utc(target['startTimeUTC']) and opponent in {g['homeTeam']['id'],g['awayTeam']['id']}),key=lambda g:utc(g['startTimeUTC']))
+        if not prior: return missing('source_unavailable')
+        results=[]
+        for g in prior:
+            if g['gameState'] not in {'OFF','FINAL'} or g['gameScheduleState']!='OK' or utc(g['startTimeUTC'])>=utc(self.observed_at): return missing('schedule_history_incomplete')
+            a,b=g['homeTeam'],g['awayTeam']; ours,theirs=(a,b) if a['id']==self.team_id else (b,a)
+            x,y=ours.get('score'),theirs.get('score'); period=g.get('gameOutcome',{}).get('lastPeriodType')
+            if type(x) is not int or type(y) is not int or min(x,y)<0 or x==y or period not in {'REG','OT','SO'}: return missing('invalid_value')
+            results.append({'game_id':g['id'],'goals_for':x,'goals_against':y,'outcome':'win' if x>y else 'overtime_loss' if period in {'OT','SO'} else 'regulation_loss'})
+        return dict(value={'games':results,'count':len(results),'scope':'current regular season'},source='nhl',source_observed_at=self.observed_at,source_published_at=None,coverage_end_at=self.observed_at,source_sha256=digest([prior,self.observed_at]))
+
 class TeamEvents:
     """Independent official NHL realtime, penalties and powerplay reports."""
     def __init__(self,realtime,penalties,powerplay,observed_at):

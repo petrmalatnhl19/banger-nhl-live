@@ -1,6 +1,6 @@
 """Versioned research inventory. Registration is not statistical validation."""
 
-REGISTRY_VERSION = '1.5.1'
+REGISTRY_VERSION = '1.5.2'
 # id, Czech label, type, unit, bounds, primary, fallback, priority, history, max age hours
 _ROWS = (
  ('season_gf','Sezonní vstřelené góly','number','goals',(0,None),'nhl','archive','P1','partial',48),
@@ -47,8 +47,8 @@ _ROWS = (
 SCHEDULE_FACTORS = {'rest_days','back_to_back','three_in_four','timezones','travel'}
 GOALIE_FACTORS = {'goalie_sv','gsax','gsax_100','goalie_workload'}
 EVENT_FACTORS = {'blocks','turnovers','penalties'}
-TEAM_FACTORS = {'season_gf','season_ga','special_teams','shots','faceoffs','last5_form'} | EVENT_FACTORS
-ADVANCED_FACTORS = {'xg_5v5','corsi','fenwick','xg_long','xg_short','high_danger','finishing'}
+TEAM_FACTORS = {'season_gf','season_ga','special_teams','shots','faceoffs','last5_form','head_to_head'} | EVENT_FACTORS
+ADVANCED_FACTORS = {'xg_5v5','corsi','fenwick','xg_long','xg_short','high_danger','finishing','special_xg'}
 PLAYER_FACTORS = {'player_impact','new_line_performance'}
 LINEUP_FACTORS = {'pp_units','pk_units','key_absences','lineup_stability'} | PLAYER_FACTORS
 IMPLEMENTED = {'home_advantage','goalie_identity','lineup'} | SCHEDULE_FACTORS | GOALIE_FACTORS | TEAM_FACTORS | ADVANCED_FACTORS | LINEUP_FACTORS
