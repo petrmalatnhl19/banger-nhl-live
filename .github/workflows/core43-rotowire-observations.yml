@@ -26,3 +26,14 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: python scripts/archive_core43_rotowire_observations.py
+      - name: Produce archived source freshness receipt
+        if: github.ref == 'refs/heads/main'
+        run: |
+          python -c 'import json,os; d=json.load(open("rotowire_goalies.json")); json.dump({"schema":"core43.source-freshness.v1","source_snapshot_at":d["updatedAt"],"run_id":int(os.environ["GITHUB_RUN_ID"]),"attempt":int(os.environ["GITHUB_RUN_ATTEMPT"]),"sha":os.environ["GITHUB_SHA"]},open("core43-source-freshness.json","w"))'
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main'
+        with:
+          name: core43-source-freshness
+          path: core43-source-freshness.json
+          retention-days: 7
+          overwrite: true
