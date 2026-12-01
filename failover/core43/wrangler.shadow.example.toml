@@ -1,4 +1,5 @@
-# Template only. Separate deployment requires explicit approval.
+# Dedicated read-only shadow monitor configuration.
+# Deploy only to core43-watchdog-shadow; no import dispatch or archive writes.
 name = "core43-watchdog-shadow"
 main = "worker.mjs"
 compatibility_date = "2026-07-30"
