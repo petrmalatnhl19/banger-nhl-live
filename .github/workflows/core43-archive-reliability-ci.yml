@@ -10,4 +10,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -m unittest scripts.test_core43_archive_reliability
+      - run: python3 -m unittest -v scripts.test_core43_archive_reliability scripts.test_core43_scheduler_watchdog
