@@ -177,5 +177,15 @@ class FactorTests(unittest.TestCase):
     def test_travel_invalid_validity(self):
         c=self.catalog(); c['venues'][0]['valid_to']='2026-11-01'
         self.assertEqual(ScheduleHistory(self.venue_history(),NOW,VenueCatalog(c)).collect(GAME,'home',CUT)['travel']['rejection'],'venue_coordinates_unverified')
+    def test_bundled_venue_catalog(self):
+        import json
+        from zoneinfo import ZoneInfo
+        catalog=VenueCatalog(json.loads(Path(__file__).with_name('venue_catalog.json').read_text()))
+        self.assertEqual(len(catalog.rows),32)
+        self.assertEqual(len({r['source_url'] for r in catalog.rows.values()}),32)
+        for r in catalog.rows.values():
+            self.assertEqual(r['license'],'CC0-1.0'); ZoneInfo(r['zone'])
+            self.assertTrue(r['wikidata_statement']); self.assertTrue(r['source_url'].startswith('https://www.wikidata.org/wiki/Q'))
+            self.assertIsNone(catalog.lookup({'venue':r['venue'],'zone':r['zone'],'day':r['valid_from']},'2026-11-01T00:00:00Z'))
 
 if __name__=='__main__': unittest.main()
