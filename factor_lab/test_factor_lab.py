@@ -54,7 +54,7 @@ class FactorTests(unittest.TestCase):
         self.assertEqual(rs.add({**r,'value':False}),'conflict'); self.assertTrue(rs.records[next(iter(rs.records))]['value'])
         self.assertEqual(rs.add({**r,'data_category':'RECONSTRUCTED'}),'added')
     def test_unimplemented(self):
-        r=evaluate(self.snap,'gsax',17,'home',self.ev,NOW,'SIMULATED',SHA); self.assertEqual(r['missing_reason'],'not_implemented')
+        r=evaluate(self.snap,'goalie_workload',17,'home',self.ev,NOW,'SIMULATED',SHA); self.assertEqual(r['missing_reason'],'not_implemented')
     def test_pending(self): self.assertEqual(self.eval(snap=list(plan(GAME,NOW))[-1])['missing_reason'],'window_pending')
     def test_report_and_absent_files(self):
         r=run([GAME],Sources('/nonexistent'),NOW,SHA,'SIMULATED')

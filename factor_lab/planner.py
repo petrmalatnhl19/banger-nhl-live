@@ -75,7 +75,7 @@ def evaluate(snapshot, factor_id, team_id, side, evidence, captured_at, category
     elif snapshot['window_status'] == 'inactive': reason = 'inactive_game'
     elif snapshot['window_status'] == 'pending': reason = 'window_pending'
     elif not evidence: reason = 'source_unavailable'
-    elif evidence.get('rejection') in {'conflicting_source_observations','future_information','schedule_target_unverified','schedule_revision_conflict','schedule_history_incomplete','venue_timezone_unverified','venue_coordinates_unverified'}:
+    elif evidence.get('rejection') in {'conflicting_source_observations','future_information','schedule_target_unverified','schedule_revision_conflict','schedule_history_incomplete','venue_timezone_unverified','venue_coordinates_unverified','goalie_identity_unverified','coverage_unverified','invalid_value','source_unavailable'}:
         source=evidence.get('source'); reason=evidence['rejection']
     else:
         source = evidence.get('source')
@@ -91,7 +91,7 @@ def evaluate(snapshot, factor_id, team_id, side, evidence, captured_at, category
             elif (pub is not None and pub > obs) or obs > cutoff or coverage > cutoff or obs > capture or coverage > capture or coverage > obs: reason = 'future_information'
             elif evidence.get('postgame') or evidence.get('revised_after_cutoff'): reason = 'postgame_or_revision'
             elif not source_hash or len(source_hash)!=64 or any(c not in '0123456789abcdef' for c in source_hash): reason = 'invalid_source_hash'
-            elif meta['factor_id'] in {'gsax','gsax_100'} and not evidence.get('coverage_end_at'): reason = 'coverage_unverified'
+            elif meta['factor_id'] in {'goalie_sv','gsax','gsax_100'} and not evidence.get('coverage_end_at'): reason = 'coverage_unverified'
             elif age > meta['max_age_hours']: reason = 'stale_source'
             elif category == 'AUTHENTIC' and (pub is None or snapshot['window_status'] != 'due' or not cutoff-timedelta(minutes=5)<=capture<=cutoff or not evidence.get('immutable_provenance')): reason = 'authentic_provenance_unverified'
             elif not valid_value(meta,evidence.get('value')): reason = 'invalid_value'

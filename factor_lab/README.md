@@ -27,6 +27,10 @@ If the live source is inaccessible, an existing official response can be provide
 
 ## Audit and next stages
 
+### Stage 03 — goalie season statistics
+
+Registry 1.3.0 adds conditional extractors for save fraction, GSAx and GSAx per 100 on-goal shots from exact goalie/team/all-situations rows. The formula uses `(shots_against - goals_against) / shots_against`, `x_goals_against - goals_against`, and the latter multiplied by 100 / shots_against. These are source-specific research metrics, not official NHL equivalence claims. Zero shots, inconsistent totals, conflicting snapshot copies and uncertain starter identities are rejected. The existing archived goalie rows lack independently established coverage end: the extractors require an explicitly reviewed export containing `coverage_end_at`, `source_published_at`, `coverage_verified_at` and `coverage_source_sha256`. These fields must be supplied by a trusted evidence review, never synthesized from a fetch timestamp. No data are backfilled or written, and workload minutes remain registered only. Existing real archive is expected to yield no accepted season metric until provenance is available.
+
 ### Stage 02 — calendar workload research
 
 The optional `--history-file` and `--history-observed-at` inputs enable an official NHL slate history adapter. Registry 1.1.0 adds three implemented extractors: complete calendar days without a game (zero for consecutive NHL slate dates), back-to-back, and three games across four NHL slate dates including the target. An exact rest count is unavailable if no prior completed game can be established in the contiguous history (up to seven preceding days). A missing or ambiguous slate is never treated as an empty one. Postponed, unfinished, conflicting, revised, or later-observed records fail closed. No result or score is used. It measures schedule-derived workload, not physiological fatigue.

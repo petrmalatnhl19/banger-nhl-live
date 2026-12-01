@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from .planner import digest, utc, iso
 from .archive_sources import ArchiveSources
+from .goalie_intelligence import collect_goalie_stats
 
 def now(): return iso(datetime.now(timezone.utc))
 
@@ -101,7 +102,6 @@ class Sources:
         doc=self.data.get('lineups',{}); row=doc.get('teams',{}).get(TEAM_KEYS.get(team),{})
         if row.get('forwards') and row.get('defense') and not row.get('partialFormations'):
             result['lineup']=evidence({'forwards':row['forwards'],'defense':row['defense']},'lineups',doc.get('fetchedAt'),row.get('publishedAt'),{'row':row,'fetchedAt':doc.get('fetchedAt')})
-        # No verified coverage-end timestamp exists in the archived MoneyPuck contract.
-        # Do not infer it from fetched_at or silently substitute final-game statistics.
+        result.update(collect_goalie_stats(self.archive['goalies'],result.get('goalie_identity'),team,cutoff))
         if self.history is not None: result.update(self.history.collect(game,side,cutoff))
         return result
