@@ -20,7 +20,7 @@ Prefer Cloudflare for shadow testing, not as a guarantee of trigger delivery. Re
 - https://supabase.com/docs/guides/cron
 
 ## Isolated verification
-Run `node --test failover/core43/worker.test.mjs` with Node 24. SQLite transactions persist reservations across restart, serialize duplicate attempts, enforce two attempts per rolling 24 hours and 30 minute cooldown. Ambiguous adapter errors consume the reservation; never retry the same ID. This is a local SQLite adapter test, not a deployed Durable Object integration test. The shadow Worker only reads public GitHub history; it does not dispatch. No deployment or paid account is authorized by this change.
+Run `node --test failover/core43/worker.test.mjs` with Node 24. SQLite transactions persist reservations across restart, serialize duplicate attempts, enforce two attempts per rolling 24 hours and 30 minute cooldown. Ambiguous adapter errors consume the reservation; never retry the same ID. This is a local SQLite adapter test, not a deployed Durable Object integration test. The additional Miniflare workerd suite exercises actual local Cloudflare scheduled events, SQLite Durable Objects, persistence, duplicate reservations, limits, public route denial and disabled mode, using a stubbed outbound network. Run npm ci --prefix failover/core43 --ignore-scripts followed by npm --prefix failover/core43 run test:runtime. No test fixture is referenced by wrangler.toml. The shadow Worker only reads public GitHub history; it does not dispatch. No deployment or paid account is authorized by this change.
 
 ## Rollout and acceptance
 1. Merge monitor changes only after review and green CI. Keep archive writer off. Confirm the first successful source receipt on main and that watchdog reports actual source age.

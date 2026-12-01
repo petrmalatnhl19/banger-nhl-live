@@ -1,0 +1,1 @@
+{"name":"core43-failover-runtime-tests","private":true,"type":"module","scripts":{"test:runtime":"node --test worker.runtime.test.mjs"},"devDependencies":{"miniflare":"4.20260730.0"}}

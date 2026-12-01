@@ -59,3 +59,18 @@ jobs:
           name: core43-scheduler-watchdog-smoke
           path: core43-scheduler-watchdog.json
           retention-days: 7
+  cloudflare-runtime:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --prefix failover/core43 --ignore-scripts --no-audit --no-fund
+      - name: Test local Cloudflare workerd with stubbed outbound network
+        run: npm --prefix failover/core43 run test:runtime
