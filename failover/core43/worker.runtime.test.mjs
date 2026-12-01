@@ -22,6 +22,9 @@ test('real local workerd: shadow cron, SQLite reservation concurrency, restart a
   mf=new Miniflare(config(path,'shadow',fetcher));
   assert.equal((await (await mf.getWorker()).scheduled({cron:'*/15 * * * *'})).outcome,'ok');
   assert.equal(outbound,1);assert.equal((await report()).dispatch,false);assert.equal((await report()).state,'no_success');
+  const initial=await report();
+  assert.equal((await (await stub()).fetch('https://internal.invalid/shadow',{method:'POST',body:JSON.stringify(initial)})).status,200);
+  assert.equal((await (await (await stub()).fetch('https://internal.invalid/test-ticks')).json()).length,1);
   assert.equal((await mf.dispatchFetch('https://example.test/test-reserve',{method:'POST'})).status,404);
   assert.deepEqual((await Promise.all([reserve(event,tick),reserve(event,tick)])).sort(),['duplicate','reserved']);
   assert.equal(await reserve({...event,id:'2'},tick+1),'cooldown');
@@ -30,6 +33,7 @@ test('real local workerd: shadow cron, SQLite reservation concurrency, restart a
   await mf.dispose();mf=null;
   mf=new Miniflare(config(path,'disabled',fetcher));
   assert.equal((await report()).state,'no_success');
+  assert.equal((await (await (await stub()).fetch('https://internal.invalid/test-ticks')).json()).length,1);
   assert.equal(await reserve(event,tick+3600000),'duplicate');
   assert.equal(await reserve({...event,id:'4'},tick+3600000,false),'disabled');
   assert.equal((await (await mf.getWorker()).scheduled({cron:'*/15 * * * *'})).outcome,'ok');
@@ -43,7 +47,11 @@ test('real local workerd: redirect is not followed and only unavailable history 
   mf=new Miniflare(config(path,'shadow',async request=>{outbound++;assert.equal(request.method,'GET');return new Response(null,{status:302,headers:{Location:'https://example.invalid/never-follow'}})}));
   assert.equal((await (await mf.getWorker()).scheduled({cron:'*/15 * * * *'})).outcome,'ok');
   const ns=await mf.getDurableObjectNamespace('LEDGER');const stub=ns.get(ns.idFromName('core43-isolated'));
-  assert.deepEqual(await (await stub.fetch('https://internal.invalid/test-report')).json(),{state:'history_unavailable',dispatch:false});
+  const receipt=await (await stub.fetch('https://internal.invalid/test-report')).json();
+  assert.equal(receipt.state,'history_unavailable');assert.equal(receipt.dispatch,false);
+  assert(Number.isSafeInteger(receipt.scheduled_ms));assert(Number.isSafeInteger(receipt.checked_ms));
+  const ticks=await (await stub.fetch('https://internal.invalid/test-ticks')).json();
+  assert.equal(ticks.length,1);assert.equal(ticks[0].state,'history_unavailable');
   assert.equal(outbound,1);
  }finally{if(mf)await mf.dispose();await rm(path,{recursive:true,force:true})}
 });

@@ -5,6 +5,7 @@ export const MAX_ATTEMPTS = 2;
 
 export function init(sql) {
   sql.exec('CREATE TABLE IF NOT EXISTS attempts (id TEXT PRIMARY KEY, created INTEGER NOT NULL, outcome TEXT NOT NULL)');
+  sql.exec('CREATE TABLE IF NOT EXISTS shadow_ticks (scheduled INTEGER PRIMARY KEY, checked INTEGER NOT NULL, state TEXT NOT NULL)');
 }
 
 export function reserve(storage, event, now, enabled) {
@@ -42,7 +43,12 @@ export class Ledger {
   async fetch(request) {
     if (request.method==='POST' && new URL(request.url).pathname==='/shadow') {
       const state=await request.json();
-      await this.storage.put('latest-shadow',state);
+      if (!Number.isSafeInteger(state.scheduled_ms)||!Number.isSafeInteger(state.checked_ms)||state.dispatch!==false) return new Response('Invalid receipt',{status:400});
+      const sql=this.storage.sql;
+      sql.exec('INSERT OR IGNORE INTO shadow_ticks VALUES (?, ?, ?)',state.scheduled_ms,state.checked_ms,state.state);
+      sql.exec('DELETE FROM shadow_ticks WHERE scheduled < ?',state.checked_ms-8*WINDOW);
+      const latest=await this.storage.get('latest-shadow');
+      if (!latest || latest.scheduled_ms<=state.scheduled_ms) await this.storage.put('latest-shadow',state);
       return Response.json({mode:'shadow',dispatch:false});
     }
     return Response.json({mode:'disabled', dispatch:false});
@@ -59,18 +65,23 @@ export async function inspectShadow(fetcher, now) {
   if (!Array.isArray(data.workflow_runs)) return {state:'history_unavailable',dispatch:false};
   const rows=data.workflow_runs.filter(r=>r.head_branch==='main' && r.head_repository?.full_name==='petrmalatnhl19/banger-nhl-live');
   const active=rows.some(r=>r.status!=='completed');
-  const latest=rows.filter(r=>r.conclusion==='success').map(r=>Date.parse(r.updated_at)).filter(Number.isFinite).sort((a,b)=>b-a)[0];
+  const latest=rows.filter(r=>r.status==='completed' && r.conclusion==='success').map(r=>Date.parse(r.updated_at)).filter(t=>Number.isFinite(t)&&t<=now).sort((a,b)=>b-a)[0];
   return {state:active?'active_or_queued':latest===undefined?'no_success':now-latest>1800000?'stale':'recent_success',
     last_success_at:latest===undefined?null:new Date(latest).toISOString(),dispatch:false,mode:'shadow'};
 }
 
 export default {
   async fetch() { return new Response('Not found', {status:404}); },
-  async scheduled(_event, env) {
+  async scheduled(event, env) {
     // No production path exists. Even an accidental cron cannot dispatch.
     if (env.MODE !== 'shadow') return;
     const ledger=env.LEDGER.get(env.LEDGER.idFromName('core43-isolated'));
-    const report=await inspectShadow(fetch,Date.now());
-    await ledger.fetch('https://internal.invalid/shadow',{method:'POST',body:JSON.stringify(report)});
+    const checked=Date.now();
+    let report;
+    try {report=await inspectShadow(fetch,checked)} catch {report={state:'history_unavailable',dispatch:false};}
+    const receipt={...report,scheduled_ms:event.scheduledTime,checked_ms:checked,dispatch:false};
+    const saved=await ledger.fetch('https://internal.invalid/shadow',{method:'POST',body:JSON.stringify(receipt)});
+    if(!saved.ok) throw Error('shadow_receipt_not_saved');
+    console.log(JSON.stringify({kind:'core43_shadow_tick',...receipt}));
   }
 };
