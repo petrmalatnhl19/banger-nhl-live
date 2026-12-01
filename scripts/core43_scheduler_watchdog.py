@@ -8,6 +8,7 @@ import urllib.parse
 
 WORKFLOWS = {
     'core43-starter-feed.yml': (15, 0),
+    'core43-rotowire-observations.yml': (15, 0),
     'core43-pregame-readiness.yml': (30, 7),
     'core43-v2-automatic-dryrun.yml': (10, 7),
 }
@@ -119,8 +120,9 @@ def main():
         except (OSError, ValueError, KeyError) as exc:
             result['components'][workflow] = {'state':'history_unavailable', 'error_type':type(exc).__name__, 'history_complete':False}
     result['observed_followup_seconds'] = {name: followup_latency(histories['core43-starter-feed.yml'], histories[name])
-        for name in histories if name != 'core43-starter-feed.yml' and 'core43-starter-feed.yml' in histories}
-    result['source_freshness'] = {'state':'not_measured', 'reason':'no_source_read_credentials', 'age_seconds':None}
+        for name in histories if name in ('core43-pregame-readiness.yml','core43-v2-automatic-dryrun.yml') and 'core43-starter-feed.yml' in histories}
+    result['source_freshness'] = {'state':'not_measured', 'reason':'no_source_read_credentials', 'age_seconds':None,
+        'observation_workflow_success_age_seconds':result['components']['core43-rotowire-observations.yml'].get('success_age_seconds')}
     print(json.dumps(result, indent=2))
 
 if __name__ == '__main__':
