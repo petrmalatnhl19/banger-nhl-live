@@ -10,6 +10,9 @@ class GoalieTests(unittest.TestCase):
     def setUp(self):
         self.identity={'value':{'goalie_id':123,'status':'confirmed'},'source_observed_at':NOW,'source_published_at':NOW}
         self.row=dict(goalie_id='123',team_code='DET',situation='all',fetched_at='2026-12-01T22:00:00Z',created_at='2026-12-01T22:01:00Z',shots_against=100,goals_against=10,x_goals_against=12,gsax=2,source_sha256='a'*64,coverage_end_at='2026-12-01T20:00:00Z',source_published_at='2026-12-01T21:00:00Z',coverage_verified_at='2026-12-01T22:02:00Z',coverage_source_sha256='b'*64)
+        from .planner import digest
+        self.row['coverage_manifest']=dict(snapshot_sha256='a'*64,goalie_id='123',team_code='DET',coverage_end_at=self.row['coverage_end_at'],source_published_at=self.row['source_published_at'],reviewed_at=self.row['coverage_verified_at'],source_url='https://example.test/fixture',review_status='complete_game_level_reconciliation',games=[dict(game_id=1,status='final',completed_at='2026-12-01T19:00:00Z',observed_at='2026-12-01T20:00:00Z',shots_against=100,goals_against=10,x_goals_against=12)])
+        self.row['coverage_source_sha256']=digest(self.row['coverage_manifest'])
     def collect(self,rows): return collect_goalie_stats(rows,self.identity,'DET',CUT)
     def test_metrics(self):
         r=self.collect([self.row]); self.assertAlmostEqual(r['goalie_sv']['value'],.9); self.assertEqual(r['gsax']['value'],2); self.assertEqual(r['gsax_100']['value'],2)
@@ -25,6 +28,16 @@ class GoalieTests(unittest.TestCase):
         self.assertEqual(self.collect([self.row,{**self.row,'gsax':3}])['gsax']['rejection'],'conflicting_source_observations')
     def test_identity_required(self):
         self.assertEqual(collect_goalie_stats([self.row],None,'DET',CUT)['gsax']['rejection'],'goalie_identity_unverified')
+    def test_bare_checksum_not_proof(self):
+        r=dict(self.row); del r['coverage_manifest']; self.assertEqual(self.collect([r])['gsax']['rejection'],'coverage_unverified')
+    def test_tampered_manifest(self):
+        self.row['coverage_manifest']['games'][0]['shots_against']=99
+        self.assertEqual(self.collect([self.row])['gsax']['rejection'],'coverage_unverified')
+    def test_reconciled_totals_required(self):
+        from .planner import digest
+        self.row['coverage_manifest']['games'][0]['shots_against']=99
+        self.row['coverage_source_sha256']=digest(self.row['coverage_manifest'])
+        self.assertEqual(self.collect([self.row])['gsax']['rejection'],'coverage_unverified')
 
     def workload(self):
         h=ScheduleHistory(fixtures.FactorTests().schedule_history(),NOW)

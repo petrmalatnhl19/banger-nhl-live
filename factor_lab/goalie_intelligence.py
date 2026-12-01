@@ -1,6 +1,7 @@
 """Read-only goalie season statistics; requires separately documented coverage."""
 import math
 from .planner import utc,digest
+from .goalie_coverage import coverage_verified
 
 FACTORS=('goalie_sv','gsax','gsax_100')
 
@@ -32,6 +33,7 @@ def collect_goalie_stats(rows,identity,team,cutoff):
     except (KeyError,ValueError,TypeError): return missing('coverage_unverified')
     shots,goals,expected=(row[k] for k in ('shots_against','goals_against','x_goals_against'))
     if shots<=0 or goals>shots or expected>shots or not math.isclose(row['gsax'],expected-goals,abs_tol=0.01): return missing('invalid_value')
+    if not coverage_verified(row): return missing('coverage_unverified')
     # The source identity evidence is part of the resulting provenance.
     observed=max((row['created_at'],row['coverage_verified_at'],identity['source_observed_at']),key=utc)
     common=dict(source='goalie_archive',source_observed_at=observed,source_published_at=row['source_published_at'],coverage_end_at=row['coverage_end_at'],source_sha256=digest([row,identity]))
