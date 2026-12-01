@@ -12,5 +12,5 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 -m unittest -v factor_lab.test_factor_lab factor_lab.test_goalie_intelligence factor_lab.test_team_intelligence
+      - run: python3 -m unittest -v factor_lab.test_factor_lab factor_lab.test_goalie_intelligence factor_lab.test_team_intelligence factor_lab.test_lineup_intelligence
       - run: node scripts/check_app.js
