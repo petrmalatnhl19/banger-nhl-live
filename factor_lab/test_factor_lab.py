@@ -184,8 +184,15 @@ class FactorTests(unittest.TestCase):
         self.assertEqual(len(catalog.rows),32)
         self.assertEqual(len({r['source_url'] for r in catalog.rows.values()}),32)
         for r in catalog.rows.values():
-            self.assertEqual(r['license'],'CC0-1.0'); ZoneInfo(r['zone'])
+            from .venue_intelligence import canonical_zone
+            self.assertEqual(r['license'],'CC0-1.0'); ZoneInfo(canonical_zone(r['zone']))
             self.assertTrue(r['wikidata_statement']); self.assertTrue(r['source_url'].startswith('https://www.wikidata.org/wiki/Q'))
             self.assertIsNone(catalog.lookup({'venue':r['venue'],'zone':r['zone'],'day':r['valid_from']},'2026-11-01T00:00:00Z'))
+    def test_timezone_legacy_alias(self):
+        from .venue_intelligence import canonical_zone
+        self.assertEqual(canonical_zone('US/Eastern'),'America/New_York')
+        a={'zone':'US/Pacific','offset':'-08:00','start':'2026-12-01T00:00:00Z'}
+        b={'zone':'US/Eastern','offset':'-05:00','start':'2026-12-02T00:00:00Z'}
+        self.assertEqual(timezone_change(a,b),3)
 
 if __name__=='__main__': unittest.main()

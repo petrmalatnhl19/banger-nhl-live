@@ -5,8 +5,14 @@ from datetime import date
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from .planner import utc,digest
 
+ZONE_ALIASES={'US/Eastern':'America/New_York','US/Central':'America/Chicago',
+              'US/Mountain':'America/Denver','US/Pacific':'America/Los_Angeles'}
+
+def canonical_zone(name):
+    return ZONE_ALIASES.get(name,name)
+
 def zone_offset(row, instant):
-    zone=ZoneInfo(row['zone'])
+    zone=ZoneInfo(canonical_zone(row['zone']))
     # Validate the source offset at its own scheduled kickoff; compare zones at
     # a common reference instant to avoid counting seasonal clock changes.
     actual=utc(row['start']).astimezone(zone).strftime('%z')
@@ -32,7 +38,7 @@ class VenueCatalog:
             raise ValueError('invalid venue catalog')
         self.rows={}
         for r in payload['venues']:
-            key=(r['venue'],r['zone']); coords=(r['latitude'],r['longitude'])
+            key=(r['venue'],canonical_zone(r['zone'])); coords=(r['latitude'],r['longitude'])
             if not all(isinstance(v,str) and v.strip() for v in key) or key in self.rows: raise ValueError('duplicate or invalid venue')
             if not all(type(v) in (int,float) and math.isfinite(v) for v in coords) or not (-90<=coords[0]<=90 and -180<=coords[1]<=180): raise ValueError('invalid coordinates')
             if not isinstance(r.get('source_url'),str) or not r['source_url'].startswith('https://') or not isinstance(r.get('license'),str) or not r['license'].strip(): raise ValueError('missing source provenance')
@@ -40,7 +46,7 @@ class VenueCatalog:
             utc(r['observed_at']); self.rows[key]=r
 
     def lookup(self,row,cutoff):
-        r=self.rows.get((row.get('venue'),row.get('zone')))
+        r=self.rows.get((row.get('venue'),canonical_zone(row.get('zone'))))
         if r is None or utc(r['observed_at'])>utc(cutoff): return None
         if not date.fromisoformat(r['valid_from'])<=date.fromisoformat(row['day'])<=date.fromisoformat(r['valid_to']): return None
         return r
