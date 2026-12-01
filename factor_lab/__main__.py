@@ -12,6 +12,7 @@ from .schedule_intelligence import ScheduleHistory
 from .venue_intelligence import VenueCatalog
 from .goalie_workload import GoalieWorkload
 from .team_intelligence import TeamStandings, TeamSummary, TeamForm
+from .team_advanced import AdvancedTeam
 
 def run(games, sources, captured_at, code_sha, category='RECONSTRUCTED'):
     records=RecordSet(); snapshots=[]; errors=Counter()
@@ -87,6 +88,7 @@ def main():
     p.add_argument('--team-summary-file',type=Path,help='Official regular-season team summary response')
     p.add_argument('--team-summary-observed-at')
     p.add_argument('--club-form-file',type=Path,help='JSON bundle of club schedules with team_id and observed_at')
+    p.add_argument('--advanced-team-file',type=Path,help='Reviewed game-level 5v5 manifests, local only')
     p.add_argument('--output',type=Path,required=True); p.add_argument('--limit',type=int,default=5)
     args=p.parse_args()
     if not 1<=args.limit<=30: p.error('limit must be 1..30')
@@ -113,7 +115,13 @@ def main():
         for row in json.loads(args.club_form_file.read_text()):
             if row['team_id'] in forms: p.error('duplicate club form')
             forms[row['team_id']]=TeamForm(row['payload'],row['observed_at'],row['team_id'])
-    report=run(games,Sources(root,archive,history,workload,standings,summary,forms),now(),code_sha)
+    advanced={}
+    if args.advanced_team_file:
+        for row in json.loads(args.advanced_team_file.read_text()):
+            adapter=AdvancedTeam(row); team=adapter.payload['team_id']
+            if team in advanced: p.error('duplicate advanced team')
+            advanced[team]=adapter
+    report=run(games,Sources(root,archive,history,workload,standings,summary,forms,advanced),now(),code_sha)
     args.output.mkdir(parents=True,exist_ok=True)
     (args.output/'report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False))
     (args.output/'report.md').write_text(markdown(report))

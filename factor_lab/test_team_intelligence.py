@@ -2,6 +2,8 @@ import unittest
 from .team_intelligence import TeamStandings, TeamSummary, TeamForm
 from .test_factor_lab import GAME,NOW,CUT,SHA
 from .planner import evaluate,plan
+from .team_advanced import AdvancedTeam
+from .planner import digest,utc,iso
 
 class TeamTests(unittest.TestCase):
     def setUp(self):
@@ -50,3 +52,28 @@ class TeamTests(unittest.TestCase):
     def test_form_incomplete_schedule(self):
         p=self.form(); p['games'].pop()
         with self.assertRaises(ValueError): TeamForm(p,NOW,17)
+    def advanced(self):
+        from datetime import timedelta
+        form=TeamForm(self.form(),NOW,17)
+        rows=[]
+        for g in form.games.values():
+            if g['gameState']!='OFF': continue
+            ended=iso(utc(g['startTimeUTC'])+timedelta(hours=3))
+            rows.append(dict(game_id=g['id'],status='final',completed_at=ended,observed_at=ended,ice_seconds=1800,xgf=1.5,xga=1,corsi_for=60,corsi_against=40,fenwick_for=45,fenwick_against=35,high_danger_for=8,goals_for=2))
+        p=dict(team_id=17,season_id=20262027,game_type=2,situation='5on5',review_status='complete_game_level_reconciliation',observed_at=NOW,coverage_end_at=NOW,reviewed_at=NOW,source_url='https://example.test/fixture',license='test fixture',games=rows)
+        return form,{'manifest':p,'manifest_sha256':digest(p)}
+    def test_advanced_metrics(self):
+        form,p=self.advanced(); r=AdvancedTeam(p).collect(self.game,'home',CUT,form)
+        self.assertEqual(r['xg_5v5']['value'],{'xgf':3,'xga':2}); self.assertEqual(r['corsi']['value'],.6); self.assertEqual(r['fenwick']['value'],.5625)
+        self.assertEqual(r['xg_short']['value'],{'xgf':3,'xga':2}); self.assertEqual(r['xg_long']['rejection'],'coverage_unverified'); self.assertEqual(r['high_danger']['value'],40); self.assertEqual(r['finishing']['value'],2.5)
+    def test_advanced_missing_game(self):
+        form,p=self.advanced(); p['manifest']['games'].pop(); p['manifest_sha256']=digest(p['manifest'])
+        self.assertEqual(AdvancedTeam(p).collect(self.game,'home',CUT,form)['corsi']['rejection'],'coverage_unverified')
+    def test_advanced_checksum(self):
+        _,p=self.advanced(); p['manifest']['games'][0]['xgf']=2
+        with self.assertRaises(ValueError): AdvancedTeam(p)
+    def test_advanced_future(self):
+        form,p=self.advanced(); self.assertEqual(AdvancedTeam(p).collect(self.game,'home','2026-12-01T22:00:00Z',form)['corsi']['rejection'],'future_information')
+    def test_advanced_inconsistent(self):
+        _,p=self.advanced(); p['manifest']['games'][0]['fenwick_for']=61; p['manifest_sha256']=digest(p['manifest'])
+        with self.assertRaises(ValueError): AdvancedTeam(p)
