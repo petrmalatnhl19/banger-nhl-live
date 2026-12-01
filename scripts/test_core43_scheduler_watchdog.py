@@ -1,7 +1,7 @@
 import datetime as dt
 import unittest
 from unittest.mock import patch
-from scripts.core43_scheduler_watchdog import inspect, stamp, followup_latency, fetch_runs
+from scripts.core43_scheduler_watchdog import inspect, stamp, followup_latency, fetch_runs, expected_slots
 
 NOW = stamp('2026-12-01T10:00:00Z')
 SINCE = NOW-dt.timedelta(hours=1)
@@ -87,6 +87,10 @@ class WatchdogTests(unittest.TestCase):
         self.assertTrue(result['candidate'])
         self.assertFalse(result['enabled'])
         self.assertEqual(result['max_attempts'],2)
+
+    def test_dryrun_cadence_history(self):
+        self.assertEqual(expected_slots(NOW-dt.timedelta(days=7), NOW, 10, 7,
+                                       'core43-v2-automatic-dryrun.yml'),370)
 
 if __name__ == '__main__':
     unittest.main()
