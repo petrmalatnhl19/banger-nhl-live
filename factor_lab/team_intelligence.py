@@ -80,3 +80,32 @@ class TeamForm:
             if type(x) is not int or type(y) is not int or min(x,y)<0 or x==y or period not in {'REG','OT','SO'}: return missing('invalid_value')
             points+=2 if x>y else int(period in {'OT','SO'})
         return dict(value=points/10,source='nhl',source_observed_at=self.observed_at,source_published_at=None,coverage_end_at=self.observed_at,source_sha256=digest([previous,self.observed_at]))
+
+class TeamEvents:
+    """Independent official NHL realtime, penalties and powerplay reports."""
+    def __init__(self,realtime,penalties,powerplay,observed_at):
+        self.observed_at=observed_at; utc(observed_at); self.reports=[]
+        for payload in (realtime,penalties,powerplay):
+            if payload['total']!=32 or len(payload['data'])!=32: raise ValueError('incomplete event report')
+            rows={}
+            for r in payload['data']:
+                key=(r['teamId'],r['seasonId'])
+                if any(type(x) is not int or x<=0 for x in key) or key in rows or type(r['gamesPlayed']) is not int or r['gamesPlayed']<=0: raise ValueError('invalid report identity')
+                rows[key]=r
+            self.reports.append(rows)
+        if any(set(r)!=set(self.reports[0]) for r in self.reports): raise ValueError('reports disagree on teams or season')
+
+    def collect(self,game,side,cutoff):
+        factors=('blocks','turnovers','penalties')
+        def missing(reason): return {f:{'source':'nhl','rejection':reason} for f in factors}
+        if utc(self.observed_at)>utc(cutoff): return missing('future_information')
+        if game.get('game_state') not in {'FUT','PRE'} or game.get('schedule_state')!='OK' or utc(self.observed_at)>=utc(game['scheduled_start_at']): return missing('schedule_target_unverified')
+        key=(game['teams'][side]['team_id'],game.get('season_id'))
+        if key not in self.reports[0]: return missing('source_unavailable')
+        a,b,c=(r[key] for r in self.reports)
+        def counts(*values): return all(type(v) is int and v>=0 for v in values)
+        common=dict(source='nhl',source_observed_at=self.observed_at,source_published_at=None,coverage_end_at=self.observed_at,source_sha256=digest([a,b,c,self.observed_at]))
+        values={'blocks':a.get('blockedShots') if counts(a.get('blockedShots')) else None,
+                'turnovers':{'giveaways':a['giveaways'],'takeaways':a['takeaways']} if counts(a.get('giveaways'),a.get('takeaways')) else None,
+                'penalties':{'taken':b['penalties'],'drawn':b['totalPenaltiesDrawn'],'pp_opportunities':c['ppOpportunities']} if b['gamesPlayed']==c['gamesPlayed'] and counts(b.get('penalties'),b.get('totalPenaltiesDrawn'),c.get('ppOpportunities')) else None}
+        return {f:dict(common,value=v) if v is not None else {'source':'nhl','rejection':'invalid_value'} for f,v in values.items()}

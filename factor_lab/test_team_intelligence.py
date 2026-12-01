@@ -1,5 +1,5 @@
 import unittest
-from .team_intelligence import TeamStandings, TeamSummary, TeamForm
+from .team_intelligence import TeamStandings, TeamSummary, TeamForm, TeamEvents
 from .test_factor_lab import GAME,NOW,CUT,SHA
 from .planner import evaluate,plan
 from .team_advanced import AdvancedTeam
@@ -77,3 +77,15 @@ class TeamTests(unittest.TestCase):
     def test_advanced_inconsistent(self):
         _,p=self.advanced(); p['manifest']['games'][0]['fenwick_for']=61; p['manifest_sha256']=digest(p['manifest'])
         with self.assertRaises(ValueError): AdvancedTeam(p)
+    def event_reports(self):
+        return [{'total':32,'data':[dict(teamId=i,seasonId=20262027,gamesPlayed=10,**fields) for i in range(1,33)]} for fields in ({'blockedShots':100,'giveaways':50,'takeaways':30},{'penalties':40,'totalPenaltiesDrawn':42},{'ppOpportunities':35})]
+    def test_team_events(self):
+        r=TeamEvents(*self.event_reports(),NOW).collect(self.game,'home',CUT)
+        self.assertEqual(r['blocks']['value'],100); self.assertEqual(r['turnovers']['value'],{'giveaways':50,'takeaways':30}); self.assertEqual(r['penalties']['value'],{'taken':40,'drawn':42,'pp_opportunities':35})
+    def test_team_events_mismatched_games(self):
+        p=self.event_reports(); p[2]['data'][16]['gamesPlayed']=11
+        self.assertEqual(TeamEvents(*p,NOW).collect(self.game,'home',CUT)['penalties']['rejection'],'invalid_value')
+    def test_team_events_late(self): self.assertEqual(TeamEvents(*self.event_reports(),NOW).collect(self.game,'home','2026-12-01T22:00:00Z')['blocks']['rejection'],'future_information')
+    def test_team_events_incomplete(self):
+        p=self.event_reports(); p[0]['data'].pop()
+        with self.assertRaises(ValueError): TeamEvents(*p,NOW)
