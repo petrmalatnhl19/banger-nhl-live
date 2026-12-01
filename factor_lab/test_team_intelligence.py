@@ -5,6 +5,7 @@ from .planner import evaluate,plan
 from .team_advanced import AdvancedTeam
 from .planner import digest,utc,iso
 from .context_intelligence import ContextEvidence
+from .historical_ratings import HistoricalRatings
 
 class TeamTests(unittest.TestCase):
     def setUp(self):
@@ -76,6 +77,29 @@ class TeamTests(unittest.TestCase):
         self.assertEqual(ContextEvidence([{'manifest':p,'manifest_sha256':digest(p)}]).collect(self.game,'home',CUT,history=h)['altitude']['value'],123)
         p['venue']='wrong venue'
         self.assertEqual(ContextEvidence([{'manifest':p,'manifest_sha256':digest(p)}]).collect(self.game,'home',CUT,history=h)['altitude']['rejection'],'coverage_unverified')
+    def historical_rating_fixture(self):
+        from datetime import timedelta
+        form=TeamForm(self.form(),NOW,17)
+        def row(gid,tid,start,rating):
+            observed=iso(utc(start)-timedelta(hours=2))
+            return dict(game_id=gid,team_id=tid,season_id=20262027,scheduled_start_at=start,rating=rating,coverage_end_at=observed,published_at=observed,observed_at=observed,reviewed_at=observed,source_url='https://example.test/fixture',license='test fixture',methodology_id='fixture-v1',review_status='reviewed_historical_rating')
+        rows=[row(GAME['game_id'],17,GAME['scheduled_start_at'],1500)]
+        rows.extend(row(g['id'],20,g['startTimeUTC'],1400+g['id']*10) for g in form.games.values() if g['gameState']=='OFF')
+        return form,rows
+    def test_historical_rating(self):
+        form,rows=self.historical_rating_fixture(); r=HistoricalRatings([{'manifest':p,'manifest_sha256':digest(p)} for p in rows]).collect(self.game,'home',CUT,form)
+        self.assertEqual(r['elo']['value'],1500); self.assertEqual(r['opponent_strength']['value'],1430)
+    def test_historical_rating_missing_opponent(self):
+        form,rows=self.historical_rating_fixture(); rows.pop()
+        r=HistoricalRatings([{'manifest':p,'manifest_sha256':digest(p)} for p in rows]).collect(self.game,'home',CUT,form)
+        self.assertEqual(r['opponent_strength']['rejection'],'source_unavailable')
+    def test_historical_rating_future(self):
+        form,rows=self.historical_rating_fixture(); r=HistoricalRatings([{'manifest':p,'manifest_sha256':digest(p)} for p in rows]).collect(self.game,'home','2026-12-01T21:00:00Z',form)
+        self.assertEqual(r['elo']['rejection'],'future_information')
+    def test_historical_rating_mixed_methodology(self):
+        form,rows=self.historical_rating_fixture(); rows[-1]['methodology_id']='different'
+        r=HistoricalRatings([{'manifest':p,'manifest_sha256':digest(p)} for p in rows]).collect(self.game,'home',CUT,form)
+        self.assertEqual(r['opponent_strength']['rejection'],'source_unavailable')
     def advanced(self):
         from datetime import timedelta
         form=TeamForm(self.form(),NOW,17)

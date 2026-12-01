@@ -54,7 +54,7 @@ def evidence(value,source,observed,published,raw,**extra):
         source_published_at=published,source_sha256=digest(raw),**extra)
 
 class Sources:
-    def __init__(self, root, archive=None, history=None, workload=None, standings=None, summary=None, forms=None, advanced=None, events=None, lineup_evidence=None, player_history=None, context=None):
+    def __init__(self, root, archive=None, history=None, workload=None, standings=None, summary=None, forms=None, advanced=None, events=None, lineup_evidence=None, player_history=None, context=None, ratings=None):
         self.data={}
         self.errors={}
         for name in ('lineups','starting_goalies','rotowire_goalies'):
@@ -71,6 +71,7 @@ class Sources:
         self.lineup_evidence=lineup_evidence
         self.player_history=player_history or {}
         self.context=context
+        self.ratings=ratings
 
     def collect(self,game,side,cutoff):
         team=game['teams'][side]['code']; result={}
@@ -127,4 +128,5 @@ class Sources:
         if player is not None: result.update(player.collect(game,side,cutoff,form,self.lineup_evidence))
         if self.history is not None: result.update(self.history.collect(game,side,cutoff))
         if self.context is not None: result.update(self.context.collect(game,side,cutoff,form,self.history))
+        if self.ratings is not None: result.update(self.ratings.collect(game,side,cutoff,form))
         return result
