@@ -75,8 +75,8 @@ def evaluate(snapshot, factor_id, team_id, side, evidence, captured_at, category
     elif snapshot['window_status'] == 'inactive': reason = 'inactive_game'
     elif snapshot['window_status'] == 'pending': reason = 'window_pending'
     elif not evidence: reason = 'source_unavailable'
-    elif evidence.get('rejection') == 'conflicting_source_observations':
-        source=evidence.get('source'); reason='conflicting_source_observations'
+    elif evidence.get('rejection') in {'conflicting_source_observations','future_information','schedule_target_unverified','schedule_revision_conflict','schedule_history_incomplete'}:
+        source=evidence.get('source'); reason=evidence['rejection']
     else:
         source = evidence.get('source')
         published = evidence.get('source_published_at')

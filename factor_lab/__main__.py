@@ -8,6 +8,7 @@ from pathlib import Path
 from .planner import plan, evaluate, RecordSet, utc, iso
 from .registry import REGISTRY, IMPLEMENTED
 from .sources import Sources, fetch_schedule, normalize_schedule, now
+from .schedule_intelligence import ScheduleHistory
 
 def run(games, sources, captured_at, code_sha, category='RECONSTRUCTED'):
     records=RecordSet(); snapshots=[]; errors=Counter()
@@ -73,6 +74,8 @@ def main():
     p.add_argument('--date',required=True); p.add_argument('--archive',type=Path)
     p.add_argument('--schedule-file',type=Path,help='Existing NHL API response, never treated as authentic')
     p.add_argument('--schedule-observed-at',help='Actual documented receipt time in UTC, required for file')
+    p.add_argument('--history-file',type=Path,help='Complete official NHL slate response with prior days')
+    p.add_argument('--history-observed-at',help='Documented actual UTC receipt time of history response')
     p.add_argument('--output',type=Path,required=True); p.add_argument('--limit',type=int,default=5)
     args=p.parse_args()
     if not 1<=args.limit<=30: p.error('limit must be 1..30')
@@ -85,7 +88,9 @@ def main():
         try: games=fetch_schedule(args.date)[:args.limit]
         except (OSError,ValueError,KeyError) as exc: p.error('NHL schedule unavailable: '+type(exc).__name__)
     code_sha=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
-    report=run(games,Sources(root,archive),now(),code_sha)
+    if args.history_file and not args.history_observed_at: p.error('history file requires documented observation timestamp')
+    history=ScheduleHistory(json.loads(args.history_file.read_text()),args.history_observed_at) if args.history_file else None
+    report=run(games,Sources(root,archive,history),now(),code_sha)
     args.output.mkdir(parents=True,exist_ok=True)
     (args.output/'report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False))
     (args.output/'report.md').write_text(markdown(report))

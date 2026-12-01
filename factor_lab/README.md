@@ -4,7 +4,7 @@ No imports from CORE, UI, production workflows or database writers. No new depen
 
 ## Registry and coverage
 
-40 stable identifiers in `registry.py`. Three implemented extraction paths: nominal home-side indicator (non-neutral games only; not an estimated effect), starting-goalie identity/status, projected forward/defensive groups. The other 37 are explicitly `registered_only`. All are unvalidated research inputs. GSAx and other cumulative metrics remain unavailable until a source contract establishes the statistics coverage end; a receipt timestamp alone is not that proof. PP/PK units, player absences and workload require additional source contracts. No parallel scraping or import jobs are created.
+40 stable identifiers in `registry.py`. Stage 01 implemented three extraction paths: nominal home-side indicator (non-neutral games only; not an estimated effect), starting-goalie identity/status, projected forward/defensive groups. Stage 02 adds three calendar workload extractors (see below); the other 34 are explicitly `registered_only`. All are unvalidated research inputs. GSAx and other cumulative metrics remain unavailable until a source contract establishes the statistics coverage end; a receipt timestamp alone is not that proof. PP/PK units, player absences and goaltender workload require additional source contracts. No parallel scraping or import jobs are created.
 
 ## Source contracts
 
@@ -26,6 +26,10 @@ python3 -m factor_lab --date 2026-12-01 --limit 5 --output /tmp/factor-report
 If the live source is inaccessible, an existing official response can be provided using `--schedule-file` and the documented actual `--schedule-observed-at` UTC. `--archive` optionally supplies the local read-only export. JSON and Markdown outputs stay local; no automatic commit or upload. Outputs are reconstructed research, never authentic or statistically validated. Synthetic tests are isolated. A value with absent publication time can be reconstructed only when an independently observed source timestamp is at or before cutoff; it cannot be authentic. Future, stale, revised or postgame evidence is rejected. Hashes identify normalized source evidence, not proof of immutable storage.
 
 ## Audit and next stages
+
+### Stage 02 — calendar workload research
+
+The optional `--history-file` and `--history-observed-at` inputs enable an official NHL slate history adapter. Registry 1.1.0 adds three implemented extractors: complete calendar days without a game (zero for consecutive NHL slate dates), back-to-back, and three games across four NHL slate dates including the target. An exact rest count is unavailable if no prior completed game can be established in the contiguous history (up to seven preceding days). A missing or ambiguous slate is never treated as an empty one. Postponed, unfinished, conflicting, revised, or later-observed records fail closed. No result or score is used. It measures schedule-derived workload, not physiological fatigue; travel, time-zone changes and goalie minutes remain registered only. All CLI output remains reconstructed and local. No automatic data acquisition or production integration is added.
 
 Base audit on 2026-12-01: archive 215; finalized 185; paired 132; goalie snapshots 1,844; RotoWire observations 37,819; schedule snapshots 2,409; starter evidence 1,064; V1 1; V2 0. Read-only catalog and aggregate queries only. PR #230/#258 and production CORE remain untouched.
 

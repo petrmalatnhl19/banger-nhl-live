@@ -9,6 +9,7 @@ from .archive_sources import ArchiveSources
 from unittest.mock import patch, MagicMock
 from urllib.error import URLError
 from .sources import fetch_schedule
+from .schedule_intelligence import ScheduleHistory
 
 NOW='2026-12-01T22:58:00Z'; CUT='2026-12-01T23:00:00Z'; SHA='a'*40
 GAME=dict(game_id=2026020436,scheduled_start_at='2026-12-02T00:00:00Z',schedule_state='OK',game_state='FUT',neutral_site=False,observed_at=NOW,teams={'home':{'team_id':17,'code':'DET'},'away':{'team_id':20,'code':'CGY'}})
@@ -107,5 +108,39 @@ class FactorTests(unittest.TestCase):
         with patch('factor_lab.sources.urllib.request.build_opener',return_value=opener),patch('factor_lab.sources.time.sleep'):
             with self.assertRaises(URLError): fetch_schedule('2026-12-01')
         self.assertEqual(opener.open.call_count,2)
+    def schedule_history(self):
+        def game(i,start,state='OFF',schedule='OK',home=17,away=20):
+            return dict(id=i,startTimeUTC=start,gameState=state,gameScheduleState=schedule,homeTeam={'id':home},awayTeam={'id':away})
+        return {'numberOfGames':3,'gameWeek':[{'date':'2026-11-28','games':[game(1,'2026-11-29T00:00:00Z')]},
+            {'date':'2026-11-29','games':[]},{'date':'2026-11-30','games':[game(2,'2026-12-01T00:00:00Z')]},
+            {'date':'2026-12-01','games':[game(GAME['game_id'],GAME['scheduled_start_at'],'FUT')]}]}
+    def test_schedule_rest_b2b_three(self):
+        s=ScheduleHistory(self.schedule_history(),NOW); r=s.collect(GAME,'home',CUT)
+        self.assertEqual(r['rest_days']['value'],0); self.assertTrue(r['back_to_back']['value']); self.assertTrue(r['three_in_four']['value'])
+        self.assertEqual(evaluate(self.snap,'rest_days',17,'home',r['rest_days'],NOW,'RECONSTRUCTED',SHA)['value'],0)
+    def test_schedule_one_rest_day(self):
+        h=self.schedule_history(); h['gameWeek'][1]['games']=h['gameWeek'][2]['games']; h['gameWeek'][2]['games']=[]
+        r=ScheduleHistory(h,NOW).collect(GAME,'home',CUT); self.assertEqual(r['rest_days']['value'],1); self.assertFalse(r['back_to_back']['value'])
+    def test_schedule_missing_day_not_empty(self):
+        h=self.schedule_history(); del h['gameWeek'][2]; h['numberOfGames']=2; r=ScheduleHistory(h,NOW).collect(GAME,'home',CUT)
+        self.assertTrue(all(v['rejection']=='schedule_history_incomplete' for v in r.values()))
+    def test_schedule_postponed_prior(self):
+        h=self.schedule_history(); h['gameWeek'][2]['games'][0]['gameScheduleState']='PPD'; r=ScheduleHistory(h,NOW).collect(GAME,'home',CUT)
+        self.assertEqual(r['back_to_back']['rejection'],'schedule_history_incomplete')
+    def test_schedule_later_observation(self):
+        r=ScheduleHistory(self.schedule_history(),'2026-12-01T23:01:00Z').collect(GAME,'home',CUT)
+        self.assertTrue(all(v['rejection']=='future_information' for v in r.values()))
+    def test_schedule_revision(self):
+        r=ScheduleHistory(self.schedule_history(),NOW).collect({**GAME,'scheduled_start_at':'2026-12-02T01:00:00Z'},'home',CUT)
+        self.assertEqual(r['rest_days']['rejection'],'schedule_revision_conflict')
+    def test_schedule_not_completed(self):
+        h=self.schedule_history(); h['gameWeek'][2]['games'][0]['gameState']='LIVE'; r=ScheduleHistory(h,NOW).collect(GAME,'home',CUT)
+        self.assertEqual(r['rest_days']['rejection'],'schedule_history_incomplete')
+    def test_schedule_duplicate_game(self):
+        h=self.schedule_history(); h['gameWeek'][1]['games']=h['gameWeek'][0]['games']
+        with self.assertRaises(ValueError): ScheduleHistory(h,NOW)
+    def test_schedule_truncated_response(self):
+        h=self.schedule_history(); h['numberOfGames']=4
+        with self.assertRaises(ValueError): ScheduleHistory(h,NOW)
 
 if __name__=='__main__': unittest.main()

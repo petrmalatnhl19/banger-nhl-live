@@ -1,6 +1,6 @@
 """Versioned research inventory. Registration is not statistical validation."""
 
-REGISTRY_VERSION = '1.0.0'
+REGISTRY_VERSION = '1.1.0'
 # id, Czech label, type, unit, bounds, primary, fallback, priority, history, max age hours
 _ROWS = (
  ('season_gf','Sezonní vstřelené góly','number','goals',(0,None),'nhl','archive','P1','partial',48),
@@ -44,12 +44,13 @@ _ROWS = (
  ('coach_change','Změna trenéra','boolean','flag',None,'nhl_com',None,'P3','unverified',24),
  ('altitude','Vliv nadmořské výšky haly','number','m',(0,None),'venue_catalog',None,'P3','unverified',8760),
 )
-IMPLEMENTED = {'home_advantage','goalie_identity','lineup'}
+SCHEDULE_FACTORS = {'rest_days','back_to_back','three_in_four'}
+IMPLEMENTED = {'home_advantage','goalie_identity','lineup'} | SCHEDULE_FACTORS
 DEPENDENCIES = {'gsax':['goalie_identity'], 'gsax_100':['goalie_identity','gsax'],
  'back_to_back':['rest_days'], 'three_in_four':['rest_days'], 'opponent_strength':['elo'],
  'lineup_stability':['lineup'], 'new_line_performance':['lineup','player_impact'],
  'pp_units':['lineup'], 'pk_units':['lineup'], 'key_absences':['lineup']}
-REGISTRY = {key: dict(factor_id=key, factor_version='1.0.0', name=name,
+REGISTRY = {key: dict(factor_id=key, factor_version='1.1.0' if key in SCHEDULE_FACTORS else '1.0.0', name=name,
  description=name + ' — samostatná veličina pro výzkum NHL; bez kalibrace nebo statistického ověření.',
  data_type=kind, unit=unit, valid_range=bounds, primary_source=source, fallback_source=fallback,
  priority=priority, implementation='implemented' if key in IMPLEMENTED else 'registered_only',
