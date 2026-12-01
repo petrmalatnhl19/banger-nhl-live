@@ -5,6 +5,7 @@ import os
 import statistics
 import urllib.request
 import urllib.parse
+import zipfile
 
 if __package__:
     from .core43_watchdog_source import read_receipt
@@ -128,7 +129,7 @@ def main():
         for name in histories if name in ('core43-pregame-readiness.yml','core43-v2-automatic-dryrun.yml') and 'core43-starter-feed.yml' in histories}
     try:
         result['source_freshness'] = read_receipt(os.environ['GITHUB_REPOSITORY'], histories.get('core43-rotowire-observations.yml', []), now, os.environ['GH_TOKEN'])
-    except (OSError, ValueError, KeyError, TypeError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, zipfile.BadZipFile) as exc:
         result['source_freshness'] = {'state':'not_measured','reason':'receipt_unavailable','error_type':type(exc).__name__,'age_seconds':None}
     result['source_freshness']['observation_workflow_success_age_seconds'] = result['components']['core43-rotowire-observations.yml'].get('success_age_seconds')
     print(json.dumps(result, indent=2))
