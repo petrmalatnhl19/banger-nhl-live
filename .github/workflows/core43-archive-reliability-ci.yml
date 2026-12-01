@@ -15,6 +15,29 @@ jobs:
         with:
           node-version: '24'
       - run: node --test failover/core43/worker.test.mjs
+      - name: Production diagnostic regression suite (no production secrets)
+        run: |
+          node scripts/test_core43_archive_coverage_audit.cjs
+          node scripts/test_core43_unified_diagnostic_runner.cjs
+          node scripts/test_core43_starter_evidence_quality.cjs
+          node scripts/test_core43_goalie_timing_audit.cjs
+          node scripts/test_core43_observation_cadence_audit.cjs
+          node scripts/test_core43_confirmation_pipeline_audit.cjs
+          node scripts/test_core43_goalie_feed_freshness.cjs
+          node scripts/test_core43_shadow_input_readiness_audit.cjs
+          node scripts/test_core43_rotowire_identity_reconcile.cjs
+          node scripts/test_core43_shadow_identity_coverage.cjs
+          node scripts/test_core43_new_pregame_goalie_identity.cjs
+          node scripts/test_core43_pregame_goalie_gsax_bridge.cjs
+          node scripts/test_core43_two_goalie_pregame_shadow.cjs
+          node scripts/test_core43_frozen_shadow_outcome_evaluation.cjs
+          node scripts/test_core43_capture_new_shadow.cjs
+          node scripts/test_core43_pregame_source_assembly.cjs
+          node scripts/test_core43_archived_gsax_snapshot_adapter.cjs
+          node scripts/test_core43_live_shadow_source_reader.cjs
+          node scripts/test_core43_append_only_capture_writer.cjs
+          node scripts/test_core43_verify_archive_deployment.cjs
+          node scripts/test_core43_manual_prospective_archive_pilot.cjs
   history-smoke:
     permissions:
       contents: read
