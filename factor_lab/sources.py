@@ -52,7 +52,7 @@ def evidence(value,source,observed,published,raw,**extra):
         source_published_at=published,source_sha256=digest(raw),**extra)
 
 class Sources:
-    def __init__(self, root, archive=None):
+    def __init__(self, root, archive=None, history=None):
         self.data={}
         self.errors={}
         for name in ('lineups','starting_goalies','rotowire_goalies'):
@@ -60,6 +60,7 @@ class Sources:
             except (OSError,ValueError): self.errors[name]='unavailable'
         self.archive_source=ArchiveSources(archive)
         self.archive=self.archive_source.rows
+        self.history=history
 
     def collect(self,game,side,cutoff):
         team=game['teams'][side]['code']; result={}
@@ -102,4 +103,5 @@ class Sources:
             result['lineup']=evidence({'forwards':row['forwards'],'defense':row['defense']},'lineups',doc.get('fetchedAt'),row.get('publishedAt'),{'row':row,'fetchedAt':doc.get('fetchedAt')})
         # No verified coverage-end timestamp exists in the archived MoneyPuck contract.
         # Do not infer it from fetched_at or silently substitute final-game statistics.
+        if self.history is not None: result.update(self.history.collect(game,side,cutoff))
         return result
