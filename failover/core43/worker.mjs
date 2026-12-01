@@ -39,14 +39,36 @@ export async function simulate(storage, event, now, enabled, adapter) {
 
 export class Ledger {
   constructor(ctx, env) { this.storage=ctx.storage; init(this.storage.sql); }
-  async fetch() { return Response.json({mode:'disabled', dispatch:false}); }
+  async fetch(request) {
+    if (request.method==='POST' && new URL(request.url).pathname==='/shadow') {
+      const state=await request.json();
+      await this.storage.put('latest-shadow',state);
+      return Response.json({mode:'shadow',dispatch:false});
+    }
+    return Response.json({mode:'disabled', dispatch:false});
+  }
+}
+
+export async function inspectShadow(fetcher, now) {
+  const url='https://api.github.com/repos/petrmalatnhl19/banger-nhl-live/actions/workflows/core43-starter-feed.yml/runs?branch=main&per_page=100';
+  const response=await fetcher(url,{method:'GET',headers:{Accept:'application/vnd.github+json','User-Agent':'core43-shadow-watchdog'},redirect:'error'});
+  if (!response.ok) return {state:'history_unavailable',dispatch:false};
+  const data=await response.json();
+  if (!Array.isArray(data.workflow_runs)) return {state:'history_unavailable',dispatch:false};
+  const rows=data.workflow_runs.filter(r=>r.head_branch==='main' && r.head_repository?.full_name==='petrmalatnhl19/banger-nhl-live');
+  const active=rows.some(r=>r.status!=='completed');
+  const latest=rows.filter(r=>r.conclusion==='success').map(r=>Date.parse(r.updated_at)).filter(Number.isFinite).sort((a,b)=>b-a)[0];
+  return {state:active?'active_or_queued':latest===undefined?'no_success':now-latest>1800000?'stale':'recent_success',
+    last_success_at:latest===undefined?null:new Date(latest).toISOString(),dispatch:false,mode:'shadow'};
 }
 
 export default {
   async fetch() { return new Response('Not found', {status:404}); },
   async scheduled(_event, env) {
     // No production path exists. Even an accidental cron cannot dispatch.
+    if (env.MODE !== 'shadow') return;
     const ledger=env.LEDGER.get(env.LEDGER.idFromName('core43-isolated'));
-    await ledger.fetch('https://internal.invalid/status');
+    const report=await inspectShadow(fetch,Date.now());
+    await ledger.fetch('https://internal.invalid/shadow',{method:'POST',body:JSON.stringify(report)});
   }
 };
