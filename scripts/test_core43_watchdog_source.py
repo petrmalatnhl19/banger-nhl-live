@@ -1,5 +1,9 @@
 import datetime as dt
 import unittest
+import io
+import json
+import zipfile
+from unittest.mock import patch
 from scripts.core43_watchdog_source import trusted, receipt_age, read_receipt, REPO
 
 NOW=dt.datetime.fromisoformat('2026-12-01T10:00:00+00:00')
@@ -24,3 +28,17 @@ class SourceTests(unittest.TestCase):
     def test_future(self):
         with self.assertRaises(ValueError): receipt_age(dict(RECEIPT,source_snapshot_at='2026-12-01T10:10:00Z'),RUN,NOW)
     def test_missing(self): self.assertEqual(read_receipt(REPO,[],NOW,'token')['state'],'not_measured')
+    def test_artifact_integration(self):
+        data=io.BytesIO()
+        with zipfile.ZipFile(data,'w') as archive:
+            archive.writestr('core43-source-freshness.json',json.dumps(RECEIPT))
+        class Fake:
+            def open(self, request, timeout):
+                if '/runs/1/artifacts?' in request.full_url:
+                    return io.BytesIO(json.dumps({'artifacts':[{'name':'core43-source-freshness','expired':False,'size_in_bytes':len(data.getvalue()),'id':9}]}).encode())
+                self.assert_url=request.full_url
+                return io.BytesIO(data.getvalue())
+        fake=Fake()
+        with patch('urllib.request.build_opener',return_value=fake):
+            self.assertEqual(read_receipt(REPO,[dict(RUN,conclusion='failure'),RUN],NOW,'fixture')['state'],'stale_source')
+        self.assertTrue(fake.assert_url.endswith('/artifacts/9/zip'))
