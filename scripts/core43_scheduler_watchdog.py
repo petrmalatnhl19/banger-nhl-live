@@ -6,6 +6,11 @@ import statistics
 import urllib.request
 import urllib.parse
 
+if __package__:
+    from .core43_watchdog_source import read_receipt
+else:
+    from core43_watchdog_source import read_receipt
+
 WORKFLOWS = {
     'core43-starter-feed.yml': (15, 0),
     'core43-rotowire-observations.yml': (15, 0),
@@ -121,8 +126,11 @@ def main():
             result['components'][workflow] = {'state':'history_unavailable', 'error_type':type(exc).__name__, 'history_complete':False}
     result['observed_followup_seconds'] = {name: followup_latency(histories['core43-starter-feed.yml'], histories[name])
         for name in histories if name in ('core43-pregame-readiness.yml','core43-v2-automatic-dryrun.yml') and 'core43-starter-feed.yml' in histories}
-    result['source_freshness'] = {'state':'not_measured', 'reason':'no_source_read_credentials', 'age_seconds':None,
-        'observation_workflow_success_age_seconds':result['components']['core43-rotowire-observations.yml'].get('success_age_seconds')}
+    try:
+        result['source_freshness'] = read_receipt(os.environ['GITHUB_REPOSITORY'], histories.get('core43-rotowire-observations.yml', []), now, os.environ['GH_TOKEN'])
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        result['source_freshness'] = {'state':'not_measured','reason':'receipt_unavailable','error_type':type(exc).__name__,'age_seconds':None}
+    result['source_freshness']['observation_workflow_success_age_seconds'] = result['components']['core43-rotowire-observations.yml'].get('success_age_seconds')
     print(json.dumps(result, indent=2))
 
 if __name__ == '__main__':
