@@ -29,6 +29,10 @@ If the live source is inaccessible, an existing official response can be provide
 
 ### Stage 06 — opt-in local immutable archive prototype
 
+Read-only readiness audit: `python3 -m factor_lab.readiness --archive /tmp/factor-lab.sqlite3`. Opens existing SQLite in read-only mode, verifies payload/identity hashes, counts all 40 registry entries separately by current factor version and AUTHENTIC/RECONSTRUCTED/SIMULATED category. An accepted example is not statistical validation, source authenticity, or production readiness. No data are written.
+
+`readiness.preview()` provides a separate current-observation diagnostic of available descriptive inputs using the same validation rules. It returns aggregate counts only, explicitly non-archivable and not a scheduled-window snapshot. Tests also verify SQLite backup/restore equality. A filesystem administrator can still alter a local file; no production archive or automation is activated.
+
 `--local-archive /tmp/factor-lab.sqlite3` persists only closed, missed-window reconstructed/simulated records to a local SQLite file after dry-run. Default remains no archive. No authentic capture, production database, network write or scheduler is enabled. Record identity binds snapshot, factor/version, team/side and category. Transactions serialize concurrent writers; repeats with identical evidence are ignored, conflicting evidence aborts the entire batch. Full payload and evidence digests are retained, and UPDATE/DELETE triggers reject mutations. This is application-level append-only storage, not tamper-proof against an administrator with filesystem access. A pending, inactive, authentic or conflicting record is rejected. No production migration is included. Keep data local; source redistribution rights remain applicable.
 
 ### Stage 05 — reviewed lineup evidence
