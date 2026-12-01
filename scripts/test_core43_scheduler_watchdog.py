@@ -1,6 +1,7 @@
 import datetime as dt
 import unittest
-from scripts.core43_scheduler_watchdog import inspect, stamp
+from unittest.mock import patch
+from scripts.core43_scheduler_watchdog import inspect, stamp, followup_latency, fetch_runs
 
 NOW = stamp('2026-12-01T10:00:00Z')
 SINCE = NOW-dt.timedelta(hours=1)
@@ -62,6 +63,30 @@ class WatchdogTests(unittest.TestCase):
 
     def test_unknown_cron_delay_not_inferred(self):
         self.assertIsNone(self.check([run()])['cron_delay_seconds'])
+
+    def test_followup_latency(self):
+        diagnostic = run(2, run_started_at='2026-12-01T09:56:00Z')
+        self.assertEqual(followup_latency([run(),run()], [diagnostic])['median'], 60)
+
+    def test_no_followup_for_failed_import(self):
+        self.assertIsNone(followup_latency([run(conclusion='failure')], [run(2)]))
+
+    def test_missing_permission_is_not_empty_history(self):
+        with patch('urllib.request.urlopen', side_effect=PermissionError):
+            with self.assertRaises(PermissionError):
+                fetch_runs('owner/repo','workflow.yml',SINCE,NOW,'placeholder')
+
+    def test_candidate_blocked_by_active_run(self):
+        self.assertFalse(self.check([run(status='queued',conclusion=None)])['fallback']['candidate'])
+
+    def test_candidate_blocked_by_incomplete_history(self):
+        self.assertFalse(self.check([],False)['fallback']['candidate'])
+
+    def test_fallback_is_advisory_only(self):
+        result = self.check([])['fallback']
+        self.assertTrue(result['candidate'])
+        self.assertFalse(result['enabled'])
+        self.assertEqual(result['max_attempts'],2)
 
 if __name__ == '__main__':
     unittest.main()
