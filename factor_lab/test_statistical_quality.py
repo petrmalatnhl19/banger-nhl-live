@@ -1,5 +1,5 @@
 import unittest
-from .statistical_quality import summarize
+from .statistical_quality import summarize,coverage_diagnostics
 from .registry import REGISTRY
 
 def row(i=1,value=20,category='RECONSTRUCTED',**extra):
@@ -22,3 +22,7 @@ class StatisticalQualityTests(unittest.TestCase):
         r=summarize([{**row(),'as_of':'2026-12-01T22:00:00Z'}]); self.assertEqual(r['excluded']['not_reference_window'],1)
     def test_missing_and_invalid(self):
         r=summarize([{**row(),'quality_status':'missing','value':None,'missing_reason':'source_unavailable'},row(2,-1)])['factors']['shots']['RECONSTRUCTED']; self.assertEqual(r['valid_game_sides'],0); self.assertEqual(r['expected_game_sides'],2)
+    def test_source_coverage_counts(self):
+        a={**row(),'snapshot_id':'a','source':'nhl'}
+        b={**row(2),'snapshot_id':'b','source':None,'quality_status':'missing','missing_reason':'source_unavailable','value':None}
+        r=coverage_diagnostics([a,a,b]); self.assertEqual(r['records'],2); self.assertEqual(r['sources']['nhl']['missing'],1); self.assertEqual(r['missing_reasons']['source_unavailable'],1)

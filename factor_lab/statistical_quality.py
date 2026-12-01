@@ -53,8 +53,31 @@ def summarize(rows):
         registered_factors=len(REGISTRY),input_records=len(rows),excluded=dict(excluded),factors=result,
         statistical_prediction_validation=False,production_ready=False)
 
+def coverage_diagnostics(rows):
+    """Aggregate source/quality counts; do not score or compare team performance."""
+    by_source=defaultdict(Counter); by_reason=Counter(); by_category=defaultdict(Counter); seen=set()
+    for r in rows:
+        meta=REGISTRY.get(r.get('factor_id'))
+        if not meta or r.get('factor_version')!=meta['factor_version']: continue
+        category=r.get('data_category')
+        if category not in CATEGORIES: continue
+        key=(r['snapshot_id'],r['factor_id'],r['team_id'],r['side'],category)
+        if key in seen: continue
+        seen.add(key)
+        source=r.get('source') or meta['primary_source']; status=r.get('quality_status')
+        by_source[source]['records']+=1; by_category[category]['records']+=1
+        if status=='valid':
+            by_source[source]['valid']+=1; by_category[category]['valid']+=1
+        else:
+            reason=r.get('missing_reason') or 'invalid_contract'
+            by_source[source]['missing']+=1; by_category[category]['missing']+=1; by_reason[reason]+=1
+    return dict(mode='read_only_source_coverage',records=len(seen),sources={k:dict(v) for k,v in sorted(by_source.items())},
+        categories={k:dict(by_category[k]) for k in CATEGORIES},missing_reasons=dict(by_reason),
+        production_ready=False,statistical_prediction_validation=False)
+
 def main():
     p=argparse.ArgumentParser(description=__doc__); p.add_argument('--archive',type=Path,required=True)
-    args=p.parse_args(); print(json.dumps(summarize(archive_rows(args.archive)),indent=2,ensure_ascii=False,allow_nan=False))
+    args=p.parse_args(); rows=archive_rows(args.archive); report=summarize(rows); report['source_coverage']=coverage_diagnostics(rows)
+    print(json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False))
 
 if __name__=='__main__': main()

@@ -29,6 +29,8 @@ If the live source is inaccessible, an existing official response can be provide
 
 ### Stage 07 — descriptive statistical quality
 
+The report also includes aggregate source and category availability and missing-reason counts. Missing-source rows are attributed to the declared primary source, not proof that the source itself failed. These counts describe the supplied archive only, not live coverage or team performance.
+
 `python3 -m factor_lab.statistical_quality --archive /tmp/factor-lab.sqlite3` reads the verified local archive without writes. Reports all 40 factors by factor version and separate data category at T−60 only. Repeated game-side observations do not inflate sample size; conflicts are excluded and counted. Reports missing reasons and observed-sample completeness, not population coverage. Numeric distributions and boolean counts are shown only after at least 30 distinct games within a category; this is a conservative reporting threshold, not a significance or adequacy claim. Object-valued factors report coverage only. No target outcomes, predictive probabilities, calibration, factor weighting, wagering guidance or CORE integration are implemented.
 
 ### Stage 06 — opt-in local immutable archive prototype
