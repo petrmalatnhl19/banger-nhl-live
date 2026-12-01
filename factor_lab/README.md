@@ -27,6 +27,10 @@ If the live source is inaccessible, an existing official response can be provide
 
 ## Audit and next stages
 
+### Stage 06 — opt-in local immutable archive prototype
+
+`--local-archive /tmp/factor-lab.sqlite3` persists only closed, missed-window reconstructed/simulated records to a local SQLite file after dry-run. Default remains no archive. No authentic capture, production database, network write or scheduler is enabled. Record identity binds snapshot, factor/version, team/side and category. Transactions serialize concurrent writers; repeats with identical evidence are ignored, conflicting evidence aborts the entire batch. Full payload and evidence digests are retained, and UPDATE/DELETE triggers reject mutations. This is application-level append-only storage, not tamper-proof against an administrator with filesystem access. A pending, inactive, authentic or conflicting record is rejected. No production migration is included. Keep data local; source redistribution rights remain applicable.
+
 ### Stage 05 — reviewed lineup evidence
 
 Registry 1.5.0 adds conditional projection extractors for PP1/PP2, PK1/PK2, explicitly defined key-player absences and preceding-game projected roster overlap (intersection / 18). `--lineup-evidence-file` accepts reviewed game/team-specific manifests with digest, actual publication/observation/review times, exact 18 skater NHL IDs, source and license. Each special-teams unit must be explicitly supplied, distinct and a subset of the roster. Absences require explicit key-player definition and cannot overlap the projected lineup. Stability compares the preceding final game's reviewed pregame projection using a complete club schedule; it is not actual roster stability or line chemistry. No final roster substitutes for a projection. Existing team-level lineup files lack sufficient game-specific reviewed PP/PK and identity evidence, so no manifest is synthesized. Individual player impact and new-line performance remain registered only.
