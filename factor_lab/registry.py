@@ -1,6 +1,6 @@
 """Versioned research inventory. Registration is not statistical validation."""
 
-REGISTRY_VERSION = '1.3.0'
+REGISTRY_VERSION = '1.3.1'
 # id, Czech label, type, unit, bounds, primary, fallback, priority, history, max age hours
 _ROWS = (
  ('season_gf','Sezonní vstřelené góly','number','goals',(0,None),'nhl','archive','P1','partial',48),
@@ -45,7 +45,7 @@ _ROWS = (
  ('altitude','Vliv nadmořské výšky haly','number','m',(0,None),'venue_catalog',None,'P3','unverified',8760),
 )
 SCHEDULE_FACTORS = {'rest_days','back_to_back','three_in_four','timezones','travel'}
-GOALIE_FACTORS = {'goalie_sv','gsax','gsax_100'}
+GOALIE_FACTORS = {'goalie_sv','gsax','gsax_100','goalie_workload'}
 IMPLEMENTED = {'home_advantage','goalie_identity','lineup'} | SCHEDULE_FACTORS | GOALIE_FACTORS
 DEPENDENCIES = {'gsax':['goalie_identity'], 'gsax_100':['goalie_identity','gsax'],
  'back_to_back':['rest_days'], 'three_in_four':['rest_days'], 'opponent_strength':['elo'],

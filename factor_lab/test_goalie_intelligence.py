@@ -1,6 +1,10 @@
 import unittest
 from .goalie_intelligence import collect_goalie_stats
 from .test_factor_lab import NOW,CUT
+from . import test_factor_lab as fixtures
+from .test_factor_lab import GAME
+from .schedule_intelligence import ScheduleHistory
+from .goalie_workload import GoalieWorkload,minutes_seconds
 
 class GoalieTests(unittest.TestCase):
     def setUp(self):
@@ -21,3 +25,23 @@ class GoalieTests(unittest.TestCase):
         self.assertEqual(self.collect([self.row,{**self.row,'gsax':3}])['gsax']['rejection'],'conflicting_source_observations')
     def test_identity_required(self):
         self.assertEqual(collect_goalie_stats([self.row],None,'DET',CUT)['gsax']['rejection'],'goalie_identity_unverified')
+
+    def workload(self):
+        h=ScheduleHistory(fixtures.FactorTests().schedule_history(),NOW)
+        doc={'source':'official_nhl_final_boxscore','historicalPredictionMutation':False,'generatedAt':'2026-12-01T22:00:00Z','games':[]}
+        for gid,day in [(1,'2026-11-28'),(2,'2026-11-30')]:
+            doc['games'].append({'gameId':gid,'gameDate':day,'home':{'participants':[{'playerId':123,'toi':'60:00'}]},'away':{'participants':[{'playerId':456,'toi':'60:00'}]}})
+        return h,doc
+    def test_workload_minutes(self):
+        h,d=self.workload(); self.assertEqual(GoalieWorkload(d,NOW).collect(GAME,'home',CUT,self.identity,h)['value'],120)
+    def test_workload_incomplete(self):
+        h,d=self.workload(); d['games'].pop(); self.assertEqual(GoalieWorkload(d,NOW).collect(GAME,'home',CUT,self.identity,h)['rejection'],'schedule_history_incomplete')
+    def test_workload_target_excluded(self):
+        h,d=self.workload(); d['games'].append({'gameId':GAME['game_id'],'gameDate':'2026-12-01','home':{'participants':[{'playerId':123,'toi':'60:00'}]}})
+        self.assertEqual(GoalieWorkload(d,NOW).collect(GAME,'home',CUT,self.identity,h)['value'],120)
+    def test_workload_future(self):
+        h,d=self.workload(); self.assertEqual(GoalieWorkload(d,'2026-12-01T23:01:00Z').collect(GAME,'home',CUT,self.identity,h)['rejection'],'future_information')
+    def test_workload_toi_validation(self):
+        self.assertEqual(minutes_seconds('56:59'),3419)
+        for v in ('60:60','99:00',None):
+            with self.assertRaises(ValueError): minutes_seconds(v)

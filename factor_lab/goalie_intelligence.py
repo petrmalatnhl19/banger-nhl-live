@@ -11,6 +11,7 @@ def collect_goalie_stats(rows,identity,team,cutoff):
         obs=utc(identity['source_observed_at']); pub=utc(identity['source_published_at']) if identity.get('source_published_at') else obs
         if not pub<=obs<=utc(cutoff) or (utc(cutoff)-pub).total_seconds()>12*3600: return missing('goalie_identity_unverified')
         goalie=identity['value']['goalie_id']
+        if type(goalie) is not int or goalie<=0 or identity['value'].get('status') not in {'confirmed','projected'}: return missing('goalie_identity_unverified')
     except (ValueError,TypeError,KeyError): return missing('goalie_identity_unverified')
     candidates=[]
     for r in rows:
