@@ -75,6 +75,8 @@ def evaluate(snapshot, factor_id, team_id, side, evidence, captured_at, category
     elif snapshot['window_status'] == 'inactive': reason = 'inactive_game'
     elif snapshot['window_status'] == 'pending': reason = 'window_pending'
     elif not evidence: reason = 'source_unavailable'
+    elif evidence.get('rejection') == 'conflicting_source_observations':
+        source=evidence.get('source'); reason='conflicting_source_observations'
     else:
         source = evidence.get('source')
         published = evidence.get('source_published_at')
@@ -86,7 +88,7 @@ def evaluate(snapshot, factor_id, team_id, side, evidence, captured_at, category
             coverage = utc(evidence['coverage_end_at']) if evidence.get('coverage_end_at') else obs
             age = (cutoff-(pub or obs)).total_seconds()/3600
             if source not in {meta['primary_source'],meta['fallback_source']}: reason = 'unexpected_source'
-            elif (pub is not None and pub > obs) or obs > cutoff or coverage > cutoff or obs > capture or coverage > capture: reason = 'future_information'
+            elif (pub is not None and pub > obs) or obs > cutoff or coverage > cutoff or obs > capture or coverage > capture or coverage > obs: reason = 'future_information'
             elif evidence.get('postgame') or evidence.get('revised_after_cutoff'): reason = 'postgame_or_revision'
             elif not source_hash or len(source_hash)!=64 or any(c not in '0123456789abcdef' for c in source_hash): reason = 'invalid_source_hash'
             elif meta['factor_id'] in {'gsax','gsax_100'} and not evidence.get('coverage_end_at'): reason = 'coverage_unverified'

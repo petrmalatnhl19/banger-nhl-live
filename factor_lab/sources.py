@@ -6,6 +6,7 @@ import urllib.error
 from datetime import datetime, timezone
 from pathlib import Path
 from .planner import digest, utc, iso
+from .archive_sources import ArchiveSources
 
 def now(): return iso(datetime.now(timezone.utc))
 
@@ -57,7 +58,8 @@ class Sources:
         for name in ('lineups','starting_goalies','rotowire_goalies'):
             try: self.data[name]=json.loads((Path(root)/(name+'.json')).read_text())
             except (OSError,ValueError): self.errors[name]='unavailable'
-        self.archive=archive or {}
+        self.archive_source=ArchiveSources(archive)
+        self.archive=self.archive_source.rows
 
     def collect(self,game,side,cutoff):
         team=game['teams'][side]['code']; result={}
@@ -83,8 +85,11 @@ class Sources:
                 result['goalie_identity']=evidence({'goalie_id':int(row['goalie_id']),'status':row['evidence_status']},
                     'starter_evidence',max((row['verified_at'],row['created_at']),key=utc),row['source_published_at'],row)
         else:
+            archived=self.archive_source.goalie_observation(game['game_id'],team,cutoff)
             doc=self.data.get('starting_goalies',{}); row=doc.get('teams',{}).get(team,{})
-            if row.get('gameId')==game['game_id'] and row.get('goalieId') and row.get('status') in {'projected','confirmed'}:
+            if archived:
+                result['goalie_identity']=archived
+            elif row.get('gameId')==game['game_id'] and row.get('goalieId') and row.get('status') in {'projected','confirmed'}:
                 result['goalie_identity']=evidence({'goalie_id':int(row['goalieId']),'status':row['status']},'rotowire',doc.get('updatedAt'),None,{'row':row,'updatedAt':doc.get('updatedAt')})
             else:
                 document=self.data.get('rotowire_goalies',{})

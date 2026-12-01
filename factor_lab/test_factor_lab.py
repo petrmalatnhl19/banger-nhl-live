@@ -5,6 +5,10 @@ from .planner import plan,evaluate,digest,RecordSet
 from .registry import REGISTRY,IMPLEMENTED
 from .sources import Sources, evidence, normalize_schedule
 from .__main__ import run,markdown
+from .archive_sources import ArchiveSources
+from unittest.mock import patch, MagicMock
+from urllib.error import URLError
+from .sources import fetch_schedule
 
 NOW='2026-12-01T22:58:00Z'; CUT='2026-12-01T23:00:00Z'; SHA='a'*40
 GAME=dict(game_id=2026020436,scheduled_start_at='2026-12-02T00:00:00Z',schedule_state='OK',game_state='FUT',neutral_site=False,observed_at=NOW,teams={'home':{'team_id':17,'code':'DET'},'away':{'team_id':20,'code':'CGY'}})
@@ -71,7 +75,37 @@ class FactorTests(unittest.TestCase):
         s=Sources('/nonexistent',{'schedules':[row]}); self.assertEqual(s.collect(GAME,'home',CUT)['home_advantage']['source'],'nhl_schedule')
     def test_no_production_io(self):
         root=Path(__file__).parent
-        for name in ('planner.py','sources.py','__main__.py'):
+        for name in ('planner.py','sources.py','archive_sources.py','__main__.py'):
             code=(root/name).read_text(); self.assertNotIn('method=\'POST\'',code); self.assertNotIn('service_role',code)
+    def observation(self):
+        return dict(game_id=GAME['game_id'],team_code='DET',observed_status='confirmed',article_goalie_id='123',
+            article_published_at='2026-12-01T22:00:00Z',source_snapshot_at='2026-12-01T22:54:00Z',
+            observed_at='2026-12-01T22:55:00Z',created_at='2026-12-01T22:56:00Z')
+    def test_archive_observation(self):
+        s=Sources('/nonexistent',{'observations':[self.observation()]})
+        ev=s.collect(GAME,'home',CUT)['goalie_identity']; self.assertEqual(ev['value']['goalie_id'],123)
+        self.assertEqual(evaluate(self.snap,'goalie_identity',17,'home',ev,NOW,'RECONSTRUCTED',SHA)['quality_status'],'valid')
+    def test_archive_observation_future(self):
+        row={**self.observation(),'created_at':'2026-12-02T00:01:00Z'}
+        self.assertIsNone(ArchiveSources({'observations':[row]}).goalie_observation(GAME['game_id'],'DET',CUT))
+    def test_archive_observation_chronology(self):
+        row={**self.observation(),'source_snapshot_at':'2026-12-01T21:59:00Z'}
+        self.assertIsNone(ArchiveSources({'observations':[row]}).goalie_observation(GAME['game_id'],'DET',CUT))
+    def test_archive_observation_conflict(self):
+        row=self.observation(); s=Sources('/nonexistent',{'observations':[row,{**row,'article_goalie_id':'456'}]})
+        ev=s.collect(GAME,'home',CUT)['goalie_identity']; self.assertEqual(evaluate(self.snap,'goalie_identity',17,'home',ev,NOW,'RECONSTRUCTED',SHA)['missing_reason'],'conflicting_source_observations')
+    def test_archive_quality(self):
+        s=Sources('/nonexistent',{'observations':[self.observation(),{'bad':1}],'goalies':[],'predictions':[]})
+        r=run([GAME],s,NOW,SHA,'SIMULATED'); self.assertEqual(len(r['factor_quality']),40)
+        self.assertEqual(r['archive_source_quality']['observations']['rejected'],1)
+        self.assertEqual(r['archive_source_quality']['goalies']['value_gate'],'coverage_end_missing')
+        self.assertEqual(r['categories']['AUTHENTIC'],0)
+    def test_coverage_after_observed(self):
+        self.assertEqual(self.eval({**self.ev,'coverage_end_at':'2026-12-01T22:59:00Z'})['missing_reason'],'future_information')
+    def test_network_failure_bounded(self):
+        opener=MagicMock(); opener.open.side_effect=URLError('unavailable')
+        with patch('factor_lab.sources.urllib.request.build_opener',return_value=opener),patch('factor_lab.sources.time.sleep'):
+            with self.assertRaises(URLError): fetch_schedule('2026-12-01')
+        self.assertEqual(opener.open.call_count,2)
 
 if __name__=='__main__': unittest.main()

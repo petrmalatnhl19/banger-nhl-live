@@ -33,10 +33,21 @@ def run(games, sources, captured_at, code_sha, category='RECONSTRUCTED'):
         available=sum(r['quality_status']=='valid' for r in selected)
         by_snapshot[s['snapshot_id']]={**s,'available':available,'expected':len(selected),
             'completeness':available/len(selected) if selected else 0}
+    factor_quality={}
+    for factor,meta in REGISTRY.items():
+        selected=[r for r in rows if r['factor_id']==factor]
+        accepted=[r for r in selected if r['quality_status']=='valid']
+        ages=[r['age_hours'] for r in accepted if r['age_hours'] is not None]
+        factor_quality[factor]={'implementation':meta['implementation'],'priority':meta['priority'],
+            'expected':len(selected),'valid':len(accepted),'missing':len(selected)-len(accepted),
+            'completeness':len(accepted)/len(selected) if selected else 0,
+            'max_valid_age_hours':max(ages) if ages else None,
+            'reasons':dict(Counter(r['missing_reason'] for r in selected if r['missing_reason']))}
     return dict(mode='read_only',production_writes=False,category=category,registered=len(REGISTRY),
         implemented=len(IMPLEMENTED),available=len(valid),missing=len(rows)-len(valid),
         available_factors=len({r['factor_id'] for r in valid}),missing_factors=len(REGISTRY)-len({r['factor_id'] for r in valid}),
-        categories=dict(Counter(r['data_category'] for r in valid)),
+        categories={c:sum(r['data_category']==c for r in valid) for c in ('AUTHENTIC','RECONSTRUCTED','SIMULATED')},
+        factor_quality=factor_quality,archive_source_quality=sources.archive_source.diagnostics,
         reasons=dict(Counter(r['missing_reason'] for r in rows if r['missing_reason'])),
         window_states=dict(Counter(s['window_status'] for s in by_snapshot.values())),
         source_quality={source:dict(Counter(r['quality_status'] for r in rows if r['source']==source)) for source in sorted({r['source'] for r in rows if r['source']})},
@@ -49,6 +60,10 @@ def markdown(report):
         f"Registry: {report['registered']}; implemented: {report['implemented']}; available values: {report['available']}; missing: {report['missing']}",
         f"Duplicates: {report['duplicates']}; conflicts: {report['conflicts']}",'','## Missing reasons','']
     lines.extend(f'- {reason}: {count}' for reason,count in sorted(report['reasons'].items()))
+    lines.extend(['','## Archive source quality','','| Export | Status | Valid | Rejected | Value gate |','|---|---|---:|---:|---|'])
+    lines.extend(f"| {name} | {d['status']} | {d['valid']} | {d['rejected']} | {d.get('value_gate','—')} |" for name,d in report['archive_source_quality'].items())
+    lines.extend(['','## Factor quality','','| Factor | Implementation | Valid | Expected |','|---|---|---:|---:|'])
+    lines.extend(f"| {name} | {d['implementation']} | {d['valid']} | {d['expected']} |" for name,d in report['factor_quality'].items())
     lines.extend(['','## Windows','', '| Game | Offset min | State | Available | Expected |','|---|---:|---|---:|---:|'])
     lines.extend(f"| {s['game_id']} | {s['window_minutes']} | {s['window_status']} | {s['available']} | {s['expected']} |" for s in report['snapshots'])
     return '\n'.join(lines)+'\n'
