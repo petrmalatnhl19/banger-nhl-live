@@ -1,0 +1,30 @@
+# BANGER FACTOR LAB 01 — isolated research foundation
+
+No imports from CORE, UI, production workflows or database writers. No new dependencies, credentials, migrations, triggers or schedules. CI is PR/manual only. The project is for NHL sports statistics research. It does not publish predictions or evaluate betting markets.
+
+## Registry and coverage
+
+40 stable identifiers in `registry.py`. Three implemented extraction paths: nominal home-side indicator (non-neutral games only; not an estimated effect), starting-goalie identity/status, projected forward/defensive groups. The other 37 are explicitly `registered_only`. All are unvalidated research inputs. GSAx and other cumulative metrics remain unavailable until a source contract establishes the statistics coverage end; a receipt timestamp alone is not that proof. PP/PK units, player absences and workload require additional source contracts. No parallel scraping or import jobs are created.
+
+## Source contracts
+
+- Official NHL schedule API GET: bounded response, timeout, limited retries on transient errors, no redirects. Schedule IDs and team IDs are validated before planning. No odds fields are retained.
+- Existing `lineups.json` (NHL.com and authorized existing pipeline exports), `starting_goalies.json`, `rotowire_goalies.json`; exact game/team matching for goalie identities. Missing publication timestamp remains null. Current files cannot establish historical immutable provenance, so manual run is reconstructed only.
+- Optional local JSON export from existing Supabase read-only queries with keys `schedules` and `starters`. Schedule rows: `game_id`, `fetched_at`, `kickoff_at`, `home_team`, `away_team` and optional explicitly archived `neutral_site` (current Supabase schema lacks this last field; do not infer it). Starter rows from `core43_verified_starter_evidence`: `game_id`, `team_code`, `goalie_id`, `evidence_status`, `source_published_at`, `verified_at`, `created_at`. No database client or write credentials are needed. MoneyPuck snapshots and historical prediction factors are inventoried but not accepted as values yet. No source-specific licensing rights have been independently confirmed; review before redistribution.
+
+## Planner, provenance and dry run
+
+UTC five-window plan: 24h, 6h, 120m, 60m (reference), 15m. Due window is the five minutes **before** the cutoff, never after. A missed window cannot become authentic. A changed schedule start produces a different deterministic ID; conflicting schedule revisions in a batch are rejected. Schedule state other than `OK` blocks collection. No real-time scheduler or durable persistence is included. In-memory record identity includes data category and version; duplicates are reported, conflicts retain the first record and are flagged. Durable uniqueness enforcement belongs to stage 06.
+
+```sh
+python3 -m unittest -v factor_lab.test_factor_lab
+python3 -m factor_lab --date 2026-12-01 --limit 5 --output /tmp/factor-report
+```
+
+If the live source is inaccessible, an existing official response can be provided using `--schedule-file` and the documented actual `--schedule-observed-at` UTC. `--archive` optionally supplies the local read-only export. JSON and Markdown outputs stay local; no automatic commit or upload. Outputs are reconstructed research, never authentic or statistically validated. Synthetic tests are isolated. A value with absent publication time can be reconstructed only when an independently observed source timestamp is at or before cutoff; it cannot be authentic. Future, stale, revised or postgame evidence is rejected. Hashes identify normalized source evidence, not proof of immutable storage.
+
+## Audit and next stages
+
+Base audit on 2026-12-01: archive 215; finalized 185; paired 132; goalie snapshots 1,844; RotoWire observations 37,819; schedule snapshots 2,409; starter evidence 1,064; V1 1; V2 0. Read-only catalog and aggregate queries only. PR #230/#258 and production CORE remain untouched.
+
+Stage 02 rest/fatigue/schedule, 03 goalie metrics, 04 advanced team metrics, 05 player/lineup impact, 06 immutable archive/automation, 07 statistical validation, 08 experimental CORE integration. None enabled in this phase. Before stage 06, verify archival evidence, data rights, source completeness and persistent idempotency.
