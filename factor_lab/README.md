@@ -27,6 +27,10 @@ If the live source is inaccessible, an existing official response can be provide
 
 ## Audit and next stages
 
+### Stage 05 — reviewed lineup evidence
+
+Registry 1.5.0 adds conditional projection extractors for PP1/PP2, PK1/PK2, explicitly defined key-player absences and preceding-game projected roster overlap (intersection / 18). `--lineup-evidence-file` accepts reviewed game/team-specific manifests with digest, actual publication/observation/review times, exact 18 skater NHL IDs, source and license. Each special-teams unit must be explicitly supplied, distinct and a subset of the roster. Absences require explicit key-player definition and cannot overlap the projected lineup. Stability compares the preceding final game's reviewed pregame projection using a complete club schedule; it is not actual roster stability or line chemistry. No final roster substitutes for a projection. Existing team-level lineup files lack sufficient game-specific reviewed PP/PK and identity evidence, so no manifest is synthesized. Individual player impact and new-line performance remain registered only.
+
 ### Stage 04 — official team standings
 
 Registry 1.4.0 adds regular-season goals for and against from a complete 32-team official NHL standings response. Pass `--standings-file` and the real UTC receipt time `--standings-observed-at`. Source snapshot timestamp must not follow receipt; matching season and team are mandatory, and the target must remain pregame. The source response timestamp is not treated as an independently verified publication timestamp, so values remain reconstructed. The aggregate coverage upper bound is the observed source snapshot time, not evidence of individual game membership. The 10-game standings form is not substituted for five-game form; advanced xG and other team inputs remain registered only here. No new importers or production writes.

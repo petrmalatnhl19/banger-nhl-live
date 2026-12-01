@@ -13,6 +13,7 @@ from .venue_intelligence import VenueCatalog
 from .goalie_workload import GoalieWorkload
 from .team_intelligence import TeamStandings, TeamSummary, TeamForm, TeamEvents
 from .team_advanced import AdvancedTeam
+from .lineup_intelligence import LineupEvidence
 
 def run(games, sources, captured_at, code_sha, category='RECONSTRUCTED'):
     records=RecordSet(); snapshots=[]; errors=Counter()
@@ -90,6 +91,7 @@ def main():
     p.add_argument('--club-form-file',type=Path,help='JSON bundle of club schedules with team_id and observed_at')
     p.add_argument('--advanced-team-file',type=Path,help='Reviewed game-level 5v5 manifests, local only')
     p.add_argument('--team-events-file',type=Path,help='Official realtime, penalties and powerplay responses with observed_at')
+    p.add_argument('--lineup-evidence-file',type=Path,help='Reviewed game-specific projection manifests, local only')
     p.add_argument('--output',type=Path,required=True); p.add_argument('--limit',type=int,default=5)
     args=p.parse_args()
     if not 1<=args.limit<=30: p.error('limit must be 1..30')
@@ -124,7 +126,8 @@ def main():
             advanced[team]=adapter
     event_bundle=json.loads(args.team_events_file.read_text()) if args.team_events_file else None
     events=TeamEvents(event_bundle['realtime'],event_bundle['penalties'],event_bundle['powerplay'],event_bundle['observed_at']) if event_bundle else None
-    report=run(games,Sources(root,archive,history,workload,standings,summary,forms,advanced,events),now(),code_sha)
+    lineup=LineupEvidence(json.loads(args.lineup_evidence_file.read_text())) if args.lineup_evidence_file else None
+    report=run(games,Sources(root,archive,history,workload,standings,summary,forms,advanced,events,lineup),now(),code_sha)
     args.output.mkdir(parents=True,exist_ok=True)
     (args.output/'report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False))
     (args.output/'report.md').write_text(markdown(report))
