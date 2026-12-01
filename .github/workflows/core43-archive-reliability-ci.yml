@@ -10,7 +10,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -m unittest -v scripts.test_core43_archive_reliability scripts.test_core43_scheduler_watchdog
+      - run: python3 -m unittest -v scripts.test_core43_archive_reliability scripts.test_core43_scheduler_watchdog scripts.test_core43_watchdog_source
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test failover/core43/worker.test.mjs
   history-smoke:
     permissions:
       contents: read
