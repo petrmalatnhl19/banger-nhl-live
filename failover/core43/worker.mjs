@@ -51,7 +51,9 @@ export class Ledger {
 
 export async function inspectShadow(fetcher, now) {
   const url='https://api.github.com/repos/petrmalatnhl19/banger-nhl-live/actions/workflows/core43-starter-feed.yml/runs?branch=main&per_page=100';
-  const response=await fetcher(url,{method:'GET',headers:{Accept:'application/vnd.github+json','User-Agent':'core43-shadow-watchdog'},redirect:'error'});
+  // Workers supports manual or follow, not Fetch's redirect:error.
+  // A 3xx is non-ok below and is never followed.
+  const response=await fetcher(url,{method:'GET',headers:{Accept:'application/vnd.github+json','User-Agent':'core43-shadow-watchdog'},redirect:'manual'});
   if (!response.ok) return {state:'history_unavailable',dispatch:false};
   const data=await response.json();
   if (!Array.isArray(data.workflow_runs)) return {state:'history_unavailable',dispatch:false};
