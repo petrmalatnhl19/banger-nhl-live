@@ -4,6 +4,8 @@ from .test_factor_lab import GAME,NOW,CUT,SHA
 from .planner import evaluate,plan
 from .team_advanced import AdvancedTeam
 from .planner import digest,utc,iso
+from .context_intelligence import ContextEvidence
+from .historical_ratings import HistoricalRatings
 
 class TeamTests(unittest.TestCase):
     def setUp(self):
@@ -52,6 +54,52 @@ class TeamTests(unittest.TestCase):
     def test_form_incomplete_schedule(self):
         p=self.form(); p['games'].pop()
         with self.assertRaises(ValueError): TeamForm(p,NOW,17)
+    def test_head_to_head_prior_only(self):
+        r=TeamForm(self.form(),NOW,17).head_to_head(self.game,'home',CUT)
+        self.assertEqual(r['value']['count'],5); self.assertNotIn(GAME['game_id'],[g['game_id'] for g in r['value']['games']])
+    def test_head_to_head_no_history(self):
+        p=self.form()
+        for g in p['games'][:5]: g['awayTeam']['id']=21
+        self.assertEqual(TeamForm(p,NOW,17).head_to_head(self.game,'home',CUT)['rejection'],'source_unavailable')
+    def test_head_to_head_late(self): self.assertEqual(TeamForm(self.form(),NOW,17).head_to_head(self.game,'home','2026-12-01T22:00:00Z')['rejection'],'future_information')
+    def test_coach_context(self):
+        form=TeamForm(self.form(),NOW,17)
+        p=dict(kind='coach_change',game_id=GAME['game_id'],team_id=17,scheduled_start_at=GAME['scheduled_start_at'],observed_at=NOW,reviewed_at=NOW,source_url='https://example.test/fixture',license='test fixture',review_status='reviewed_game_context',current_coach_id='B',previous_coach_id='A',previous_game_id=5,previous_observed_at='2026-11-30T00:00:00Z')
+        self.assertTrue(ContextEvidence([{'manifest':p,'manifest_sha256':digest(p)}]).collect(self.game,'home',CUT,form)['coach_change']['value'])
+        p['previous_game_id']=4
+        self.assertEqual(ContextEvidence([{'manifest':p,'manifest_sha256':digest(p)}]).collect(self.game,'home',CUT,form)['coach_change']['rejection'],'coverage_unverified')
+    def test_altitude_context(self):
+        from .schedule_intelligence import ScheduleHistory
+        from . import test_factor_lab as fixtures
+        h=ScheduleHistory(fixtures.FactorTests().venue_history(),NOW)
+        target=h.by_id[GAME['game_id']]
+        p=dict(kind='altitude',game_id=GAME['game_id'],team_id=17,scheduled_start_at=GAME['scheduled_start_at'],observed_at=NOW,reviewed_at=NOW,source_url='https://example.test/fixture',license='test fixture',review_status='reviewed_game_context',elevation_m=123,datum='mean_sea_level',venue=target['venue'],zone=target['zone'])
+        self.assertEqual(ContextEvidence([{'manifest':p,'manifest_sha256':digest(p)}]).collect(self.game,'home',CUT,history=h)['altitude']['value'],123)
+        p['venue']='wrong venue'
+        self.assertEqual(ContextEvidence([{'manifest':p,'manifest_sha256':digest(p)}]).collect(self.game,'home',CUT,history=h)['altitude']['rejection'],'coverage_unverified')
+    def historical_rating_fixture(self):
+        from datetime import timedelta
+        form=TeamForm(self.form(),NOW,17)
+        def row(gid,tid,start,rating):
+            observed=iso(utc(start)-timedelta(hours=2))
+            return dict(game_id=gid,team_id=tid,season_id=20262027,scheduled_start_at=start,rating=rating,coverage_end_at=observed,published_at=observed,observed_at=observed,reviewed_at=observed,source_url='https://example.test/fixture',license='test fixture',methodology_id='fixture-v1',review_status='reviewed_historical_rating')
+        rows=[row(GAME['game_id'],17,GAME['scheduled_start_at'],1500)]
+        rows.extend(row(g['id'],20,g['startTimeUTC'],1400+g['id']*10) for g in form.games.values() if g['gameState']=='OFF')
+        return form,rows
+    def test_historical_rating(self):
+        form,rows=self.historical_rating_fixture(); r=HistoricalRatings([{'manifest':p,'manifest_sha256':digest(p)} for p in rows]).collect(self.game,'home',CUT,form)
+        self.assertEqual(r['elo']['value'],1500); self.assertEqual(r['opponent_strength']['value'],1430)
+    def test_historical_rating_missing_opponent(self):
+        form,rows=self.historical_rating_fixture(); rows.pop()
+        r=HistoricalRatings([{'manifest':p,'manifest_sha256':digest(p)} for p in rows]).collect(self.game,'home',CUT,form)
+        self.assertEqual(r['opponent_strength']['rejection'],'source_unavailable')
+    def test_historical_rating_future(self):
+        form,rows=self.historical_rating_fixture(); r=HistoricalRatings([{'manifest':p,'manifest_sha256':digest(p)} for p in rows]).collect(self.game,'home','2026-12-01T21:00:00Z',form)
+        self.assertEqual(r['elo']['rejection'],'future_information')
+    def test_historical_rating_mixed_methodology(self):
+        form,rows=self.historical_rating_fixture(); rows[-1]['methodology_id']='different'
+        r=HistoricalRatings([{'manifest':p,'manifest_sha256':digest(p)} for p in rows]).collect(self.game,'home',CUT,form)
+        self.assertEqual(r['opponent_strength']['rejection'],'source_unavailable')
     def advanced(self):
         from datetime import timedelta
         form=TeamForm(self.form(),NOW,17)
@@ -77,6 +125,13 @@ class TeamTests(unittest.TestCase):
     def test_advanced_inconsistent(self):
         _,p=self.advanced(); p['manifest']['games'][0]['fenwick_for']=61; p['manifest_sha256']=digest(p['manifest'])
         with self.assertRaises(ValueError): AdvancedTeam(p)
+    def test_special_xg_complete(self):
+        form,p=self.advanced()
+        for g in p['manifest']['games']: g['special_teams']={'pp':{'ice_seconds':300,'xgf':.5,'xga':.1},'pk':{'ice_seconds':300,'xgf':.1,'xga':.5}}
+        p['manifest_sha256']=digest(p['manifest']); r=AdvancedTeam(p).collect(self.game,'home',CUT,form)
+        self.assertEqual(r['special_xg']['value']['pp']['xgf'],6); self.assertEqual(r['special_xg']['value']['pk']['xga'],6)
+    def test_special_xg_missing(self):
+        form,p=self.advanced(); self.assertEqual(AdvancedTeam(p).collect(self.game,'home',CUT,form)['special_xg']['rejection'],'coverage_unverified')
     def event_reports(self):
         return [{'total':32,'data':[dict(teamId=i,seasonId=20262027,gamesPlayed=10,**fields) for i in range(1,33)]} for fields in ({'blockedShots':100,'giveaways':50,'takeaways':30},{'penalties':40,'totalPenaltiesDrawn':42},{'ppOpportunities':35})]
     def test_team_events(self):

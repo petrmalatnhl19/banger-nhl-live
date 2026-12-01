@@ -15,6 +15,9 @@ from .team_intelligence import TeamStandings, TeamSummary, TeamForm, TeamEvents
 from .team_advanced import AdvancedTeam
 from .lineup_intelligence import LineupEvidence
 from .player_intelligence import PlayerHistory
+from .context_intelligence import ContextEvidence
+from .historical_ratings import HistoricalRatings
+from .local_archive import LocalArchive
 
 def run(games, sources, captured_at, code_sha, category='RECONSTRUCTED'):
     records=RecordSet(); snapshots=[]; errors=Counter()
@@ -94,6 +97,9 @@ def main():
     p.add_argument('--team-events-file',type=Path,help='Official realtime, penalties and powerplay responses with observed_at')
     p.add_argument('--lineup-evidence-file',type=Path,help='Reviewed game-specific projection manifests, local only')
     p.add_argument('--player-history-file',type=Path,help='Reviewed game-level player and shared-unit manifests, local only')
+    p.add_argument('--context-file',type=Path,help='Reviewed game-specific coach and elevation evidence')
+    p.add_argument('--historical-ratings-file',type=Path,help='Reviewed historical rating observations, local only')
+    p.add_argument('--local-archive',type=Path,help='Explicit opt-in local SQLite research archive; no authentic capture')
     p.add_argument('--output',type=Path,required=True); p.add_argument('--limit',type=int,default=5)
     args=p.parse_args()
     if not 1<=args.limit<=30: p.error('limit must be 1..30')
@@ -135,7 +141,16 @@ def main():
             adapter=PlayerHistory(row); team=adapter.payload['team_id']
             if team in player_history: p.error('duplicate player history')
             player_history[team]=adapter
-    report=run(games,Sources(root,archive,history,workload,standings,summary,forms,advanced,events,lineup,player_history),now(),code_sha)
+    context=ContextEvidence(json.loads(args.context_file.read_text())) if args.context_file else None
+    ratings=HistoricalRatings(json.loads(args.historical_ratings_file.read_text())) if args.historical_ratings_file else None
+    report=run(games,Sources(root,archive,history,workload,standings,summary,forms,advanced,events,lineup,player_history,context,ratings),now(),code_sha)
+    if args.local_archive:
+        eligible={s['snapshot_id'] for s in report['snapshots'] if s['window_status']=='missed'}
+        rows=[r for r in report['records'] if r['snapshot_id'] in eligible]
+        if report['conflicts'] or report['schedule_conflicts']: p.error('conflicting dry-run; archive skipped')
+        store=LocalArchive(args.local_archive)
+        try: report['local_archive']=store.append(rows)
+        finally: store.close()
     args.output.mkdir(parents=True,exist_ok=True)
     (args.output/'report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False))
     (args.output/'report.md').write_text(markdown(report))
