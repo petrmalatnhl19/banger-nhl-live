@@ -24,7 +24,7 @@ def stats(values):
             'median': statistics.median(values), 'max': max(values)} if values else None
 
 def inspect(runs, now, since, interval, offset, complete):
-    runs = list({r['id']: r for r in runs}.values())
+    runs = list({r['id']: r for r in runs if since <= stamp(r['created_at']) <= now}.values())
     runs.sort(key=lambda r: r['created_at'], reverse=True)
     active = [r for r in runs if r['status'] != 'completed']
     success = [r for r in runs if r.get('conclusion') == 'success']
@@ -34,10 +34,10 @@ def inspect(runs, now, since, interval, offset, complete):
     scheduled = [r for r in runs if r['event'] == 'schedule']
     # Counts are nominal only: Actions does not expose the original cron slot.
     # Allow a full interval at the end for visibility and delayed creation.
-    first = int(since.timestamp()) // 60
+    first = int((since.timestamp()+59) // 60)
     last = int(now.timestamp()) // 60 - interval
     expected = sum(1 for minute in range(first, last+1) if minute % interval == offset)
-    actual = sum(1 for r in scheduled if stamp(r['created_at']) < now-dt.timedelta(minutes=interval))
+    actual = sum(1 for r in scheduled if stamp(r['created_at']) <= now-dt.timedelta(minutes=interval))
     queues = [seconds(stamp(r['run_started_at']), stamp(r['created_at'])) for r in runs if r.get('run_started_at')]
     durations = [seconds(stamp(r['updated_at']), stamp(r['run_started_at'])) for r in runs if r.get('run_started_at') and r['status']=='completed']
     stale = age is None or age > interval*120
@@ -46,15 +46,28 @@ def inspect(runs, now, since, interval, offset, complete):
     elif runs and runs[0].get('conclusion') in ('failure','timed_out','action_required'): state = 'latest_run_failed'
     elif stale: state = 'no_recent_success'
     else: state = 'recent_success'
+    gaps = [seconds(stamp(a['created_at']),stamp(b['created_at'])) for a,b in zip(scheduled, scheduled[1:])]
     return {'state': state, 'history_complete': complete, 'last_success_at': latest.isoformat() if latest else None,
             'success_age_seconds': age, 'active_ids': [r['id'] for r in active], 'failures': len(failed),
             'cancelled': sum(r.get('conclusion') == 'cancelled' for r in runs),
             'reruns': sum(max(0, r.get('run_attempt', 1)-1) for r in runs),
             'runs': len(runs), 'nominal_expected': expected, 'observed_scheduled': actual,
             'nominal_shortfall': max(0, expected-actual) if complete else None,
-            'queue_seconds': stats(queues), 'duration_seconds': stats(durations),
+            'queue_seconds': stats(queues), 'duration_seconds': stats(durations), 'scheduled_gap_seconds':stats(gaps),
             'cron_delay_seconds': None, 'source_age_seconds': None,
-            'fallback': {'enabled': False, 'dispatch': False, 'reason': 'monitor_only'}}
+            'fallback': {'enabled': False, 'dispatch': False, 'reason': 'monitor_only',
+                         'candidate': complete and not active and stale, 'max_attempts':2, 'cooldown_seconds':1800}}
+
+def followup_latency(imports, diagnostics):
+    """Observed next diagnostic, not proof of causal association."""
+    starts = sorted(stamp(r['run_started_at']) for r in diagnostics if r.get('run_started_at'))
+    values = []
+    for row in {r['id']:r for r in imports}.values():
+        if row.get('conclusion') != 'success': continue
+        end = stamp(row['updated_at'])
+        next_start = next((s for s in starts if s >= end), None)
+        if next_start is not None: values.append(seconds(next_start,end))
+    return stats(values)
 
 def fetch_runs(repo, workflow, since, now, token):
     # Split into daily windows to stay below GitHub's 1000-result search cap.
@@ -83,12 +96,17 @@ def main():
     since = now-dt.timedelta(days=7)
     result = {'schema': 'core43.scheduler.watchdog.v1', 'generated_at': now.isoformat(), 'since': since.isoformat(),
               'mode':'monitor_only','automatic_dispatch':False,'archive_writes':False,'components':{}}
+    histories = {}
     for workflow, (interval, offset) in WORKFLOWS.items():
         try:
             rows, complete = fetch_runs(os.environ['GITHUB_REPOSITORY'], workflow, since, now, os.environ['GH_TOKEN'])
+            if complete: histories[workflow] = rows
             result['components'][workflow] = inspect(rows, now, since, interval, offset, complete)
         except (OSError, ValueError, KeyError) as exc:
             result['components'][workflow] = {'state':'history_unavailable', 'error_type':type(exc).__name__, 'history_complete':False}
+    result['observed_followup_seconds'] = {name: followup_latency(histories['core43-starter-feed.yml'], histories[name])
+        for name in histories if name != 'core43-starter-feed.yml' and 'core43-starter-feed.yml' in histories}
+    result['source_freshness'] = {'state':'not_measured', 'reason':'no_source_read_credentials', 'age_seconds':None}
     print(json.dumps(result, indent=2))
 
 if __name__ == '__main__':
