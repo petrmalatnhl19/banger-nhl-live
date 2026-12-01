@@ -20,6 +20,14 @@ class LineupEvidence:
             if any(type(p[k]) is not int or p[k]<=0 for k in ('game_id','team_id')): raise ValueError('invalid game or team')
             roster=ids(p['skater_ids'])
             if len(roster)!=18: raise ValueError('expected complete 18-skater projection')
+            if 'even_strength_groups' in p:
+                groups=p['even_strength_groups']; seen=set()
+                if not isinstance(groups,list) or sorted(len(g) for g in groups)!=[2,2,2,3,3,3,3]: raise ValueError('invalid even-strength group count')
+                for g in groups:
+                    members=ids(g)
+                    if seen&members or not members<=roster: raise ValueError('invalid even-strength group identity')
+                    seen|=members
+                if seen!=roster: raise ValueError('incomplete even-strength groups')
             for name,size in (('pp_units',5),('pk_units',4)):
                 if name not in p: continue
                 groups=p[name]
