@@ -1,0 +1,29 @@
+name: CORE 4.3 scheduler watchdog (monitor only)
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: core43-scheduler-watchdog
+  cancel-in-progress: false
+jobs:
+  monitor:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Collect read-only workflow history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/core43_scheduler_watchdog.py > core43-scheduler-watchdog.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: core43-scheduler-watchdog
+          path: core43-scheduler-watchdog.json
+          retention-days: 7
