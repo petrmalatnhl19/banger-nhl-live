@@ -1,0 +1,38 @@
+name: CORE 4.3 archive reliability CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest -v scripts.test_core43_archive_reliability scripts.test_core43_scheduler_watchdog scripts.test_core43_watchdog_source
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test failover/core43/worker.test.mjs
+  history-smoke:
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify live read-only Actions history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/core43_scheduler_watchdog.py > core43-scheduler-watchdog.json
+          python3 -c 'import json; r=json.load(open("core43-scheduler-watchdog.json")); assert r["mode"]=="monitor_only" and not r["automatic_dispatch"] and not r["archive_writes"]; assert all(c["history_complete"] for c in r["components"].values()), r["components"]; print(json.dumps(r, indent=2))'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: core43-scheduler-watchdog-smoke
+          path: core43-scheduler-watchdog.json
+          retention-days: 7
