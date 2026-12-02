@@ -1618,7 +1618,8 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid #86f2ff;out
 }
 </style>
 <style id="banger-games-functional-compact-v4">
-body:has(#calendarBar:not(.hidden)) nav.toolbar{display:none!important}
+/* Mobile uses its own bottom navigation. Desktop needs the toolbar to return home. */
+@media(max-width:760px){body:has(#calendarBar:not(.hidden)) nav.toolbar{display:none!important}}
 #calendarBar .calendar-title-actions{display:flex;align-items:center;gap:7px;min-width:0}
 #calendarBar #gamesRefreshCompact{display:inline-grid;place-items:center;flex:0 0 30px;width:30px;height:30px;min-width:30px;min-height:30px;padding:0;border:1px solid #4a9dbb99;border-radius:9px;background:#123d59;color:#b5edff;font:700 21px/1 system-ui;cursor:pointer}
 #calendarBar #gamesRefreshCompact:focus-visible{outline:2px solid #8beeff;outline-offset:2px}
