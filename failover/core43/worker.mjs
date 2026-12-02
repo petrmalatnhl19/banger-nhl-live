@@ -43,6 +43,10 @@ export async function simulate(storage, event, now, enabled, adapter) {
 export class Ledger {
   constructor(ctx, env) { this.storage=ctx.storage; init(this.storage.sql); }
   async fetch(request) {
+    if (request.method==='GET' && new URL(request.url).pathname==='/shadow-status') {
+      const latest=await this.storage.get('latest-shadow');
+      return Response.json({retry_not_before_ms:latest?.retry_not_before_ms ?? null});
+    }
     if (request.method==='POST' && new URL(request.url).pathname==='/shadow') {
       const state=await request.json();
       if (!Number.isSafeInteger(state.scheduled_ms)||!Number.isSafeInteger(state.checked_ms)||state.dispatch!==false) return new Response('Invalid receipt',{status:400});
@@ -105,7 +109,8 @@ export async function inspectShadow(fetcher, now, options={}) {
       if(attempt===1 && ['network_error','timeout','http_5xx'].includes(failure) && meta.rate_remaining!==0 && meta.retry_after_seconds==null){
         await new Promise(resolve=>setTimeout(resolve,options.backoffMs ?? 250));continue;
       }
-      return finish('history_unavailable',failure);
+      const retryNotBefore=failure==='rate_limited'||meta.retry_after_seconds!=null ? Math.max(Date.now()+1000*(meta.retry_after_seconds ?? 60),meta.rate_remaining===0?(meta.rate_reset_epoch ?? 0)*1000:0) : null;
+      return finish('history_unavailable',failure,{retry_not_before_ms:retryNotBefore});
     }
     if(!Array.isArray(data?.workflow_runs) || data.workflow_runs.some(r=>!r || typeof r!=='object' || typeof r.head_branch!=='string' || typeof r.head_repository?.full_name!=='string'))return finish('history_unavailable','unexpected_structure');
     const rows=data.workflow_runs.filter(r=>r?.head_branch==='main' && r.head_repository?.full_name===REPO);
@@ -126,11 +131,21 @@ export default {
     // No production path exists. Even an accidental cron cannot dispatch.
     if (env.MODE !== 'shadow') return;
     const checked=Date.now();
-    let report;
-    try {report=await inspectShadow(fetch,checked,{token:env.GITHUB_HISTORY_TOKEN})} catch {report={state:'history_unavailable',reason:'unexpected_internal_error',diagnostic_ok:false,dispatch:false};}
+    let report, ledger;
+    try {
+      ledger=env.LEDGER.get(env.LEDGER.idFromName('core43-isolated'));
+      const status=await ledger.fetch('https://internal.invalid/shadow-status');
+      if(!status.ok) throw Error('ledger_status_unavailable');
+      const prior=await status.json();
+      report=Number.isSafeInteger(prior.retry_not_before_ms)&&prior.retry_not_before_ms>checked
+        ? {state:'history_unavailable',reason:'rate_limit_backoff',diagnostic_ok:false,history_available:false,retry_not_before_ms:prior.retry_not_before_ms,last_history_read_ms:null,dispatch:false}
+        : await inspectShadow(fetch,checked,{token:env.GITHUB_HISTORY_TOKEN});
+    } catch {
+      console.log(JSON.stringify({kind:'core43_shadow_tick',scheduled_ms:event.scheduledTime,checked_ms:checked,state:'history_unavailable',reason:'ledger_error',diagnostic_ok:false,storage_ok:false,dispatch:false}));
+      return;
+    }
     const receipt={...report,scheduled_ms:event.scheduledTime,checked_ms:checked,dispatch:false};
     try {
-      const ledger=env.LEDGER.get(env.LEDGER.idFromName('core43-isolated'));
       const saved=await ledger.fetch('https://internal.invalid/shadow',{method:'POST',body:JSON.stringify(receipt)});
       if(!saved.ok) throw Error('shadow_receipt_not_saved');
       const result=await saved.json();
