@@ -21,7 +21,7 @@ test('real local workerd: shadow cron, SQLite reservation concurrency, restart a
  try{
   mf=new Miniflare(config(path,'shadow',fetcher));
   assert.equal((await (await mf.getWorker()).scheduled({cron:'*/15 * * * *'})).outcome,'ok');
-  assert.equal(outbound,1);assert.equal((await report()).dispatch,false);assert.equal((await report()).state,'no_success');
+  assert.equal(outbound,1);assert.equal((await report()).dispatch,false);assert.equal((await report()).reason,'empty_history');assert.equal((await report()).diagnostic_ok,false);assert.equal((await report()).state,'no_success');
   const initial=await report();
   assert.equal((await (await stub()).fetch('https://internal.invalid/shadow',{method:'POST',body:JSON.stringify(initial)})).status,200);
   assert.equal((await (await (await stub()).fetch('https://internal.invalid/test-ticks')).json()).length,1);
@@ -48,10 +48,25 @@ test('real local workerd: redirect is not followed and only unavailable history 
   assert.equal((await (await mf.getWorker()).scheduled({cron:'*/15 * * * *'})).outcome,'ok');
   const ns=await mf.getDurableObjectNamespace('LEDGER');const stub=ns.get(ns.idFromName('core43-isolated'));
   const receipt=await (await stub.fetch('https://internal.invalid/test-report')).json();
-  assert.equal(receipt.state,'history_unavailable');assert.equal(receipt.dispatch,false);
+  assert.equal(receipt.state,'history_unavailable');assert.equal(receipt.reason,'unexpected_redirect');assert.equal(receipt.diagnostic_ok,false);assert.equal(receipt.http_status,302);assert.equal(receipt.dispatch,false);
   assert(Number.isSafeInteger(receipt.scheduled_ms));assert(Number.isSafeInteger(receipt.checked_ms));
   const ticks=await (await stub.fetch('https://internal.invalid/test-ticks')).json();
   assert.equal(ticks.length,1);assert.equal(ticks[0].state,'history_unavailable');
+  assert.equal(outbound,1);
+ }finally{if(mf)await mf.dispose();await rm(path,{recursive:true,force:true})}
+});
+
+test('real local workerd: rate-limit backoff persists and suppresses next request',async()=>{
+ const path=await mkdtemp(join(tmpdir(),'core43-workerd-'));let mf;let outbound=0;
+ const fetcher=async()=>{outbound++;return new Response(null,{status:429,headers:{'retry-after':'3600'}})};
+ try{
+  mf=new Miniflare(config(path,'shadow',fetcher));
+  await (await mf.getWorker()).scheduled({cron:'*/15 * * * *'});
+  const ns=await mf.getDurableObjectNamespace('LEDGER');const stub=ns.get(ns.idFromName('core43-isolated'));
+  const receipt=await (await stub.fetch('https://internal.invalid/test-report')).json();
+  assert.equal(receipt.reason,'rate_limited');assert(receipt.retry_not_before_ms>Date.now());
+  await mf.dispose();mf=new Miniflare(config(path,'shadow',fetcher));
+  await (await mf.getWorker()).scheduled({cron:'*/15 * * * *'});
   assert.equal(outbound,1);
  }finally{if(mf)await mf.dispose();await rm(path,{recursive:true,force:true})}
 });

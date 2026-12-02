@@ -31,3 +31,46 @@ Run `node --test failover/core43/worker.test.mjs` with Node 24. SQLite transacti
 
 ## Shadow receipt collection
 The default wrangler.toml stays disabled and has no cron. The separate wrangler.shadow.example.toml is an undeployed template for a dedicated shadow Worker, with a 15-minute cadence (96 nominal checks daily, 672 weekly), no public route, production credentials or dispatch capability. Cloudflare activation requires separate approval and an existing authorized account. Each tick records its scheduled and actual check timestamps, state and dispatch=false in structured logs and the isolated Durable Object. Duplicate scheduled timestamps count once in the SQLite ledger; an eight-day rolling retention covers the seven-day measurement window. Network errors record history_unavailable, never a successful import. For a seven-day observation, compare unique tick timestamps with the nominal 672; target at least 639, and report missing and late ticks separately. Rollback by disabling the shadow cron and setting MODE=disabled; preserve the evidence through the assessment. Do not deploy the test fixture.
+
+## Shadow history diagnostics v2 (draft; separate rollout approval)
+The observed 2026-12-02 10:00 CET production event only establishes that one history read failed;
+the old code collapsed non-2xx, malformed data and exceptions. Rate limiting is a hypothesis,
+not evidence. GitHub public history accepts unauthenticated GET; a fine-grained PAT restricted
+to this repository with Actions: read (plus implicit metadata) is an optional secret
+`GITHUB_HISTORY_TOKEN`; GitHub App installation tokens with Actions: read are a more maintainable
+long-term alternative but need rotation/installation management. No write permission, no token
+creation or deployment in this PR. Never put tokens into TOML, logs or source control.
+Public API has lower limits (typically 60/hour per originating IP); authenticated user tokens
+typically 5,000/hour, subject to secondary limits. The Worker makes at most two GETs per tick
+and does not retry authentication, permissions, rate-limit or redirect responses. Transient network,
+timeout and 5xx failures get one bounded retry unless rate headers prohibit it. Individual requests
+timeout after 5 seconds. Numeric Retry-After and exhausted primary rate reset are persisted in the ledger;
+subsequent slots observe the backoff across restart without another GitHub request. The response page is reduced to 30 recent runs; it is not a full historical census.
+GitHub: https://docs.github.com/en/rest/actions/workflow-runs
+Cloudflare: https://developers.cloudflare.com/durable-objects/platform/limits/
+
+Existing state field remains compatible; reason, status, numeric rate headers, elapsed time,
+run count, newest run update age, last successful history read, and diagnostic_ok are additive.
+The latest successful run timestamp is NOT a RotoWire source snapshot timestamp. The existing
+GitHub watchdog source receipt reader remains the authority for source age; the shadow Worker
+explicitly reports source age as unmeasured. Use GitHub watchdog artifact for source freshness and
+pregame readiness / V2 dry-run timelines separately. No production writes or dispatch calls.
+
+For monitoring, retain original timestamps and canonicalize each scheduled time to its 15-minute
+UTC bucket. Baseline provisional 2026-12-01 19:15 CET; verify first cron via Observability.
+Count each canonical slot once; duplicate log events separately. Use 672 expected slots over
+seven days, threshold 639. After approved deployment, start a separate 672-slot window:
+count stored unique successful (diagnostic_ok=true and storage_ok=true) reads, failures by reason,
+missing slots, duplicate events, late checks and observed history ages. Legacy records without
+diagnostic_ok are unknown, not successes. New SQLite table preserves detailed receipts for eight
+days without rewriting existing shadow_ticks rows. Logs are required to identify storage failures.
+The full diagnostic readiness metric additionally requires actual source receipt evidence and
+workflow handoff timing; do not infer these from GitHub history read success.
+
+Manual validation: Cloudflare dashboard > Workers & Pages > core43-watchdog-shadow >
+Observability > Logs; filter kind=core43_shadow_tick, inspect first cron after approved version
+deployment and reason/http_status/rate_remaining/storage_ok/dispatch; export evidence for both
+windows. Compare to GitHub watchdog artifact including source age and handoff. Confirm workers.dev
+and preview URLs off, cron unchanged, dispatch false and V2 writes disabled. Roll back to previous
+version without deleting SQLite namespace/ledger; disable cron if necessary. Do not approve rollout
+until CI and outstanding source-age and production verification checks are reviewed.

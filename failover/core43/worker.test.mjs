@@ -19,3 +19,29 @@ test('duplicate cooldown and rolling limit',()=>{const {storage,close}=db();asse
 test('persistence across restart and uncertain outcome',async()=>{const dir=mkdtempSync(join(tmpdir(),'core43-ledger-'));try{const path=join(dir,'ledger.sqlite');let a=db(path);assert.equal(await simulate(a.storage,event,NOW,true,async()=>{throw Error('timeout')}),'uncertain');a.close();a=db(path);assert.equal(reserve(a.storage,event,NOW+COOLDOWN,true),'duplicate');assert.equal([...a.storage.sql.exec('SELECT outcome FROM attempts')][0].outcome,'uncertain');a.close()}finally{rmSync(dir,{recursive:true})}});
 test('concurrent events only one simulated adapter call',async()=>{const {storage,close}=db();let calls=0;const adapter=async()=>{calls++};const result=await Promise.all([simulate(storage,event,NOW,true,adapter),simulate(storage,event,NOW,true,adapter)]);assert.deepEqual(result.sort(),['duplicate','simulated_success']);assert.equal(calls,1);close()});
 test('shadow uses only GET and excludes fork runs',async()=>{const r=await inspectShadow(async(url,opts)=>{assert.equal(opts.method,'GET');assert.match(url,/core43-starter-feed/);return {ok:true,json:async()=>({workflow_runs:[{head_branch:'main',head_repository:{full_name:'other/repo'},status:'in_progress'}]})}},NOW);assert.equal(r.state,'no_success');assert.equal(r.dispatch,false)});
+
+const row=(updated_at=new Date(NOW-1000).toISOString())=>({head_branch:'main',head_repository:{full_name:'petrmalatnhl19/banger-nhl-live'},status:'completed',conclusion:'success',updated_at});
+const opts={backoffMs:0,timeoutMs:10};
+for(const [status,reason] of [[401,'http_401_authentication'],[403,'http_403_forbidden_or_restricted'],[404,'http_404_not_found'],[429,'rate_limited'],[500,'http_5xx'],[503,'http_5xx'],[302,'unexpected_redirect']]){
+ test('HTTP '+status,async()=>{let calls=0;const r=await inspectShadow(async()=>{calls++;return new Response(null,{status})},NOW,opts);assert.equal(r.reason,reason);assert.equal(r.http_status,status);assert.equal(r.diagnostic_ok,false);assert.equal(r.dispatch,false);assert.equal(calls,status>=500?2:1)});
+}
+test('rate limit headers and no retry',async()=>{let calls=0;const r=await inspectShadow(async()=>{calls++;return new Response(null,{status:403,headers:{'x-ratelimit-remaining':'0','x-ratelimit-limit':'60','x-ratelimit-reset':'12345','retry-after':'90'}})},NOW,opts);assert.equal(r.reason,'rate_limited');assert.equal(r.rate_remaining,0);assert.equal(r.retry_after_seconds,90);assert.equal(calls,1)});
+test('valid read and optional secret is never in receipt',async()=>{const token='synthetic-secret';const r=await inspectShadow(async(url,o)=>{assert.equal(o.headers.Authorization,'Bearer '+token);assert.equal(o.redirect,'manual');return Response.json({workflow_runs:[row()]})},NOW,{...opts,token});assert.equal(r.diagnostic_ok,true);assert.equal(r.state,'recent_success');assert.equal(r.run_count,1);assert(!JSON.stringify(r).includes(token))});
+test('network exceptions never leak and retry is bounded',async()=>{let n=0;const r=await inspectShadow(async()=>{n++;throw Error('synthetic-secret')},NOW,opts);assert.equal(n,2);assert.equal(r.reason,'network_error');assert(!JSON.stringify(r).includes('synthetic-secret'))});
+test('timeout aborts and retries once',async()=>{let n=0;const r=await inspectShadow(async(url,o)=>{n++;return new Promise((resolve,reject)=>o.signal.addEventListener('abort',()=>reject(Error('aborted')),{once:true}))},NOW,opts);assert.equal(n,2);assert.equal(r.reason,'timeout')});
+test('invalid JSON',async()=>assert.equal((await inspectShadow(async()=>new Response('bad'),NOW,opts)).reason,'invalid_json'));
+test('missing structure',async()=>assert.equal((await inspectShadow(async()=>Response.json({}),NOW,opts)).reason,'unexpected_structure'));
+test('empty history',async()=>{const r=await inspectShadow(async()=>Response.json({workflow_runs:[]}),NOW,opts);assert.equal(r.reason,'empty_history');assert.equal(r.diagnostic_ok,false)});
+test('stale history is not diagnostic success',async()=>{const r=await inspectShadow(async()=>Response.json({workflow_runs:[row(new Date(NOW-3600000).toISOString())]}),NOW,opts);assert.equal(r.reason,'stale_history');assert.equal(r.diagnostic_ok,false)});
+test('retry recovers transient 503',async()=>{let n=0;const r=await inspectShadow(async()=>++n===1?new Response(null,{status:503}):Response.json({workflow_runs:[row()]}),NOW,opts);assert.equal(r.diagnostic_ok,true);assert.equal(n,2)});
+
+test('ledger failure is classified without exposing raw storage error',async()=>{
+ const worker=(await import('./worker.mjs')).default;
+ const original=globalThis.fetch, logger=console.log;let logged;
+ try{
+  globalThis.fetch=async()=>Response.json({workflow_runs:[]});
+  console.log=value=>{logged=JSON.parse(value)};
+  await worker.scheduled({scheduledTime:NOW},{MODE:'shadow',LEDGER:{idFromName(){throw Error('secret-storage-error')}}});
+  assert.equal(logged.reason,'ledger_error');assert.equal(logged.diagnostic_ok,false);assert.equal(logged.storage_ok,false);assert.equal(logged.dispatch,false);assert(!JSON.stringify(logged).includes('secret-storage-error'));
+ }finally{globalThis.fetch=original;console.log=logger}
+});

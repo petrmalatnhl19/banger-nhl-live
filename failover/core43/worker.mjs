@@ -2,10 +2,12 @@
 export const COOLDOWN = 30 * 60 * 1000;
 export const WINDOW = 24 * 60 * 60 * 1000;
 export const MAX_ATTEMPTS = 2;
+export const SLOT = 15 * 60 * 1000;
 
 export function init(sql) {
   sql.exec('CREATE TABLE IF NOT EXISTS attempts (id TEXT PRIMARY KEY, created INTEGER NOT NULL, outcome TEXT NOT NULL)');
   sql.exec('CREATE TABLE IF NOT EXISTS shadow_ticks (scheduled INTEGER PRIMARY KEY, checked INTEGER NOT NULL, state TEXT NOT NULL)');
+  sql.exec('CREATE TABLE IF NOT EXISTS shadow_diagnostics (slot INTEGER PRIMARY KEY, receipt TEXT NOT NULL)');
 }
 
 export function reserve(storage, event, now, enabled) {
@@ -41,47 +43,115 @@ export async function simulate(storage, event, now, enabled, adapter) {
 export class Ledger {
   constructor(ctx, env) { this.storage=ctx.storage; init(this.storage.sql); }
   async fetch(request) {
+    if (request.method==='GET' && new URL(request.url).pathname==='/shadow-status') {
+      const latest=await this.storage.get('latest-shadow');
+      return Response.json({retry_not_before_ms:latest?.retry_not_before_ms ?? null});
+    }
     if (request.method==='POST' && new URL(request.url).pathname==='/shadow') {
       const state=await request.json();
       if (!Number.isSafeInteger(state.scheduled_ms)||!Number.isSafeInteger(state.checked_ms)||state.dispatch!==false) return new Response('Invalid receipt',{status:400});
       const sql=this.storage.sql;
-      sql.exec('INSERT OR IGNORE INTO shadow_ticks VALUES (?, ?, ?)',state.scheduled_ms,state.checked_ms,state.state);
-      sql.exec('DELETE FROM shadow_ticks WHERE scheduled < ?',state.checked_ms-8*WINDOW);
-      const latest=await this.storage.get('latest-shadow');
-      if (!latest || latest.scheduled_ms<=state.scheduled_ms) await this.storage.put('latest-shadow',state);
-      return Response.json({mode:'shadow',dispatch:false});
+      const slot = Math.floor(state.scheduled_ms/SLOT)*SLOT;
+      const inserted = this.storage.transactionSync(() => {
+        const previous=[...sql.exec('SELECT receipt FROM shadow_diagnostics WHERE slot < ? ORDER BY slot DESC LIMIT 1',slot)][0];
+        if(state.last_history_read_ms===null && previous) state.last_history_read_ms=JSON.parse(previous.receipt).last_history_read_ms ?? null;
+        if ([...sql.exec('SELECT scheduled FROM shadow_ticks WHERE scheduled >= ? AND scheduled < ?',slot,slot+SLOT)].length) return false;
+        sql.exec('INSERT INTO shadow_ticks VALUES (?, ?, ?)',state.scheduled_ms,state.checked_ms,state.state);
+        sql.exec('INSERT INTO shadow_diagnostics VALUES (?, ?)',slot,JSON.stringify(state));
+        sql.exec('DELETE FROM shadow_ticks WHERE scheduled < ?',state.checked_ms-8*WINDOW);
+        sql.exec('DELETE FROM shadow_diagnostics WHERE slot < ?',state.checked_ms-8*WINDOW);
+        return true;
+      });
+      if (inserted) {
+        const latest=await this.storage.get('latest-shadow');
+        if (!latest || latest.scheduled_ms<state.scheduled_ms) await this.storage.put('latest-shadow',state);
+      }
+      return Response.json({mode:'shadow',dispatch:false,duplicate:!inserted,last_history_read_ms:state.last_history_read_ms ?? null});
     }
     return Response.json({mode:'disabled', dispatch:false});
   }
 }
 
-export async function inspectShadow(fetcher, now) {
-  const url='https://api.github.com/repos/petrmalatnhl19/banger-nhl-live/actions/workflows/core43-starter-feed.yml/runs?branch=main&per_page=100';
-  // Workers supports manual or follow, not Fetch's redirect:error.
-  // A 3xx is non-ok below and is never followed.
-  const response=await fetcher(url,{method:'GET',headers:{Accept:'application/vnd.github+json','User-Agent':'core43-shadow-watchdog'},redirect:'manual'});
-  if (!response.ok) return {state:'history_unavailable',dispatch:false};
-  const data=await response.json();
-  if (!Array.isArray(data.workflow_runs)) return {state:'history_unavailable',dispatch:false};
-  const rows=data.workflow_runs.filter(r=>r.head_branch==='main' && r.head_repository?.full_name==='petrmalatnhl19/banger-nhl-live');
-  const active=rows.some(r=>r.status!=='completed');
-  const latest=rows.filter(r=>r.status==='completed' && r.conclusion==='success').map(r=>Date.parse(r.updated_at)).filter(t=>Number.isFinite(t)&&t<=now).sort((a,b)=>b-a)[0];
-  return {state:active?'active_or_queued':latest===undefined?'no_success':now-latest>1800000?'stale':'recent_success',
-    last_success_at:latest===undefined?null:new Date(latest).toISOString(),dispatch:false,mode:'shadow'};
+const REPO='petrmalatnhl19/banger-nhl-live';
+const URL_HISTORY='https://api.github.com/repos/'+REPO+'/actions/workflows/core43-starter-feed.yml/runs?branch=main&per_page=30';
+const safeInt=(value)=>typeof value==='string' && /^\d{1,15}$/.test(value) ? Number(value) : null;
+function metadata(response) {
+  const get=(name)=>response.headers?.get(name) ?? null;
+  return {http_status:response.status ?? null,rate_limit:safeInt(get('x-ratelimit-limit')),
+    rate_remaining:safeInt(get('x-ratelimit-remaining')),rate_reset_epoch:safeInt(get('x-ratelimit-reset')),
+    retry_after_seconds:safeInt(get('retry-after'))};
 }
-
+export async function inspectShadow(fetcher, now, options={}) {
+  const started=Date.now();
+  const base={mode:'shadow',dispatch:false,diagnostic_ok:false,history_available:false,
+    http_status:null,rate_limit:null,rate_remaining:null,rate_reset_epoch:null,retry_after_seconds:null,
+    run_count:null,history_age_seconds:null,last_success_at:null,last_history_read_ms:null,source_age_seconds:null,source_age_basis:'not_measured_by_shadow'};
+  let meta={};
+  const finish=(state,reason,extra={})=>({...base,...meta,...extra,state,reason,duration_ms:Date.now()-started});
+  const headers={Accept:'application/vnd.github+json','User-Agent':'core43-shadow-watchdog','X-GitHub-Api-Version':'2026-03-10'};
+  if (typeof options.token==='string' && options.token.length) headers.Authorization='Bearer '+options.token;
+  for(let attempt=1;attempt<=2;attempt++){
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),options.timeoutMs ?? 5000);
+    let response, data, failure;
+    try {
+      response=await fetcher(URL_HISTORY,{method:'GET',headers,redirect:'manual',signal:controller.signal});
+      meta={...metadata(response),attempt};
+      if (!response.ok) {
+        const status=response.status;
+        failure=status===401?'http_401_authentication':status===403?(meta.rate_remaining===0||meta.retry_after_seconds!==null?'rate_limited':'http_403_forbidden_or_restricted'):status===404?'http_404_not_found':status===429?'rate_limited':status>=500&&status<=599?'http_5xx':status>=300&&status<400?'unexpected_redirect':'unexpected_http_status';
+      } else {
+        try {data=await response.json()} catch {failure=controller.signal.aborted?'timeout':'invalid_json'}
+      }
+    } catch { failure=controller.signal.aborted?'timeout':'network_error';meta={attempt}; }
+    finally {clearTimeout(timeout)}
+    if(failure){
+      if(attempt===1 && ['network_error','timeout','http_5xx'].includes(failure) && meta.rate_remaining!==0 && meta.retry_after_seconds==null){
+        await new Promise(resolve=>setTimeout(resolve,options.backoffMs ?? 250));continue;
+      }
+      const retryNotBefore=failure==='rate_limited'||meta.retry_after_seconds!=null ? Math.max(Date.now()+1000*(meta.retry_after_seconds ?? 60),meta.rate_remaining===0?(meta.rate_reset_epoch ?? 0)*1000:0) : null;
+      return finish('history_unavailable',failure,{retry_not_before_ms:retryNotBefore});
+    }
+    if(!Array.isArray(data?.workflow_runs) || data.workflow_runs.some(r=>!r || typeof r!=='object' || typeof r.head_branch!=='string' || typeof r.head_repository?.full_name!=='string'))return finish('history_unavailable','unexpected_structure');
+    const rows=data.workflow_runs.filter(r=>r?.head_branch==='main' && r.head_repository?.full_name===REPO);
+    if(!rows.length)return finish('no_success','empty_history',{history_available:true,run_count:0,last_history_read_ms:Date.now()});
+    if(rows.some(r=>typeof r.status!=='string'||!Number.isFinite(Date.parse(r.updated_at))||Date.parse(r.updated_at)>now))return finish('history_unavailable','unexpected_structure');
+    const latestUpdate=Math.max(...rows.map(r=>Date.parse(r.updated_at)));
+    const latest=rows.filter(r=>r.status==='completed' && r.conclusion==='success').map(r=>Date.parse(r.updated_at)).sort((a,b)=>b-a)[0];
+    const active=rows.some(r=>r.status!=='completed');
+    const stale=now-latestUpdate>1800000;
+    return finish(active?'active_or_queued':latest===undefined?'no_success':now-latest>1800000?'stale':'recent_success',
+      stale?'stale_history':null,{history_available:true,diagnostic_ok:!stale,run_count:rows.length,last_history_read_ms:Date.now(),
+      history_age_seconds:Math.floor((now-latestUpdate)/1000),last_success_at:latest===undefined?null:new Date(latest).toISOString()});
+  }
+}
 export default {
   async fetch() { return new Response('Not found', {status:404}); },
   async scheduled(event, env) {
     // No production path exists. Even an accidental cron cannot dispatch.
     if (env.MODE !== 'shadow') return;
-    const ledger=env.LEDGER.get(env.LEDGER.idFromName('core43-isolated'));
     const checked=Date.now();
-    let report;
-    try {report=await inspectShadow(fetch,checked)} catch {report={state:'history_unavailable',dispatch:false};}
+    let report, ledger;
+    try {
+      ledger=env.LEDGER.get(env.LEDGER.idFromName('core43-isolated'));
+      const status=await ledger.fetch('https://internal.invalid/shadow-status');
+      if(!status.ok) throw Error('ledger_status_unavailable');
+      const prior=await status.json();
+      report=Number.isSafeInteger(prior.retry_not_before_ms)&&prior.retry_not_before_ms>checked
+        ? {state:'history_unavailable',reason:'rate_limit_backoff',diagnostic_ok:false,history_available:false,retry_not_before_ms:prior.retry_not_before_ms,last_history_read_ms:null,dispatch:false}
+        : await inspectShadow(fetch,checked,{token:env.GITHUB_HISTORY_TOKEN});
+    } catch {
+      console.log(JSON.stringify({kind:'core43_shadow_tick',scheduled_ms:event.scheduledTime,checked_ms:checked,state:'history_unavailable',reason:'ledger_error',diagnostic_ok:false,storage_ok:false,dispatch:false}));
+      return;
+    }
     const receipt={...report,scheduled_ms:event.scheduledTime,checked_ms:checked,dispatch:false};
-    const saved=await ledger.fetch('https://internal.invalid/shadow',{method:'POST',body:JSON.stringify(receipt)});
-    if(!saved.ok) throw Error('shadow_receipt_not_saved');
-    console.log(JSON.stringify({kind:'core43_shadow_tick',...receipt}));
+    try {
+      const saved=await ledger.fetch('https://internal.invalid/shadow',{method:'POST',body:JSON.stringify(receipt)});
+      if(!saved.ok) throw Error('shadow_receipt_not_saved');
+      const result=await saved.json();
+      console.log(JSON.stringify({kind:'core43_shadow_tick',...receipt,last_history_read_ms:result.last_history_read_ms,duplicate:result.duplicate===true,storage_ok:true}));
+    } catch {
+      console.log(JSON.stringify({kind:'core43_shadow_tick',...receipt,diagnostic_ok:false,storage_ok:false,reason:'ledger_error'}));
+    }
   }
 };
