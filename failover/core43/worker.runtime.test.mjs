@@ -55,3 +55,18 @@ test('real local workerd: redirect is not followed and only unavailable history 
   assert.equal(outbound,1);
  }finally{if(mf)await mf.dispose();await rm(path,{recursive:true,force:true})}
 });
+
+test('real local workerd: rate-limit backoff persists and suppresses next request',async()=>{
+ const path=await mkdtemp(join(tmpdir(),'core43-workerd-'));let mf;let outbound=0;
+ const fetcher=async()=>{outbound++;return new Response(null,{status:429,headers:{'retry-after':'3600'}})};
+ try{
+  mf=new Miniflare(config(path,'shadow',fetcher));
+  await (await mf.getWorker()).scheduled({cron:'*/15 * * * *'});
+  const ns=await mf.getDurableObjectNamespace('LEDGER');const stub=ns.get(ns.idFromName('core43-isolated'));
+  const receipt=await (await stub.fetch('https://internal.invalid/test-report')).json();
+  assert.equal(receipt.reason,'rate_limited');assert(receipt.retry_not_before_ms>Date.now());
+  await mf.dispose();mf=new Miniflare(config(path,'shadow',fetcher));
+  await (await mf.getWorker()).scheduled({cron:'*/15 * * * *'});
+  assert.equal(outbound,1);
+ }finally{if(mf)await mf.dispose();await rm(path,{recursive:true,force:true})}
+});
