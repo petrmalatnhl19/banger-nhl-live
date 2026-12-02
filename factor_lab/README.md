@@ -27,6 +27,14 @@ If the live source is inaccessible, an existing official response can be provide
 
 ## Audit and next stages
 
+### Stage 07 — descriptive statistical quality
+
+Read-only export freshness: `python3 -m factor_lab.feed_freshness --root . --observed-at <UTC>`. Separates lineup publication timestamps from export receipt time, reports stale/future/unverified timestamps and source inventory counts. Run against a pinned production export revision for production evidence. This does not measure source uptime or establish game-specific coverage; no refresh or scheduling is triggered.
+
+The report also includes aggregate source and category availability and missing-reason counts. Missing-source rows are attributed to the declared primary source, not proof that the source itself failed. These counts describe the supplied archive only, not live coverage or team performance.
+
+`python3 -m factor_lab.statistical_quality --archive /tmp/factor-lab.sqlite3` reads the verified local archive without writes. Reports all 40 factors by factor version and separate data category at T−60 only. Repeated game-side observations do not inflate sample size; conflicts are excluded and counted. Reports missing reasons and observed-sample completeness, not population coverage. Numeric distributions and boolean counts are shown only after at least 30 distinct games within a category; this is a conservative reporting threshold, not a significance or adequacy claim. Object-valued factors report coverage only. No target outcomes, predictive probabilities, calibration, factor weighting, wagering guidance or CORE integration are implemented.
+
 ### Stage 06 — opt-in local immutable archive prototype
 
 Read-only readiness audit: `python3 -m factor_lab.readiness --archive /tmp/factor-lab.sqlite3`. Opens existing SQLite in read-only mode, verifies payload/identity hashes, counts all 40 registry entries separately by current factor version and AUTHENTIC/RECONSTRUCTED/SIMULATED category. An accepted example is not statistical validation, source authenticity, or production readiness. No data are written.
