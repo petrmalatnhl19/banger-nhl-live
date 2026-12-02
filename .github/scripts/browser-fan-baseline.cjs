@@ -63,7 +63,17 @@ async function main() {
           scenario.checks.push('games navigation and live phase');
           await page.screenshot({path: path.join(output, `${width}-${locale}-games.png`), animations: 'disabled'});
           const home = page.locator('#uxMobileNav [data-ux-tab="dashboard"]:visible, #tabDashboard:visible').first();
-          await home.click();
+          // A desktop fixture exposed no visible matching home tab. Record this
+          // separately rather than pretending it is a successful navigation click.
+          scenario.visibleHomeControl = await home.count() > 0;
+          if (scenario.visibleHomeControl) {
+            await home.click();
+            scenario.checks.push('visible home control');
+          } else {
+            await page.goBack({waitUntil: 'domcontentloaded'});
+            scenario.checks.push('browser Back return');
+            scenario.knownGap = 'No visible matching home tab on games view; review desktop navigation separately.';
+          }
           await page.locator('.dash-games-unified .dash-game').first().waitFor();
           empty = true;
           await page.locator('#dashRefresh').click();
