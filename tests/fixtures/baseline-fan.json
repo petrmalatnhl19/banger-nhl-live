@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "kind": "synthetic UI fixture, not historical data",
+  "clock": "2026-11-29T18:00:00Z",
+  "date": "2026-11-29",
+  "previousDate": "2026-11-28",
+  "games": [
+    {"id": 990000001, "gameState": "LIVE", "startTimeUTC": "2026-11-29T16:00:00Z", "awayTeam": {"abbrev": "MIN", "score": 2}, "homeTeam": {"abbrev": "CHI", "score": 1}},
+    {"id": 990000002, "gameState": "FUT", "startTimeUTC": "2026-11-29T22:00:00Z", "awayTeam": {"abbrev": "VAN"}, "homeTeam": {"abbrev": "BOS"}}
+  ],
+  "previousGames": [
+    {"id": 990000003, "gameState": "FINAL", "startTimeUTC": "2026-11-28T19:00:00Z", "awayTeam": {"abbrev": "DAL", "score": 3}, "homeTeam": {"abbrev": "COL", "score": 1}}
+  ],
+  "skaters": [{"playerId": 99001, "skaterFullName": "Fixture Player", "teamAbbrevs": "DAL", "points": 12}],
+  "standings": [{"teamAbbrev": {"default": "DAL"}, "teamName": {"default": "Dallas Stars"}, "points": 20, "gamesPlayed": 12}]
+}
