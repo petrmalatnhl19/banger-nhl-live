@@ -44,8 +44,8 @@ Public API has lower limits (typically 60/hour per originating IP); authenticate
 typically 5,000/hour, subject to secondary limits. The Worker makes at most two GETs per tick
 and does not retry authentication, permissions, rate-limit or redirect responses. Transient network,
 timeout and 5xx failures get one bounded retry unless rate headers prohibit it. Individual requests
-timeout after 5 seconds. Cross-slot Retry-After enforcement is not yet implemented; check production
-headers before rollout. The response page is reduced to 30 recent runs; it is not a full historical census.
+timeout after 5 seconds. Numeric Retry-After and exhausted primary rate reset are persisted in the ledger;
+subsequent slots observe the backoff across restart without another GitHub request. The response page is reduced to 30 recent runs; it is not a full historical census.
 GitHub: https://docs.github.com/en/rest/actions/workflow-runs
 Cloudflare: https://developers.cloudflare.com/durable-objects/platform/limits/
 
@@ -73,4 +73,4 @@ deployment and reason/http_status/rate_remaining/storage_ok/dispatch; export evi
 windows. Compare to GitHub watchdog artifact including source age and handoff. Confirm workers.dev
 and preview URLs off, cron unchanged, dispatch false and V2 writes disabled. Roll back to previous
 version without deleting SQLite namespace/ledger; disable cron if necessary. Do not approve rollout
-until CI and outstanding source-age, cross-slot limit and production verification checks are reviewed.
+until CI and outstanding source-age and production verification checks are reviewed.
