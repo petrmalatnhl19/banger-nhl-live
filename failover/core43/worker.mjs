@@ -125,6 +125,21 @@ export async function inspectShadow(fetcher, now, options={}) {
       history_age_seconds:Math.floor((now-latestUpdate)/1000),last_success_at:latest===undefined?null:new Date(latest).toISOString()});
   }
 }
+// Independent observations; null means not measured, never a successful check.
+export function separateMetrics(report, scheduled, checked) {
+  const valid=Number.isSafeInteger(scheduled)&&Number.isSafeInteger(checked);
+  const age=report.history_age_seconds;
+  return {
+    metrics_schema:'core43.shadow.metrics.v1',
+    slot_ms:valid?Math.floor(scheduled/SLOT)*SLOT:null,
+    slot_delay_ms:valid?checked-Math.floor(scheduled/SLOT)*SLOT:null,
+    github_history_read_ok:report.history_available===true?true:report.reason==='rate_limit_backoff'||report.reason==='ledger_error'?null:false,
+    github_history_fresh:report.history_available===true&&Number.isFinite(age)?age<=1800:null,
+    rotowire_source_age_seconds:null,
+    rotowire_source_age_basis:'not_measured_by_shadow'
+  };
+}
+
 export default {
   async fetch() { return new Response('Not found', {status:404}); },
   async scheduled(event, env) {
@@ -141,10 +156,10 @@ export default {
         ? {state:'history_unavailable',reason:'rate_limit_backoff',diagnostic_ok:false,history_available:false,retry_not_before_ms:prior.retry_not_before_ms,last_history_read_ms:null,dispatch:false}
         : await inspectShadow(fetch,checked,{token:env.GITHUB_HISTORY_TOKEN});
     } catch {
-      console.log(JSON.stringify({kind:'core43_shadow_tick',scheduled_ms:event.scheduledTime,checked_ms:checked,state:'history_unavailable',reason:'ledger_error',diagnostic_ok:false,storage_ok:false,dispatch:false}));
+      console.log(JSON.stringify({kind:'core43_shadow_tick',...separateMetrics({reason:'ledger_error'},event.scheduledTime,checked),scheduled_ms:event.scheduledTime,checked_ms:checked,state:'history_unavailable',reason:'ledger_error',diagnostic_ok:false,storage_ok:false,dispatch:false}));
       return;
     }
-    const receipt={...report,scheduled_ms:event.scheduledTime,checked_ms:checked,dispatch:false};
+    const receipt={...report,...separateMetrics(report,event.scheduledTime,checked),scheduled_ms:event.scheduledTime,checked_ms:checked,dispatch:false};
     try {
       const saved=await ledger.fetch('https://internal.invalid/shadow',{method:'POST',body:JSON.stringify(receipt)});
       if(!saved.ok) throw Error('shadow_receipt_not_saved');
