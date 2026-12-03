@@ -45,3 +45,19 @@ test('ledger failure is classified without exposing raw storage error',async()=>
   assert.equal(logged.reason,'ledger_error');assert.equal(logged.diagnostic_ok,false);assert.equal(logged.storage_ok,false);assert.equal(logged.dispatch,false);assert(!JSON.stringify(logged).includes('secret-storage-error'));
  }finally{globalThis.fetch=original;console.log=logger}
 });
+
+test('independent metrics distinguish stale history from failed reads',async()=>{
+ const {separateMetrics}=await import('./worker.mjs');
+ const stale=await inspectShadow(async()=>Response.json({workflow_runs:[row(new Date(NOW-3600000).toISOString())]}),NOW,opts);
+ const m=separateMetrics(stale,900002,900250);
+ assert.equal(m.github_history_read_ok,true);assert.equal(m.github_history_fresh,false);
+ assert.equal(m.slot_ms,900000);assert.equal(m.slot_delay_ms,250);
+ assert.equal(m.rotowire_source_age_seconds,null);
+ for(const reason of ['ledger_error','rate_limit_backoff'])assert.equal(separateMetrics({reason},NOW,NOW).github_history_read_ok,null);
+ const failed=separateMetrics({reason:'http_401_authentication'},NOW,NOW);
+ assert.equal(failed.github_history_read_ok,false);assert.equal(failed.github_history_fresh,null);
+ const empty=separateMetrics({history_available:true},NOW,NOW);
+ assert.equal(empty.github_history_read_ok,true);assert.equal(empty.github_history_fresh,null);
+ const fresh=separateMetrics({history_available:true,history_age_seconds:1800},NOW,NOW);
+ assert.equal(fresh.github_history_fresh,true);
+});
