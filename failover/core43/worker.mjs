@@ -3,6 +3,7 @@ export const COOLDOWN = 30 * 60 * 1000;
 export const WINDOW = 24 * 60 * 60 * 1000;
 export const MAX_ATTEMPTS = 2;
 export const SLOT = 15 * 60 * 1000;
+export const HISTORY_FRESH_MS = 30 * 60 * 1000;
 
 export function init(sql) {
   sql.exec('CREATE TABLE IF NOT EXISTS attempts (id TEXT PRIMARY KEY, created INTEGER NOT NULL, outcome TEXT NOT NULL)');
@@ -85,7 +86,7 @@ export async function inspectShadow(fetcher, now, options={}) {
   const started=Date.now();
   const base={mode:'shadow',dispatch:false,diagnostic_ok:false,history_available:false,
     http_status:null,rate_limit:null,rate_remaining:null,rate_reset_epoch:null,retry_after_seconds:null,
-    run_count:null,history_age_seconds:null,last_success_at:null,last_history_read_ms:null,source_age_seconds:null,source_age_basis:'not_measured_by_shadow'};
+    run_count:null,history_age_seconds:null,history_age_ms:null,last_success_at:null,last_history_read_ms:null,source_age_seconds:null,source_age_basis:'not_measured_by_shadow'};
   let meta={};
   const finish=(state,reason,extra={})=>({...base,...meta,...extra,state,reason,duration_ms:Date.now()-started});
   const headers={Accept:'application/vnd.github+json','User-Agent':'core43-shadow-watchdog','X-GitHub-Api-Version':'2026-03-10'};
@@ -119,22 +120,27 @@ export async function inspectShadow(fetcher, now, options={}) {
     const latestUpdate=Math.max(...rows.map(r=>Date.parse(r.updated_at)));
     const latest=rows.filter(r=>r.status==='completed' && r.conclusion==='success').map(r=>Date.parse(r.updated_at)).sort((a,b)=>b-a)[0];
     const active=rows.some(r=>r.status!=='completed');
-    const stale=now-latestUpdate>1800000;
-    return finish(active?'active_or_queued':latest===undefined?'no_success':now-latest>1800000?'stale':'recent_success',
+    const ageMs=now-latestUpdate;
+    const stale=ageMs>HISTORY_FRESH_MS;
+    return finish(active?'active_or_queued':latest===undefined?'no_success':now-latest>HISTORY_FRESH_MS?'stale':'recent_success',
       stale?'stale_history':null,{history_available:true,diagnostic_ok:!stale,run_count:rows.length,last_history_read_ms:Date.now(),
-      history_age_seconds:Math.floor((now-latestUpdate)/1000),last_success_at:latest===undefined?null:new Date(latest).toISOString()});
+      history_age_ms:ageMs,history_age_seconds:Math.floor(ageMs/1000),last_success_at:latest===undefined?null:new Date(latest).toISOString()});
   }
 }
 // Independent observations; null means not measured, never a successful check.
 export function separateMetrics(report, scheduled, checked) {
   const valid=Number.isSafeInteger(scheduled)&&Number.isSafeInteger(checked);
-  const age=report.history_age_seconds;
+  const age=report.history_age_ms;
+  const success=Date.parse(report.last_success_at);
   return {
-    metrics_schema:'core43.shadow.metrics.v1',
+    metrics_schema:'core43.shadow.metrics.v2',
     slot_ms:valid?Math.floor(scheduled/SLOT)*SLOT:null,
     slot_delay_ms:valid?checked-Math.floor(scheduled/SLOT)*SLOT:null,
+    scheduler_tick_observed:valid?true:null,
     github_history_read_ok:report.history_available===true?true:report.reason==='rate_limit_backoff'||report.reason==='ledger_error'?null:false,
-    github_history_fresh:report.history_available===true&&Number.isFinite(age)?age<=1800:null,
+    github_history_fresh:report.history_available===true&&Number.isSafeInteger(age)&&age>=0?age<=HISTORY_FRESH_MS:null,
+    github_workflow_recent_success:report.history_available===true&&valid&&Number.isFinite(success)&&success<=checked?checked-success<=HISTORY_FRESH_MS:null,
+    import_success:null,
     rotowire_source_age_seconds:null,
     rotowire_source_age_basis:'not_measured_by_shadow'
   };
