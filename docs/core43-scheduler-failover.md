@@ -74,3 +74,6 @@ windows. Compare to GitHub watchdog artifact including source age and handoff. C
 and preview URLs off, cron unchanged, dispatch false and V2 writes disabled. Roll back to previous
 version without deleting SQLite namespace/ledger; disable cron if necessary. Do not approve rollout
 until CI and outstanding source-age and production verification checks are reviewed.
+
+## Independent metrics v1
+Keep diagnostic_ok unchanged for compatibility. Count unique slot_ms for scheduler coverage, slot_delay_ms for timing, storage_ok for persistence, github_history_read_ok for validated history reads (null when skipped), and github_history_fresh for run-update freshness (null when unknown). Stale history is a successful read but not fresh. Report each denominator separately; legacy records lack the new metrics. rotowire_source_age_seconds remains null in the Worker: use the trusted watchdog source receipt separately. Do not equate history freshness with source freshness. The existing stricter diagnostic gate remains unchanged. No dispatch or deployment is enabled.
