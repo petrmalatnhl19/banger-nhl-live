@@ -70,3 +70,32 @@ test('real local workerd: rate-limit backoff persists and suppresses next reques
   assert.equal(outbound,1);
  }finally{if(mf)await mf.dispose();await rm(path,{recursive:true,force:true})}
 });
+
+test('real local workerd: v2 metrics persist alongside unchanged legacy receipts',async()=>{
+ const path=await mkdtemp(join(tmpdir(),'core43-workerd-'));let mf;
+ const fetcher=async()=>Response.json({workflow_runs:[{head_branch:'main',head_repository:{full_name:'petrmalatnhl19/banger-nhl-live'},status:'completed',conclusion:'success',updated_at:new Date(Date.now()-10000).toISOString()}]});
+ const stub=async()=>{const ns=await mf.getDurableObjectNamespace('LEDGER');return ns.get(ns.idFromName('core43-isolated'))};
+ const diagnostics=async()=> (await (await stub()).fetch('https://internal.invalid/test-diagnostics')).json();
+ try{
+  mf=new Miniflare(config(path,'shadow',fetcher));
+  const at=Math.floor(Date.now()/900000)*900000-900000;
+  const legacy={scheduled_ms:at,checked_ms:at,state:'recent_success',dispatch:false,diagnostic_ok:true,history_age_seconds:1800};
+  assert.equal((await (await stub()).fetch('https://internal.invalid/shadow',{method:'POST',body:JSON.stringify(legacy)})).status,200);
+  await (await mf.getWorker()).scheduled({cron:'*/15 * * * *'});
+  let rows=await diagnostics();
+  assert.equal(rows.length,2);
+  assert.deepEqual(rows[0].receipt,legacy);
+  const receipt=rows[1].receipt;
+  assert.equal(receipt.metrics_schema,'core43.shadow.metrics.v2');
+  assert.equal(receipt.github_history_read_ok,true);
+  assert.equal(receipt.github_history_fresh,true);
+  assert.equal(receipt.github_workflow_recent_success,true);
+  assert.equal(receipt.scheduler_tick_observed,true);
+  assert.equal(receipt.import_success,null);
+  assert.equal(receipt.rotowire_source_age_seconds,null);
+  assert(Number.isSafeInteger(receipt.history_age_ms));
+  assert.equal(receipt.dispatch,false);
+  await mf.dispose();mf=new Miniflare(config(path,'disabled',fetcher));
+  assert.deepEqual(await diagnostics(),rows);
+ }finally{if(mf)await mf.dispose();await rm(path,{recursive:true,force:true})}
+});

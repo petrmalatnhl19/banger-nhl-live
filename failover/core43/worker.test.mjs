@@ -4,7 +4,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {mkdtempSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {init,reserve,simulate,COOLDOWN,WINDOW,inspectShadow} from './worker.mjs';
+import {init,reserve,simulate,COOLDOWN,WINDOW,inspectShadow,separateMetrics} from './worker.mjs';
 
 function db(path=':memory:') {
   const conn=new DatabaseSync(path);
@@ -58,6 +58,32 @@ test('independent metrics distinguish stale history from failed reads',async()=>
  assert.equal(failed.github_history_read_ok,false);assert.equal(failed.github_history_fresh,null);
  const empty=separateMetrics({history_available:true},NOW,NOW);
  assert.equal(empty.github_history_read_ok,true);assert.equal(empty.github_history_fresh,null);
- const fresh=separateMetrics({history_available:true,history_age_seconds:1800},NOW,NOW);
+ const fresh=separateMetrics({history_available:true,history_age_ms:1800000},NOW,NOW);
  assert.equal(fresh.github_history_fresh,true);
+ assert.equal(separateMetrics({history_available:true,history_age_seconds:1800},NOW,NOW).github_history_fresh,null);
+});
+
+test('exact history freshness boundary agrees with diagnostic verdict',async()=>{
+ for(const [age,fresh] of [[1799999,true],[1800000,true],[1800001,false],[1800999,false]]){
+  const report=await inspectShadow(async()=>Response.json({workflow_runs:[row(new Date(NOW-age).toISOString())]}),NOW,opts);
+  const m=separateMetrics(report,NOW,NOW);
+  assert.equal(report.history_age_ms,age);
+  assert.equal(report.history_age_seconds,Math.floor(age/1000));
+  assert.equal(report.diagnostic_ok,fresh);
+  assert.equal(m.github_history_fresh,fresh);
+  assert.equal(m.github_workflow_recent_success,fresh);
+  assert.equal(m.github_history_read_ok,true);
+  assert.equal(m.scheduler_tick_observed,true);
+  assert.equal(m.import_success,null);
+  assert.equal(m.rotowire_source_age_seconds,null);
+ }
+});
+
+test('current active history does not prove a successful import',async()=>{
+ const report=await inspectShadow(async()=>Response.json({workflow_runs:[{...row(),status:'in_progress',conclusion:null}]}),NOW,opts);
+ const m=separateMetrics(report,NOW,NOW);
+ assert.equal(report.state,'active_or_queued');
+ assert.equal(m.github_history_fresh,true);
+ assert.equal(m.github_workflow_recent_success,null);
+ assert.equal(m.import_success,null);
 });
