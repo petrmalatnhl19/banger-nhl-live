@@ -60,6 +60,49 @@ def reject_conflicting_starters(rows):
     return [row for row in rows if (row["game_id"],row["team_code"]) not in conflicts], conflicts
 
 
+def diagnose_batch(rows):
+    """Describe validated candidates, not database inserts or proof of a change.
+
+    The uniqueness key matches both writers. Differently timed goalie identities
+    may be a genuine change, but never relax the existing conflict rejection.
+    """
+    pairs = {}
+    keys = {}
+    for row in rows:
+        pair = (row["game_id"], row["team_code"])
+        published = row["source_published_at"]
+        key = (*pair, row["goalie_id"], row["source_url"], published)
+        keys.setdefault(key, []).append(row)
+        pairs.setdefault(pair, {}).setdefault(row["goalie_id"], set()).add(published)
+    conflicting = [identities for identities in pairs.values() if len(identities) > 1]
+    simultaneous = sum(any(times & other for i, times in enumerate(ids.values())
+                           for other in list(ids.values())[i+1:]) for ids in conflicting)
+    return {
+        "validated_candidates": len(rows),
+        "repeated_keys": sum(len(group)-1 for group in keys.values()),
+        "same_key_payload_disagreements": sum(len({(r["source_name"], r["article_text"]) for r in group}) > 1 for group in keys.values()),
+        "conflicting_pairs": len(conflicting),
+        "same_publication_time_conflicting_pairs": simultaneous,
+        "possible_change_unverified_pairs": len(conflicting)-simultaneous,
+    }
+
+
+def distinct_evidence(rows):
+    """Keep first clocks for exact repeats; reject ambiguous same-key payloads."""
+    groups = {}
+    for row in rows:
+        key = tuple(row[k] for k in ("game_id", "team_code", "goalie_id", "source_url", "source_published_at"))
+        groups.setdefault(key, []).append(row)
+    accepted = []
+    rejected = 0
+    for group in groups.values():
+        if len({(r["source_name"], r["article_text"], r["source_snapshot_at"]) for r in group}) != 1:
+            rejected += 1
+        else:
+            accepted.append(group[0])
+    return accepted, rejected
+
+
 def main():
     url=os.environ.get("CORE43_STARTER_FEED_URL","").strip()
     token=os.environ.get("CORE43_STARTER_FEED_TOKEN","").strip()
@@ -149,9 +192,13 @@ def main():
             continue
         valid.append({"game_id":r["gameId"],"team_code":r["teamCode"],"goalie_id":str(r["goalieId"]),"evidence_status":"confirmed","source_name":name,"source_url":source,"source_published_at":published.isoformat(),"article_text":text, "source_snapshot_at":None if use_remote else snapshot.isoformat(),
             "observed_at":observed.isoformat(), "verified_at":verified.isoformat()})
+    print("Starter candidate diagnostics: " + json.dumps(diagnose_batch(valid), sort_keys=True))
     valid, conflicts = reject_conflicting_starters(valid)
     if conflicts:
         print(f"::warning title=CORE 4.3 conflicting starters::Skipped {len(conflicts)} game/team pairs with contradictory confirmed goalie IDs")
+    valid, disagreeing_keys = distinct_evidence(valid)
+    if disagreeing_keys:
+        print(f"::warning title=CORE 4.3 ambiguous evidence::Skipped {disagreeing_keys} keys with differing evidence payloads")
     if ambiguous:
         print(f"Skipped {len(ambiguous)} games with conflicting schedule snapshots")
     if not valid:
@@ -161,7 +208,7 @@ def main():
     with urllib.request.urlopen(req,timeout=30) as response:
         if response.status not in (200,201,204):
             raise RuntimeError("Supabase evidence insert failed")
-    print(f"Accepted {len(valid)} timestamped confirmed goalie reports")
+    print(f"Submitted {len(valid)} timestamped confirmed goalie reports; existing keys ignored by database; inserted count unknown")
 
 if __name__=="__main__":
     main()
