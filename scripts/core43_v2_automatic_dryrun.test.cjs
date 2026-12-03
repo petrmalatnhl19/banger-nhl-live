@@ -51,6 +51,20 @@ test("missing, late, conflicting and tampered evidence",()=>{
  assert.equal(archiveGate(fixture(now,[...rows,{...rows[0],goalie_id:"9"}]),now),"away_conflicting_starter");
  assert.equal(archiveGate({...good,record:{...good.record,starterEvidence:[]}},now),"invalid_v2_capture");
 });
+test("confirmation clock boundaries, future reports and later goalie changes stay conservative",()=>{
+ const rows=fixture().record.starterEvidence;
+ const away=rows.find(e=>e.team_code==="DAL"),home=rows.find(e=>e.team_code==="MIN");
+ const early="2026-11-27T18:59:59.999Z", late="2026-11-27T19:00:00.001Z";
+ assert.equal(archiveGate(fixture(now,[{...away,source_published_at:early,verified_at:now},home]),now),null);
+ assert.equal(archiveGate(fixture(now,[{...away,source_published_at:early,verified_at:late},home]),now),"away_missing_verified_starter");
+ assert.equal(archiveGate(fixture(now,[{...away,source_published_at:late,verified_at:now},home]),now),"away_missing_verified_starter");
+ assert.equal(archiveGate(fixture(now,[{...away,source_published_at:"2026-11-27T20:01:00Z",verified_at:"2026-11-27T20:02:00Z"},home]),now),"away_missing_verified_starter");
+ assert.equal(archiveGate(fixture(now,[away,home,{...away,goalie_id:"9",source_published_at:early,verified_at:early}]),now),"away_conflicting_starter");
+ // A genuinely later report must not rewrite a frozen prediction's evidence.
+ const original=fixture(now,[away,home]);
+ const later=fixture(now,[away,home,{...away,goalie_id:"9",source_published_at:late,verified_at:late}]);
+ assert.equal(later.sha256,original.sha256);
+});
 test("writer blocks POST on invalid input and preserves hashed evidence on valid input",async()=>{
  let posts=0;
  const opts={url:"https://example.supabase.co",key:"test",enabled:true,now,fetchImpl:async(url,o)=>{posts++;const row=JSON.parse(o.body).archive_row;assert.equal(row.capture_sha256,hashRecord(row.payload));assert.equal(row.payload.starterEvidence.length,2);return {status:200,json:async()=>true};}};
