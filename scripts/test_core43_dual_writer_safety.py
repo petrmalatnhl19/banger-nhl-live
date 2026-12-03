@@ -50,6 +50,7 @@ class DualWriterSafety(unittest.TestCase):
         self.run_import([self.report, self.report])
         self.assertEqual(self.rows, original)
         self.assertEqual(len(self.rows), 1)
+        self.assertEqual(len(json.loads(self.requests[-1].data)), 1)
         self.assertEqual(self.requests[-1].get_header('Prefer'), 'resolution=ignore-duplicates,return=minimal')
         self.assertIn('on_conflict=game_id,team_code,goalie_id,source_url,source_published_at', self.requests[-1].full_url)
 
@@ -59,6 +60,16 @@ class DualWriterSafety(unittest.TestCase):
         self.assertFalse(self.rows)
         self.run_import([self.report])
         self.assertEqual(len(self.rows), 1)
+
+    def test_reverse_payload_disagreement_rejects_both_orders(self):
+        changed = {**self.report, 'confirmationEvidence': 'Different evidence text.'}
+        for rows in ([self.report, changed], [changed, self.report]):
+            self.run_import(rows)
+            self.assertFalse(self.requests)
+
+    def test_same_report_different_source_is_not_a_duplicate(self):
+        self.run_import([self.report, {**self.report, 'sourceUrl': 'https://other.invalid/report'}])
+        self.assertEqual(len(self.rows), 2)
 
     def test_missing_future_and_postgame_are_not_written(self):
         future = (dt.datetime.now(dt.timezone.utc)+dt.timedelta(minutes=10)).isoformat().replace('+00:00','Z')
@@ -92,6 +103,50 @@ class DualWriterSafety(unittest.TestCase):
                          '\nconcurrency:\n  group: core43-starter-feed-production\n  cancel-in-progress: false',
                          "if: github.ref == 'refs/heads/main'", 'github.run_attempt'):
             self.assertIn(fragment, workflow)
+        self.assertNotIn('queue: max', workflow)
+
+
+class SinglePendingQueueModel:
+    """Documented single-pending Actions semantics, not a live Actions emulator."""
+    def __init__(self):
+        self.active = None
+        self.pending = None
+        self.replaced = []
+
+    def enqueue(self, run):
+        if self.active is None:
+            self.active = run
+        else:
+            if self.pending is not None:
+                self.replaced.append(self.pending)
+            self.pending = run
+
+    def finish(self):
+        self.active, self.pending = self.pending, None
+
+
+class QueueContractTests(unittest.TestCase):
+    def test_two_scheduled_runs(self):
+        queue = SinglePendingQueueModel()
+        queue.enqueue(('schedule', 1))
+        queue.enqueue(('schedule', 2))
+        self.assertEqual(queue.active, ('schedule', 1))
+        self.assertEqual(queue.pending, ('schedule', 2))
+        queue.finish()
+        self.assertEqual(queue.active, ('schedule', 2))
+
+    def test_manual_push_and_simulated_cloudflare_replace_pending_not_active(self):
+        queue = SinglePendingQueueModel()
+        queue.enqueue(('schedule', 1))
+        for run in [('workflow_dispatch', 2), ('push', 3), ('workflow_dispatch', 4)]:
+            queue.enqueue(run)
+            self.assertEqual(queue.active, ('schedule', 1))
+        self.assertEqual(queue.replaced, [('workflow_dispatch', 2), ('push', 3)])
+        self.assertEqual(queue.pending, ('workflow_dispatch', 4))
+        queue.finish()
+        self.assertEqual(queue.active, ('workflow_dispatch', 4))
+        queue.finish()
+        self.assertIsNone(queue.active)
 
 
 if __name__ == '__main__':

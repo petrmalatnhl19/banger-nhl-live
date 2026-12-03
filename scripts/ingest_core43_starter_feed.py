@@ -87,6 +87,22 @@ def diagnose_batch(rows):
     }
 
 
+def distinct_evidence(rows):
+    """Keep first clocks for exact repeats; reject ambiguous same-key payloads."""
+    groups = {}
+    for row in rows:
+        key = tuple(row[k] for k in ("game_id", "team_code", "goalie_id", "source_url", "source_published_at"))
+        groups.setdefault(key, []).append(row)
+    accepted = []
+    rejected = 0
+    for group in groups.values():
+        if len({(r["source_name"], r["article_text"], r["source_snapshot_at"]) for r in group}) != 1:
+            rejected += 1
+        else:
+            accepted.append(group[0])
+    return accepted, rejected
+
+
 def main():
     url=os.environ.get("CORE43_STARTER_FEED_URL","").strip()
     token=os.environ.get("CORE43_STARTER_FEED_TOKEN","").strip()
@@ -180,6 +196,9 @@ def main():
     valid, conflicts = reject_conflicting_starters(valid)
     if conflicts:
         print(f"::warning title=CORE 4.3 conflicting starters::Skipped {len(conflicts)} game/team pairs with contradictory confirmed goalie IDs")
+    valid, disagreeing_keys = distinct_evidence(valid)
+    if disagreeing_keys:
+        print(f"::warning title=CORE 4.3 ambiguous evidence::Skipped {disagreeing_keys} keys with differing evidence payloads")
     if ambiguous:
         print(f"Skipped {len(ambiguous)} games with conflicting schedule snapshots")
     if not valid:
