@@ -1,0 +1,57 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {COOLDOWN,WINDOW} from './worker.mjs';
+import {classify,initSimulation,reserveSimulation,runSimulation} from './controlled-simulation.mjs';
+
+const NOW=100000000;
+const ready={id:'1',enabled:true,cloudflare_ok:true,supabase_ok:true,github_rate_limited:false,github_history_read_ok:true,active_or_queued:false,source_fresh:false,import_current:false,scheduled_run_missing:true,evidence_trusted:true};
+function db(path=':memory:'){
+ const conn=new DatabaseSync(path);
+ const storage={sql:{exec(q,...args){const s=conn.prepare(q);return /^SELECT/i.test(q)?s.all(...args):(s.run(...args),[])}},transactionSync(fn){conn.exec('BEGIN IMMEDIATE');try{const r=fn();conn.exec('COMMIT');return r}catch(e){conn.exec('ROLLBACK');throw e}}};
+ initSimulation(storage.sql);return {storage,close:()=>conn.close()};
+}
+test('all safety conditions fail closed and remain diagnostic',()=>{
+ for(const [change,reason] of [[{enabled:false},'disabled'],[{cloudflare_ok:false},'cloudflare_unavailable'],[{cloudflare_ok:null},'cloudflare_unknown'],[{supabase_ok:false},'supabase_unavailable'],[{supabase_ok:null},'supabase_unknown'],[{github_rate_limited:true},'github_rate_limited'],[{github_history_read_ok:false},'github_unavailable'],[{github_history_read_ok:null},'github_unknown'],[{github_rate_limited:null},'github_rate_unknown'],[{active_or_queued:true},'active_or_queued'],[{active_or_queued:null},'queue_unknown'],[{source_fresh:true,import_current:true},'current_import'],[{source_fresh:null},'source_freshness_unknown_or_fresh'],[{import_current:null},'import_state_unknown_or_current'],[{scheduled_run_missing:false},'stale_source_without_missing_run'],[{scheduled_run_missing:null},'schedule_unknown'],[{evidence_trusted:false},'untrusted_evidence']])assert.equal(classify({...ready,...change}),reason);
+ assert.equal(classify(ready),'candidate');
+});
+test('concurrency, replay, cooldown, rolling limit and emergency disable',async()=>{
+ const {storage,close}=db();let calls=0;
+ try{
+  const adapter=async()=>{calls++};
+  const pair=await Promise.all([runSimulation(storage,ready,NOW,adapter),runSimulation(storage,ready,NOW,adapter)]);
+  assert.deepEqual(pair.map(x=>x.reason).sort(),['duplicate','simulated_success']);assert(pair.every(x=>x.dispatch===false));assert.equal(calls,1);
+  assert.equal((await runSimulation(storage,{...ready,id:'2'},NOW+1,adapter)).reason,'cooldown');
+  assert.equal((await runSimulation(storage,{...ready,id:'2'},NOW+COOLDOWN,adapter)).reason,'simulated_success');
+  assert.equal((await runSimulation(storage,{...ready,id:'3'},NOW+2*COOLDOWN,adapter)).reason,'limit');
+  assert.equal((await runSimulation(storage,{...ready,id:'3',enabled:false},NOW+WINDOW+COOLDOWN,adapter)).reason,'disabled');
+  assert.equal((await runSimulation(storage,{...ready,id:'3'},NOW+WINDOW+COOLDOWN,adapter)).reason,'simulated_success');
+  assert.equal(calls,3);
+ }finally{close()}
+});
+test('uncertain or crashed reservation blocks different IDs after restart and after cooldown',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'core43-controlled-'));const path=join(dir,'simulation.sqlite');let a=db(path);
+ try{
+  assert.equal((await runSimulation(a.storage,ready,NOW,async()=>{throw Error('stub timeout')})).reason,'uncertain');
+  a.close();a=db(path);
+  assert.equal(reserveSimulation(a.storage,ready,NOW+WINDOW),'duplicate');
+  assert.equal(reserveSimulation(a.storage,{...ready,id:'2'},NOW+WINDOW),'unresolved_previous_attempt');
+  assert.equal([...a.storage.sql.exec('SELECT outcome FROM simulation_attempts')][0].outcome,'uncertain');
+ }finally{a.close();rmSync(dir,{recursive:true})}
+ const b=db();try{assert.equal(reserveSimulation(b.storage,ready,NOW),'reserved');assert.equal(reserveSimulation(b.storage,{...ready,id:'2'},NOW+WINDOW),'unresolved_previous_attempt')}finally{b.close()}
+});
+test('unknown observations never invoke adapter',async()=>{
+ const {storage,close}=db();try{const r=await runSimulation(storage,{...ready,source_fresh:null},NOW,async()=>assert.fail('never invoke'));assert.equal(r.dispatch,false);assert.equal(r.reason,'source_freshness_unknown_or_fresh');assert.equal([...storage.sql.exec('SELECT id FROM simulation_attempts')].length,0)}finally{close()}
+});
+test('active reservation blocks concurrent distinct IDs and backwards clock blocks new requests',async()=>{
+ const {storage,close}=db();try{
+  let release;let calls=0;
+  const pending=runSimulation(storage,ready,NOW,()=>new Promise(resolve=>{calls++;release=resolve}));
+  assert.equal((await runSimulation(storage,{...ready,id:'2'},NOW,async()=>assert.fail('never invoke'))).reason,'unresolved_previous_attempt');
+  release();assert.equal((await pending).reason,'simulated_success');assert.equal(calls,1);
+  assert.equal(reserveSimulation(storage,{...ready,id:'3'},NOW-1),'clock_reversed');
+ }finally{close()}
+});
