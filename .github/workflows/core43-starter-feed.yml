@@ -6,12 +6,25 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '*/15 * * * *'
+# One active import across schedule, push and dispatch; a newer pending run may
+# replace an older pending run. This does not lock the database Cron writer.
+concurrency:
+  group: core43-starter-feed-production
+  cancel-in-progress: false
 jobs:
   ingest:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
+      - name: Record import execution context
+        env:
+          TRIGGER: ${{ github.event_name }}
+          RUN_ID: ${{ github.run_id }}
+          ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          printf 'Starter feed trigger=%s run=%s attempt=%s\n' "$TRIGGER" "$RUN_ID" "$ATTEMPT" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:

@@ -11,6 +11,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 -m unittest -v scripts.test_core43_archive_reliability scripts.test_core43_scheduler_watchdog scripts.test_core43_watchdog_source
+      - name: Isolated starter feed concurrency and replay contracts
+        run: python3 -m unittest -v scripts.test_core43_dual_writer_safety scripts.test_core43_conflicting_starters scripts.test_core43_source_provenance scripts.test_core43_legacy_evidence scripts.test_core43_rotowire_publisher_provenance scripts.test_core43_goalie_id_validation scripts.test_core43_schedule_pagination
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -59,6 +61,29 @@ jobs:
           name: core43-scheduler-watchdog-smoke
           path: core43-scheduler-watchdog.json
           retention-days: 7
+  starter-writer-sql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: isolated_test
+          POSTGRES_DB: core43_writer_test
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: isolated_test
+      PGDATABASE: core43_writer_test
+      CORE43_ISOLATED_SQL_TEST: 'yes'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test simultaneous evidence inserts in disposable PostgreSQL
+        run: bash scripts/sql/test_core43_dual_writer_concurrent.sh
   cloudflare-runtime:
     permissions:
       contents: read
