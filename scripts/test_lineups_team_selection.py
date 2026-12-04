@@ -109,3 +109,22 @@ class FormationTests(unittest.TestCase):
         r=record()
         r["defense"][0]=["one"]
         self.assertFalse(complete(r))
+
+class HistoryTimestampTests(unittest.TestCase):
+    def test_same_day_older_candidate(self):
+        self.assertEqual(select_team(record(2),record(1),NOW)[1],"candidate_older")
+    def test_equivalent_offsets(self):
+        from scripts.lineups_team_selection import timestamp
+        a={"publishedAt":"2026-12-03T22:00:00+00:00"}
+        b={"publishedAt":"2026-12-03T23:00:00+01:00"}
+        self.assertEqual(timestamp(a,NOW),timestamp(b,NOW))
+    def test_repeated_selection_is_stable(self):
+        candidate=record()
+        first,_=select_team(candidate,record(2),NOW)
+        second,_=select_team(candidate,first,NOW)
+        self.assertEqual(first,second)
+    def test_importer_uses_timestamp_guards(self):
+        from pathlib import Path
+        source=(Path(__file__).parent/"update_lineups.py").read_text()
+        self.assertIn("record_stamp<previous_stamp",source)
+        self.assertIn("current_stamp<=previous_stamp",source)
