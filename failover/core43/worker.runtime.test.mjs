@@ -99,3 +99,13 @@ test('real local workerd: v2 metrics persist alongside unchanged legacy receipts
   assert.deepEqual(await diagnostics(),rows);
  }finally{if(mf)await mf.dispose();await rm(path,{recursive:true,force:true})}
 });
+
+test('real local workerd: decode deflated receipt without filesystem or network',async()=>{
+ const path=await mkdtemp(join(tmpdir(),'core43-workerd-'));let mf;
+ try{
+  mf=new Miniflare(config(path,'disabled',()=>assert.fail('network')));
+  const ns=await mf.getDurableObjectNamespace('LEDGER'),stub=ns.get(ns.idFromName('core43-isolated'));
+  const r=await stub.fetch('https://internal.invalid/test-receipt-decoder',{method:'POST',body:'UEsDBBQAAAAIAClvhF0zmjBxDwAAAA0AAAAcAAAAY29yZTQzLWRpc3BhdGNoLXJlY2VpcHQuanNvbqtWKkstKs7Mz1OyMqwFAFBLAQIUAxQAAAAIAClvhF0zmjBxDwAAAA0AAAAcAAAAAAAAAAAAAACAAQAAAABjb3JlNDMtZGlzcGF0Y2gtcmVjZWlwdC5qc29uUEsFBgAAAAABAAEASgAAAEkAAAAAAA=='});
+  assert.equal(r.status,200);assert.deepEqual(await r.json(),{version:1});
+ }finally{if(mf)await mf.dispose();await rm(path,{recursive:true,force:true})}
+});
