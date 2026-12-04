@@ -1,13 +1,13 @@
 import unittest
 from datetime import datetime, timedelta, timezone
-from scripts.lineups_team_selection import select_team, select_snapshot
+from scripts.lineups_team_selection import select_team, select_snapshot, complete
 
 NOW = datetime(2026, 12, 4, tzinfo=timezone.utc)
 
 def record(hours=1, complete=True):
     return {"publishedAt": (NOW-timedelta(hours=hours)).isoformat(),
-            "forwards": [["a","b","c"]]* (4 if complete else 3),
-            "defense": [["d","e"]]*3}
+            "forwards": [[f"f{i}-{j}" for j in range(3)] for i in range(4 if complete else 3)],
+            "defense": [[f"d{i}-{j}" for j in range(2)] for i in range(3)]}
 
 class SelectionTests(unittest.TestCase):
     def test_newer(self):
@@ -81,3 +81,31 @@ class PublicationIntegrationTests(unittest.TestCase):
         self.assertLess(source.index("selected,decisions=select_snapshot"),source.index('ARCHIVE_FILE="lineups_archive.json"'))
         self.assertIn('if decisions[key]=="accepted"',source)
         self.assertIn('"teams":selected,"rosterValidated":True',source)
+
+class FormationTests(unittest.TestCase):
+    def alternative(self):
+        r=record(1,False)
+        r["projectedAlignment"]={"forwards":11,"defense":7,"extraForwardUnit":["extra1","extra2"],"extraDefenders":["extra3"]}
+        return r
+    def test_valid_alternative(self):
+        self.assertTrue(complete(self.alternative()))
+    def test_missing_extra(self):
+        r=self.alternative()
+        r["projectedAlignment"]["extraDefenders"]=[]
+        self.assertFalse(complete(r))
+    def test_duplicate_extra(self):
+        r=self.alternative()
+        r["projectedAlignment"]["extraDefenders"]=[r["forwards"][0][0]]
+        self.assertFalse(complete(r))
+    def test_partial_alternative(self):
+        r=self.alternative()
+        r["partialFormations"]=[{"group":"forwards"}]
+        self.assertFalse(complete(r))
+    def test_duplicate_standard(self):
+        r=record()
+        r["forwards"][1]=r["forwards"][0]
+        self.assertFalse(complete(r))
+    def test_malformed_standard(self):
+        r=record()
+        r["defense"][0]=["one"]
+        self.assertFalse(complete(r))
