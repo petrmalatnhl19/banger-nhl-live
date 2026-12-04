@@ -479,8 +479,10 @@ if baseline.get("rosterValidated") is not True:
  raise SystemExit("Baseline roster validation missing")
 selected,decisions=select_snapshot(validated,baseline["teams"],TEAM_ABBREVS,datetime.datetime.now(datetime.timezone.utc))
 teams={key:record for key,record in selected.items() if decisions[key]=="accepted"}
-for key,entry in source_diagnostics.items():
+for key in sorted(selected):
+ entry=source_diagnostics.setdefault(key,{"team":TEAM_ABBREVS[key],"candidateFound":False,"rosterValidation":"not_attempted"})
  entry["accepted"]=key in teams
+ entry["publishedRosterVerification"]="current_import" if key in teams else "previous_import"
  entry["publicationDecision"]=decisions[key]
  entry["retainedPrevious"]=decisions[key]!="accepted"
  entry["publishedSourceTimestamp"]=selected[key].get("publishedAt")
