@@ -31,3 +31,11 @@ The new history adapter reads a bounded time range and rejects incomplete or cha
 5. Keep V2 archival independently disabled.
 
 Rollback: disable dispatch mode, revoke only the dedicated dispatch credential if needed, restore prior Worker deployment following separate approval. Preserve ledger and verified receipt history; never delete unresolved attempts to force a retry.
+
+## Scoped observer implementation (not deployed)
+
+New function: supabase/functions/core43-observer/index.ts. The function accepts GET only, checks an independent CORE43_OBSERVER_TOKEN (random at least 256 bits), then reads a fixed three-column projection from the existing view. The service credential stays inside Supabase. Responses are not cacheable; no arbitrary filters, writes or URLs are accepted. Authentication is checked before any DB access. The Worker client uses only the dedicated token and refuses any claim of starter import completion.
+
+After separate deployment approval, set CORE43_OBSERVER_TOKEN directly in Supabase secrets and as the corresponding Worker secret; never commit or paste it in chat. Deploy only the new function with gateway JWT verification disabled for this explicitly authenticated service-to-service endpoint. Check unauthenticated GET returns 401, POST returns 405, authenticated GET returns only the documented projection, and verify no modification to other functions or schema.
+
+This endpoint alone does not authorize dispatch. It does not solve independent ordinary-import evidence or lack of complete active-run discovery.
