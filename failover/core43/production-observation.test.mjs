@@ -31,7 +31,7 @@ test('scoped endpoint uses dedicated token only and never trusts observation as 
  const token='fixture-only-token-that-is-long-enough-for-tests';
  const r=await observeViaEndpoint(async(url,options)=>{
   assert.match(url,/\/functions\/v1\/core43-observer$/);
-  assert.equal(options.method,'GET');assert.equal(options.redirect,'error');
+  assert.equal(options.method,'GET');assert.equal(options.redirect,'manual');
   assert.equal(options.headers['x-core43-observer-token'],token);assert.equal(options.headers.Authorization,undefined);assert.equal(options.headers.apikey,undefined);
   return Response.json({...row,version:1,checked_ms:now,import_current:null,evidence_trusted:false});
  },{token,now});
@@ -43,4 +43,10 @@ test('endpoint cannot assert import or use stale decision clocks',async()=>{
  const r=await observeViaEndpoint(async()=>Response.json({...row,version:1,checked_ms:now,import_current:null,evidence_trusted:false,...changes}),{token,now});
  assert.equal(r.supabase_ok,false);
  }
+});
+
+test('scoped endpoint rejects redirect without following it',async()=>{
+ let calls=0;
+ const r=await observeViaEndpoint(async()=>{calls++;return new Response(null,{status:302,headers:{location:'https://example.invalid'}});},{token:'fixture-only-token-that-is-long-enough-for-tests',now});
+ assert.equal(calls,1);assert.equal(r.supabase_ok,false);
 });
