@@ -1,4 +1,5 @@
 name: CORE 4.3 confirmed starter feed
+run-name: ${{ inputs.failover_attempt_id != '' && format('CORE43 failover {0}', inputs.failover_attempt_id) || 'CORE43 starter feed' }}
 on:
   push:
     branches: [main]
