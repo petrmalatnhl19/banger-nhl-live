@@ -3,6 +3,7 @@ import {observeViaEndpoint} from './production-observation.mjs';
 import {inspectImportExecution} from './import-execution-observation.mjs';
 import {initDispatchLedger} from './dispatch-coordinator.mjs';
 import {inspectPendingAttempt} from './dispatch-reconciliation.mjs';
+import {assessReadiness} from './readiness-policy.mjs';
 export const COOLDOWN = 30 * 60 * 1000;
 export const WINDOW = 24 * 60 * 60 * 1000;
 export const MAX_ATTEMPTS = 2;
@@ -183,7 +184,10 @@ export default {
         if(r.ok)reconciliation=await r.json();
       }catch{reconciliation={reason:'reconciliation_unavailable'};}
     }
+    const readiness=assessReadiness({source,execution,scheduledMs:event.scheduledTime,checkedMs:checked,now:Date.now()});
     const receipt={...report,...separateMetrics(report,event.scheduledTime,checked),
+      readiness_reason:readiness.reason,
+      would_dispatch:readiness.would_dispatch,
       execution_verified:execution.execution_verified===true,
       execution_reason:execution.reason,
       last_execution_ms:execution.last_execution_ms??null,
