@@ -109,3 +109,26 @@ test('real local workerd: decode deflated receipt without filesystem or network'
   assert.equal(r.status,200);assert.deepEqual(await r.json(),{version:1});
  }finally{if(mf)await mf.dispose();await rm(path,{recursive:true,force:true})}
 });
+
+test('real local workerd: scoped observation augments shadow, never dispatches',async()=>{
+ const path=await mkdtemp(join(tmpdir(),'core43-workerd-'));let mf;let outbound=0;
+ const token='fixture-only-token-that-is-long-enough-for-tests';
+ try{
+  const opts=config(path,'shadow',async request=>{
+   outbound++;assert.equal(request.method,'GET');
+   if(request.url.includes('/functions/v1/core43-observer')){
+    assert.equal(request.headers.get('x-core43-observer-token'),token);
+    assert.equal(request.headers.get('authorization'),null);
+    const now=Date.now();
+    return Response.json({version:1,checked_ms:now,latest_snapshot:new Date(now-30000).toISOString(),latest_source_snapshot:new Date(now-60000).toISOString(),snapshot_count:4,import_current:null,evidence_trusted:false});
+   }
+   assert.match(request.url,/api\.github\.com/);return Response.json({workflow_runs:[]});
+  });
+  opts.bindings.CORE43_OBSERVER_TOKEN=token;
+  mf=new Miniflare(opts);
+  await (await mf.getWorker()).scheduled({cron:'*/15 * * * *'});
+  const ns=await mf.getDurableObjectNamespace('LEDGER'),stub=ns.get(ns.idFromName('core43-isolated'));
+  const r=await (await stub.fetch('https://internal.invalid/test-report')).json();
+  assert.equal(outbound,2);assert.equal(r.supabase_observation_ok,true);assert.equal(r.rotowire_source_age_basis,'supabase_observation_view');assert.equal(r.dispatch,false);assert.equal(r.import_success,null);assert.equal(r.evidence_trusted,false);
+ }finally{if(mf)await mf.dispose();await rm(path,{recursive:true,force:true})}
+});
