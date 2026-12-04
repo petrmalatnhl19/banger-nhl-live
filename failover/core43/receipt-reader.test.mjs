@@ -55,3 +55,22 @@ test('invalid archive and invalid receipt blocked',async()=>{
  assert.equal((await readVerifiedReceipt(network({bytes:Buffer.from('bad')}),ctx)).ok,false);
  assert.equal((await readVerifiedReceipt(network({bytes:zip({...record,attempt_id:'124'})}),ctx)).ok,false);
 });
+
+import {DatabaseSync} from 'node:sqlite';
+import {initDispatchLedger,coordinateDispatch} from './dispatch-coordinator.mjs';
+import {verifyAndCloseAttempt} from './dispatch-reconciliation.mjs';
+test('durable attempt closes exactly once after verified receipt and enforces cooldown',async()=>{
+ const db=new DatabaseSync(':memory:');
+ const sql={exec(q,...args){const s=db.prepare(q);return /^SELECT/i.test(q)?s.all(...args):(s.run(...args),[]);}};
+ const storage={sql,transactionSync(fn){db.exec('BEGIN');try{const result=fn();db.exec('COMMIT');return result;}catch(e){db.exec('ROLLBACK');throw e;}}};
+ initDispatchLedger(sql);
+ sql.exec('INSERT INTO dispatch_attempts VALUES (?, ?, ?)','123',1000,'uncertain');
+ const args={id:'123',runId:'456',runAttempt:'1',actorId:'999',token:'fixture',now:5000};
+ const results=await Promise.all([verifyAndCloseAttempt(storage,network(),args),verifyAndCloseAttempt(storage,network(),args)]);
+ assert.equal(results.filter(r=>r.release).length,1);
+ assert.equal(sql.exec('SELECT outcome FROM dispatch_attempts')[0].outcome,'completed_no_valid_reports');
+ assert.equal(sql.exec('SELECT run_id FROM verified_dispatch_receipts').length,1);
+ const now=5001;
+ const observation={id:'124',enabled:true,cloudflare_ok:true,supabase_ok:true,github_rate_limited:false,github_history_read_ok:true,active_or_queued:false,source_fresh:false,import_current:false,scheduled_run_missing:true,evidence_trusted:true,github_checked_ms:now,supabase_checked_ms:now,cloudflare_checked_ms:now,schedule_checked_ms:now};
+ assert.equal((await coordinateDispatch(storage,observation,{enabled:true,token:'fixture',now,fetcher:()=>assert.fail('network')})).state,'cooldown');
+});
