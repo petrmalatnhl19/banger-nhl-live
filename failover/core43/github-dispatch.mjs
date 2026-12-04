@@ -6,7 +6,7 @@ export async function dispatchStarter(fetcher,{enabled=false,token,reservation,t
  const controller=new AbortController();
  const timer=setTimeout(()=>controller.abort(),timeoutMs);
  try{
-  const response=await fetcher(URL,{method:'POST',redirect:'error',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json','User-Agent':'core43-dispatch','X-GitHub-Api-Version':'2022-11-28'},body:JSON.stringify({ref:'main'}),signal:controller.signal});
+  const response=await fetcher(URL,{method:'POST',redirect:'error',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json','User-Agent':'core43-dispatch','X-GitHub-Api-Version':'2022-11-28'},body:JSON.stringify({ref:'main',inputs:{failover_attempt_id:reservation.id}}),signal:controller.signal});
   if(response.status===204)return {state:'accepted',run_id:null};
   // Any non-204 requires reconciliation; never retry automatically.
   return {state:'uncertain',http_status:response.status};
