@@ -103,7 +103,7 @@ def distinct_evidence(rows):
     return accepted, rejected
 
 
-def write_dispatch_receipt(outcome, count):
+def dispatch_receipt_identity():
     attempt = os.environ.get("CORE43_FAILOVER_ATTEMPT_ID", "")
     if not attempt:
         return
@@ -113,6 +113,16 @@ def write_dispatch_receipt(outcome, count):
         raise ValueError("Invalid dispatch receipt identity")
     if os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch" or os.environ.get("GITHUB_REF") != "refs/heads/main":
         raise ValueError("Unexpected dispatch receipt context")
+    return attempt, run_id, run_attempt
+
+
+def write_dispatch_receipt(outcome, count):
+    identity = dispatch_receipt_identity()
+    if identity is None:
+        return
+    if type(count) is not int or not ((outcome == "no_valid_reports" and count == 0) or (outcome == "submission_acknowledged" and count > 0)):
+        raise ValueError("Invalid dispatch receipt outcome")
+    attempt, run_id, run_attempt = identity
     receipt = {"version": 1, "attempt_id": attempt, "run_id": run_id,
                "run_attempt": run_attempt, "event": "workflow_dispatch",
                "ref": "refs/heads/main", "completed_ms": int(dt.datetime.now(dt.timezone.utc).timestamp()*1000),
@@ -121,6 +131,8 @@ def write_dispatch_receipt(outcome, count):
 
 
 def main():
+    # Reject invalid correlation before any external read or write.
+    dispatch_receipt_identity()
     url=os.environ.get("CORE43_STARTER_FEED_URL","").strip()
     token=os.environ.get("CORE43_STARTER_FEED_TOKEN","").strip()
     sb=os.environ.get("SUPABASE_URL","").strip().rstrip("/")
