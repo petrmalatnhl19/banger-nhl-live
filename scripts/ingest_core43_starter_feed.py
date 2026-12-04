@@ -130,6 +130,26 @@ def write_dispatch_receipt(outcome, count):
     Path("core43-dispatch-receipt.json").write_text(json.dumps(receipt), encoding="utf-8")
 
 
+def write_regular_receipt(outcome, count):
+    if os.environ.get("CORE43_REGULAR_RECEIPT") != "1":
+        return
+    if dispatch_receipt_identity() is not None:
+        return
+    event = os.environ.get("GITHUB_EVENT_NAME", "")
+    run_id = os.environ.get("GITHUB_RUN_ID", "")
+    attempt = os.environ.get("GITHUB_RUN_ATTEMPT", "")
+    if event not in ("schedule", "push", "workflow_dispatch") or os.environ.get("GITHUB_REF") != "refs/heads/main":
+        raise ValueError("Invalid regular receipt context")
+    if not all(re.fullmatch(r"[1-9][0-9]{0,19}", value) for value in (run_id, attempt)):
+        raise ValueError("Invalid regular receipt identity")
+    if type(count) is not int or not ((outcome == "no_valid_reports" and count == 0) or (outcome == "submission_acknowledged" and count > 0)):
+        raise ValueError("Invalid regular receipt outcome")
+    receipt = {"version": 1, "attempt_id": None, "run_id": run_id, "run_attempt": attempt,
+               "event": event, "ref": "refs/heads/main", "completed_ms": int(dt.datetime.now(dt.timezone.utc).timestamp()*1000),
+               "validated_count": count, "outcome": outcome, "inserted_count": None}
+    Path("core43-regular-receipt.json").write_text(json.dumps(receipt), encoding="utf-8")
+
+
 def main():
     # Reject invalid correlation before any external read or write.
     dispatch_receipt_identity()
@@ -233,6 +253,7 @@ def main():
     if not valid:
         print("::warning title=CORE 4.3 no confirmed starters::No valid explicitly timestamped pregame confirmations; projected or untimestamped reports are never promoted")
         write_dispatch_receipt("no_valid_reports", 0)
+        write_regular_receipt("no_valid_reports", 0)
         return
     req=urllib.request.Request(sb+"/rest/v1/nhl_core43_starter_evidence?on_conflict=game_id,team_code,goalie_id,source_url,source_published_at",data=json.dumps(valid).encode(),method="POST",headers={"apikey":key,"Authorization":"Bearer "+key,"Content-Type":"application/json","Prefer":"resolution=ignore-duplicates,return=minimal"})
     with urllib.request.urlopen(req,timeout=30) as response:
@@ -240,6 +261,7 @@ def main():
             raise RuntimeError("Supabase evidence insert failed")
     print(f"Submitted {len(valid)} timestamped confirmed goalie reports; existing keys ignored by database; inserted count unknown")
     write_dispatch_receipt("submission_acknowledged", len(valid))
+    write_regular_receipt("submission_acknowledged", len(valid))
 
 if __name__=="__main__":
     main()
