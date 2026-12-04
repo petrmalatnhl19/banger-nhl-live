@@ -14,3 +14,44 @@ test('incomplete and ambiguous history blocks',async()=>{
 test('expired or wrong run metadata blocks',async()=>{
  for(const a of [{...artifact,expired:true},{...artifact,workflow_run:{id:999}}])assert.equal((await findReceiptArtifact(mock([a]),config)).reason,'invalid_metadata');
 });
+
+import {readVerifiedReceipt} from './receipt-reader.mjs';
+import {deflateRawSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
+import {decodeReceiptZip} from './receipt-zip.mjs';
+const ctx={...config,attemptId:'123',actorId:'999',startedMs:1000,now:5000};
+const record={version:1,attempt_id:'123',run_id:'456',run_attempt:'1',event:'workflow_dispatch',ref:'refs/heads/main',completed_ms:3000,validated_count:0,inserted_count:null,outcome:'no_valid_reports'};
+function zip(record,method=8){
+ const name=Buffer.from('core43-dispatch-receipt.json'),plain=Buffer.from(JSON.stringify(record)),packed=method===8?deflateRawSync(plain):plain;
+ let crc=0xffffffff;
+ for(const b of plain){crc^=b;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);}
+ crc=(crc^0xffffffff)>>>0;
+ const local=Buffer.alloc(30),central=Buffer.alloc(46),end=Buffer.alloc(22);
+ local.writeUInt32LE(0x04034b50);local.writeUInt16LE(20,4);local.writeUInt16LE(method,8);local.writeUInt32LE(crc,14);local.writeUInt32LE(packed.length,18);local.writeUInt32LE(plain.length,22);local.writeUInt16LE(name.length,26);
+ central.writeUInt32LE(0x02014b50);central.writeUInt16LE(20,4);central.writeUInt16LE(20,6);central.writeUInt16LE(method,10);central.writeUInt32LE(crc,16);central.writeUInt32LE(packed.length,20);central.writeUInt32LE(plain.length,24);central.writeUInt16LE(name.length,28);
+ end.writeUInt32LE(0x06054b50);end.writeUInt16LE(1,8);end.writeUInt16LE(1,10);end.writeUInt32LE(46+name.length,12);end.writeUInt32LE(30+name.length+packed.length,16);
+ return Buffer.concat([local,name,packed,central,name,end]);
+}
+const run={id:456,run_attempt:1,repository:{full_name:'petrmalatnhl19/banger-nhl-live'},head_repository:{full_name:'petrmalatnhl19/banger-nhl-live'},path:'.github/workflows/core43-starter-feed.yml',head_branch:'main',event:'workflow_dispatch',display_title:'CORE43 failover 123',actor:{id:999},triggering_actor:{id:999},status:'completed',conclusion:'success',created_at:new Date(1000).toISOString(),run_started_at:new Date(2000).toISOString(),updated_at:new Date(4000).toISOString()};
+function network({runData=run,bytes=zip(record),digest,location='https://fixture.blob.core.windows.net/receipt'}={}){
+ return async(url,options)=>{
+  if(url.endsWith('/attempts/1'))return Response.json(runData);
+  if(url.endsWith('?per_page=100'))return Response.json({total_count:1,artifacts:[{...artifact,digest:digest??'sha256:'+createHash('sha256').update(bytes).digest('hex')}]});
+  if(url.endsWith('/zip'))return new Response(null,{status:302,headers:{location}});
+  assert.equal(url,location);assert.equal(options.headers,undefined);assert.equal(options.redirect,'error');
+  return new Response(bytes);
+ };
+}
+test('stored and deflated receipt decode',async()=>{for(const m of [0,8])assert.deepEqual(await decodeReceiptZip(zip(record,m)),record);});
+test('verified receipt closes execution but does not prove new data',async()=>{const r=await readVerifiedReceipt(network(),ctx);assert.equal(r.ok,true);assert.equal(r.execution_completed,true);assert.equal(r.new_data_verified,false);});
+test('wrong actor, title and run attempt rejected',async()=>{
+ for(const runData of [{...run,actor:{id:1}},{...run,display_title:'CORE43 starter feed'},{...run,run_attempt:2}])assert.equal((await readVerifiedReceipt(network({runData}),ctx)).reason,'run_identity_or_status');
+});
+test('digest mismatch and unexpected redirect rejected',async()=>{
+ assert.equal((await readVerifiedReceipt(network({digest:'sha256:'+'a'.repeat(64)}),ctx)).reason,'digest_mismatch');
+ assert.equal((await readVerifiedReceipt(network({location:'https://example.com/receipt'}),ctx)).reason,'invalid_redirect');
+});
+test('invalid archive and invalid receipt blocked',async()=>{
+ assert.equal((await readVerifiedReceipt(network({bytes:Buffer.from('bad')}),ctx)).ok,false);
+ assert.equal((await readVerifiedReceipt(network({bytes:zip({...record,attempt_id:'124'})}),ctx)).ok,false);
+});
