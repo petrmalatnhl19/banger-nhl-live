@@ -1,0 +1,53 @@
+name: Independent NHL goalie display refresh
+
+# Operator-reviewed pilot only; no automatic schedule or merge.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Serialize generation with the existing lineup refresh.
+concurrency:
+  group: nhl-lineups-main
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test display data guards
+        run: python -m unittest scripts.test_goalie_display_refresh scripts.test_core43_rotowire_publisher_provenance scripts.test_goalie_conflict_suppression
+      - name: Generate and validate independent goalie export
+        shell: bash
+        run: |
+          baseline=$(mktemp)
+          git show HEAD:rotowire_goalies.json > "$baseline"
+          python scripts/update_starting_goalies.py
+          python scripts/parse_rotowire_goalies.py
+          python scripts/publish_rotowire_goalies.py
+          python scripts/validate_goalie_display_refresh.py "$baseline"
+      - name: Open data-only draft for review
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.LINEUPS_PR_TOKEN }}
+          base: main
+          branch: automation/refresh-nhl-goalie-display
+          draft: true
+          delete-branch: true
+          title: Independent NHL goalie display data refresh
+          commit-message: Refresh public NHL goalie display
+          body: |
+            Standalone sports-data export. Review source freshness, conflicts,
+            and any pending lineup data PR before approving publication.
+            No database writes or automatic merge.
+          add-paths: |
+            starting_goalies.json
+            rotowire_goalies.json
+            rotowire_goalies_diagnostic.json
