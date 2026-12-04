@@ -48,3 +48,36 @@ class SelectionTests(unittest.TestCase):
     def test_missing_team(self):
         with self.assertRaises(ValueError):
             select_snapshot({}, {}, {str(i) for i in range(32)}, NOW)
+
+class PublicationIntegrationTests(unittest.TestCase):
+    def test_one_stale_club_does_not_block_31(self):
+        from copy import deepcopy
+        from pathlib import Path
+        import json
+        from scripts.lineups_reliability import validate
+        import tempfile
+        fixture=json.loads((Path(__file__).parent/"fixtures/lineups_reliability_snapshot.json").read_text())
+        now=datetime.fromisoformat("2026-11-28T18:16:00+00:00")
+        baseline=deepcopy(fixture["lineups"]["teams"])
+        candidates=deepcopy(baseline)
+        key="jets"
+        baseline[key]["publishedAt"]=(now-timedelta(hours=80)).isoformat()
+        candidates[key]["publishedAt"]=(now-timedelta(hours=73)).isoformat()
+        selected, decisions=select_snapshot(candidates,baseline,set(baseline),now)
+        self.assertEqual(selected[key],baseline[key])
+        self.assertEqual(sum(v=="accepted" for v in decisions.values()),31)
+        fixture["lineups"]["teams"]=selected
+        fixture["report"]["teams"][key]["publishedAt"]=selected[key]["publishedAt"]
+        fixture["report"]["teams"][key]["freshness"]="historical_over_72h"
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for filename,k in [("lineups.json","lineups"),("lineup_core_report.json","report"),("starting_goalies.json","goalies"),("rotowire_goalies.json","rotowire")]:
+                (root/filename).write_text(json.dumps(fixture[k]))
+            self.assertEqual(validate(root,now,set(baseline),baseline),30)
+
+    def test_importer_selection_precedes_archive(self):
+        from pathlib import Path
+        source=(Path(__file__).parent/"update_lineups.py").read_text()
+        self.assertLess(source.index("selected,decisions=select_snapshot"),source.index('ARCHIVE_FILE="lineups_archive.json"'))
+        self.assertIn('if decisions[key]=="accepted"',source)
+        self.assertIn('"teams":selected,"rosterValidated":True',source)
