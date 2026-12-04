@@ -1,4 +1,5 @@
-// Isolated scheduler prototype. No GitHub dispatch endpoint or production credentials.
+// Shadow scheduler with opt-in read-only observation. No dispatch path.
+import {observeViaEndpoint} from './production-observation.mjs';
 export const COOLDOWN = 30 * 60 * 1000;
 export const WINDOW = 24 * 60 * 60 * 1000;
 export const MAX_ATTEMPTS = 2;
@@ -165,7 +166,16 @@ export default {
       console.log(JSON.stringify({kind:'core43_shadow_tick',...separateMetrics({reason:'ledger_error'},event.scheduledTime,checked),scheduled_ms:event.scheduledTime,checked_ms:checked,state:'history_unavailable',reason:'ledger_error',diagnostic_ok:false,storage_ok:false,dispatch:false}));
       return;
     }
-    const receipt={...report,...separateMetrics(report,event.scheduledTime,checked),scheduled_ms:event.scheduledTime,checked_ms:checked,dispatch:false};
+    const source=await observeViaEndpoint(fetch,{token:env.CORE43_OBSERVER_TOKEN,now:Date.now()});
+    const receipt={...report,...separateMetrics(report,event.scheduledTime,checked),
+      supabase_observation_ok:source.supabase_ok,
+      supabase_observation_reason:source.reason,
+      supabase_checked_ms:source.supabase_checked_ms??null,
+      rotowire_source_age_seconds:source.supabase_ok?Math.floor(source.source_age_ms/1000):null,
+      rotowire_source_age_basis:source.supabase_ok?'supabase_observation_view':'not_measured_by_shadow',
+      rotowire_observation_age_seconds:source.supabase_ok?Math.floor(source.observation_age_ms/1000):null,
+      import_success:null,evidence_trusted:false,
+      scheduled_ms:event.scheduledTime,checked_ms:checked,dispatch:false};
     try {
       const saved=await ledger.fetch('https://internal.invalid/shadow',{method:'POST',body:JSON.stringify(receipt)});
       if(!saved.ok) throw Error('shadow_receipt_not_saved');
