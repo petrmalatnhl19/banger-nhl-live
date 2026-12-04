@@ -7,13 +7,13 @@ function fanGoalieSource(game, team, diagnostic, published, roster, starters, no
   const checked = Date.parse(diagnostic?.checkedAt);
   const updated = Date.parse(published?.updatedAt);
   const start = Date.parse(game?.startTimeUTC);
-  if (!gameId || !opponent || !date || !Number.isFinite(checked) ||
+  if (!gameId || !opponent || !date || !starters || !Number.isFinite(checked) ||
       !Number.isFinite(updated) || !Number.isFinite(start) || now >= start ||
-      checked > updated || updated > now || now - checked > 30 * 60000 ||
+      checked > updated || updated > now || now - checked > 24 * 3600000 ||
       updated - checked > 30 * 60000) return null;
   const matches = x => String(x.gameId) === String(gameId) && x.team === team && x.date === date;
-  if ([...(published?.conflicts || []), ...(starters?.conflicts || [])].some(x =>
-      x.team === team && (!x.date || x.date === date) && (x.gameId == null || String(x.gameId) === String(gameId)))) return null;
+  const conflict = [...(published?.conflicts || []), ...(starters?.conflicts || [])].some(x =>
+      x.team === team && (!x.date || x.date === date) && (x.gameId == null || String(x.gameId) === String(gameId)));
   const rows = (diagnostic?.matches || []).filter(matches);
   const exports = (published?.games || []).filter(matches);
   if (rows.length !== 1 || exports.length !== 1) return null;
@@ -24,6 +24,28 @@ function fanGoalieSource(game, team, diagnostic, published, roster, starters, no
       row.source !== diagnostic.source ||
       !/^https:\/\/www\.rotowire\.com\/hockey\/starting-goalies\.php(?:\?|$)/.test(row.source) ||
       !roster?.goalies?.some(name => typeof name === 'string' && name.toLowerCase() === row.goalie.toLowerCase())) return null;
-  return {name: row.goalie, sourceStatus: row.status, checkedAt: diagnostic.checkedAt, source: row.source};
+  return {name: row.goalie, sourceStatus: row.status, checkedAt: diagnostic.checkedAt, source: row.source,
+    conflict, stale: now - checked > 30 * 60000};
 }
-if (typeof module !== 'undefined') module.exports = {fanGoalieSource};
+function fanGoalieText(observation) {
+  if (!observation) return 'Žádný ověřitelný údaj zdroje pro tento zápas.';
+  const state = observation.stale ? 'Starší údaj (aktuálnost neověřena)' : 'Údaj zdroje';
+  const status = observation.sourceStatus === 'confirmed' ? 'potvrzen podle RotoWire' : 'očekávaný podle RotoWire';
+  return `${state}: ${observation.name} · ${status}${observation.conflict ? ' · rozpor mezi zdroji, start není ověřen' : ''} · kontrola ${new Date(observation.checkedAt).toLocaleString('cs-CZ')}.`;
+}
+async function loadFanGoaliePanel(game, root, read, now = Date.now()) {
+  if (!root) return;
+  const files = ['rotowire_goalies_diagnostic.json','rotowire_goalies.json','nhl_rosters.json','starting_goalies.json'];
+  const [diagnostic, published, rosters, starters] = await Promise.all(files.map(async file => {
+    try { return await read(file); } catch { return null; }
+  }));
+  if (!root.isConnected) return;
+  root.replaceChildren();
+  for (const team of [game.awayTeam?.abbrev, game.homeTeam?.abbrev].filter(Boolean)) {
+    const roster = Object.values(rosters?.teams || {}).find(row => row.abbrev === team);
+    const p = root.ownerDocument.createElement('p');
+    p.textContent = `${team}: ${fanGoalieText(fanGoalieSource(game, team, diagnostic, published, roster, starters, now))}`;
+    root.appendChild(p);
+  }
+}
+if (typeof module !== 'undefined') module.exports = {fanGoalieSource, fanGoalieText, loadFanGoaliePanel};
