@@ -27,3 +27,24 @@ export async function readStarterHistory(fetcher,{token,now=Date.now(),sinceMs=n
  }catch{return fail('read_failed');}
  finally{clearTimeout(timer);}
 }
+
+// Check all nonterminal statuses without a created-time filter. Read-only.
+// Any incomplete status response is unknown, never evidence of an empty queue.
+export async function inspectActiveStarterRuns(fetcher,{token,now=Date.now()}={}){
+ const fail=reason=>({active_or_queued:null,history_complete:false,reason});
+ if(typeof token!=='string'||!token.trim()||!Number.isSafeInteger(now))return fail('configuration');
+ const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),15000);
+ try{
+  for(const status of ['queued','in_progress','requested','waiting','pending']){
+   const url=new URL(API);url.searchParams.set('branch','main');url.searchParams.set('status',status);url.searchParams.set('per_page','100');
+   const r=await fetcher(url.href,{method:'GET',redirect:'error',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','User-Agent':'core43-history','X-GitHub-Api-Version':'2022-11-28'},signal:controller.signal});
+   if(!r.ok)return fail('status_unavailable');
+   const data=await r.json();
+   if(!Array.isArray(data?.workflow_runs)||!Number.isSafeInteger(data.total_count)||data.total_count<0||data.total_count!==data.workflow_runs.length)return fail('incomplete_status');
+   if(data.workflow_runs.some(run=>run?.head_branch!=='main'||run.head_repository?.full_name!==REPO||run.repository?.full_name!==REPO||run.path!=='.github/workflows/core43-starter-feed.yml'||run.status!==status))return fail('invalid_status');
+   if(data.total_count>0)return {active_or_queued:true,history_complete:true,reason:'active_run'};
+  }
+  return {active_or_queued:false,history_complete:true,reason:'no_active_runs',checked_ms:now};
+ }catch{return fail('read_failed');}
+ finally{clearTimeout(timer);}
+}
