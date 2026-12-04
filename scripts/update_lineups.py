@@ -472,13 +472,22 @@ for name,team in teams.items():
  except Exception as e:
   if name in source_diagnostics:source_diagnostics[name]["rosterValidation"]="roster_api_unavailable";source_diagnostics[name]["error"]=str(e)[:160]
   print("Roster validation unavailable for",name,str(e))
-teams=validated
+from lineups_team_selection import select_snapshot
+with open("lineups.json",encoding="utf-8") as baseline_file:
+ baseline=json.load(baseline_file)
+if baseline.get("rosterValidated") is not True:
+ raise SystemExit("Baseline roster validation missing")
+selected,decisions=select_snapshot(validated,baseline["teams"],TEAM_ABBREVS,datetime.datetime.now(datetime.timezone.utc))
+teams={key:record for key,record in selected.items() if decisions[key]=="accepted"}
 for key,entry in source_diagnostics.items():
  entry["accepted"]=key in teams
+ entry["publicationDecision"]=decisions[key]
+ entry["retainedPrevious"]=decisions[key]!="accepted"
+ entry["publishedSourceTimestamp"]=selected[key].get("publishedAt")
 with open("lineups_source_diagnostics.json","w",encoding="utf-8") as diagnostic_file:
  json.dump({"generatedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"teams":source_diagnostics},diagnostic_file,ensure_ascii=False,indent=2)
 print("SOURCE DIAGNOSTICS:",json.dumps(source_diagnostics,ensure_ascii=False))
-if len(teams)<1:raise SystemExit("No validated projections; retaining previous data")
+if len(teams)<1:raise SystemExit("No new accepted projections; retaining previous data")
 # Keep a dated archive of validated projections for teams not featured today.
 # Historical records remain explicitly labelled and are never promoted to today's projection.
 ARCHIVE_FILE="lineups_archive.json"
@@ -545,6 +554,6 @@ for key,team in teams.items():
   changes[key]={"updatedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"previousPublishedAt":previous_date,"publishedAt":current_date,"source":team.get("source",URL),"events":events[:40],"basis":"Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"}
 with open("lineups_changes.json","w",encoding="utf-8") as changesfile:
  json.dump({"teams":changes},changesfile,ensure_ascii=False,indent=2)
-out={"source":URL,"fetchedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"teams":teams,"rosterValidated":True}
+out={"source":URL,"fetchedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"teams":selected,"rosterValidated":True}
 with open("lineups.json","w",encoding="utf-8") as f:json.dump(out,f,ensure_ascii=False,indent=2)
-print("Saved",len(teams),"projected lineups")
+print("Saved",len(selected),"projected lineups; accepted",len(teams))
