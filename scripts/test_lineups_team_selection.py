@@ -128,3 +128,38 @@ class HistoryTimestampTests(unittest.TestCase):
         source=(Path(__file__).parent/"update_lineups.py").read_text()
         self.assertIn("record_stamp<previous_stamp",source)
         self.assertIn("current_stamp<=previous_stamp",source)
+
+class ArchiveFileIntegrationTests(unittest.TestCase):
+    def test_archive_and_history_cycle(self):
+        import json
+        import datetime as dt
+        import tempfile
+        from pathlib import Path
+        from scripts.lineups_team_selection import timestamp
+        source=(Path(__file__).parent/"update_lineups.py").read_text()
+        block=source[source.index('ARCHIVE_FILE="lineups_archive.json"'):source.index('out={"source":URL')]
+        old=record(2)
+        new=record(1)
+        new["forwards"][0][0]="new-player"
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            def run(candidate,baseline):
+                (root/"lineups.json").write_text(json.dumps({"teams":{"club":baseline}}))
+                def local_open(name,*args,**kwargs):
+                    return (root/name).open(*args,**kwargs)
+                class Clock(dt.datetime):
+                    @classmethod
+                    def now(cls,tz=None):
+                        return NOW.astimezone(tz) if tz else NOW.replace(tzinfo=None)
+                from types import SimpleNamespace
+                env={"json":json,"datetime":SimpleNamespace(datetime=Clock,timezone=dt.timezone),
+                     "timestamp":timestamp,"teams":{"club":candidate},"URL":"https://nhl.com",
+                     "normalize":str.casefold,"open":local_open}
+                exec(compile(block,"importer_archive_block","exec"),env)
+                return tuple(json.loads((root/name).read_text()) for name in
+                             ("lineups_archive.json","lineups_changes.json"))
+            first=run(new,old)
+            self.assertEqual(first[0]["teams"]["club"]["publishedAt"],new["publishedAt"])
+            self.assertTrue(first[1]["teams"]["club"]["events"])
+            self.assertEqual(run(new,new),first)
+            self.assertEqual(run(old,new),first)
