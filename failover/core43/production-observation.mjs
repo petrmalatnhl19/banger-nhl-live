@@ -14,7 +14,7 @@ export async function observeFreshness(fetcher, {apiKey, accessToken, now=Date.n
     const parse=v=>typeof v==='string' && /(?:Z|[+-]\d\d:\d\d)$/.test(v)?Date.parse(v):NaN;
     const snapshot=parse(row?.latest_snapshot), source=parse(row?.latest_source_snapshot);
     if (!Number.isFinite(snapshot)||!Number.isFinite(source)||source>snapshot||snapshot>now||!Number.isInteger(row.snapshot_count)||row.snapshot_count<1) return unknown('invalid_evidence');
-    return {supabase_ok:true,supabase_checked_ms:now,source_fresh:now-source<=maxAgeMs,import_current:now-snapshot<=maxAgeMs,source_age_ms:now-source,import_age_ms:now-snapshot,evidence_trusted:false,reason:'observation_only',dispatch:false};
+    return {supabase_ok:true,supabase_checked_ms:now,source_fresh:now-source<=maxAgeMs,import_current:null,observation_current:now-snapshot<=maxAgeMs,source_age_ms:now-source,observation_age_ms:now-snapshot,evidence_trusted:false,reason:'observation_only',dispatch:false};
   } catch {return unknown('read_failed');}
   finally {clearTimeout(timer);}
 }
