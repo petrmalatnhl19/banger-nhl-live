@@ -20,7 +20,7 @@ jobs:
       - name: Controlled failover simulation (offline only)
         run: node --test failover/core43/controlled-simulation.test.mjs
       - name: Production observation adapter (stubbed network)
-        run: node --test failover/core43/production-observation.test.mjs failover/core43/github-dispatch.test.mjs failover/core43/dispatch-coordinator.test.mjs failover/core43/dispatch-reconciliation.test.mjs failover/core43/import-receipt.test.mjs failover/core43/receipt-reader.test.mjs
+        run: node --test failover/core43/production-observation.test.mjs failover/core43/github-dispatch.test.mjs failover/core43/dispatch-coordinator.test.mjs failover/core43/dispatch-reconciliation.test.mjs failover/core43/import-receipt.test.mjs failover/core43/receipt-reader.test.mjs failover/core43/github-history.test.mjs
       - name: Production diagnostic regression suite (no production secrets)
         run: |
           node scripts/test_core43_archive_coverage_audit.cjs
