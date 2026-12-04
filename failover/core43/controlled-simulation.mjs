@@ -72,3 +72,22 @@ export async function runSimulation(storage, observation, now, adapter) {
     return {reason:'uncertain',dispatch:false};
   }
 }
+
+// Read-only synthetic reconciliation. Never clears a reservation or permits retry.
+export function inspectRecovery(storage,id,evidence,now){
+  const blocked=reason=>({reason,retry:false,dispatch:false});
+  if(typeof id!=='string'||!/^\d{1,20}$/.test(id))return blocked('invalid_event');
+  const row=[...storage.sql.exec('SELECT id, created, outcome FROM simulation_attempts WHERE id = ?',id)][0];
+  if(!row||!['reserved','uncertain'].includes(row.outcome))return blocked('no_unresolved_attempt');
+  const e=evidence??{};
+  if(e.attempt_id!==id||e.evidence_trusted!==true||e.history_complete!==true)return blocked('unverified_recovery');
+  const timing=validateDecisionTime(e,now);
+  if(timing!=='candidate')return blocked(timing);
+  if(['github_checked_ms','supabase_checked_ms','cloudflare_checked_ms','schedule_checked_ms'].some(k=>e[k]<row.created))return blocked('pre_attempt_evidence');
+  if(typeof e.run_found!=='boolean'||typeof e.import_found!=='boolean'||typeof e.active_or_queued!=='boolean')return blocked('unknown_recovery');
+  if((e.import_found||e.active_or_queued)&&!e.run_found)return blocked('contradictory_recovery');
+  if(e.active_or_queued)return blocked('run_in_progress');
+  if(e.run_found&&e.import_found)return blocked('completion_evidence_review_required');
+  if(e.run_found)return blocked('run_without_import_review_required');
+  return blocked('absence_not_proof_of_rejection');
+}

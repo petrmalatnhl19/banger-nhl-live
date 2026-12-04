@@ -5,7 +5,7 @@ import {mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {COOLDOWN,WINDOW} from './worker.mjs';
-import {classify,initSimulation,reserveSimulation,runSimulation} from './controlled-simulation.mjs';
+import {classify,initSimulation,reserveSimulation,runSimulation,inspectRecovery} from './controlled-simulation.mjs';
 
 const NOW=100000000;
 const base={id:'1',enabled:true,cloudflare_ok:true,supabase_ok:true,github_rate_limited:false,github_history_read_ok:true,active_or_queued:false,source_fresh:false,import_current:false,scheduled_run_missing:true,evidence_trusted:true};
@@ -67,5 +67,17 @@ test('decision timestamps fail closed before reservation or adapter invocation',
  }
  assert.equal([...storage.sql.exec('SELECT id FROM simulation_attempts')].length,0);
  assert.equal(reserveSimulation(storage,at(NOW-900000),NOW),'reserved');
+ }finally{close()}
+});
+
+test('recovery evidence never unlocks uncertain attempts',async()=>{
+ const {storage,close}=db();try{
+  await runSimulation(storage,ready,NOW,async()=>{throw Error('ambiguous')});
+  const evidence={...at(NOW+1),attempt_id:'1',history_complete:true,run_found:true,import_found:true,active_or_queued:false};
+  for(const [change,reason] of [[{},'completion_evidence_review_required'],[{attempt_id:'2'},'unverified_recovery'],[{history_complete:false},'unverified_recovery'],[{github_checked_ms:NOW-1},'pre_attempt_evidence'],[{run_found:false},'contradictory_recovery'],[{import_found:false,active_or_queued:true},'run_in_progress'],[{import_found:false},'run_without_import_review_required'],[{run_found:false,import_found:false},'absence_not_proof_of_rejection'],[{run_found:null},'unknown_recovery']]){
+   assert.deepEqual(inspectRecovery(storage,'1',{...evidence,...change},NOW+1),{reason,retry:false,dispatch:false});
+  }
+  assert.equal(reserveSimulation(storage,{...at(NOW+WINDOW),id:'2'},NOW+WINDOW),'unresolved_previous_attempt');
+  assert.equal([...storage.sql.exec('SELECT outcome FROM simulation_attempts')][0].outcome,'uncertain');
  }finally{close()}
 });

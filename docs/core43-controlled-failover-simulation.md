@@ -19,3 +19,7 @@ Before any activation: require independent scheduler coverage evidence, complete
 If a future pilot is authorized, any uncertain dispatch, missing evidence, unexpected duplicate, or monitoring outage must block new reservations. Disable dispatch independently of the scheduler, return to monitor-only mode, retain all ledger and audit records, and inspect outstanding runs and database evidence before any manual reconciliation. Never retry an ambiguous attempt merely because a timeout or cooldown elapsed. Re-enable only after a new review and explicit approval. Do not enable V2 archive writes as part of this procedure.
 
 Current rollback is simply to leave the existing production Worker in shadow mode: this draft contains no production dispatch mechanism. No live rollback or activation has been performed.
+
+## Stage F: read-only recovery classification
+
+Synthetic recovery receipts must match the attempt, be trusted, complete, fresh and observed after reservation. Contradictory run/import evidence is blocked. Even apparent completion or absence of a run requires review; absence does not prove rejection. The classifier never mutates the ledger or permits retry. Production correlation and operator reconciliation remain unimplemented.
