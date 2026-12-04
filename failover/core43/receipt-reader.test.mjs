@@ -38,7 +38,7 @@ function network({runData=run,bytes=zip(record),digest,kind='dispatch',location=
   if(url.endsWith('/attempts/1'))return Response.json(runData);
   if(url.endsWith('?per_page=100'))return Response.json({total_count:1,artifacts:[{...artifact,name:'core43-'+kind+'-receipt-456-1',digest:digest??'sha256:'+createHash('sha256').update(bytes).digest('hex')}]});
   if(url.endsWith('/zip'))return new Response(null,{status:302,headers:{location}});
-  assert.equal(url,location);assert.equal(options.headers,undefined);assert.equal(options.redirect,'error');
+  assert.equal(url,location);assert.equal(options.headers,undefined);assert.equal(options.redirect,'manual');
   return new Response(bytes);
  };
 }
