@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 -m unittest -v scripts.test_core43_archive_reliability scripts.test_core43_scheduler_watchdog scripts.test_core43_watchdog_source
       - name: Isolated starter feed concurrency and replay contracts
-        run: python3 -m unittest -v scripts.test_core43_dual_writer_safety scripts.test_core43_conflicting_starters scripts.test_core43_source_provenance scripts.test_core43_legacy_evidence scripts.test_core43_rotowire_publisher_provenance scripts.test_core43_goalie_id_validation scripts.test_core43_schedule_pagination
+        run: python3 -m unittest -v scripts.test_core43_dual_writer_safety scripts.test_core43_conflicting_starters scripts.test_core43_source_provenance scripts.test_core43_legacy_evidence scripts.test_core43_rotowire_publisher_provenance scripts.test_core43_goalie_id_validation scripts.test_core43_schedule_pagination scripts.test_core43_dispatch_receipt
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
