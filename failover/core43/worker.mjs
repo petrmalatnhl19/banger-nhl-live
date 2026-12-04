@@ -1,4 +1,10 @@
-// Isolated scheduler prototype. No GitHub dispatch endpoint or production credentials.
+// Scheduler with default-disabled controlled mode and separate shadow observation.
+import {observeViaEndpoint} from './production-observation.mjs';
+import {inspectImportExecution} from './import-execution-observation.mjs';
+import {initDispatchLedger} from './dispatch-coordinator.mjs';
+import {inspectPendingAttempt} from './dispatch-reconciliation.mjs';
+import {assessReadiness} from './readiness-policy.mjs';
+import {runControlledTick} from './controlled-tick.mjs';
 export const COOLDOWN = 30 * 60 * 1000;
 export const WINDOW = 24 * 60 * 60 * 1000;
 export const MAX_ATTEMPTS = 2;
@@ -42,8 +48,20 @@ export async function simulate(storage, event, now, enabled, adapter) {
 }
 
 export class Ledger {
-  constructor(ctx, env) { this.storage=ctx.storage; init(this.storage.sql); }
+  constructor(ctx, env) { this.storage=ctx.storage; this.env=env; init(this.storage.sql); initDispatchLedger(this.storage.sql); }
   async fetch(request) {
+    if(request.method==='POST' && new URL(request.url).pathname==='/controlled-tick'){
+      if(this.env.MODE!=='controlled_failover')return Response.json({reason:'disabled',dispatch:false});
+      try{
+        const {scheduled_ms}=await request.json();
+        return Response.json(await runControlledTick(this.storage,this.env,fetch,scheduled_ms));
+      }catch{return Response.json({reason:'controlled_tick_unavailable',dispatch:false});}
+    }
+    if(request.method==='POST' && new URL(request.url).pathname==='/reconcile-shadow'){
+      if(this.env.MODE!=='shadow'||this.env.CORE43_DEEP_OBSERVATION!=='yes')return Response.json({reason:'disabled',release:false,retry:false});
+      try{return Response.json(await inspectPendingAttempt(this.storage,fetch,{token:this.env.GITHUB_HISTORY_TOKEN,actorId:this.env.CORE43_DISPATCH_ACTOR_ID}));}
+      catch{return Response.json({reason:'reconciliation_unavailable',release:false,retry:false});}
+    }
     if (request.method==='GET' && new URL(request.url).pathname==='/shadow-status') {
       const latest=await this.storage.get('latest-shadow');
       return Response.json({retry_not_before_ms:latest?.retry_not_before_ms ?? null});
@@ -149,7 +167,17 @@ export function separateMetrics(report, scheduled, checked) {
 export default {
   async fetch() { return new Response('Not found', {status:404}); },
   async scheduled(event, env) {
-    // No production path exists. Even an accidental cron cannot dispatch.
+    if(env.MODE==='controlled_failover'){
+      // Public fetch remains 404. Only cron invokes the internal Durable Object.
+      if(env.CORE43_FAILOVER_ENABLED!=='yes'||env.CORE43_FAILOVER_POLICY!=='core43-pilot-v1')return;
+      try{
+        const ledger=env.LEDGER.get(env.LEDGER.idFromName('core43-isolated'));
+        const r=await ledger.fetch('https://internal.invalid/controlled-tick',{method:'POST',body:JSON.stringify({scheduled_ms:event.scheduledTime})});
+        if(!r.ok)throw Error('ledger_unavailable');
+        console.log(JSON.stringify({kind:'core43_controlled_tick',scheduled_ms:event.scheduledTime,...await r.json()}));
+      }catch{console.log(JSON.stringify({kind:'core43_controlled_tick',scheduled_ms:event.scheduledTime,reason:'ledger_unavailable'}));}
+      return;
+    }
     if (env.MODE !== 'shadow') return;
     const checked=Date.now();
     let report, ledger;
@@ -165,7 +193,32 @@ export default {
       console.log(JSON.stringify({kind:'core43_shadow_tick',...separateMetrics({reason:'ledger_error'},event.scheduledTime,checked),scheduled_ms:event.scheduledTime,checked_ms:checked,state:'history_unavailable',reason:'ledger_error',diagnostic_ok:false,storage_ok:false,dispatch:false}));
       return;
     }
-    const receipt={...report,...separateMetrics(report,event.scheduledTime,checked),scheduled_ms:event.scheduledTime,checked_ms:checked,dispatch:false};
+    const source=await observeViaEndpoint(fetch,{token:env.CORE43_OBSERVER_TOKEN,now:Date.now()});
+    let execution={execution_verified:false,reason:'not_enabled'},reconciliation={reason:'not_enabled'};
+    if(env.CORE43_DEEP_OBSERVATION==='yes'&&report.history_available===true){
+      execution=await inspectImportExecution(fetch,{token:env.GITHUB_HISTORY_TOKEN,now:Date.now()});
+      try{
+        const r=await ledger.fetch('https://internal.invalid/reconcile-shadow',{method:'POST'});
+        if(r.ok)reconciliation=await r.json();
+      }catch{reconciliation={reason:'reconciliation_unavailable'};}
+    }
+    const readiness=assessReadiness({source,execution,scheduledMs:event.scheduledTime,checkedMs:checked,now:Date.now()});
+    const receipt={...report,...separateMetrics(report,event.scheduledTime,checked),
+      readiness_reason:readiness.reason,
+      would_dispatch:readiness.would_dispatch,
+      execution_verified:execution.execution_verified===true,
+      execution_reason:execution.reason,
+      last_execution_ms:execution.last_execution_ms??null,
+      active_run_observation:execution.active_or_queued??null,
+      reconciliation_reason:reconciliation.reason,
+      supabase_observation_ok:source.supabase_ok,
+      supabase_observation_reason:source.reason,
+      supabase_checked_ms:source.supabase_checked_ms??null,
+      rotowire_source_age_seconds:source.supabase_ok?Math.floor(source.source_age_ms/1000):null,
+      rotowire_source_age_basis:source.supabase_ok?'supabase_observation_view':'not_measured_by_shadow',
+      rotowire_observation_age_seconds:source.supabase_ok?Math.floor(source.observation_age_ms/1000):null,
+      import_success:null,evidence_trusted:false,
+      scheduled_ms:event.scheduledTime,checked_ms:checked,dispatch:false};
     try {
       const saved=await ledger.fetch('https://internal.invalid/shadow',{method:'POST',body:JSON.stringify(receipt)});
       if(!saved.ok) throw Error('shadow_receipt_not_saved');

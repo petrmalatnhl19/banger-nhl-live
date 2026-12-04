@@ -12,13 +12,15 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 -m unittest -v scripts.test_core43_archive_reliability scripts.test_core43_scheduler_watchdog scripts.test_core43_watchdog_source
       - name: Isolated starter feed concurrency and replay contracts
-        run: python3 -m unittest -v scripts.test_core43_dual_writer_safety scripts.test_core43_conflicting_starters scripts.test_core43_source_provenance scripts.test_core43_legacy_evidence scripts.test_core43_rotowire_publisher_provenance scripts.test_core43_goalie_id_validation scripts.test_core43_schedule_pagination
+        run: python3 -m unittest -v scripts.test_core43_dual_writer_safety scripts.test_core43_conflicting_starters scripts.test_core43_source_provenance scripts.test_core43_legacy_evidence scripts.test_core43_rotowire_publisher_provenance scripts.test_core43_goalie_id_validation scripts.test_core43_schedule_pagination scripts.test_core43_dispatch_receipt
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
       - run: node --test failover/core43/worker.test.mjs
       - name: Controlled failover simulation (offline only)
         run: node --test failover/core43/controlled-simulation.test.mjs
+      - name: Production observation adapter (stubbed network)
+        run: node --test failover/core43/production-observation.test.mjs failover/core43/github-dispatch.test.mjs failover/core43/dispatch-coordinator.test.mjs failover/core43/dispatch-reconciliation.test.mjs failover/core43/import-receipt.test.mjs failover/core43/receipt-reader.test.mjs failover/core43/github-history.test.mjs failover/core43/observer-endpoint.test.mjs failover/core43/readiness-policy.test.mjs
       - name: Production diagnostic regression suite (no production secrets)
         run: |
           node scripts/test_core43_archive_coverage_audit.cjs
