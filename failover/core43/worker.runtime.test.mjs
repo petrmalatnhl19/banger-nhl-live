@@ -132,3 +132,19 @@ test('real local workerd: scoped observation augments shadow, never dispatches',
   assert.equal(outbound,2);assert.equal(r.supabase_observation_ok,true);assert.equal(r.rotowire_source_age_basis,'supabase_observation_view');assert.equal(r.dispatch,false);assert.equal(r.import_success,null);assert.equal(r.evidence_trusted,false);
  }finally{if(mf)await mf.dispose();await rm(path,{recursive:true,force:true})}
 });
+
+test('real local workerd: deep shadow inspection with no completed import remains blocked',async()=>{
+ const path=await mkdtemp(join(tmpdir(),'core43-workerd-'));let mf;let outbound=0;
+ try{
+  const opts=config(path,'shadow',async request=>{
+   outbound++;assert.equal(request.method,'GET');
+   return Response.json({total_count:0,workflow_runs:[]});
+  });
+  opts.bindings.CORE43_DEEP_OBSERVATION='yes';opts.bindings.GITHUB_HISTORY_TOKEN='fixture';
+  mf=new Miniflare(opts);
+  await (await mf.getWorker()).scheduled({cron:'*/15 * * * *'});
+  const ns=await mf.getDurableObjectNamespace('LEDGER'),stub=ns.get(ns.idFromName('core43-isolated'));
+  const r=await (await stub.fetch('https://internal.invalid/test-report')).json();
+  assert.equal(outbound,7);assert.equal(r.execution_reason,'no_regular_receipt');assert.equal(r.reconciliation_reason,'no_open_attempt');assert.equal(r.would_dispatch,false);assert.equal(r.dispatch,false);
+ }finally{if(mf)await mf.dispose();await rm(path,{recursive:true,force:true})}
+});
