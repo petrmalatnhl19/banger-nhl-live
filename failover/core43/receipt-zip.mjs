@@ -13,8 +13,9 @@ export async function boundedBytes(stream,limit){
  return result;
 }
 const decoder=new TextDecoder('utf-8',{fatal:true});
-const name='core43-dispatch-receipt.json';
-export async function decodeReceiptZip(bytes){
+export async function decodeReceiptZip(bytes,kind='dispatch'){
+ if(!['dispatch','regular'].includes(kind))throw Error('invalid_kind');
+ const name='core43-'+kind+'-receipt.json';
  if(!(bytes instanceof Uint8Array)||bytes.length>MAX_ZIP_BYTES||bytes.length<22)throw Error('invalid_zip');
  const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
  const u16=i=>v.getUint16(i,true),u32=i=>v.getUint32(i,true);
