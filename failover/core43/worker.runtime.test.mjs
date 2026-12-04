@@ -148,3 +148,17 @@ test('real local workerd: deep shadow inspection with no completed import remain
   assert.equal(outbound,7);assert.equal(r.execution_reason,'no_regular_receipt');assert.equal(r.reconciliation_reason,'no_open_attempt');assert.equal(r.would_dispatch,false);assert.equal(r.dispatch,false);
  }finally{if(mf)await mf.dispose();await rm(path,{recursive:true,force:true})}
 });
+
+test('real local workerd: controlled mode remains inert without explicit policy and kill switch',async()=>{
+ const path=await mkdtemp(join(tmpdir(),'core43-workerd-'));let mf;let outbound=0;
+ try{
+  const opts=config(path,'controlled_failover',async()=>{outbound++;assert.fail('unexpected network');});
+  mf=new Miniflare(opts);
+  await (await mf.getWorker()).scheduled({cron:'*/15 * * * *'});
+  const ns=await mf.getDurableObjectNamespace('LEDGER'),stub=ns.get(ns.idFromName('core43-isolated'));
+  const r=await stub.fetch('https://internal.invalid/controlled-tick',{method:'POST',body:JSON.stringify({scheduled_ms:Date.now()})});
+  assert.equal((await r.json()).reason,'disabled');
+  assert.equal((await mf.dispatchFetch('https://example.test/controlled-tick',{method:'POST'})).status,404);
+  assert.equal(outbound,0);
+ }finally{if(mf)await mf.dispose();await rm(path,{recursive:true,force:true})}
+});
