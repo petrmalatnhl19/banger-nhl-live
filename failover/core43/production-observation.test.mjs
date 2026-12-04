@@ -25,3 +25,22 @@ test('missing configuration does not fetch',async()=>{
  let called=false;const result=await observeFreshness(async()=>{called=true},{});
  assert.equal(called,false);assert.equal(result.dispatch,false);
 });
+
+import {observeViaEndpoint} from './production-observation.mjs';
+test('scoped endpoint uses dedicated token only and never trusts observation as import',async()=>{
+ const token='fixture-only-token-that-is-long-enough-for-tests';
+ const r=await observeViaEndpoint(async(url,options)=>{
+  assert.match(url,/\/functions\/v1\/core43-observer$/);
+  assert.equal(options.method,'GET');assert.equal(options.redirect,'error');
+  assert.equal(options.headers['x-core43-observer-token'],token);assert.equal(options.headers.Authorization,undefined);assert.equal(options.headers.apikey,undefined);
+  return Response.json({...row,version:1,checked_ms:now,import_current:null,evidence_trusted:false});
+ },{token,now});
+ assert.equal(r.supabase_ok,true);assert.equal(r.import_current,null);assert.equal(r.evidence_trusted,false);
+});
+test('endpoint cannot assert import or use stale decision clocks',async()=>{
+ const token='fixture-only-token-that-is-long-enough-for-tests';
+ for(const changes of [{import_current:true},{checked_ms:now-600000},{evidence_trusted:true}]){
+ const r=await observeViaEndpoint(async()=>Response.json({...row,version:1,checked_ms:now,import_current:null,evidence_trusted:false,...changes}),{token,now});
+ assert.equal(r.supabase_ok,false);
+ }
+});
