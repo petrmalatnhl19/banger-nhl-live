@@ -39,3 +39,19 @@ New function: supabase/functions/core43-observer/index.ts. The function accepts 
 After separate deployment approval, set CORE43_OBSERVER_TOKEN directly in Supabase secrets and as the corresponding Worker secret; never commit or paste it in chat. Deploy only the new function with gateway JWT verification disabled for this explicitly authenticated service-to-service endpoint. Check unauthenticated GET returns 401, POST returns 405, authenticated GET returns only the documented projection, and verify no modification to other functions or schema.
 
 This endpoint alone does not authorize dispatch. It does not solve independent ordinary-import evidence or lack of complete active-run discovery.
+
+## Integrated branch candidate
+
+The Worker now has a controlled_failover mode routed exclusively through the internal Durable Object. Public HTTP remains a 404. The committed isolated configuration is disabled with no cron. A controlled tick requires all three explicit settings (MODE=controlled_failover, CORE43_FAILOVER_ENABLED=yes, CORE43_FAILOVER_POLICY=core43-pilot-v1), plus a dedicated Actions write credential, a separate read credential, known dispatch actor ID, and the scoped observer token. These values are not configured in production by this PR.
+
+Proposed pilot policy: 45 minutes since last schedule creation AND verified ordinary execution, source older than 60 minutes, observation age at most 5 minutes, valid Cloudflare slot within 5 minutes, independent complete active-run checks immediately before reservation, at least 30 minutes from last verified closure and at most 2 reservations in a rolling 24-hour window. The policy requires a verified ordinary receipt as a baseline; if no baseline exists it remains blocked. Schedule and dispatch can still race after the final check; retain workflow concurrency and existing database idempotence. The new mode neither changes prediction mathematics nor enables V2 archival.
+
+Deployment/activation are separate:
+- Merge only after all isolated tests and reviewed CI logs pass.
+- Deploy the observer function separately and set its dedicated secret; verify the fixed read-only contract.
+- Deploy the Worker in shadow with controlled switch off. Preserve its existing Durable Object namespace and state; inspect existing bindings and version before deploying.
+- Verify ordinary receipt artifact identity, actual download host/layout and digest with existing regular runs, plus history pagination/status coverage. No dispatch needed to verify these.
+- Verify configured credentials are scoped to this repository and the dispatch actor matches the expected dedicated identity.
+- Review proposed policy with the operator; obtain separate approval for a controlled pilot before changing any activation flags.
+- Stop by setting CORE43_FAILOVER_ENABLED=no or MODE=disabled, without deleting evidence; canceling a running import is a separate operator decision.
+- If a request outcome is uncertain, investigate the exact run/artifact and never manually clear the ledger just to retry.
