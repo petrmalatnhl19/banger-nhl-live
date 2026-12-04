@@ -120,3 +120,29 @@ test('pending attempt discovery advances durably and never retries on absence',a
  assert.equal(result.release,true);assert.equal(sql.exec('SELECT outcome FROM dispatch_attempts')[0].outcome,'completed_no_valid_reports');
  assert.equal((await inspectPendingAttempt(storage,scan([]),args)).reason,'no_open_attempt');
 });
+
+import {runControlledTick,CONTROLLED_POLICY_VERSION} from './controlled-tick.mjs';
+test('integrated controlled tick reserves exactly one attempt with stubbed dispatch only',async()=>{
+ const db=new DatabaseSync(':memory:');
+ const sql={exec(q,...args){const s=db.prepare(q);return /^SELECT/i.test(q)?s.all(...args):(s.run(...args),[]);}};
+ const storage={sql,transactionSync(fn){db.exec('BEGIN');try{const result=fn();db.exec('COMMIT');return result;}catch(e){db.exec('ROLLBACK');throw e;}}};
+ initDispatchLedger(sql);
+ const now=90000000,created=now-7200000;
+ const env={MODE:'controlled_failover',CORE43_FAILOVER_ENABLED:'yes',CORE43_FAILOVER_POLICY:CONTROLLED_POLICY_VERSION,GITHUB_HISTORY_TOKEN:'read-fixture',GITHUB_DISPATCH_TOKEN:'write-fixture',CORE43_DISPATCH_ACTOR_ID:'999',CORE43_OBSERVER_TOKEN:'fixture-only-token-that-is-long-enough-for-tests'};
+ const regular={...record,attempt_id:null,event:'schedule',completed_ms:created+3000};
+ const runData={...run,event:'schedule',display_title:'CORE43 starter feed',created_at:new Date(created).toISOString(),run_started_at:new Date(created+2000).toISOString(),updated_at:new Date(created+4000).toISOString()};
+ const fixture=network({runData,bytes:zip(regular,8,'regular'),kind:'regular'});
+ let dispatches=0;
+ const fetcher=async(url,options)=>{
+  if(url.endsWith('/dispatches')){dispatches++;assert.equal(options.method,'POST');assert.equal(options.headers.Authorization,'Bearer write-fixture');assert.equal(JSON.parse(options.body).inputs.failover_attempt_id,String(now));return new Response(null,{status:204});}
+  if(url.includes('/functions/v1/'))return Response.json({version:1,checked_ms:now,latest_snapshot:new Date(created).toISOString(),latest_source_snapshot:new Date(created).toISOString(),snapshot_count:4,import_current:null,evidence_trusted:false});
+  if(url.includes('/workflows/')&&url.includes('/runs?'))return Response.json(new URL(url).searchParams.has('status')?{total_count:0,workflow_runs:[]}:{total_count:1,workflow_runs:[runData]});
+  return fixture(url,options);
+ };
+ assert.equal((await runControlledTick(storage,{...env,CORE43_FAILOVER_ENABLED:'no'},()=>assert.fail('network'),now,()=>now)).reason,'disabled');
+ const results=await Promise.all([runControlledTick(storage,env,fetcher,now,()=>now),runControlledTick(storage,env,fetcher,now,()=>now)]);
+ assert.equal(dispatches,1);assert.equal(results.filter(r=>r.reason==='accepted').length,1);
+ assert.equal(sql.exec('SELECT outcome FROM dispatch_attempts')[0].outcome,'accepted');
+ const again=await runControlledTick(storage,env,fetcher,now,()=>now);
+ assert.equal(again.dispatch,false);assert.equal(dispatches,1);
+});
