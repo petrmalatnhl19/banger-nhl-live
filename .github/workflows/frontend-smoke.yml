@@ -21,6 +21,8 @@ jobs:
         run: python -m unittest -v scripts.test_auto_merge_lineup_data
       - name: Independent goalie display refresh guards
         run: python -m unittest -v scripts.test_goalie_display_refresh
+      - name: Fan-only goalie source status regression
+        run: node --test tests/fan-goalie-source.test.cjs
       - name: UX-01 mobile Games filter regression
         run: node .github/scripts/test-ux-01-games.cjs
       - name: Test Czech commentary facts
