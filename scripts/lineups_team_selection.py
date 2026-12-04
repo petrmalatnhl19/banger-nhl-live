@@ -20,9 +20,25 @@ def timestamp(record, now):
 def complete(record):
     f, d = record.get("forwards", []), record.get("defense", [])
     a = record.get("projectedAlignment") or {}
-    return (len(f) == 4 and len(d) == 3) or (
-        len(f) == 3 and len(d) == 3 and
-        (a.get("forwards"), a.get("defense")) == (11, 7))
+    players = []
+    for rows, size in ((f, 3), (d, 2)):
+        if not isinstance(rows, list):
+            return False
+        for row in rows:
+            if not isinstance(row, list) or len(row) != size or any(not isinstance(p, str) or not p.strip() for p in row):
+                return False
+            players.extend(p.strip().casefold() for p in row)
+    if a:
+        if not isinstance(a, dict) or (a.get("forwards"), a.get("defense")) != (11, 7) or (len(f), len(d)) != (3, 3) or record.get("partialFormations"):
+            return False
+        for field, count in (("extraForwardUnit", 2), ("extraDefenders", 1)):
+            unit = a.get(field)
+            if not isinstance(unit, list) or len(unit) != count or any(not isinstance(p, str) or not p.strip() for p in unit):
+                return False
+            players.extend(p.strip().casefold() for p in unit)
+    elif (len(f), len(d)) != (4, 3):
+        return False
+    return len(players) == len(set(players))
 
 
 def select_team(candidate, previous, now):
