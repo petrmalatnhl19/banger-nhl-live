@@ -23,3 +23,20 @@ test('rate limit and bad identity fail closed',async()=>{
  assert.equal(r.github_rate_limited,true);
  assert.equal((await readStarterHistory(async()=>Response.json({total_count:1,workflow_runs:[{...row(1),head_branch:'other'}]}),config)).history_complete,false);
 });
+
+import {inspectActiveStarterRuns} from './github-history.mjs';
+test('old active runs are not excluded by time filter',async()=>{
+ const r=await inspectActiveStarterRuns(async(url)=>{
+  const params=new URL(url).searchParams;
+  assert.equal(params.has('created'),false);
+  const status=params.get('status');
+  return Response.json({total_count:status==='in_progress'?1:0,workflow_runs:status==='in_progress'?[row(1,status)]:[]});
+ },config);
+ assert.equal(r.active_or_queued,true);
+});
+test('all statuses must be available to establish empty queue',async()=>{
+ let calls=0;
+ const r=await inspectActiveStarterRuns(async()=>{calls++;return Response.json({total_count:0,workflow_runs:[]});},config);
+ assert.equal(calls,5);assert.equal(r.active_or_queued,false);
+ assert.equal((await inspectActiveStarterRuns(async()=>new Response(null,{status:429}),config)).active_or_queued,null);
+});
