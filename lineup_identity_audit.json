@@ -1,5 +1,76 @@
 {
   "teams": {
+    "avalanche": {
+      "players": [
+        {
+          "sourceName": "Taylor Makar",
+          "expectedRole": "defense",
+          "sameSurnameInRoster": [
+            {
+              "name": "Taylor Makar",
+              "role": "forwards"
+            },
+            {
+              "name": "Cale Makar",
+              "role": "defense"
+            }
+          ],
+          "classification": "ambiguous_same_surname",
+          "automaticApproval": false
+        },
+        {
+          "sourceName": "Logan O’Connor",
+          "expectedRole": "defense",
+          "sameSurnameInRoster": [
+            {
+              "name": "Logan O'Connor",
+              "role": "forwards"
+            }
+          ],
+          "classification": "possible_name_variant_needs_review",
+          "automaticApproval": false
+        }
+      ]
+    },
+    "flames": {
+      "players": [
+        {
+          "sourceName": "Maxim Tsyplakov",
+          "expectedRole": "defense",
+          "sameSurnameInRoster": [
+            {
+              "name": "Maxim Tsyplakov",
+              "role": "forwards"
+            }
+          ],
+          "classification": "possible_name_variant_needs_review",
+          "automaticApproval": false
+        },
+        {
+          "sourceName": "Jonathan Castagna",
+          "expectedRole": "defense",
+          "sameSurnameInRoster": [
+            {
+              "name": "Jonathan Castagna",
+              "role": "forwards"
+            }
+          ],
+          "classification": "possible_name_variant_needs_review",
+          "automaticApproval": false
+        }
+      ]
+    },
+    "mammoth": {
+      "players": [
+        {
+          "sourceName": "Gregor Biber",
+          "expectedRole": "defense",
+          "sameSurnameInRoster": [],
+          "classification": "not_on_current_roster",
+          "automaticApproval": false
+        }
+      ]
+    },
     "jets": {
       "players": [
         {
@@ -9,45 +80,6 @@
             {
               "name": "Tyrel Bauer",
               "role": "defense"
-            }
-          ],
-          "classification": "possible_name_variant_needs_review",
-          "automaticApproval": false
-        }
-      ]
-    },
-    "devils": {
-      "players": [
-        {
-          "sourceName": "Vladislav Kolyachonok",
-          "expectedRole": "defense",
-          "sameSurnameInRoster": [],
-          "classification": "not_on_current_roster",
-          "automaticApproval": false
-        }
-      ]
-    },
-    "sabres": {
-      "players": [
-        {
-          "sourceName": "Beck Malenstyn",
-          "expectedRole": "defense",
-          "sameSurnameInRoster": [
-            {
-              "name": "Beck Malenstyn",
-              "role": "forwards"
-            }
-          ],
-          "classification": "possible_name_variant_needs_review",
-          "automaticApproval": false
-        },
-        {
-          "sourceName": "Sam Carrick",
-          "expectedRole": "defense",
-          "sameSurnameInRoster": [
-            {
-              "name": "Sam Carrick",
-              "role": "forwards"
             }
           ],
           "classification": "possible_name_variant_needs_review",

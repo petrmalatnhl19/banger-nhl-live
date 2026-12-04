@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-11-30T10:32:26.138277+00:00",
-  "rostersUpdatedAt": "2026-11-30T10:31:56.960239+00:00",
-  "projectionDate": "2026-11-30",
+  "updatedAt": "2026-12-04T17:24:03.750483+00:00",
+  "rostersUpdatedAt": "2026-12-04T17:23:30.068031+00:00",
+  "projectionDate": "2026-12-04",
   "teamCount": 32,
-  "goalieCount": 74,
+  "goalieCount": 72,
   "goalies": [
     {
       "name": "Mackenzie Blackwood",
@@ -50,9 +50,8 @@
       "team": "CBJ",
       "teamKey": "blue jackets",
       "playerId": 8475660,
-      "starterStatus": "projected",
-      "starterGameDate": "2026-11-30",
-      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Jordan Binnington",
@@ -67,8 +66,9 @@
       "team": "STL",
       "teamKey": "blues",
       "playerId": 8480981,
-      "starterStatus": "unknown",
-      "starterGameDate": null
+      "starterStatus": "projected",
+      "starterGameDate": "2026-12-04",
+      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
       "name": "Michael DiPietro",
@@ -123,8 +123,9 @@
       "team": "VAN",
       "teamKey": "canucks",
       "playerId": 8482447,
-      "starterStatus": "unknown",
-      "starterGameDate": null
+      "starterStatus": "projected",
+      "starterGameDate": "2026-12-04",
+      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
       "name": "Charlie Lindgren",
@@ -251,9 +252,8 @@
       "team": "CAR",
       "teamKey": "hurricanes",
       "playerId": 8481611,
-      "starterStatus": "projected",
-      "starterGameDate": "2026-11-30",
-      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Ilya Sorokin",
@@ -308,8 +308,9 @@
       "team": "SEA",
       "teamKey": "kraken",
       "playerId": 8478916,
-      "starterStatus": "unknown",
-      "starterGameDate": null
+      "starterStatus": "projected",
+      "starterGameDate": "2026-12-04",
+      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
       "name": "Philipp Grubauer",
@@ -356,14 +357,6 @@
       "team": "UTA",
       "teamKey": "mammoth",
       "playerId": 8478872,
-      "starterStatus": "unknown",
-      "starterGameDate": null
-    },
-    {
-      "name": "Artur Akhtyamov",
-      "team": "TOR",
-      "teamKey": "maple leafs",
-      "playerId": 8482515,
       "starterStatus": "unknown",
       "starterGameDate": null
     },
@@ -436,9 +429,8 @@
       "team": "PIT",
       "teamKey": "penguins",
       "playerId": 8481668,
-      "starterStatus": "projected",
-      "starterGameDate": "2026-11-30",
-      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Justus Annunen",
@@ -453,9 +445,8 @@
       "team": "NSH",
       "teamKey": "predators",
       "playerId": 8477424,
-      "starterStatus": "projected",
-      "starterGameDate": "2026-11-30",
-      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Dylan Garand",
@@ -542,17 +533,17 @@
       "team": "OTT",
       "teamKey": "senators",
       "playerId": 8476999,
-      "starterStatus": "projected",
-      "starterGameDate": "2026-11-30",
-      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Yaroslav Askarov",
       "team": "SJS",
       "teamKey": "sharks",
       "playerId": 8482137,
-      "starterStatus": "unknown",
-      "starterGameDate": null
+      "starterStatus": "projected",
+      "starterGameDate": "2026-12-04",
+      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
       "name": "Alex Nedeljkovic",
@@ -583,14 +574,6 @@
       "team": "MIN",
       "teamKey": "wild",
       "playerId": 8479406,
-      "starterStatus": "unknown",
-      "starterGameDate": null
-    },
-    {
-      "name": "Calvin Pickard",
-      "team": "MIN",
-      "teamKey": "wild",
-      "playerId": 8475717,
       "starterStatus": "unknown",
       "starterGameDate": null
     },

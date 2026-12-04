@@ -1,27 +1,66 @@
 {
-  "teamsWithRejectedLines": 3,
+  "teamsWithRejectedLines": 4,
   "teams": {
-    "devils": {
-      "team": "NJD",
-      "rosterUpdatedAt": "2026-11-30T10:31:55.708006+00:00",
+    "avalanche": {
+      "team": "COL",
+      "rosterUpdatedAt": "2026-12-04T17:23:27.987302+00:00",
       "rosterSnapshotPresent": true,
-      "candidateForwardLines": 4,
-      "candidateDefensePairs": 3,
-      "validatedForwardLines": 4,
-      "validatedDefensePairs": 2,
+      "candidateForwardLines": 3,
+      "candidateDefensePairs": 4,
+      "validatedForwardLines": 3,
+      "validatedDefensePairs": 3,
       "rejected": [
         {
           "group": "defense",
-          "sourceLineNumber": 3,
+          "sourceLineNumber": 1,
           "sourceLine": [
-            "Declan Chisholm",
-            "Vladislav Kolyachonok"
+            "Taylor Makar",
+            "Logan O’Connor"
           ],
           "unverifiedPlayers": [
             {
-              "name": "Vladislav Kolyachonok",
-              "reason": "not_in_current_roster",
+              "name": "Taylor Makar",
+              "reason": "other_position_group",
+              "inLocalCurrentRoster": true,
+              "requiresIndependentGameEvidence": true
+            },
+            {
+              "name": "Logan O’Connor",
+              "reason": "other_position_group",
               "inLocalCurrentRoster": false,
+              "requiresIndependentGameEvidence": true
+            }
+          ]
+        }
+      ]
+    },
+    "flames": {
+      "team": "CGY",
+      "rosterUpdatedAt": "2026-12-04T17:23:27.835911+00:00",
+      "rosterSnapshotPresent": true,
+      "candidateForwardLines": 3,
+      "candidateDefensePairs": 4,
+      "validatedForwardLines": 3,
+      "validatedDefensePairs": 3,
+      "rejected": [
+        {
+          "group": "defense",
+          "sourceLineNumber": 1,
+          "sourceLine": [
+            "Maxim Tsyplakov",
+            "Jonathan Castagna"
+          ],
+          "unverifiedPlayers": [
+            {
+              "name": "Maxim Tsyplakov",
+              "reason": "other_position_group",
+              "inLocalCurrentRoster": true,
+              "requiresIndependentGameEvidence": true
+            },
+            {
+              "name": "Jonathan Castagna",
+              "reason": "other_position_group",
+              "inLocalCurrentRoster": true,
               "requiresIndependentGameEvidence": true
             }
           ]
@@ -30,7 +69,7 @@
     },
     "jets": {
       "team": "WPG",
-      "rosterUpdatedAt": "2026-11-30T10:31:56.883292+00:00",
+      "rosterUpdatedAt": "2026-12-04T17:23:29.917687+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -42,7 +81,7 @@
           "sourceLineNumber": 4,
           "sourceLine": [
             "Cole Koepke",
-            "Morgan Barron",
+            "Brayden Yager",
             "Tyrel Bauer"
           ],
           "unverifiedPlayers": [
@@ -56,33 +95,27 @@
         }
       ]
     },
-    "sabres": {
-      "team": "BUF",
-      "rosterUpdatedAt": "2026-11-30T10:31:54.697767+00:00",
+    "mammoth": {
+      "team": "UTA",
+      "rosterUpdatedAt": "2026-12-04T17:23:29.598858+00:00",
       "rosterSnapshotPresent": true,
-      "candidateForwardLines": 3,
-      "candidateDefensePairs": 4,
-      "validatedForwardLines": 3,
-      "validatedDefensePairs": 3,
+      "candidateForwardLines": 4,
+      "candidateDefensePairs": 3,
+      "validatedForwardLines": 4,
+      "validatedDefensePairs": 2,
       "rejected": [
         {
           "group": "defense",
-          "sourceLineNumber": 1,
+          "sourceLineNumber": 3,
           "sourceLine": [
-            "Beck Malenstyn",
-            "Sam Carrick"
+            "Nick DeSimone",
+            "Gregor Biber"
           ],
           "unverifiedPlayers": [
             {
-              "name": "Beck Malenstyn",
-              "reason": "other_position_group",
-              "inLocalCurrentRoster": true,
-              "requiresIndependentGameEvidence": true
-            },
-            {
-              "name": "Sam Carrick",
-              "reason": "other_position_group",
-              "inLocalCurrentRoster": true,
+              "name": "Gregor Biber",
+              "reason": "not_in_current_roster",
+              "inLocalCurrentRoster": false,
               "requiresIndependentGameEvidence": true
             }
           ]
