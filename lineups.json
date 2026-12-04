@@ -1,60 +1,66 @@
 {
   "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-  "fetchedAt": "2026-11-30T10:32:22.032620+00:00",
+  "fetchedAt": "2026-12-04T17:23:59.005942+00:00",
   "teams": {
-    "wild": {
-      "name": "Wild",
+    "avalanche": {
+      "name": "Avalanche",
       "forwards": [
         [
-          "Kirill Kaprizov",
-          "Joel Eriksson Ek",
-          "Matt Boldy"
+          "Artturi Lehkonen",
+          "Brock Nelson",
+          "T.J. Hughes"
         ],
         [
-          "Blake Coleman",
-          "Michael McCarron",
-          "Bobby Brink"
+          "Gabriel Landeskog",
+          "Nazem Kadri",
+          "Nicolas Roy"
         ],
         [
-          "Maxim Shabanov",
-          "Ryan Hartman",
-          "Nick Foligno"
-        ],
-        [
-          "Marcus Foligno",
-          "Nico Sturm",
-          "Yakov Trenin"
+          "Jaden Schwartz",
+          "Parker Kelly",
+          "Adam Beckman"
         ]
       ],
       "defense": [
         [
-          "Jonas Brodin",
-          "Brock Faber"
+          "Devon Toews",
+          "Sam Malinski"
         ],
         [
-          "Matt Kiersted",
-          "Jared Spurgeon"
+          "Brett Kulak",
+          "Cale Makar"
         ],
         [
-          "Zach Bogosian",
-          "David Spacek"
+          "Mike Reilly",
+          "Brent Burns"
         ]
       ],
       "goalies": [
-        "Jesper Wallstedt",
-        "Filip Gustavsson"
+        "Scott Wedgewood",
+        "Mackenzie Blackwood"
       ],
-      "injured": "Quinn Hughes (undisclosed), Danila Yurov (upper body), Olli Maatta (upper body)",
-      "scratched": "Viking Gustafsson Nyberg",
-      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "publishedAt": "2026-11-29T20:43:00+00:00",
+      "injured": "Martin Necas (upper body), Gavin Brindley (upper body), Nathan MacKinnon (lower body), Zachary L'Heureux (upper body), Josh Manson (lower body), Fedor Svechkov (lower body)",
+      "scratched": "Noah Juulsen",
+      "source": "https://www.nhl.com/news/colorado-avalanche-detroit-red-wings-game-preview-december-3-2026",
+      "publishedAt": "2026-12-03T18:17:34.622000+00:00",
+      "projectedAlignment": {
+        "forwards": 11,
+        "defense": 7,
+        "extraForwardUnit": [
+          "Taylor Makar",
+          "Logan O’Connor"
+        ],
+        "extraDefenders": [
+          "Noah Juulsen"
+        ]
+      },
       "partialFormations": []
     },
     "blackhawks": {
       "name": "Blackhawks",
       "forwards": [
         [
-          "Teuvo Teravainen",
+          "Tyler Bertuzzi",
           "Roman Kantserov",
           "Anton Frondell"
         ],
@@ -64,9 +70,9 @@
           "Ryan Donato"
         ],
         [
-          "Dillon Boucher",
+          "Jordan Greenway",
           "Ryan Greene",
-          "Landon Slaggert"
+          "Teuvo Teravainen"
         ],
         [
           "Cole Smith",
@@ -80,70 +86,118 @@
           "Sam Rinzel"
         ],
         [
-          "Ian Cole",
-          "Artyom Levshunov"
+          "Wyatt Kaiser",
+          "Ian Cole"
         ],
         [
-          "Wyatt Kaiser",
-          "Ethan Del Mastro"
+          "Ethan Del Mastro",
+          "Artyom Levshunov"
         ]
       ],
       "goalies": [
-        "Drew Commesso",
-        "Spencer Knight"
+        "Spencer Knight",
+        "Drew Commesso"
       ],
-      "injured": "Tyler Bertuzzi, (illness), Connor Bedard (shoulder surgery), Bowen Byram (upper body), Patrick Kane (lower body), Jordan Greenway (upper body)",
-      "scratched": "Kevin Korchinski",
-      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "publishedAt": "2026-11-29T20:43:00+00:00",
+      "injured": "Connor Bedard (shoulder surgery), Bowen Byram (upper body), Patrick Kane (lower body)",
+      "scratched": "Dillon Boucher, Kevin Korchinski, Landon Slaggert",
+      "source": "https://www.nhl.com/news/chicago-blackhawks-nashville-predators-game-preview-december-3-2026",
+      "publishedAt": "2026-12-03T18:31:00+00:00",
       "partialFormations": []
     },
-    "canucks": {
-      "name": "Canucks",
+    "blue jackets": {
+      "name": "Blue Jackets",
       "forwards": [
         [
-          "Jake DeBrusk",
-          "Filip Chytil",
-          "Jonathan Lekkerimaki"
+          "Valeri Nichushkin",
+          "Adam Fantilli",
+          "Dmitri Voronkov"
         ],
         [
-          "Liam Ohgren",
-          "Marco Rossi",
-          "Brock Boeser"
+          "Matthew Knies",
+          "Luca Del Bel Belluz",
+          "Kent Johnson"
         ],
         [
-          "Drew O'Connor",
-          "Ty Mueller",
-          "Linus Karlsson"
+          "Sean Monahan",
+          "Charlie Coyle",
+          "Cole Sillinger"
         ],
         [
-          "Paul Cotter",
-          "Jacob Quillan",
-          "Cole Reinhardt"
+          "Mikael Pyyhtia",
+          "Isac Lundestrom",
+          "Jack Williams"
         ]
       ],
       "defense": [
         [
-          "Zeev Buium",
-          "Filip Hronek"
+          "Zach Werenski",
+          "Damon Severson"
         ],
         [
-          "Elias Pettersson",
-          "Luke Schenn"
+          "Ivan Provorov",
+          "Dante Fabbro"
         ],
         [
-          "Jamie Oleksiak",
-          "Tom Willander"
+          "Jake Christiansen",
+          "Erik Gudbranson"
         ]
       ],
       "goalies": [
-        "Leevi Merilainen",
-        "Kevin Lankinen"
+        "Jet Greaves",
+        "Cam Talbot"
       ],
-      "injured": "Brendan Gallagher (lower body), Thatcher Demko (hip), Guillaume Brisebois (undisclosed), Elias Pettersson (upper body)",
-      "scratched": "Cameron Crotty, Arshdeep Bains, Chase Wouters",
-      "source": "https://www.nhl.com/news/vancouver-canucks-boston-bruins-game-preview-november-29-2026",
-      "publishedAt": "2026-11-29T20:44:00+00:00",
+      "injured": "Conor Garland (upper body), Mathieu Olivier (upper body), Denton Mateychuk (upper body)",
+      "scratched": "Ryan Lomberg",
+      "source": "https://www.nhl.com/news/columbus-blue-jackets-carolina-hurricanes-game-preview-december-3-2026",
+      "publishedAt": "2026-12-03T17:16:00+00:00",
+      "partialFormations": []
+    },
+    "blues": {
+      "name": "Blues",
+      "forwards": [
+        [
+          "Jake Neighbours",
+          "Robert Thomas",
+          "Jimmy Snuggerud"
+        ],
+        [
+          "Dylan Holloway",
+          "Mason McTavish",
+          "Connor McMichael"
+        ],
+        [
+          "Aleksanteri Kaskimaki",
+          "Pavel Buchnevich",
+          "Jonatan Berggren"
+        ],
+        [
+          "Alexey Toropchenko",
+          "Pius Suter",
+          "Dalibor Dvorsky"
+        ]
+      ],
+      "defense": [
+        [
+          "Philip Broberg",
+          "Logan Mailloux"
+        ],
+        [
+          "Justin Barron",
+          "Colton Parayko"
+        ],
+        [
+          "Cam Fowler",
+          "Brandon Carlo"
+        ]
+      ],
+      "goalies": [
+        "Joel Hofer",
+        "Jordan Binnington"
+      ],
+      "injured": "Tyler Tucker (knee), Dillon Dube (neck)",
+      "scratched": "Otto Stenberg, Ross Johnston, Adam Jiricek",
+      "source": "https://www.nhl.com/news/pittsburgh-penguins-st-louis-blues-game-preview-december-2-2026",
+      "publishedAt": "2026-12-02T18:43:46.062000+00:00",
       "partialFormations": []
     },
     "bruins": {
@@ -151,18 +205,18 @@
       "forwards": [
         [
           "JJ Peterka",
-          "Pavel Zacha",
+          "Matthew Poitras",
           "Morgan Geekie"
         ],
         [
           "Casey Mittelstadt",
-          "Elias Lindholm",
+          "Pavel Zacha",
           "James Hagens"
         ],
         [
           "Marat Khusnutdinov",
           "Fraser Minten",
-          "Matthew Poitras"
+          "Riley Duran"
         ],
         [
           "Tanner Jeannot",
@@ -185,109 +239,403 @@
         ]
       ],
       "goalies": [
-        "Michael DiPietro",
-        "Jeremy Swayman"
+        "Jeremy Swayman",
+        "Michael DiPietro"
       ],
-      "injured": "David Pastrnak (lower body)",
-      "scratched": "Frederic Brunet, Connor Clifton, Michael Eyssimont",
-      "source": "https://www.nhl.com/news/vancouver-canucks-boston-bruins-game-preview-november-29-2026",
-      "publishedAt": "2026-11-29T20:44:00+00:00",
+      "injured": "David Pastrnak (lower body), Elias Lindholm (hand)",
+      "scratched": "Frederic Brunet, Connor Clifton",
+      "source": "https://www.nhl.com/news/colorado-avalanche-boston-bruins-game-preview-december-1-2026",
+      "publishedAt": "2026-12-01T18:07:00+00:00",
       "partialFormations": []
     },
-    "senators": {
-      "name": "Senators",
+    "canadiens": {
+      "name": "Canadiens",
       "forwards": [
         [
-          "Fabian Zetterlund",
-          "Tim Stutzle",
-          "Dylan Cozens"
+          "Alex Newhook",
+          "Nick Suzuki",
+          "Ivan Demidov"
         ],
         [
-          "Andre Burakovsky",
-          "Shane Pinto",
-          "Drake Batherson"
+          "Cole Caufield",
+          "Dylan Larkin",
+          "Juraj Slafkovsky"
         ],
         [
-          "Michael Amadio",
-          "Ridly Greig",
-          "Claude Giroux"
+          "Alexandre Texier",
+          "Phillip Danault",
+          "Jake Evans"
         ],
         [
-          "Nick Cousins",
-          "Stephen Halliday",
-          "Hayden Hodgson"
+          "Florian Xhekaj",
+          "Oliver Kapanen",
+          "Josh Anderson"
         ]
       ],
       "defense": [
         [
-          "Jake Sanderson",
-          "Artem Zub"
+          "Lane Hutson",
+          "David Reinbacher"
         ],
         [
-          "Thomas Chabot",
-          "Jordan Spence"
+          "Adam Engstrom",
+          "Noah Dobson"
         ],
         [
-          "Tyler Kleven",
-          "Nikolas Matinpalo"
+          "Arber Xhekaj",
+          "Alexandre Carrier"
         ]
       ],
       "goalies": [
-        "Linus Ullmark",
-        "Samuel Ersson"
+        "Jacob Fowler",
+        "Jakub Dobes"
       ],
-      "injured": "William Eklund (ankle), Warren Foegele (lower body)",
-      "scratched": "Philip Tomasino, Djibril Toure",
-      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "publishedAt": "2026-11-29T20:43:00+00:00",
+      "injured": "Chris Kreider (lower body), Mike Matheson (lower body), Kaiden Guhle (upper body), Zachary Bolduc (undisclosed)",
+      "scratched": "Brett Berard, Owen Beck",
+      "source": "https://www.nhl.com/news/tampa-bay-lightning-montreal-canadiens-game-preview-december-2-2026",
+      "publishedAt": "2026-12-02T18:03:00+00:00",
       "partialFormations": []
     },
-    "predators": {
-      "name": "Predators",
+    "canucks": {
+      "name": "Canucks",
       "forwards": [
         [
-          "Steven Stamkos",
-          "Ryan O’Reilly",
-          "Mavrik Bourque"
+          "Jake DeBrusk",
+          "Marco Rossi",
+          "Brock Boeser"
         ],
         [
-          "Filip Forsberg",
-          "Shane Wright",
-          "Nils Hoglander"
+          "Liam Ohgren",
+          "Jacob Quillan",
+          "Jonathan Lekkerimaki"
         ],
         [
-          "Vitali Pinchuk",
-          "Alexander Kerfoot",
-          "Jonathan Marchessault"
+          "Drew O'Connor",
+          "Ty Mueller",
+          "Linus Karlsson"
         ],
         [
-          "Ross Colton",
-          "Jack Drury",
-          "Adam Edstrom"
+          "Paul Cotter",
+          "Chase Wouters",
+          "Cole Reinhardt"
         ]
       ],
       "defense": [
         [
-          "Roman Josi",
-          "Adam Wilsby"
+          "Zeev Buium",
+          "Filip Hronek"
         ],
         [
-          "Brady Skjei",
-          "Nick Perbix"
+          "Elias Pettersson",
+          "Luke Schenn"
         ],
         [
-          "Nicolas Hague",
-          "Jayden Struble"
+          "Jamie Oleksiak",
+          "Tom Willander"
         ]
       ],
       "goalies": [
-        "Juuse Saros",
-        "Justus Annunen"
+        "Kevin Lankinen",
+        "Leevi Merilainen"
       ],
-      "injured": "None",
-      "scratched": "Daemon Hunt, Ilya Lyubushkin, Reid Schaefer",
-      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "publishedAt": "2026-11-29T20:43:00+00:00",
+      "injured": "Filip Chytil (upper body), Elias Pettersson (upper body), Brendan Gallagher (lower body), Thatcher Demko (hip), Guillaume Brisebois (undisclosed)",
+      "scratched": "Arshdeep Bains, Cameron Crotty, Kirill Kudryatsev",
+      "source": "https://www.nhl.com/news/vancouver-canucks-washington-capitals-game-preview-december-1-2026",
+      "publishedAt": "2026-12-01T17:26:45.207000+00:00",
+      "partialFormations": []
+    },
+    "capitals": {
+      "name": "Capitals",
+      "forwards": [
+        [
+          "Aliaksei Protas",
+          "Pierre-Luc Dubois",
+          "Tom Wilson"
+        ],
+        [
+          "Ryan Leonard",
+          "Ilya Protas",
+          "Alex Tuch"
+        ],
+        [
+          "Alex Ovechkin",
+          "Dylan Strome",
+          "Anthony Beauvillier"
+        ],
+        [
+          "Ivan Miroshnichenko",
+          "Boone Jenner",
+          "Justin Sourdif"
+        ]
+      ],
+      "defense": [
+        [
+          "Martin Fehervary",
+          "Matt Roy"
+        ],
+        [
+          "Cole Hutson",
+          "Jack St. Ivany"
+        ],
+        [
+          "Timothy Liljegren",
+          "Vincent Desharnais"
+        ]
+      ],
+      "goalies": [
+        "Logan Thompson",
+        "Charlie Lindgren"
+      ],
+      "injured": "Jakob Chychrun, Jordan Kyrou, Rasmus Sandin",
+      "scratched": "Ethen Frank, Ryan Chesley, Clay Stevenson",
+      "source": "https://www.nhl.com/news/washington-capitals-edmonton-oilers-game-preview-december-3-2026",
+      "publishedAt": "2026-12-03T18:53:00+00:00",
+      "partialFormations": []
+    },
+    "devils": {
+      "name": "Devils",
+      "forwards": [
+        [
+          "Timo Meier",
+          "Jack Hughes",
+          "Connor Brown"
+        ],
+        [
+          "Arseny Gritsyuk",
+          "Nico Hischier",
+          "Luke Evangelista"
+        ],
+        [
+          "Jesper Boqvist",
+          "Cody Glass",
+          "Evan Rodrigues"
+        ],
+        [
+          "Stefan Noesen",
+          "Amadeus Lombardi",
+          "Lenni Hämeenaho"
+        ]
+      ],
+      "defense": [
+        [
+          "Luke Hughes",
+          "Brett Pesce"
+        ],
+        [
+          "Jonas Siegenthaler",
+          "Dougie Hamilton"
+        ],
+        [
+          "Anton Silaev",
+          "Declan Chisholm"
+        ]
+      ],
+      "goalies": [
+        "Connor Hellebuyck",
+        "Jake Allen"
+      ],
+      "injured": "Anthony Mantha (throat), Johnathan Kovacevic (ankle), Jesper Bratt (face)",
+      "scratched": "Vladislav Kolyachonok",
+      "source": "https://www.nhl.com/news/new-jersey-devils-ottawa-senators-game-preview-december-3-2026",
+      "publishedAt": "2026-12-03T17:54:00+00:00",
+      "partialFormations": []
+    },
+    "ducks": {
+      "name": "Ducks",
+      "forwards": [
+        [
+          "Cutter Gauthier",
+          "Ryan Poehling",
+          "Troy Terry"
+        ],
+        [
+          "Alex Killorn",
+          "Mikael Granlund",
+          "Beckett Sennecke"
+        ],
+        [
+          "Jeff Malott",
+          "Tim Washe",
+          "Judd Caulfield"
+        ],
+        [
+          "Frank Vatrano",
+          "Nikita Nesterenko",
+          "Sam Colangelo"
+        ]
+      ],
+      "defense": [
+        [
+          "Jackson LaCombe",
+          "Ian Moore"
+        ],
+        [
+          "Stian Solberg",
+          "Tristan Luneau"
+        ],
+        [
+          "Pavel Mintyukov",
+          "Drew Helleson"
+        ]
+      ],
+      "goalies": [
+        "Laurent Brossoit",
+        "Lukas Dostal"
+      ],
+      "injured": "A.J. Greer (upper body), Leo Carlsson (upper body), Roger McQueen (illness)",
+      "scratched": "Tyson Hinds, Ville Husso",
+      "source": "https://www.nhl.com/news/minnesota-wild-anaheim-ducks-game-preview-december-1-2026",
+      "publishedAt": "2026-12-01T20:18:38.130000+00:00",
+      "partialFormations": []
+    },
+    "flames": {
+      "name": "Flames",
+      "forwards": [
+        [
+          "Joel Farabee",
+          "Mikael Backlund",
+          "Matt Coronato"
+        ],
+        [
+          "Yegor Sharangovich",
+          "Morgan Frost",
+          "Adam Klapka"
+        ],
+        [
+          "Matvei Gridin",
+          "Martin Pospisil",
+          "Ryan Strome"
+        ]
+      ],
+      "defense": [
+        [
+          "Jake Middleton",
+          "Zach Whitecloud"
+        ],
+        [
+          "Joel Hanley",
+          "Simon Nemec"
+        ],
+        [
+          "Yan Kuznetsov",
+          "Zayne Parekh"
+        ]
+      ],
+      "goalies": [
+        "Dustin Wolf",
+        "Devin Cooley"
+      ],
+      "injured": "Kevin Bahl (lower body), Brennan Othmann (undisclosed), Jonathan Huberdeau (undisclosed)",
+      "scratched": "Aydar Suniev, Ben Jones",
+      "source": "https://www.nhl.com/news/buffalo-sabres-calgary-flames-game-preview-december-3-2026",
+      "publishedAt": "2026-12-03T19:12:00+00:00",
+      "projectedAlignment": {
+        "forwards": 11,
+        "defense": 7,
+        "extraForwardUnit": [
+          "Maxim Tsyplakov",
+          "Jonathan Castagna"
+        ],
+        "extraDefenders": [
+          "Brayden Pachal"
+        ]
+      },
+      "partialFormations": []
+    },
+    "flyers": {
+      "name": "Flyers",
+      "forwards": [
+        [
+          "Travis Konecny",
+          "Noah Cates",
+          "Matvei Michkov"
+        ],
+        [
+          "Trevor Zegras",
+          "Denver Barkey",
+          "Owen Tippett"
+        ],
+        [
+          "Michael Bunting",
+          "Christian Dvorak",
+          "Tyson Foerster"
+        ],
+        [
+          "Porter Martone",
+          "Sean Couturier",
+          "Noel Acciari"
+        ]
+      ],
+      "defense": [
+        [
+          "Travis Sanheim",
+          "Rasmus Ristolainen"
+        ],
+        [
+          "Cam York",
+          "Jamie Drysdale"
+        ],
+        [
+          "Nick Seeler",
+          "Oliver Bonk"
+        ]
+      ],
+      "goalies": [
+        "Joseph Woll",
+        "Dan Vladar"
+      ],
+      "injured": "Nikita Grebenkin (back)",
+      "scratched": "Simon Benoit, Cole Knuble, David Jiricek",
+      "source": "https://www.nhl.com/news/new-york-islanders-philadelphia-flyers-game-preview-december-3-2026",
+      "publishedAt": "2026-12-03T18:06:00+00:00",
+      "partialFormations": []
+    },
+    "golden knights": {
+      "name": "Golden Knights",
+      "forwards": [
+        [
+          "Brett Howden",
+          "Jack Eichel",
+          "Braeden Bowman"
+        ],
+        [
+          "Trevor Connelly",
+          "William Karlsson",
+          "Mitch Marner"
+        ],
+        [
+          "Ivan Barbashev",
+          "Tomas Hertl",
+          "Victor Olofsson"
+        ],
+        [
+          "Raphael Lavoie",
+          "Nic Dowd",
+          "Marc Gatcomb"
+        ]
+      ],
+      "defense": [
+        [
+          "Shea Theodore",
+          "Brayden McNabb"
+        ],
+        [
+          "Parker Wotherspoon",
+          "Rasmus Andersson"
+        ],
+        [
+          "Jeremy Lauzon",
+          "Dylan Coghlan"
+        ]
+      ],
+      "goalies": [
+        "Adin Hill",
+        "Carter Hart"
+      ],
+      "injured": "Noah Hanifin (undisclosed), Mark Stone (undisclosed)",
+      "scratched": "Alexander Holtz",
+      "source": "https://www.nhl.com/news/utah-mammoth-vegas-golden-knights-game-preview-december-3-2026",
+      "publishedAt": "2026-12-03T20:00:00+00:00",
       "partialFormations": []
     },
     "hurricanes": {
@@ -311,7 +659,7 @@
         [
           "Eric Robinson",
           "Mark Jankowski",
-          "Nicolas Deslauriers"
+          "Jesperi Kotkaniemi"
         ]
       ],
       "defense": [
@@ -333,249 +681,112 @@
         "Brandon Bussi"
       ],
       "injured": "Nikolaj Ehlers (lower body)",
-      "scratched": "Juuso Valimaki, Jesperi Kotkaniemi",
-      "source": "https://www.nhl.com/news/ottawa-senators-carolina-hurricanes-game-preview-november-28-2026",
-      "publishedAt": "2026-11-28T20:06:05.339000+00:00",
+      "scratched": "Juuso Valimaki, Nicolas Deslauriers",
+      "source": "https://www.nhl.com/news/columbus-blue-jackets-carolina-hurricanes-game-preview-december-3-2026",
+      "publishedAt": "2026-12-03T17:16:00+00:00",
       "partialFormations": []
     },
-    "oilers": {
-      "name": "Oilers",
+    "islanders": {
+      "name": "Islanders",
       "forwards": [
         [
-          "Vasily Podkolzin",
-          "Connor McDavid",
-          "Leon Draisaitl"
+          "Brayden Schenn",
+          "Bo Horvat",
+          "Victor Eklund"
         ],
         [
-          "Colton Dach",
-          "Ryan Nugent-Hopkins",
-          "Kasperi Kapanen"
+          "Emil Heineman",
+          "Mathew Barzal",
+          "Simon Holmstrom"
         ],
         [
-          "Alex Formenton",
-          "Jason Dickinson",
-          "Mathieu Joseph"
+          "Matias Maccelli",
+          "Jean-Gabriel Pageau",
+          "Calum Ritchie"
         ],
         [
-          "Max Jones",
-          "Owen Michaels",
-          "Trent Frederic"
+          "Ondrej Palat",
+          "Casey Cizikas",
+          "Mitchell Chaffee"
         ]
       ],
       "defense": [
         [
-          "Mattias Ekholm",
-          "Evan Bouchard"
+          "Ben Hutton",
+          "Matthew Schaefer"
         ],
         [
-          "Ryan Shea",
-          "Connor Murphy"
+          "Adam Pelech",
+          "Tony DeAngelo"
         ],
         [
-          "Jake Walman",
-          "Ty Emberson"
+          "Logan Stanley",
+          "Matthew Kessel"
         ]
       ],
       "goalies": [
-        "Devon Levi",
-        "Tristan Jarry"
+        "Semyon Varlamov",
+        "Ilya Sorokin"
       ],
-      "injured": "Frederik Andersen (knee), Zach Hyman (migrane), Filip Hallander (knee) Mattias Janmark (undisclosed), Alec Regula (undisclosed), Matthew Savoie (undisclosed)",
-      "scratched": "Shakir Mukhamadullin",
-      "source": "https://www.nhl.com/news/edmonton-oilers-seattle-kraken-game-preview-november-28-2026",
-      "publishedAt": "2026-11-28T19:58:28.447000+00:00",
+      "injured": "Ryan Pulock (shoulder), Anthony Duclair (lower body), Kyle Palmieri (right ACL, right meniscus), Alexander Romanov (torn right ACL)",
+      "scratched": "Pierre Engvall, Scott Mayfield",
+      "source": "https://www.nhl.com/news/san-jose-sharks-new-york-islanders-game-preview-december-4-2026",
+      "publishedAt": "2026-12-04T14:09:09.026000+00:00",
       "partialFormations": []
     },
-    "kraken": {
-      "name": "Kraken",
+    "jets": {
+      "name": "Jets",
       "forwards": [
         [
-          "Chandler Stephenson",
-          "Berkly Catton",
-          "Jordan Eberle"
+          "Kyle Connor",
+          "Mark Scheifele",
+          "Gabriel Vilardi"
         ],
         [
-          "Kaapo Kakko",
-          "Matty Beniers",
-          "Mackie Samoskevich"
+          "Cole Perfetti",
+          "Morgan Barron",
+          "Dawson Mercer"
         ],
         [
-          "Bobby McMann",
-          "Frederick Gaudreau",
-          "Matthew Wood"
-        ],
-        [
-          "Ryan Winterton",
-          "Ben Meyers",
-          "Jacob Melanson"
+          "Alex Iafallo",
+          "Adam Lowry",
+          "Viggo Bjorck"
         ]
       ],
       "defense": [
         [
-          "Vince Dunn",
-          "Adam Larsson"
+          "Josh Morrissey",
+          "Elias Salomonsson"
         ],
         [
-          "Ryker Evans",
-          "Brandon Montour"
+          "Dylan Samberg",
+          "Neal Pionk"
         ],
         [
-          "Ryan Lindgren",
-          "Josh Mahura"
+          "Mario Ferraro",
+          "Henry Thrun"
         ]
       ],
       "goalies": [
-        "Joey Daccord",
-        "Nikke Kokko"
+        "Stuart Skinner",
+        "Nico Daws"
       ],
-      "injured": "Jared McCann (lower body), Philipp Grubauer (upper body)",
-      "scratched": "Cale Fleury, Ville Ottavainen, Curtis Douglas",
-      "source": "https://www.nhl.com/news/edmonton-oilers-seattle-kraken-game-preview-november-28-2026",
-      "publishedAt": "2026-11-28T19:58:28.447000+00:00",
-      "partialFormations": []
-    },
-    "sharks": {
-      "name": "Sharks",
-      "forwards": [
-        [
-          "Ivar Stenberg",
-          "Macklin Celebrini",
-          "Will Smith"
+      "injured": "Nick Bjugstad (undisclosed), Vladislav Namestnikov (lower body), Dylan DeMelo (lower body), Isak Rosen (upper body)",
+      "scratched": "Haydn Fleury, Nino Niederreiter",
+      "source": "https://www.nhl.com/news/winnipeg-jets-utah-mammoth-game-preview-december-2-2026",
+      "publishedAt": "2026-12-02T19:00:00+00:00",
+      "projectedAlignment": {
+        "forwards": 11,
+        "defense": 7,
+        "extraForwardUnit": [
+          "Cole Koepke",
+          "Brayden Yager"
         ],
-        [
-          "Michael Misa",
-          "Alexander Wennberg",
-          "Tyler Toffoli"
+        "extraDefenders": [
+          "Tyrel Bauer"
         ],
-        [
-          "Mason Marchment",
-          "Ty Dellandrea",
-          "Collin Graf"
-        ],
-        [
-          "Barclay Goodrow",
-          "Zack Ostapchuk",
-          "Adam Gaudette"
-        ]
-      ],
-      "defense": [
-        [
-          "Darnell Nurse",
-          "Luca Cagnoni"
-        ],
-        [
-          "Nolan Allan",
-          "Sam Dickinson"
-        ],
-        [
-          "Dmitry Orlov",
-          "Michael Kesselring"
-        ]
-      ],
-      "goalies": [
-        "Alex Nedeljkovic",
-        "Yaroslav Askarov"
-      ],
-      "injured": "Igor Chernyshov (upper body), Kiefer Sherwood (upper body), Jacob Trouba (lower body)",
-      "scratched": "Eric Pohlkamp, Cam Lund",
-      "source": "https://www.nhl.com/news/san-jose-sharks-colorado-avalanche-game-preview-november-28-2026",
-      "publishedAt": "2026-11-28T19:07:16.422000+00:00",
-      "partialFormations": []
-    },
-    "avalanche": {
-      "name": "Avalanche",
-      "forwards": [
-        [
-          "Artturi Lehkonen",
-          "Brock Nelson",
-          "T.J. Hughes"
-        ],
-        [
-          "Gabriel Landeskog",
-          "Nazem Kadri",
-          "Nicolas Roy"
-        ],
-        [
-          "Jaden Schwartz",
-          "Fedor Svechkov",
-          "Adam Beckman"
-        ],
-        [
-          "Taylor Makar",
-          "Parker Kelly",
-          "Logan O’Connor"
-        ]
-      ],
-      "defense": [
-        [
-          "Devon Toews",
-          "Sam Malinski"
-        ],
-        [
-          "Brett Kulak",
-          "Cale Makar"
-        ],
-        [
-          "Mike Reilly",
-          "Brent Burns"
-        ]
-      ],
-      "goalies": [
-        "Scott Wedgewood",
-        "Mackenzie Blackwood"
-      ],
-      "injured": "Martin Necas (upper body), Gavin Brindley (upper body), Nathan MacKinnon (lower body), Zachary L'Heureux (upper body), Josh Manson (lower body)",
-      "scratched": "Noah Juulsen",
-      "source": "https://www.nhl.com/news/san-jose-sharks-colorado-avalanche-game-preview-november-28-2026",
-      "publishedAt": "2026-11-28T19:07:16.422000+00:00",
-      "partialFormations": []
-    },
-    "ducks": {
-      "name": "Ducks",
-      "forwards": [
-        [
-          "Alex Killorn",
-          "Mikael Granlund",
-          "Troy Terry"
-        ],
-        [
-          "Cutter Gauthier",
-          "Ryan Poehling",
-          "Beckett Sennecke"
-        ],
-        [
-          "Jeff Malott",
-          "Roger McQueen",
-          "Judd Caulfield"
-        ],
-        [
-          "Frank Vatrano",
-          "Tim Washe",
-          "Nikita Nesterenko"
-        ]
-      ],
-      "defense": [
-        [
-          "Jackson LaCombe",
-          "Drew Helleson"
-        ],
-        [
-          "Stian Solberg",
-          "Tristan Luneau"
-        ],
-        [
-          "Pavel Mintyukov",
-          "Ian Moore"
-        ]
-      ],
-      "goalies": [
-        "Lukas Dostal",
-        "Laurent Brossoit"
-      ],
-      "injured": "A.J. Greer (upper body), Beckett Sennecke (upper body), Leo Carlsson (upper body)",
-      "scratched": "Sam Colangelo, Tyson Hinds, Ville Husso",
-      "source": "https://www.nhl.com/news/anaheim-ducks-los-angeles-kings-game-preview-november-28-2026",
-      "publishedAt": "2026-11-28T19:00:15.224000+00:00",
+        "basis": "mixed_source_row"
+      },
       "partialFormations": []
     },
     "kings": {
@@ -598,7 +809,7 @@
         ],
         [
           "Andre Lee",
-          "Alex Turcotte",
+          "Scott Laughton",
           "Corey Perry"
         ]
       ],
@@ -617,109 +828,109 @@
         ]
       ],
       "goalies": [
-        "Anton Forsberg",
-        "Darcy Kuemper"
+        "Darcy Kuemper",
+        "Anton Forsberg"
       ],
       "injured": "Erik Gustafsson (broken hand)",
-      "scratched": "Scott Laughton, Kirill Kirsanov, Samuel Helenius",
-      "source": "https://www.nhl.com/news/anaheim-ducks-los-angeles-kings-game-preview-november-28-2026",
-      "publishedAt": "2026-11-28T19:00:15.224000+00:00",
+      "scratched": "Alex Turcotte, Samuel Helenius",
+      "source": "https://www.nhl.com/news/minnesota-wild-los-angeles-kings-game-preview-december-3-2026",
+      "publishedAt": "2026-12-03T19:37:18.887000+00:00",
       "partialFormations": []
     },
-    "maple leafs": {
-      "name": "Maple Leafs",
+    "kraken": {
+      "name": "Kraken",
       "forwards": [
         [
-          "Nick Paul",
-          "Auston Matthews",
-          "Kirill Marchenko"
+          "Kaapo Kakko",
+          "Matty Beniers",
+          "Mackie Samoskevich"
         ],
         [
-          "Gavin McKenna",
-          "Colton Sissons",
-          "John Tavares"
+          "Ryan Winterton",
+          "Chandler Stephenson",
+          "Jordan Eberle"
         ],
         [
-          "Easton Cowan",
-          "Aatu Raty",
-          "William Nylander"
+          "Jani Nyman",
+          "Frederick Gaudreau",
+          "Matthew Wood"
         ],
         [
-          "Brandon Duhaime",
-          "Teddy Blueger",
-          "Jack Roslovic"
+          "Jacob Melanson",
+          "Ben Meyers",
+          "Jagger Firkus"
         ]
       ],
       "defense": [
         [
-          "Jake McCabe",
-          "Darren Raddysh"
+          "Vince Dunn",
+          "Adam Larsson"
         ],
         [
-          "Oliver Ekman-Larsson",
-          "Dakota Mermis"
+          "Ryker Evans",
+          "Brandon Montour"
         ],
         [
-          "Morgan Rielly",
-          "Troy Stecher"
+          "Ryan Lindgren",
+          "Josh Mahura"
         ]
       ],
       "goalies": [
-        "Sergei Bobrovsky",
-        "Anthony Stolarz"
+        "Nikke Kokko",
+        "Joey Daccord"
       ],
-      "injured": "Chris Tanev (lower body), Max Domi (undisclosed), Marshall Rifai (lower body), Dakota Joshua (illness), Nick Blankenburg (upper body)",
-      "scratched": "Cole McWard",
-      "source": "https://www.nhl.com/news/toronto-maple-leafs-pittsburgh-penguins-game-preview-november-28-2026",
-      "publishedAt": "2026-11-28T17:49:00+00:00",
+      "injured": "Jared McCann (lower body), Philipp Grubauer (upper body), Berkly Catton (lower body), Bobby McMann (upper body)",
+      "scratched": "Cale Fleury, Ville Ottavainen, Curtis Douglas",
+      "source": "https://www.nhl.com/news/dallas-stars-seattle-kraken-game-preview-december-3-2026",
+      "publishedAt": "2026-12-03T20:26:50.886000+00:00",
       "partialFormations": []
     },
-    "penguins": {
-      "name": "Penguins",
+    "lightning": {
+      "name": "Lightning",
       "forwards": [
         [
-          "Justin Brazeau",
-          "Sidney Crosby",
-          "Evgeni Malkin"
+          "Anthony Cirelli",
+          "Brayden Point",
+          "Jake Guentzel"
         ],
         [
-          "Tommy Novak",
-          "Ben Kindel",
-          "Avery Hayes"
+          "Ilya Mikheyev",
+          "Yanni Gourde",
+          "Zemgus Girgensons"
         ],
         [
-          "Rutger McGroarty",
-          "Hendrix Lapierre",
-          "Ville Koivunen"
+          "Dominic James",
+          "Sam O'Reilly",
+          "Gage Goncalves"
         ],
         [
-          "Connor Dewar",
-          "Blake Lizotte",
-          "Atley Calvert"
+          "Jeffrey Viel",
+          "Lucas Mercuri",
+          "Scott Sabourin"
         ]
       ],
       "defense": [
         [
-          "Erik Karlsson",
-          "Kaedan Korczak"
+          "Charle-Edouard D'Astous",
+          "John Carlson"
         ],
         [
-          "Samuel Girard",
-          "Trevor van Riemsdyk"
+          "Ryan McDonagh",
+          "Max Crozier"
         ],
         [
-          "Declan Carlile",
-          "Kris Letang"
+          "Emil Lilleberg",
+          "J.J. Moser"
         ]
       ],
       "goalies": [
-        "Arturs Silovs",
-        "Sergei Murashov"
+        "Andrei Vasilevskiy",
+        "Dennis Hildeby"
       ],
-      "injured": "Ryan Graves (knee), Bryan Rust (lower body), Elmer Soderblom (upper body), Nick Robertson (lower body), Egor Chinakhov (undisclosed), Rickard Rakell (lower body)",
-      "scratched": "Andrei Kuzmenko, Spencer Stastney",
-      "source": "https://www.nhl.com/news/toronto-maple-leafs-pittsburgh-penguins-game-preview-november-28-2026",
-      "publishedAt": "2026-11-28T17:49:00+00:00",
+      "injured": "Erik Cernak (undisclosed), Conor Geekie (shoulder surgery), Brandon Hagel (lower body), Victor Hedman (undisclosed), Pontus Holmberg (undisclosed), Nikita Kucherov (undisclosed)",
+      "scratched": "Nicholas Abruzzese",
+      "source": "https://www.nhl.com/news/tampa-bay-lightning-montreal-canadiens-game-preview-december-2-2026",
+      "publishedAt": "2026-12-02T18:03:00+00:00",
       "partialFormations": []
     },
     "mammoth": {
@@ -770,546 +981,100 @@
       "publishedAt": "2026-11-28T17:42:03.986000+00:00",
       "partialFormations": []
     },
-    "stars": {
-      "name": "Stars",
+    "maple leafs": {
+      "name": "Maple Leafs",
       "forwards": [
         [
-          "Sam Steel",
-          "Wyatt Johnston",
-          "Mikko Rantanen"
+          "Nick Paul",
+          "Auston Matthews",
+          "Kirill Marchenko"
         ],
         [
-          "Jason Robertson",
-          "Roope Hintz",
-          "Arttu Hyry"
+          "Gavin McKenna",
+          "Colton Sissons",
+          "John Tavares"
         ],
         [
-          "Tyler Seguin",
-          "Justin Hryckowian",
-          "Jamie Benn"
+          "Easton Cowan",
+          "Aatu Raty",
+          "William Nylander"
         ],
         [
-          "Oskar Back",
-          "Radek Faksa",
-          "Colin Blackwell"
+          "Brandon Duhaime",
+          "Teddy Blueger",
+          "Jack Roslovic"
         ]
       ],
       "defense": [
         [
-          "Esa Lindell",
-          "Miro Heiskanen"
+          "Jake McCabe",
+          "Darren Raddysh"
         ],
         [
-          "Thomas Harley",
-          "Nils Lundkvist"
+          "Oliver Ekman-Larsson",
+          "Dakota Mermis"
         ],
         [
-          "Kyle Burroughs",
-          "Tyler Myers"
+          "Morgan Rielly",
+          "Troy Stecher"
         ]
       ],
       "goalies": [
-        "Jake Oettinger",
-        "Casey DeSmith"
+        "Sergei Bobrovsky",
+        "Anthony Stolarz"
       ],
-      "injured": "Lian Bichsel (lower body), Kyle Capobianco (lower body), Matt Duchene (lower body)",
-      "scratched": "David Perron, Joel Kiviranta, Trey Taylor",
-      "source": "https://www.nhl.com/news/utah-mammoth-dallas-stars-game-preview-november-28-2026",
-      "publishedAt": "2026-11-28T17:42:03.986000+00:00",
+      "injured": "Chris Tanev (lower body), Max Domi (undisclosed), Marshall Rifai (lower body), Dakota Joshua (illness), Nick Blankenburg (upper body)",
+      "scratched": "Cole McWard",
+      "source": "https://www.nhl.com/news/toronto-maple-leafs-pittsburgh-penguins-game-preview-november-28-2026",
+      "publishedAt": "2026-11-28T17:49:00+00:00",
       "partialFormations": []
     },
-    "red wings": {
-      "name": "Red Wings",
+    "oilers": {
+      "name": "Oilers",
       "forwards": [
         [
-          "Alex DeBrincat",
-          "Andrew Copp",
-          "Lucas Raymond"
+          "Vasily Podkolzin",
+          "Connor McDavid",
+          "Leon Draisaitl"
         ],
         [
-          "Marco Kasper",
-          "Emmitt Finnie",
-          "Viktor Arvidsson"
+          "Colton Dach",
+          "Ryan Nugent-Hopkins",
+          "Kasperi Kapanen"
         ],
         [
-          "Michael Brandsegg-Nygard",
-          "Kirby Dach",
-          "J.T. Compher"
+          "Alex Formenton",
+          "Jason Dickinson",
+          "Mathieu Joseph"
         ],
         [
-          "Mason Appleton",
-          "Michael Rasmussen",
-          "Keegan Kolesar"
+          "Isaac Howard",
+          "Owen Michaels",
+          "Trent Frederic"
         ]
       ],
       "defense": [
         [
-          "Ben Chiarot",
-          "Moritz Seider"
+          "Mattias Ekholm",
+          "Evan Bouchard"
         ],
         [
-          "Albert Johansson",
-          "Justin Faulk"
+          "Ryan Shea",
+          "Connor Murphy"
         ],
         [
-          "Andreas Englund",
-          "Anton Johansson"
+          "Shakir Mukhamadullin",
+          "Ty Emberson"
         ]
       ],
       "goalies": [
-        "Daniil Tarasov",
-        "John Gibson"
+        "Devon Levi",
+        "Tristan Jarry"
       ],
-      "injured": "William Wallinder (upper body), Sam Montembeault (lower body)",
-      "scratched": "Jacob Bryson, Carter Mazur",
-      "source": "https://www.nhl.com/news/nashville-predators-detroit-red-wings-game-preview-november-28-2026",
-      "publishedAt": "2026-11-28T17:20:52.696000+00:00",
-      "partialFormations": []
-    },
-    "jets": {
-      "name": "Jets",
-      "forwards": [
-        [
-          "Kyle Connor",
-          "Mark Scheifele",
-          "Gabriel Vilardi"
-        ],
-        [
-          "Cole Perfetti",
-          "Brayden Yager",
-          "Dawson Mercer"
-        ],
-        [
-          "Alex Iafallo",
-          "Adam Lowry",
-          "Viggo Bjorck"
-        ]
-      ],
-      "defense": [
-        [
-          "Josh Morrissey",
-          "Elias Salomonsson"
-        ],
-        [
-          "Dylan Samberg",
-          "Neal Pionk"
-        ],
-        [
-          "Mario Ferraro",
-          "Henry Thrun"
-        ]
-      ],
-      "goalies": [
-        "Nico Daws",
-        "Stuart Skinner"
-      ],
-      "injured": "Nick Bjugstad (undisclosed), Vladislav Namestnikov (lower body), Dylan DeMelo (lower body), Isak Rosén (upper body)",
-      "scratched": "Haydn Fleury, Nino Niederreiter",
-      "source": "https://www.nhl.com/news/winnipeg-jets-new-jersey-devils-game-preview-november-28-2026",
-      "publishedAt": "2026-11-28T16:32:51.241000+00:00",
-      "projectedAlignment": {
-        "forwards": 11,
-        "defense": 7,
-        "extraForwardUnit": [
-          "Cole Koepke",
-          "Morgan Barron"
-        ],
-        "extraDefenders": [
-          "Tyrel Bauer"
-        ],
-        "basis": "mixed_source_row"
-      },
-      "partialFormations": []
-    },
-    "devils": {
-      "name": "Devils",
-      "forwards": [
-        [
-          "Timo Meier",
-          "Jack Hughes",
-          "Connor Brown"
-        ],
-        [
-          "Arseny Gritsyuk",
-          "Nico Hischier",
-          "Jesper Bratt"
-        ],
-        [
-          "Evan Rodrigues",
-          "Amadeus Lombardi",
-          "Luke Evangelista"
-        ],
-        [
-          "Jesper Boqvist",
-          "Cody Glass",
-          "Stefan Noesen"
-        ]
-      ],
-      "defense": [
-        [
-          "Luke Hughes",
-          "Brett Pesce"
-        ],
-        [
-          "Jonas Siegenthaler",
-          "Dougie Hamilton"
-        ]
-      ],
-      "goalies": [
-        "Connor Hellebuyck",
-        "Jake Allen"
-      ],
-      "injured": "Anthony Mantha (throat), Johnathan Kovacevic (ankle), Seamus Casey (knee)",
-      "scratched": "David Rittich, Anton Silaev",
-      "source": "https://www.nhl.com/news/winnipeg-jets-new-jersey-devils-game-preview-november-28-2026",
-      "publishedAt": "2026-11-28T16:32:51.241000+00:00",
-      "partialFormations": [
-        {
-          "group": "defense",
-          "sourceLine": 3,
-          "verifiedPlayers": [
-            "Declan Chisholm"
-          ],
-          "expectedPlayers": 2,
-          "complete": false,
-          "unverifiedCount": 1
-        }
-      ]
-    },
-    "capitals": {
-      "name": "Capitals",
-      "forwards": [
-        [
-          "Aliaksei Protas",
-          "Pierre-Luc Dubois",
-          "Tom Wilson"
-        ],
-        [
-          "Ryan Leonard",
-          "Ilya Protas",
-          "Alex Tuch"
-        ],
-        [
-          "Alex Ovechkin",
-          "Dylan Strome",
-          "Anthony Beauvillier"
-        ],
-        [
-          "Boone Jenner",
-          "Justin Sourdif",
-          "Ivan Miroshnichenko"
-        ]
-      ],
-      "defense": [
-        [
-          "Jakob Chychrun",
-          "Matt Roy"
-        ],
-        [
-          "Martin Fehervary",
-          "Timothy Liljegren"
-        ],
-        [
-          "Cole Hutson",
-          "Vincent Desharnais"
-        ]
-      ],
-      "goalies": [
-        "Clay Stevenson",
-        "Logan Thompson"
-      ],
-      "injured": "Rasmus Sandin (knee), Jordan Kyrou (upper body)",
-      "scratched": "Ethen Frank, Jack St. Ivany, Charlie Lindgren",
-      "source": "https://www.nhl.com/news/washington-capitals-st-louis-blues-game-preview-november-28-2026",
-      "publishedAt": "2026-11-28T15:57:52.550000+00:00",
-      "partialFormations": []
-    },
-    "blues": {
-      "name": "Blues",
-      "forwards": [
-        [
-          "Jake Neighbours",
-          "Robert Thomas",
-          "Dylan Holloway"
-        ],
-        [
-          "Otto Stenberg",
-          "Mason McTavish",
-          "Connor McMichael"
-        ],
-        [
-          "Aleksanteri Kaskimaki",
-          "Pavel Buchnevich",
-          "Jonatan Berggren"
-        ],
-        [
-          "Alexey Toropchenko",
-          "Pius Suter",
-          "Dalibor Dvorsky"
-        ]
-      ],
-      "defense": [
-        [
-          "Philip Broberg",
-          "Logan Mailloux"
-        ],
-        [
-          "Cam Fowler",
-          "Colton Parayko"
-        ],
-        [
-          "Justin Barron",
-          "Adam Jiricek"
-        ]
-      ],
-      "goalies": [
-        "Jordan Binnington",
-        "Joel Hofer"
-      ],
-      "injured": "Jimmy Snuggerud (upper body), Brandon Carlo (lower body), Tyler Tucker (knee), Dillon Dube (neck)",
-      "scratched": "Ross Johnston, Nathan Walker, Calle Rosen",
-      "source": "https://www.nhl.com/news/washington-capitals-st-louis-blues-game-preview-november-28-2026",
-      "publishedAt": "2026-11-28T15:57:52.550000+00:00",
-      "partialFormations": []
-    },
-    "islanders": {
-      "name": "Islanders",
-      "forwards": [
-        [
-          "Simon Holmstrom",
-          "Bo Horvat",
-          "Mathew Barzal"
-        ],
-        [
-          "Emil Heineman",
-          "Brayden Schenn",
-          "Victor Eklund"
-        ],
-        [
-          "Anthony Duclair",
-          "Jean-Gabriel Pageau",
-          "Calum Ritchie"
-        ],
-        [
-          "Ondrej Palat",
-          "Casey Cizikas",
-          "Matias Maccelli"
-        ]
-      ],
-      "defense": [
-        [
-          "Adam Pelech",
-          "Matthew Schaefer"
-        ],
-        [
-          "Logan Stanley",
-          "Tony DeAngelo"
-        ],
-        [
-          "Ben Hutton",
-          "Matthew Kessel"
-        ]
-      ],
-      "goalies": [
-        "Ilya Sorokin",
-        "Semyon Varlamov"
-      ],
-      "injured": "Ryan Pulock (shoulder), Kyle Palmieri (right ACL, right meniscus), Alexander Romanov (torn right ACL)",
-      "scratched": "Mitchell Chaffee, Scott Mayfield",
-      "source": "https://www.nhl.com/news/new-york-islanders-philadelphia-flyers-game-preview-november-28-2026",
-      "publishedAt": "2026-11-28T15:10:07.192000+00:00",
-      "partialFormations": []
-    },
-    "flyers": {
-      "name": "Flyers",
-      "forwards": [
-        [
-          "Tyson Foerster",
-          "Christian Dvorak",
-          "Travis Konecny"
-        ],
-        [
-          "Trevor Zegras",
-          "Denver Barkey",
-          "Cole Knuble"
-        ],
-        [
-          "Matvei Michkov",
-          "Noah Cates",
-          "Porter Martone"
-        ],
-        [
-          "Michael Bunting",
-          "Sean Couturier",
-          "Noel Acciari"
-        ]
-      ],
-      "defense": [
-        [
-          "Travis Sanheim",
-          "Rasmus Ristolainen"
-        ],
-        [
-          "Cam York",
-          "Jamie Drysdale"
-        ],
-        [
-          "Nick Seeler",
-          "Oliver Bonk"
-        ]
-      ],
-      "goalies": [
-        "Joseph Woll",
-        "Dan Vladar"
-      ],
-      "injured": "Nikita Grebenkin (back), Owen Tippett (upper body)",
-      "scratched": "Simon Benoit, David Jiricek",
-      "source": "https://www.nhl.com/news/new-york-islanders-philadelphia-flyers-game-preview-november-28-2026",
-      "publishedAt": "2026-11-28T15:10:07.192000+00:00",
-      "partialFormations": []
-    },
-    "flames": {
-      "name": "Flames",
-      "forwards": [
-        [
-          "Joel Farabee",
-          "Mikael Backlund",
-          "Matt Coronato"
-        ],
-        [
-          "Matvei Gridin",
-          "Martin Pospisil",
-          "Ryan Strome"
-        ],
-        [
-          "Yegor Sharangovich",
-          "Morgan Frost",
-          "Adam Klapka"
-        ],
-        [
-          "Maxim Tsyplakov",
-          "Jonathan Castagna",
-          "Aydar Suniev"
-        ]
-      ],
-      "defense": [
-        [
-          "Jake Middleton",
-          "Zach Whitecloud"
-        ],
-        [
-          "Joel Hanley",
-          "Simon Nemec"
-        ],
-        [
-          "Yan Kuznetsov",
-          "Zayne Parekh"
-        ]
-      ],
-      "goalies": [
-        "Dustin Wolf",
-        "Devin Cooley"
-      ],
-      "injured": "Kevin Bahl (lower body), Brennan Othmann (undisclosed)",
-      "scratched": "Brayden Pachal, Ben Jones",
-      "source": "https://www.nhl.com/news/calgary-flames-new-york-rangers-game-preview-november-28-2026",
-      "publishedAt": "2026-11-28T15:04:00.010000+00:00",
-      "partialFormations": []
-    },
-    "rangers": {
-      "name": "Rangers",
-      "forwards": [
-        [
-          "Taylor Raddysh",
-          "Mika Zibanejad",
-          "Alexis Lafreniere"
-        ],
-        [
-          "Will Cuylle",
-          "J.T. Miller",
-          "Tye Kartye"
-        ],
-        [
-          "Eeli Tolvanen",
-          "Max Sasson",
-          "Jaroslav Chmelar"
-        ],
-        [
-          "Glenn Gawdin",
-          "Noah Laba",
-          "Matt Rempe"
-        ]
-      ],
-      "defense": [
-        [
-          "Vladislav Gavrikov",
-          "Adam Fox"
-        ],
-        [
-          "Marcus Pettersson",
-          "Sean Durzi"
-        ],
-        [
-          "Braden Schneider",
-          "Scott Morrow"
-        ]
-      ],
-      "goalies": [
-        "Joonas Korpisalo",
-        "Dylan Garand"
-      ],
-      "injured": "Igor Shesterkin (lower body), Joseph Veleno (lower body), Alberts Smits (upper body), Pavel Dorofeyev (lower body), Oliver Bjorkstrand (upper body), Gabe Perreault (lower body)",
-      "scratched": "Matthew Robertson, Juuso Parssinen",
-      "source": "https://www.nhl.com/news/calgary-flames-new-york-rangers-game-preview-november-28-2026",
-      "publishedAt": "2026-11-28T15:04:00.010000+00:00",
-      "partialFormations": []
-    },
-    "lightning": {
-      "name": "Lightning",
-      "forwards": [
-        [
-          "Lucas Mercuri",
-          "Anthony Cirelli",
-          "Nikita Kucherov"
-        ],
-        [
-          "Jake Guentzel",
-          "Brayden Point",
-          "Yanni Gourde"
-        ],
-        [
-          "Ilya Mikheyev",
-          "Zemgus Girgensons",
-          "Gage Goncalves"
-        ],
-        [
-          "Jeffrey Viel",
-          "Sam O'Reilly",
-          "Scott Sabourin"
-        ]
-      ],
-      "defense": [
-        [
-          "Charle-Edouard D'Astous",
-          "John Carlson"
-        ],
-        [
-          "Ryan McDonagh",
-          "Max Crozier"
-        ],
-        [
-          "Emil Lilleberg",
-          "J.J. Moser"
-        ]
-      ],
-      "goalies": [
-        "Andrei Vasilevskiy",
-        "Dennis Hildeby"
-      ],
-      "injured": "Conor Geekie (shoulder surgery), Pontus Holmberg (undisclosed), Brandon Hagel (undisclosed), Victor Hedman (undisclosed), Erik Cernak (undisclosed)",
-      "scratched": "None",
-      "source": "https://www.nhl.com/news/tampa-bay-lightning-florida-panthers-game-preview-november-28-2026",
-      "publishedAt": "2026-11-28T02:37:07.349000+00:00",
+      "injured": "Frederik Andersen (knee), Zach Hyman (migrane), Filip Hallander (knee) Mattias Janmark (undisclosed), Max Jones (back spasms), Alec Regula (undisclosed), Matthew Savoie (undisclosed)",
+      "scratched": "Jake Walman",
+      "source": "https://www.nhl.com/news/washington-capitals-edmonton-oilers-game-preview-december-3-2026",
+      "publishedAt": "2026-12-03T18:53:00+00:00",
       "partialFormations": []
     },
     "panthers": {
@@ -1351,134 +1116,235 @@
         ]
       ],
       "goalies": [
-        "Akira Schmid",
-        "Jacob Markstrom"
+        "Jacob Markstrom",
+        "Akira Schmid"
       ],
       "injured": "Jonah Gadjovich (neck), Garnet Hathaway (lower body)",
       "scratched": "Uvis Balinskis",
-      "source": "https://www.nhl.com/news/tampa-bay-lightning-florida-panthers-game-preview-november-28-2026",
-      "publishedAt": "2026-11-28T02:37:07.349000+00:00",
+      "source": "https://www.nhl.com/news/florida-panthers-toronto-maple-leafs-game-preview-december-3-2026",
+      "publishedAt": "2026-12-03T17:41:00+00:00",
       "partialFormations": []
     },
-    "canadiens": {
-      "name": "Canadiens",
+    "penguins": {
+      "name": "Penguins",
       "forwards": [
         [
-          "Alex Newhook",
-          "Nick Suzuki",
-          "Ivan Demidov"
+          "Rickard Rakell",
+          "Sidney Crosby",
+          "Bryan Rust"
         ],
         [
-          "Cole Caufield",
-          "Dylan Larkin",
-          "Juraj Slafkovsky"
+          "Tommy Novak",
+          "Ben Kindel",
+          "Evgeni Malkin"
         ],
         [
-          "Zachary Bolduc",
-          "Phillip Danault",
-          "Alexandre Texier"
+          "Rutger McGroarty",
+          "Hendrix Lapierre",
+          "Ville Koivunen"
         ],
         [
-          "Oliver Kapanen",
-          "Jake Evans",
-          "Owen Beck"
+          "Connor Dewar",
+          "Blake Lizotte",
+          "Atley Calvert"
         ]
       ],
       "defense": [
         [
-          "Lane Hutson",
-          "Noah Dobson"
+          "Trevor van Riemsdyk",
+          "Erik Karlsson"
         ],
         [
-          "Adam Engstrom",
-          "Alexandre Carrier"
+          "Samuel Girard",
+          "Kaedan Korczak"
         ],
         [
-          "Arber Xhekaj",
-          "David Reinbacher"
+          "Spencer Stastney",
+          "Kris Letang"
         ]
       ],
       "goalies": [
-        "Jakub Dobes",
-        "Jacob Fowler"
+        "Arturs Silovs",
+        "Sergei Murashov"
       ],
-      "injured": "Chris Kreider (lower body), Josh Anderson (lower body), Mike Matheson (lower body), Kaiden Guhle (upper body)",
-      "scratched": "Brett Berard, Florian Xhekaj",
-      "source": "https://www.nhl.com/news/montreal-canadiens-vegas-golden-knights-game-preview-november-28-2026",
-      "publishedAt": "2026-11-28T01:33:15.392000+00:00",
+      "injured": "Ryan Graves (knee), Elmer Soderblom (upper body), Nick Robertson (lower body), Egor Chinakhov (undisclosed)",
+      "scratched": "Justin Brazeau, Declan Carlile",
+      "source": "https://www.nhl.com/news/pittsburgh-penguins-st-louis-blues-game-preview-december-2-2026",
+      "publishedAt": "2026-12-02T18:43:46.062000+00:00",
       "partialFormations": []
     },
-    "golden knights": {
-      "name": "Golden Knights",
+    "predators": {
+      "name": "Predators",
       "forwards": [
         [
-          "Brett Howden",
-          "Jack Eichel",
-          "Mark Stone"
+          "Steven Stamkos",
+          "Ryan O’Reilly",
+          "Mavrik Bourque"
         ],
         [
-          "Trevor Connelly",
-          "William Karlsson",
-          "Mitch Marner"
+          "Filip Forsberg",
+          "Shane Wright",
+          "Nils Hoglander"
         ],
         [
-          "Ivan Barbashev",
-          "Tomas Hertl",
-          "Victor Olofsson"
+          "Reid Schaefer",
+          "Alexander Kerfoot",
+          "Jonathan Marchessault"
         ],
         [
-          "Braeden Bowman",
-          "Nic Dowd",
-          "Marc Gatcomb"
+          "Ross Colton",
+          "Jack Drury",
+          "Adam Edstrom"
         ]
       ],
       "defense": [
         [
-          "Shea Theodore",
-          "Brayden McNabb"
+          "Roman Josi",
+          "Adam Wilsby"
         ],
         [
-          "Jeremy Lauzon",
-          "Rasmus Andersson"
+          "Brady Skjei",
+          "Nick Perbix"
         ],
         [
-          "Parker Wotherspoon",
-          "Dylan Coghlan"
+          "Nicolas Hague",
+          "Jayden Struble"
         ]
       ],
       "goalies": [
-        "Adin Hill",
-        "Carter Hart"
+        "Juuse Saros",
+        "Justus Annunen"
       ],
-      "injured": "Noah Hanifin (undisclosed)",
-      "scratched": "Raphael Lavoie",
-      "source": "https://www.nhl.com/news/montreal-canadiens-vegas-golden-knights-game-preview-november-28-2026",
-      "publishedAt": "2026-11-28T01:33:15.392000+00:00",
+      "injured": "None",
+      "scratched": "Daemon Hunt, Ilya Lyubushkin, Vitali Pinchuk",
+      "source": "https://www.nhl.com/news/chicago-blackhawks-nashville-predators-game-preview-december-3-2026",
+      "publishedAt": "2026-12-03T18:31:00+00:00",
+      "partialFormations": []
+    },
+    "rangers": {
+      "name": "Rangers",
+      "forwards": [
+        [
+          "Will Cuylle",
+          "Mika Zibanejad",
+          "Pavel Dorofeyev"
+        ],
+        [
+          "Tye Kartye",
+          "J.T. Miller",
+          "Alexis Lafreniere"
+        ],
+        [
+          "Eeli Tolvanen",
+          "Noah Laba",
+          "Jaroslav Chmelar"
+        ],
+        [
+          "Taylor Raddysh",
+          "Max Sasson",
+          "Matt Rempe"
+        ]
+      ],
+      "defense": [
+        [
+          "Vladislav Gavrikov",
+          "Adam Fox"
+        ],
+        [
+          "Marcus Pettersson",
+          "Sean Durzi"
+        ],
+        [
+          "Scott Morrow",
+          "Braden Schneider"
+        ]
+      ],
+      "goalies": [
+        "Dylan Garand",
+        "Joonas Korpisalo"
+      ],
+      "injured": "Igor Shesterkin (lower body), Joseph Veleno (lower body), Alberts Smits (upper body), Oliver Bjorkstrand (upper body), Gabe Perreault (lower body)",
+      "scratched": "Matthew Robertson, Glenn Gawdin, Anton Blidh",
+      "source": "https://www.nhl.com/news/san-jose-sharks-new-york-rangers-game-preview-december-3-2026",
+      "publishedAt": "2026-12-03T17:11:41.306000+00:00",
+      "partialFormations": []
+    },
+    "red wings": {
+      "name": "Red Wings",
+      "forwards": [
+        [
+          "Alex DeBrincat",
+          "Andrew Copp",
+          "Lucas Raymond"
+        ],
+        [
+          "Marco Kasper",
+          "Emmitt Finnie",
+          "Viktor Arvidsson"
+        ],
+        [
+          "Michael Brandsegg-Nygard",
+          "Kirby Dach",
+          "J.T. Compher"
+        ],
+        [
+          "Carter Mazur",
+          "Michael Rasmussen",
+          "Keegan Kolesar"
+        ]
+      ],
+      "defense": [
+        [
+          "Ben Chiarot",
+          "Moritz Seider"
+        ],
+        [
+          "Albert Johansson",
+          "Justin Faulk"
+        ],
+        [
+          "Andreas Englund",
+          "Anton Johansson"
+        ]
+      ],
+      "goalies": [
+        "Daniil Tarasov",
+        "John Gibson"
+      ],
+      "injured": "William Wallinder (upper body), Sam Montembeault (lower body), Mason Appleton (undisclosed)",
+      "scratched": "Jacob Bryson",
+      "source": "https://www.nhl.com/news/colorado-avalanche-detroit-red-wings-game-preview-december-3-2026",
+      "publishedAt": "2026-12-03T18:17:34.622000+00:00",
       "partialFormations": []
     },
     "sabres": {
       "name": "Sabres",
       "forwards": [
         [
-          "Josh Doan",
+          "Zach Benson",
           "Jiri Kulich",
           "Tage Thompson"
         ],
         [
-          "Peyton Krebs",
-          "Ryan McLeod",
+          "Josh Norris",
+          "Konsta Helenius",
           "Jack Quinn"
         ],
         [
           "Jason Zucker",
-          "Josh Norris",
-          "Justin Danforth"
+          "Ryan McLeod",
+          "Josh Doan"
+        ],
+        [
+          "Beck Malenstyn",
+          "Sam Carrick",
+          "Peyton Krebs"
         ]
       ],
       "defense": [
         [
-          "Rasmus Dahlin",
-          "Mattias Samuelsson"
+          "Mattias Samuelsson",
+          "Rasmus Dahlin"
         ],
         [
           "Owen Power",
@@ -1493,69 +1359,202 @@
         "Ukko-Pekka Luukkonen",
         "Alex Lyon"
       ],
-      "injured": "Zach Benson (upper body), Noah Ostlund (undisclosed), Tyson Kozak (undisclosed), Konsta Helenius (upper body), Matt Grzelcyk (lower body)",
-      "scratched": "Colten Ellis",
-      "source": "https://www.nhl.com/news/pittsburgh-penguins-buffalo-sabres-game-preview-november-27-2026",
-      "publishedAt": "2026-11-27T18:09:00+00:00",
-      "projectedAlignment": {
-        "forwards": 11,
-        "defense": 7,
-        "extraForwardUnit": [
-          "Beck Malenstyn",
-          "Sam Carrick"
-        ],
-        "extraDefenders": [
-          "Zach Metsa"
-        ]
-      },
+      "injured": "Matt Grzelcyk (lower body), Tyson Kozak (undisclosed), Noah Ostlund (undisclosed)",
+      "scratched": "Zach Metsa, Colten Ellis, Justin Danforth",
+      "source": "https://www.nhl.com/news/buffalo-sabres-calgary-flames-game-preview-december-3-2026",
+      "publishedAt": "2026-12-03T19:12:00+00:00",
       "partialFormations": []
     },
-    "blue jackets": {
-      "name": "Blue Jackets",
+    "senators": {
+      "name": "Senators",
       "forwards": [
         [
-          "Valeri Nichushkin",
-          "Adam Fantilli",
-          "Charlie Coyle"
+          "Fabian Zetterlund",
+          "Tim Stutzle",
+          "Dylan Cozens"
         ],
         [
-          "Matthew Knies",
-          "Luca Del Bel Belluz",
-          "Kent Johnson"
+          "Warren Foegele",
+          "Shane Pinto",
+          "Drake Batherson"
         ],
         [
-          "Sean Monahan",
-          "Cole Sillinger",
-          "Jack Williams"
+          "Michael Amadio",
+          "Ridly Greig",
+          "Claude Giroux"
         ],
         [
-          "Ryan Lomberg",
-          "Isac Lundestrom",
-          "Mikael Pyyhtia"
+          "Andre Burakovsky",
+          "Stephen Halliday",
+          "Nick Cousins"
         ]
       ],
       "defense": [
         [
-          "Zach Werenski",
-          "Damon Severson"
+          "Jake Sanderson",
+          "Artem Zub"
         ],
         [
-          "Ivan Provorov",
-          "Dante Fabbro"
+          "Thomas Chabot",
+          "Jordan Spence"
         ],
         [
-          "Jake Christiansen",
-          "Erik Gudbranson"
+          "Tyler Kleven",
+          "Nikolas Matinpalo"
         ]
       ],
       "goalies": [
-        "Jet Greaves",
-        "Cam Talbot"
+        "Linus Ullmark",
+        "Samuel Ersson"
       ],
-      "injured": "Conor Garland (upper body), Mathieu Olivier (upper body), Denton Mateychuk (upper body)",
-      "scratched": "Dmitri Voronkov",
-      "source": "https://www.nhl.com/news/detroit-red-wings-columbus-blue-jackets-game-preview-november-27-2026",
-      "publishedAt": "2026-11-26T19:29:28.639000+00:00",
+      "injured": "William Eklund (ankle)",
+      "scratched": "Hayden Hodgson, Philip Tomasino",
+      "source": "https://www.nhl.com/news/new-jersey-devils-ottawa-senators-game-preview-december-3-2026",
+      "publishedAt": "2026-12-03T17:54:00+00:00",
+      "partialFormations": []
+    },
+    "sharks": {
+      "name": "Sharks",
+      "forwards": [
+        [
+          "Ivar Stenberg",
+          "Macklin Celebrini",
+          "Will Smith"
+        ],
+        [
+          "Tyler Toffoli",
+          "Alexander Wennberg",
+          "Collin Graf"
+        ],
+        [
+          "Mason Marchment",
+          "Michael Misa",
+          "Ty Dellandrea"
+        ],
+        [
+          "Barclay Goodrow",
+          "Zack Ostapchuk",
+          "Adam Gaudette"
+        ]
+      ],
+      "defense": [
+        [
+          "Darnell Nurse",
+          "Michael Kesselring"
+        ],
+        [
+          "Nolan Allan",
+          "Jacob Trouba"
+        ],
+        [
+          "Dmitry Orlov",
+          "Luca Cagnoni"
+        ]
+      ],
+      "goalies": [
+        "Yaroslav Askarov",
+        "Alex Nedeljkovic"
+      ],
+      "injured": "Igor Chernyshov (upper body), Kiefer Sherwood (upper body)",
+      "scratched": "Eric Pohlkamp, Sam Dickinson, Cam Lund",
+      "source": "https://www.nhl.com/news/san-jose-sharks-new-york-islanders-game-preview-december-4-2026",
+      "publishedAt": "2026-12-04T14:09:09.026000+00:00",
+      "partialFormations": []
+    },
+    "stars": {
+      "name": "Stars",
+      "forwards": [
+        [
+          "Justin Hryckowian",
+          "Wyatt Johnston",
+          "Mikko Rantanen"
+        ],
+        [
+          "Jason Robertson",
+          "Roope Hintz",
+          "Arttu Hyry"
+        ],
+        [
+          "Tyler Seguin",
+          "Sam Steel",
+          "Jamie Benn"
+        ],
+        [
+          "Joel Kiviranta",
+          "Oskar Back",
+          "David Perron"
+        ]
+      ],
+      "defense": [
+        [
+          "Esa Lindell",
+          "Miro Heiskanen"
+        ],
+        [
+          "Thomas Harley",
+          "Nils Lundkvist"
+        ],
+        [
+          "Kyle Burroughs",
+          "Tyler Myers"
+        ]
+      ],
+      "goalies": [
+        "Casey DeSmith",
+        "Jake Oettinger"
+      ],
+      "injured": "Lian Bichsel (lower body), Kyle Capobianco (lower body), Matt Duchene (lower body), Radek Faksa (leg cut)",
+      "scratched": "Colin Blackwell, Joel Kiviranta, Trey Taylor",
+      "source": "https://www.nhl.com/news/dallas-stars-seattle-kraken-game-preview-december-3-2026",
+      "publishedAt": "2026-12-03T20:26:50.886000+00:00",
+      "partialFormations": []
+    },
+    "wild": {
+      "name": "Wild",
+      "forwards": [
+        [
+          "Kirill Kaprizov",
+          "Joel Eriksson Ek",
+          "Matt Boldy"
+        ],
+        [
+          "Blake Coleman",
+          "Michael McCarron",
+          "Bobby Brink"
+        ],
+        [
+          "Maxim Shabanov",
+          "Ryan Hartman",
+          "Nick Foligno"
+        ],
+        [
+          "Marcus Foligno",
+          "Nico Sturm",
+          "Yakov Trenin"
+        ]
+      ],
+      "defense": [
+        [
+          "Jonas Brodin",
+          "Brock Faber"
+        ],
+        [
+          "Quinn Hughes",
+          "Jared Spurgeon"
+        ],
+        [
+          "Matt Kiersted",
+          "Zach Bogosian"
+        ]
+      ],
+      "goalies": [
+        "Jesper Wallstedt",
+        "Filip Gustavsson"
+      ],
+      "injured": "Danila Yurov (upper body), Olli Maatta (upper body)",
+      "scratched": "Viking Gustafsson Nyberg, Tyler Pitlick, David Spacek",
+      "source": "https://www.nhl.com/news/minnesota-wild-los-angeles-kings-game-preview-december-3-2026",
+      "publishedAt": "2026-12-03T19:37:18.887000+00:00",
       "partialFormations": []
     }
   },
