@@ -6,6 +6,9 @@ preview_urls = false
 
 [vars]
 MODE = "disabled"
+CORE43_DEEP_OBSERVATION = "no"
+CORE43_FAILOVER_ENABLED = "no"
+CORE43_FAILOVER_POLICY = ""
 
 [triggers]
 crons = []
