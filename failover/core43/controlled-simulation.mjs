@@ -18,6 +18,19 @@ export function classify(observation) {
   return 'candidate';
 }
 
+// Synthetic decision receipts, not source publication timestamps.
+export const DECISION_MAX_AGE_MS=15*60*1000;
+export function validateDecisionTime(o,now){
+  if(!Number.isSafeInteger(now)||now<0)return 'invalid_event';
+  for(const key of ['github_checked_ms','supabase_checked_ms','cloudflare_checked_ms','schedule_checked_ms']){
+    const t=o[key];
+    if(!Number.isSafeInteger(t)||t<0)return 'missing_decision_time';
+    if(t>now)return 'future_decision_time';
+    if(now-t>DECISION_MAX_AGE_MS)return 'expired_decision_time';
+  }
+  return 'candidate';
+}
+
 // Dedicated disposable SQLite ledger, separate from the deployed namespace.
 export function initSimulation(sql) {
   sql.exec('CREATE TABLE IF NOT EXISTS simulation_attempts (id TEXT PRIMARY KEY, created INTEGER NOT NULL, outcome TEXT NOT NULL)');
@@ -28,6 +41,8 @@ export function reserveSimulation(storage, observation, now) {
   if(reason!=='candidate')return reason;
   const id=observation.id;
   if(typeof id!=='string'||!/^\d{1,20}$/.test(id)||!Number.isSafeInteger(now)||now<0)return 'invalid_event';
+  const timing=validateDecisionTime(observation,now);
+  if(timing!=='candidate')return timing;
   return storage.transactionSync(()=>{
     const sql=storage.sql;
     const all=[...sql.exec('SELECT id, created, outcome FROM simulation_attempts ORDER BY created DESC')];
