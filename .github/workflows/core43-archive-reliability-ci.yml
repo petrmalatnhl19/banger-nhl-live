@@ -17,6 +17,8 @@ jobs:
         with:
           node-version: '24'
       - run: node --test failover/core43/worker.test.mjs
+      - name: Controlled failover simulation (offline only)
+        run: node --test failover/core43/controlled-simulation.test.mjs
       - name: Production diagnostic regression suite (no production secrets)
         run: |
           node scripts/test_core43_archive_coverage_audit.cjs
