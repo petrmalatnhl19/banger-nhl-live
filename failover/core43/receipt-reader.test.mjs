@@ -140,9 +140,10 @@ test('integrated controlled tick reserves exactly one attempt with stubbed dispa
   return fixture(url,options);
  };
  assert.equal((await runControlledTick(storage,{...env,CORE43_FAILOVER_ENABLED:'no'},()=>assert.fail('network'),now,()=>now)).reason,'disabled');
- const results=await Promise.all([runControlledTick(storage,env,fetcher,now,()=>now),runControlledTick(storage,env,fetcher,now,()=>now)]);
+ const results=await Promise.all([runControlledTick(storage,env,fetcher,now,()=>now+3000),runControlledTick(storage,env,fetcher,now+2000,()=>now+3000)]);
  assert.equal(dispatches,1);assert.equal(results.filter(r=>r.reason==='accepted').length,1);
  assert.equal(sql.exec('SELECT outcome FROM dispatch_attempts')[0].outcome,'accepted');
- const again=await runControlledTick(storage,env,fetcher,now,()=>now);
+ assert.equal((await runControlledTick(storage,env,()=>assert.fail('network'),now+2000,()=>now+300001)).reason,'invalid_slot');
+ const again=await runControlledTick(storage,env,fetcher,now+2000,()=>now+3000);
  assert.equal(again.dispatch,false);assert.equal(dispatches,1);
 });
