@@ -18,3 +18,20 @@ export async function observeFreshness(fetcher, {apiKey, accessToken, now=Date.n
   } catch {return unknown('read_failed');}
   finally {clearTimeout(timer);}
 }
+
+const OBSERVER_URL='https://xxwqeiuyislnoxsmjuul.supabase.co/functions/v1/core43-observer';
+export async function observeViaEndpoint(fetcher,{token,now=Date.now(),maxAgeMs=3600000,timeoutMs=5000}={}){
+ const fail=reason=>({supabase_ok:false,source_fresh:null,import_current:null,evidence_trusted:false,dispatch:false,reason});
+ if(typeof token!=='string'||token.length<43||!Number.isSafeInteger(now)||!Number.isSafeInteger(maxAgeMs)||maxAgeMs<=0)return fail('configuration');
+ const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),timeoutMs);
+ try{
+  const response=await fetcher(OBSERVER_URL,{method:'GET',redirect:'error',headers:{'x-core43-observer-token':token,Accept:'application/json'},signal:controller.signal});
+  if(!response.ok)return fail('http_error');
+  const r=await response.json();
+  if(r?.version!==1||r.import_current!==null||r.evidence_trusted!==false||!Number.isSafeInteger(r.checked_ms)||Math.abs(r.checked_ms-now)>300000)return fail('invalid_evidence');
+  const observed=Date.parse(r.latest_snapshot),source=Date.parse(r.latest_source_snapshot);
+  if(!Number.isFinite(observed)||!Number.isFinite(source)||source>observed||observed>now||!Number.isSafeInteger(r.snapshot_count)||r.snapshot_count<1)return fail('invalid_evidence');
+  return {supabase_ok:true,supabase_checked_ms:now,source_fresh:now-source<=maxAgeMs,observation_current:now-observed<=maxAgeMs,source_age_ms:now-source,observation_age_ms:now-observed,import_current:null,evidence_trusted:false,dispatch:false,reason:'observation_only'};
+ }catch{return fail('read_failed');}
+ finally{clearTimeout(timer);}
+}
