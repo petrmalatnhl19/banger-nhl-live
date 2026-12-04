@@ -83,3 +83,21 @@ test('ordinary schedule receipt proves execution only and cannot close a failove
  assert.equal(result.ok,true);assert.equal(result.new_data_verified,false);
  assert.equal((await readVerifiedReceipt(fetcher,ctx)).ok,false);
 });
+
+import {inspectImportExecution} from './import-execution-observation.mjs';
+test('consolidated observation obtains actual ordinary execution, not data verification',async()=>{
+ const regular={...record,attempt_id:null,event:'schedule'};
+ const runData={...run,event:'schedule',display_title:'CORE43 starter feed'};
+ const offset=86400000;
+ const adjusted={...runData,created_at:new Date(offset+1000).toISOString(),run_started_at:new Date(offset+2000).toISOString(),updated_at:new Date(offset+4000).toISOString()};
+ const fixture=network({runData:adjusted,bytes:zip({...regular,completed_ms:offset+3000},8,'regular'),kind:'regular'});
+ const read=async(url,options)=>{
+  if(url.includes('/workflows/')&&url.includes('/runs?')){
+   const status=new URL(url).searchParams.get('status');
+   return Response.json(status?{total_count:0,workflow_runs:[]}:{total_count:1,workflow_runs:[adjusted]});
+  }
+  return fixture(url,options);
+ };
+ const result=await inspectImportExecution(read,{token:'fixture',now:offset+5000});
+ assert.equal(result.execution_verified,true);assert.equal(result.import_current,null);assert.equal(result.evidence_trusted,false);assert.equal(result.dispatch,false);
+});
