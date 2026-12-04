@@ -13,5 +13,5 @@ export async function inspectImportExecution(fetcher,{token,now=Date.now()}={}){
  if(!latest)return {...fail('no_regular_receipt'),active_or_queued:false};
  const result=await readVerifiedReceipt(fetcher,{token,attemptId:null,runId:String(latest.id),runAttempt:String(latest.run_attempt),event:latest.event,startedMs:Date.parse(latest.created_at),now});
  if(!result.ok)return {...fail(result.reason),active_or_queued:false};
- return {execution_verified:true,import_current:null,active_or_queued:false,evidence_trusted:false,dispatch:false,reason:'regular_execution_verified',last_execution_ms:result.receipt.completed_ms,new_data_verified:false};
+ return {execution_verified:true,import_current:null,active_or_queued:false,evidence_trusted:false,dispatch:false,reason:'regular_execution_verified',last_execution_ms:result.receipt.completed_ms,last_schedule_created_ms:history.runs.filter(r=>r.event==='schedule').reduce((latest,r)=>Math.max(latest,Date.parse(r.created_at)),0)||null,history_checked_ms:now,new_data_verified:false};
 }
