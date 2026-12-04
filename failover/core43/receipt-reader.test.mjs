@@ -101,3 +101,22 @@ test('consolidated observation obtains actual ordinary execution, not data verif
  const result=await inspectImportExecution(read,{token:'fixture',now:offset+5000});
  assert.equal(result.execution_verified,true);assert.equal(result.import_current,null);assert.equal(result.evidence_trusted,false);assert.equal(result.dispatch,false);
 });
+
+import {inspectPendingAttempt} from './dispatch-reconciliation.mjs';
+test('pending attempt discovery advances durably and never retries on absence',async()=>{
+ const db=new DatabaseSync(':memory:');
+ const sql={exec(q,...args){const s=db.prepare(q);return /^SELECT/i.test(q)?s.all(...args):(s.run(...args),[]);}};
+ const storage={sql,transactionSync(fn){db.exec('BEGIN');try{const result=fn();db.exec('COMMIT');return result;}catch(e){db.exec('ROLLBACK');throw e;}}};
+ initDispatchLedger(sql);
+ sql.exec('INSERT INTO dispatch_attempts VALUES (?, ?, ?)','123',1000,'uncertain');
+ const args={token:'fixture',actorId:'999',now:5000};
+ const scan=rows=>async()=>Response.json({total_count:rows.length,workflow_runs:rows});
+ assert.equal((await inspectPendingAttempt(storage,scan([]),args)).reason,'absence_not_proof');
+ assert.equal((await inspectPendingAttempt(storage,scan([{...run,status:'queued'}]),args)).reason,'run_queued');
+ assert.equal(sql.exec('SELECT outcome FROM dispatch_attempts')[0].outcome,'run_queued');
+ assert.equal((await inspectPendingAttempt(storage,scan([{...run,status:'in_progress'}]),args)).reason,'run_in_progress');
+ const fixture=network();
+ const result=await inspectPendingAttempt(storage,async(url,options)=>url.includes('/workflows/')?Response.json({total_count:1,workflow_runs:[run]}):fixture(url,options),args);
+ assert.equal(result.release,true);assert.equal(sql.exec('SELECT outcome FROM dispatch_attempts')[0].outcome,'completed_no_valid_reports');
+ assert.equal((await inspectPendingAttempt(storage,scan([]),args)).reason,'no_open_attempt');
+});
