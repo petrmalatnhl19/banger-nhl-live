@@ -1,0 +1,12 @@
+// Pure contract; no receipt is fabricated from workflow success or snapshot age.
+export function validateImportReceipt(r,{attemptId,runId,runAttempt,startedMs,now}={}){
+ const invalid=reason=>({verified:false,reason});
+ const id=v=>typeof v==='string'&&/^\d{1,20}$/.test(v);
+ if(!id(attemptId)||!id(runId)||!id(runAttempt)||!Number.isSafeInteger(startedMs)||!Number.isSafeInteger(now)||startedMs>now)return invalid('invalid_context');
+ if(r?.version!==1||r.attempt_id!==attemptId||r.run_id!==runId||r.run_attempt!==runAttempt||r.event!=='workflow_dispatch'||r.ref!=='refs/heads/main')return invalid('identity_mismatch');
+ if(!Number.isSafeInteger(r.completed_ms)||r.completed_ms<startedMs||r.completed_ms>now)return invalid('invalid_time');
+ if(!Number.isSafeInteger(r.validated_count)||r.validated_count<0)return invalid('invalid_count');
+ if(r.validated_count===0&&r.outcome==='no_valid_reports')return {verified:false,reason:'no_valid_reports'};
+ if(r.validated_count>0&&r.outcome==='submission_acknowledged'&&r.inserted_count===null)return {verified:false,reason:'submission_not_independently_verified'};
+ return invalid('invalid_outcome');
+}
