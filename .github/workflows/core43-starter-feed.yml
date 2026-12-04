@@ -62,6 +62,7 @@ jobs:
           fi
       - name: Import pregame confirmed starter evidence
         env:
+          CORE43_REGULAR_RECEIPT: '1'
           CORE43_FAILOVER_ATTEMPT_ID: ${{ inputs.failover_attempt_id }}
           CORE43_STARTER_FEED_URL: ${{ secrets.CORE43_STARTER_FEED_URL }}
           CORE43_STARTER_FEED_TOKEN: ${{ secrets.CORE43_STARTER_FEED_TOKEN }}
@@ -74,6 +75,14 @@ jobs:
         with:
           name: core43-dispatch-receipt-${{ github.run_id }}-${{ github.run_attempt }}
           path: core43-dispatch-receipt.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload ordinary import execution receipt
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.failover_attempt_id == '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: core43-regular-receipt-${{ github.run_id }}-${{ github.run_attempt }}
+          path: core43-regular-receipt.json
           if-no-files-found: error
           retention-days: 7
       # Informational audits must not delay the time-sensitive validated import.
