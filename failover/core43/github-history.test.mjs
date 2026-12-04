@@ -6,7 +6,7 @@ const full_name='petrmalatnhl19/banger-nhl-live';
 const row=(id,status='completed')=>({id,status,created_at:new Date(2000).toISOString(),head_branch:'main',repository:{full_name},head_repository:{full_name},event:'schedule',path:'.github/workflows/core43-starter-feed.yml'});
 test('reads two complete pages and detects active run',async()=>{
  const r=await readStarterHistory(async(url,options)=>{
-  assert.equal(options.method,'GET');assert.equal(options.redirect,'error');
+  assert.equal(options.method,'GET');assert.equal(options.redirect,'manual');
   const page=new URL(url).searchParams.get('page');
   return Response.json({total_count:101,workflow_runs:page==='1'?Array.from({length:100},(_,i)=>row(i+1)):[row(101,'queued')]});
  },config);
