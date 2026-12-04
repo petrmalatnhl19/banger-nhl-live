@@ -1,5 +1,8 @@
 // Shadow scheduler with opt-in read-only observation. No dispatch path.
 import {observeViaEndpoint} from './production-observation.mjs';
+import {inspectImportExecution} from './import-execution-observation.mjs';
+import {initDispatchLedger} from './dispatch-coordinator.mjs';
+import {inspectPendingAttempt} from './dispatch-reconciliation.mjs';
 export const COOLDOWN = 30 * 60 * 1000;
 export const WINDOW = 24 * 60 * 60 * 1000;
 export const MAX_ATTEMPTS = 2;
@@ -43,8 +46,13 @@ export async function simulate(storage, event, now, enabled, adapter) {
 }
 
 export class Ledger {
-  constructor(ctx, env) { this.storage=ctx.storage; init(this.storage.sql); }
+  constructor(ctx, env) { this.storage=ctx.storage; this.env=env; init(this.storage.sql); initDispatchLedger(this.storage.sql); }
   async fetch(request) {
+    if(request.method==='POST' && new URL(request.url).pathname==='/reconcile-shadow'){
+      if(this.env.MODE!=='shadow'||this.env.CORE43_DEEP_OBSERVATION!=='yes')return Response.json({reason:'disabled',release:false,retry:false});
+      try{return Response.json(await inspectPendingAttempt(this.storage,fetch,{token:this.env.GITHUB_HISTORY_TOKEN,actorId:this.env.CORE43_DISPATCH_ACTOR_ID}));}
+      catch{return Response.json({reason:'reconciliation_unavailable',release:false,retry:false});}
+    }
     if (request.method==='GET' && new URL(request.url).pathname==='/shadow-status') {
       const latest=await this.storage.get('latest-shadow');
       return Response.json({retry_not_before_ms:latest?.retry_not_before_ms ?? null});
@@ -167,7 +175,20 @@ export default {
       return;
     }
     const source=await observeViaEndpoint(fetch,{token:env.CORE43_OBSERVER_TOKEN,now:Date.now()});
+    let execution={execution_verified:false,reason:'not_enabled'},reconciliation={reason:'not_enabled'};
+    if(env.CORE43_DEEP_OBSERVATION==='yes'&&report.history_available===true){
+      execution=await inspectImportExecution(fetch,{token:env.GITHUB_HISTORY_TOKEN,now:Date.now()});
+      try{
+        const r=await ledger.fetch('https://internal.invalid/reconcile-shadow',{method:'POST'});
+        if(r.ok)reconciliation=await r.json();
+      }catch{reconciliation={reason:'reconciliation_unavailable'};}
+    }
     const receipt={...report,...separateMetrics(report,event.scheduledTime,checked),
+      execution_verified:execution.execution_verified===true,
+      execution_reason:execution.reason,
+      last_execution_ms:execution.last_execution_ms??null,
+      active_run_observation:execution.active_or_queued??null,
+      reconciliation_reason:reconciliation.reason,
       supabase_observation_ok:source.supabase_ok,
       supabase_observation_reason:source.reason,
       supabase_checked_ms:source.supabase_checked_ms??null,
