@@ -63,13 +63,21 @@ module.exports = async function testGameLineups(page, assert) {
       flames:{...base,partialFormations:[{group:'forwards',sourceLine:4,verifiedPlayers:['Brennan Othmann','Maxim Tsyplakov']}]},
       devils:{...base,forwards:[...f,['P Sixteen','Q Seventeen','R Eighteen']],defense:d.slice(0,2),partialFormations:[{group:'defense',verifiedPlayers:['Declan Chisholm']}]}
     };
-    window.fetch = async url => ({ok:true,json:async()=>String(url).includes('./lineups.json?')?{fetchedAt:new Date().toISOString(),rosterValidated:true,teams}:{}});
+    const evidence=Object.fromEntries(Object.entries(teams).map(([key,t])=>[key,{publishedAt:t.publishedAt,publicationProvenance:'validated_this_import',rosterValidatedThisImport:true}]));
+    window.fetch = async url => ({ok:true,json:async()=>String(url).includes('./lineups.json?')?{fetchedAt:new Date().toISOString(),rosterValidated:true,teams}:String(url).includes('./lineup_core_report.json?')?{teams:evidence}:{}});
     try {
       const results=[];
       for(const [away,home] of [['CHI','WPG'],['CGY','NJD']]){
         await loadLineupProjection({gameState:'FUT',awayTeam:{abbrev:away},homeTeam:{abbrev:home}});
         results.push({text:root.innerText,overflow:root.scrollWidth>root.clientWidth+2});
       }
+      evidence.jets.publicationProvenance='retained_previous';
+      evidence.jets.rosterValidatedThisImport=false;
+      await loadLineupProjection({gameState:'FUT',awayTeam:{abbrev:'CHI'},homeTeam:{abbrev:'WPG'}});
+      results.push({text:root.innerText,overflow:root.scrollWidth>root.clientWidth+2});
+      delete evidence.jets;
+      await loadLineupProjection({gameState:'FUT',awayTeam:{abbrev:'CHI'},homeTeam:{abbrev:'WPG'}});
+      results.push({text:root.innerText,overflow:root.scrollWidth>root.clientWidth+2});
       return results;
     } finally {window.fetch=oldFetch;root.remove();}
   });
@@ -82,5 +90,8 @@ module.exports = async function testGameLineups(page, assert) {
   assert.match(projections[1].text,/Declan Chisholm/);
   assert.match(projections[1].text,/4\. útok\s+Brennan Othmann/);
   assert.match(projections[1].text,/Neúplná formace – pořadí neověřeno\s+Declan Chisholm/);
+  assert.match(projections[2].text,/Projekce 11\+7/);
+  assert.match(projections[2].text,/Zachovaná předchozí projekce/);
+  assert.doesNotMatch(projections[3].text,/Tyrel Bauer/);
   assert.equal(projections.some(x=>x.overflow),false);
 };
