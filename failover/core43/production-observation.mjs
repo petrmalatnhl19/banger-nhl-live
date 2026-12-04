@@ -25,7 +25,7 @@ export async function observeViaEndpoint(fetcher,{token,now=Date.now(),maxAgeMs=
  if(typeof token!=='string'||token.length<43||!Number.isSafeInteger(now)||!Number.isSafeInteger(maxAgeMs)||maxAgeMs<=0)return fail('configuration');
  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),timeoutMs);
  try{
-  const response=await fetcher(OBSERVER_URL,{method:'GET',redirect:'error',headers:{'x-core43-observer-token':token,Accept:'application/json'},signal:controller.signal});
+  const response=await fetcher(OBSERVER_URL,{method:'GET',redirect:'manual',headers:{'x-core43-observer-token':token,Accept:'application/json'},signal:controller.signal});
   if(!response.ok)return fail('http_error');
   const r=await response.json();
   if(r?.version!==1||r.import_current!==null||r.evidence_trusted!==false||!Number.isSafeInteger(r.checked_ms)||Math.abs(r.checked_ms-now)>300000)return fail('invalid_evidence');
