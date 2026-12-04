@@ -1,9 +1,10 @@
-// Shadow scheduler with opt-in read-only observation. No dispatch path.
+// Scheduler with default-disabled controlled mode and separate shadow observation.
 import {observeViaEndpoint} from './production-observation.mjs';
 import {inspectImportExecution} from './import-execution-observation.mjs';
 import {initDispatchLedger} from './dispatch-coordinator.mjs';
 import {inspectPendingAttempt} from './dispatch-reconciliation.mjs';
 import {assessReadiness} from './readiness-policy.mjs';
+import {runControlledTick} from './controlled-tick.mjs';
 export const COOLDOWN = 30 * 60 * 1000;
 export const WINDOW = 24 * 60 * 60 * 1000;
 export const MAX_ATTEMPTS = 2;
@@ -49,6 +50,13 @@ export async function simulate(storage, event, now, enabled, adapter) {
 export class Ledger {
   constructor(ctx, env) { this.storage=ctx.storage; this.env=env; init(this.storage.sql); initDispatchLedger(this.storage.sql); }
   async fetch(request) {
+    if(request.method==='POST' && new URL(request.url).pathname==='/controlled-tick'){
+      if(this.env.MODE!=='controlled_failover')return Response.json({reason:'disabled',dispatch:false});
+      try{
+        const {scheduled_ms}=await request.json();
+        return Response.json(await runControlledTick(this.storage,this.env,fetch,scheduled_ms));
+      }catch{return Response.json({reason:'controlled_tick_unavailable',dispatch:false});}
+    }
     if(request.method==='POST' && new URL(request.url).pathname==='/reconcile-shadow'){
       if(this.env.MODE!=='shadow'||this.env.CORE43_DEEP_OBSERVATION!=='yes')return Response.json({reason:'disabled',release:false,retry:false});
       try{return Response.json(await inspectPendingAttempt(this.storage,fetch,{token:this.env.GITHUB_HISTORY_TOKEN,actorId:this.env.CORE43_DISPATCH_ACTOR_ID}));}
@@ -159,7 +167,17 @@ export function separateMetrics(report, scheduled, checked) {
 export default {
   async fetch() { return new Response('Not found', {status:404}); },
   async scheduled(event, env) {
-    // No production path exists. Even an accidental cron cannot dispatch.
+    if(env.MODE==='controlled_failover'){
+      // Public fetch remains 404. Only cron invokes the internal Durable Object.
+      if(env.CORE43_FAILOVER_ENABLED!=='yes'||env.CORE43_FAILOVER_POLICY!=='core43-pilot-v1')return;
+      try{
+        const ledger=env.LEDGER.get(env.LEDGER.idFromName('core43-isolated'));
+        const r=await ledger.fetch('https://internal.invalid/controlled-tick',{method:'POST',body:JSON.stringify({scheduled_ms:event.scheduledTime})});
+        if(!r.ok)throw Error('ledger_unavailable');
+        console.log(JSON.stringify({kind:'core43_controlled_tick',scheduled_ms:event.scheduledTime,...await r.json()}));
+      }catch{console.log(JSON.stringify({kind:'core43_controlled_tick',scheduled_ms:event.scheduledTime,reason:'ledger_unavailable'}));}
+      return;
+    }
     if (env.MODE !== 'shadow') return;
     const checked=Date.now();
     let report, ledger;
