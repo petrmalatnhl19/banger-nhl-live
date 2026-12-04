@@ -7,11 +7,11 @@ const row={latest_snapshot:'2026-12-04T11:59:00Z',latest_source_snapshot:'2026-1
 const mock=(rows,status=200)=>async()=>new Response(JSON.stringify(rows),{status});
 test('fresh evidence remains observation only',async()=>{
  const result=await observeFreshness(mock([row]),config);
- assert.equal(result.source_fresh,true);assert.equal(result.import_current,true);assert.equal(result.evidence_trusted,false);assert.equal(result.dispatch,false);
+ assert.equal(result.source_fresh,true);assert.equal(result.import_current,null);assert.equal(result.observation_current,true);assert.equal(result.evidence_trusted,false);assert.equal(result.dispatch,false);
 });
 test('fresh import can contain stale source',async()=>{
  const result=await observeFreshness(mock([{...row,latest_source_snapshot:'2026-12-04T10:00:00Z'}]),config);
- assert.equal(result.source_fresh,false);assert.equal(result.import_current,true);
+ assert.equal(result.source_fresh,false);assert.equal(result.import_current,null);assert.equal(result.observation_current,true);
 });
 test('invalid or ambiguous evidence blocks',async()=>{
  for(const rows of [[],[row,row],[{...row,latest_snapshot:'2026-12-04T13:00:00Z'}],[{...row,latest_source_snapshot:null}]]){
