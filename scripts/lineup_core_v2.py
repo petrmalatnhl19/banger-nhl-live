@@ -76,7 +76,15 @@ for slug, team in sorted(teams.items()):
     complete = len(forwards) == 4 and all(f_valid) and len(defense) == 3 and all(d_valid) and not duplicate
     freshness, age_hours = source_freshness(team.get("publishedAt"))
     freshness_counts[freshness] += 1
-    source_config = source_diagnostics.get(slug, {}).get("rosterConfiguration", {})
+    evidence = source_diagnostics.get(slug, {})
+    decision = evidence.get("publicationDecision")
+    matching_source = evidence.get("publishedSourceTimestamp") == team.get("publishedAt") and bool(team.get("publishedAt"))
+    provenance = "unknown"
+    if matching_source and evidence.get("retainedPrevious") is True and decision and decision != "accepted":
+        provenance = "retained_previous"
+    elif matching_source and evidence.get("retainedPrevious") is False and decision == "accepted" and evidence.get("accepted") is True and evidence.get("rosterValidation") == "passed":
+        provenance = "validated_this_import"
+    source_config = evidence.get("rosterConfiguration", {}) if provenance != "retained_previous" else {}
     alignment = team.get("projectedAlignment")
     alignment = alignment if isinstance(alignment, dict) else {}
     extra_f = alignment.get("extraForwardUnit")
@@ -108,6 +116,9 @@ for slug, team in sorted(teams.items()):
         "duplicatePlayers": duplicate, "source": team.get("source"),
         "publishedAt": team.get("publishedAt"),
         "freshness": freshness, "sourceAgeHours": age_hours,
+        "publicationProvenance": provenance,
+        "publicationDecision": decision if provenance != "unknown" else None,
+        "rosterValidatedThisImport": provenance == "validated_this_import",
         "freshnessNote": "Publication age only; not confirmation of next-game lineup.",
         "status": "complete_projection_11F_7D" if alternative else ("complete_projection" if complete else ("possible_11F_7D" if possible_alternative else "incomplete_projection")),
         "alternativeFormation": alignment if alternative else (source_config if possible_alternative else None),

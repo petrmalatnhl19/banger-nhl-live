@@ -472,13 +472,24 @@ for name,team in teams.items():
  except Exception as e:
   if name in source_diagnostics:source_diagnostics[name]["rosterValidation"]="roster_api_unavailable";source_diagnostics[name]["error"]=str(e)[:160]
   print("Roster validation unavailable for",name,str(e))
-teams=validated
-for key,entry in source_diagnostics.items():
+from lineups_team_selection import select_snapshot, timestamp
+with open("lineups.json",encoding="utf-8") as baseline_file:
+ baseline=json.load(baseline_file)
+if baseline.get("rosterValidated") is not True:
+ raise SystemExit("Baseline roster validation missing")
+selected,decisions=select_snapshot(validated,baseline["teams"],TEAM_ABBREVS,datetime.datetime.now(datetime.timezone.utc))
+teams={key:record for key,record in selected.items() if decisions[key]=="accepted"}
+for key in sorted(selected):
+ entry=source_diagnostics.setdefault(key,{"team":TEAM_ABBREVS[key],"candidateFound":False,"rosterValidation":"not_attempted"})
  entry["accepted"]=key in teams
+ entry["publishedRosterVerification"]="current_import" if key in teams else "previous_import"
+ entry["publicationDecision"]=decisions[key]
+ entry["retainedPrevious"]=decisions[key]!="accepted"
+ entry["publishedSourceTimestamp"]=selected[key].get("publishedAt")
 with open("lineups_source_diagnostics.json","w",encoding="utf-8") as diagnostic_file:
  json.dump({"generatedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"teams":source_diagnostics},diagnostic_file,ensure_ascii=False,indent=2)
 print("SOURCE DIAGNOSTICS:",json.dumps(source_diagnostics,ensure_ascii=False))
-if len(teams)<1:raise SystemExit("No validated projections; retaining previous data")
+if len(teams)<1:raise SystemExit("No new accepted projections; retaining previous data")
 # Keep a dated archive of validated projections for teams not featured today.
 # Historical records remain explicitly labelled and are never promoted to today's projection.
 ARCHIVE_FILE="lineups_archive.json"
@@ -498,6 +509,12 @@ for key,team in teams.items():
  previous=archive["teams"].get(key,{})
  if previous and not record.get("dateVerified") and previous.get("dateVerified",bool(previous.get("asOf"))):
   print("Keeping dated archive instead of undated secondary data for",key)
+  continue
+ archive_now=datetime.datetime.now(datetime.timezone.utc)
+ previous_stamp=timestamp(previous,archive_now)
+ record_stamp=timestamp(record,archive_now)
+ if previous_stamp is not None and (record_stamp is None or record_stamp<previous_stamp):
+  print("Keeping newer archived timestamp for",key)
   continue
  if previous and str(previous.get("asOf",""))>str(record["asOf"]):
   print("Keeping newer archived projection for",key,previous.get("asOf"))
@@ -523,7 +540,10 @@ for key,team in teams.items():
  # The comparison must not create alerts from an older source publication.
  previous_date=previous.get("publishedAt") or previous.get("asOf") or ""
  current_date=team.get("publishedAt") or team.get("asOf") or ""
- if previous_date and current_date and current_date<previous_date:continue
+ comparison_now=datetime.datetime.now(datetime.timezone.utc)
+ previous_stamp=timestamp(previous,comparison_now)
+ current_stamp=timestamp(team,comparison_now)
+ if previous_stamp is None or current_stamp is None or current_stamp<=previous_stamp:continue
  # Incomplete snapshots cannot establish additions, removals or moves:
  # missing rows also shift the ordinal of subsequent complete formations.
  def complete_for_comparison(record):
@@ -545,6 +565,6 @@ for key,team in teams.items():
   changes[key]={"updatedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"previousPublishedAt":previous_date,"publishedAt":current_date,"source":team.get("source",URL),"events":events[:40],"basis":"Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"}
 with open("lineups_changes.json","w",encoding="utf-8") as changesfile:
  json.dump({"teams":changes},changesfile,ensure_ascii=False,indent=2)
-out={"source":URL,"fetchedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"teams":teams,"rosterValidated":True}
+out={"source":URL,"fetchedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"teams":selected,"rosterValidated":True}
 with open("lineups.json","w",encoding="utf-8") as f:json.dump(out,f,ensure_ascii=False,indent=2)
-print("Saved",len(teams),"projected lineups")
+print("Saved",len(selected),"projected lineups; accepted",len(teams))
