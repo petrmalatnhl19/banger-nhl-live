@@ -52,3 +52,18 @@ class DispatchReceiptTests(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         feed.write_dispatch_receipt(outcome, count)
                     write.assert_not_called()
+
+    def test_regular_receipt_has_no_failover_identity(self):
+        env = {**self.context, "CORE43_FAILOVER_ATTEMPT_ID": "", "CORE43_REGULAR_RECEIPT": "1", "GITHUB_EVENT_NAME": "schedule"}
+        with patch.dict(os.environ, env, clear=True), patch.object(feed.Path, "write_text") as write:
+            feed.write_regular_receipt("no_valid_reports", 0)
+            receipt = json.loads(write.call_args.args[0])
+            self.assertIsNone(receipt["attempt_id"])
+            self.assertEqual(receipt["event"], "schedule")
+            self.assertEqual(receipt["validated_count"], 0)
+            self.assertIsNone(receipt["inserted_count"])
+
+    def test_correlated_run_cannot_emit_regular_receipt(self):
+        with patch.dict(os.environ, {**self.context, "CORE43_REGULAR_RECEIPT": "1"}, clear=True), patch.object(feed.Path, "write_text") as write:
+            feed.write_regular_receipt("no_valid_reports", 0)
+            write.assert_not_called()
