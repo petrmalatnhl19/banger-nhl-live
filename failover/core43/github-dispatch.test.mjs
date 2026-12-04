@@ -11,7 +11,7 @@ test('fixed workflow and main ref; accepted is not completed',async()=>{
  let calls=0;
  const result=await dispatchStarter(async(url,options)=>{
  calls++;assert.equal(url,'https://api.github.com/repos/petrmalatnhl19/banger-nhl-live/actions/workflows/core43-starter-feed.yml/dispatches');
- assert.equal(options.method,'POST');assert.equal(options.redirect,'error');assert.deepEqual(JSON.parse(options.body),{ref:'main',inputs:{failover_attempt_id:'123'}});
+ assert.equal(options.method,'POST');assert.equal(options.redirect,'manual');assert.deepEqual(JSON.parse(options.body),{ref:'main',inputs:{failover_attempt_id:'123'}});
  return {status:204};
  },config);
  assert.deepEqual(result,{state:'accepted',run_id:null});assert.equal(calls,1);
