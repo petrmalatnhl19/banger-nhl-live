@@ -21,8 +21,8 @@ import {createHash} from 'node:crypto';
 import {decodeReceiptZip} from './receipt-zip.mjs';
 const ctx={...config,attemptId:'123',actorId:'999',startedMs:1000,now:5000};
 const record={version:1,attempt_id:'123',run_id:'456',run_attempt:'1',event:'workflow_dispatch',ref:'refs/heads/main',completed_ms:3000,validated_count:0,inserted_count:null,outcome:'no_valid_reports'};
-function zip(record,method=8){
- const name=Buffer.from('core43-dispatch-receipt.json'),plain=Buffer.from(JSON.stringify(record)),packed=method===8?deflateRawSync(plain):plain;
+function zip(record,method=8,kind='dispatch'){
+ const name=Buffer.from('core43-'+kind+'-receipt.json'),plain=Buffer.from(JSON.stringify(record)),packed=method===8?deflateRawSync(plain):plain;
  let crc=0xffffffff;
  for(const b of plain){crc^=b;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);}
  crc=(crc^0xffffffff)>>>0;
@@ -33,10 +33,10 @@ function zip(record,method=8){
  return Buffer.concat([local,name,packed,central,name,end]);
 }
 const run={id:456,run_attempt:1,repository:{full_name:'petrmalatnhl19/banger-nhl-live'},head_repository:{full_name:'petrmalatnhl19/banger-nhl-live'},path:'.github/workflows/core43-starter-feed.yml',head_branch:'main',event:'workflow_dispatch',display_title:'CORE43 failover 123',actor:{id:999},triggering_actor:{id:999},status:'completed',conclusion:'success',created_at:new Date(1000).toISOString(),run_started_at:new Date(2000).toISOString(),updated_at:new Date(4000).toISOString()};
-function network({runData=run,bytes=zip(record),digest,location='https://fixture.blob.core.windows.net/receipt'}={}){
+function network({runData=run,bytes=zip(record),digest,kind='dispatch',location='https://fixture.blob.core.windows.net/receipt'}={}){
  return async(url,options)=>{
   if(url.endsWith('/attempts/1'))return Response.json(runData);
-  if(url.endsWith('?per_page=100'))return Response.json({total_count:1,artifacts:[{...artifact,digest:digest??'sha256:'+createHash('sha256').update(bytes).digest('hex')}]});
+  if(url.endsWith('?per_page=100'))return Response.json({total_count:1,artifacts:[{...artifact,name:'core43-'+kind+'-receipt-456-1',digest:digest??'sha256:'+createHash('sha256').update(bytes).digest('hex')}]});
   if(url.endsWith('/zip'))return new Response(null,{status:302,headers:{location}});
   assert.equal(url,location);assert.equal(options.headers,undefined);assert.equal(options.redirect,'error');
   return new Response(bytes);
@@ -73,4 +73,13 @@ test('durable attempt closes exactly once after verified receipt and enforces co
  const now=5001;
  const observation={id:'124',enabled:true,cloudflare_ok:true,supabase_ok:true,github_rate_limited:false,github_history_read_ok:true,active_or_queued:false,source_fresh:false,import_current:false,scheduled_run_missing:true,evidence_trusted:true,github_checked_ms:now,supabase_checked_ms:now,cloudflare_checked_ms:now,schedule_checked_ms:now};
  assert.equal((await coordinateDispatch(storage,observation,{enabled:true,token:'fixture',now,fetcher:()=>assert.fail('network')})).state,'cooldown');
+});
+
+test('ordinary schedule receipt proves execution only and cannot close a failover attempt',async()=>{
+ const regular={...record,attempt_id:null,event:'schedule'};
+ const runData={...run,event:'schedule',display_title:'CORE43 starter feed'};
+ const fetcher=network({runData,bytes:zip(regular,8,'regular'),kind:'regular'});
+ const result=await readVerifiedReceipt(fetcher,{...ctx,attemptId:null,event:'schedule'});
+ assert.equal(result.ok,true);assert.equal(result.new_data_verified,false);
+ assert.equal((await readVerifiedReceipt(fetcher,ctx)).ok,false);
 });
