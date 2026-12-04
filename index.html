@@ -2006,7 +2006,7 @@ if(!b.classList.contains('dash-game')) b.textContent='DETAIL ZÁPASU ↗';if(win
  });
  bangerVideoRefresh.start();
 }
-loadBoxscore(id,d);loadFanGoaliePanel(d,$("fanGoalieSourcePanel"),async path=>{const response=await fetch("./"+path+"?t="+Math.floor(Date.now()/60000),{cache:"no-store"});return response.ok?response.json():null;});loadLineupProjection(d);startCzechCommentary(id);loadGameTimeline(id)}catch(e){if(detailRequestId!==bangerDetailRequestId||$('liveArena').classList.contains('hidden'))return;$('arenaBody').innerHTML='<button class="btn close" id="closeArena">✕ Zavřít</button><h2>Detail není dostupný</h2><p>'+safe(e.message)+'</p>';$('closeArena').onclick=closeArena;if(b.classList.contains('dash-game')){b.querySelector('.dash-game-state')?.replaceChildren(document.createTextNode('Zkusit znovu'))}else b.textContent='Zkusit znovu'}}
+loadBoxscore(id,d);loadLineupProjection(d);loadFanGoaliePanel(d,$("fanGoalieSourcePanel"),async path=>{const response=await fetch("./"+path+"?t="+Math.floor(Date.now()/60000),{cache:"no-store"});return response.ok?response.json():null;});startCzechCommentary(id);loadGameTimeline(id)}catch(e){if(detailRequestId!==bangerDetailRequestId||$('liveArena').classList.contains('hidden'))return;$('arenaBody').innerHTML='<button class="btn close" id="closeArena">✕ Zavřít</button><h2>Detail není dostupný</h2><p>'+safe(e.message)+'</p>';$('closeArena').onclick=closeArena;if(b.classList.contains('dash-game')){b.querySelector('.dash-game-state')?.replaceChildren(document.createTextNode('Zkusit znovu'))}else b.textContent='Zkusit znovu'}}
 function mergeLineupGoalieCards(){
  const actual=document.getElementById('actualGameGoalies'),projection=document.getElementById('lineupProjection');
  if(!actual||!projection)return;
