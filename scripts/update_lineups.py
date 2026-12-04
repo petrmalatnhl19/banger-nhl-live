@@ -472,7 +472,7 @@ for name,team in teams.items():
  except Exception as e:
   if name in source_diagnostics:source_diagnostics[name]["rosterValidation"]="roster_api_unavailable";source_diagnostics[name]["error"]=str(e)[:160]
   print("Roster validation unavailable for",name,str(e))
-from lineups_team_selection import select_snapshot
+from lineups_team_selection import select_snapshot, timestamp
 with open("lineups.json",encoding="utf-8") as baseline_file:
  baseline=json.load(baseline_file)
 if baseline.get("rosterValidated") is not True:
@@ -510,6 +510,12 @@ for key,team in teams.items():
  if previous and not record.get("dateVerified") and previous.get("dateVerified",bool(previous.get("asOf"))):
   print("Keeping dated archive instead of undated secondary data for",key)
   continue
+ archive_now=datetime.datetime.now(datetime.timezone.utc)
+ previous_stamp=timestamp(previous,archive_now)
+ record_stamp=timestamp(record,archive_now)
+ if previous_stamp is not None and (record_stamp is None or record_stamp<previous_stamp):
+  print("Keeping newer archived timestamp for",key)
+  continue
  if previous and str(previous.get("asOf",""))>str(record["asOf"]):
   print("Keeping newer archived projection for",key,previous.get("asOf"))
   continue
@@ -534,7 +540,10 @@ for key,team in teams.items():
  # The comparison must not create alerts from an older source publication.
  previous_date=previous.get("publishedAt") or previous.get("asOf") or ""
  current_date=team.get("publishedAt") or team.get("asOf") or ""
- if previous_date and current_date and current_date<previous_date:continue
+ comparison_now=datetime.datetime.now(datetime.timezone.utc)
+ previous_stamp=timestamp(previous,comparison_now)
+ current_stamp=timestamp(team,comparison_now)
+ if previous_stamp is None or current_stamp is None or current_stamp<=previous_stamp:continue
  # Incomplete snapshots cannot establish additions, removals or moves:
  # missing rows also shift the ordinal of subsequent complete formations.
  def complete_for_comparison(record):
