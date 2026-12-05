@@ -1,22 +1,46 @@
 {
-  "generatedAt": "2026-12-05T00:09:04.180158+00:00",
+  "generatedAt": "2026-12-05T08:05:26.440345+00:00",
   "totalTeams": 32,
   "withProjectedLines": 32,
-  "currentProjections": 27,
+  "currentProjections": 15,
   "needsFreshProjection": [
+    "avalanche",
     "canucks",
+    "devils",
+    "flames",
+    "flyers",
+    "golden knights",
+    "hurricanes",
     "jets",
+    "kings",
     "lightning",
     "mammoth",
-    "maple leafs"
+    "maple leafs",
+    "oilers",
+    "rangers",
+    "red wings",
+    "senators",
+    "wild"
   ],
   "missing": [],
   "olderVerified": [
+    "avalanche",
     "canucks",
+    "devils",
+    "flames",
+    "flyers",
+    "golden knights",
+    "hurricanes",
     "jets",
+    "kings",
     "lightning",
     "mammoth",
-    "maple leafs"
+    "maple leafs",
+    "oilers",
+    "rangers",
+    "red wings",
+    "senators",
+    "wild"
   ],
   "manualSnapshots": [],
   "freshnessDefinition": "Publication within 36h; not a confirmed next-game lineup",
@@ -27,11 +51,11 @@
         "automatic",
         "archive"
       ],
-      "currentProjection": true,
+      "currentProjection": false,
       "publishedAt": "2026-12-03T18:17:34.622000+00:00",
       "source": "https://www.nhl.com/news/colorado-avalanche-detroit-red-wings-game-preview-december-3-2026",
-      "needsFreshProjection": false,
-      "status": "recent_verified"
+      "needsFreshProjection": true,
+      "status": "older_verified"
     },
     "blackhawks": {
       "hasProjectedLines": true,
@@ -124,11 +148,11 @@
         "automatic",
         "archive"
       ],
-      "currentProjection": true,
+      "currentProjection": false,
       "publishedAt": "2026-12-03T17:54:00+00:00",
       "source": "https://www.nhl.com/news/new-jersey-devils-ottawa-senators-game-preview-december-3-2026",
-      "needsFreshProjection": false,
-      "status": "recent_verified"
+      "needsFreshProjection": true,
+      "status": "older_verified"
     },
     "ducks": {
       "hasProjectedLines": true,
@@ -148,11 +172,11 @@
         "automatic",
         "archive"
       ],
-      "currentProjection": true,
+      "currentProjection": false,
       "publishedAt": "2026-12-03T19:12:00+00:00",
       "source": "https://www.nhl.com/news/buffalo-sabres-calgary-flames-game-preview-december-3-2026",
-      "needsFreshProjection": false,
-      "status": "recent_verified"
+      "needsFreshProjection": true,
+      "status": "older_verified"
     },
     "flyers": {
       "hasProjectedLines": true,
@@ -160,11 +184,11 @@
         "automatic",
         "archive"
       ],
-      "currentProjection": true,
+      "currentProjection": false,
       "publishedAt": "2026-12-03T18:06:00+00:00",
       "source": "https://www.nhl.com/news/new-york-islanders-philadelphia-flyers-game-preview-december-3-2026",
-      "needsFreshProjection": false,
-      "status": "recent_verified"
+      "needsFreshProjection": true,
+      "status": "older_verified"
     },
     "golden knights": {
       "hasProjectedLines": true,
@@ -172,11 +196,11 @@
         "automatic",
         "archive"
       ],
-      "currentProjection": true,
+      "currentProjection": false,
       "publishedAt": "2026-12-03T20:00:00+00:00",
       "source": "https://www.nhl.com/news/utah-mammoth-vegas-golden-knights-game-preview-december-3-2026",
-      "needsFreshProjection": false,
-      "status": "recent_verified"
+      "needsFreshProjection": true,
+      "status": "older_verified"
     },
     "hurricanes": {
       "hasProjectedLines": true,
@@ -184,11 +208,11 @@
         "automatic",
         "archive"
       ],
-      "currentProjection": true,
+      "currentProjection": false,
       "publishedAt": "2026-12-03T17:16:00+00:00",
       "source": "https://www.nhl.com/news/columbus-blue-jackets-carolina-hurricanes-game-preview-december-3-2026",
-      "needsFreshProjection": false,
-      "status": "recent_verified"
+      "needsFreshProjection": true,
+      "status": "older_verified"
     },
     "islanders": {
       "hasProjectedLines": true,
@@ -220,11 +244,11 @@
         "automatic",
         "archive"
       ],
-      "currentProjection": true,
+      "currentProjection": false,
       "publishedAt": "2026-12-03T19:37:18.887000+00:00",
       "source": "https://www.nhl.com/news/minnesota-wild-los-angeles-kings-game-preview-december-3-2026",
-      "needsFreshProjection": false,
-      "status": "recent_verified"
+      "needsFreshProjection": true,
+      "status": "older_verified"
     },
     "kraken": {
       "hasProjectedLines": true,
@@ -282,11 +306,11 @@
         "automatic",
         "archive"
       ],
-      "currentProjection": true,
+      "currentProjection": false,
       "publishedAt": "2026-12-03T18:53:00+00:00",
       "source": "https://www.nhl.com/news/washington-capitals-edmonton-oilers-game-preview-december-3-2026",
-      "needsFreshProjection": false,
-      "status": "recent_verified"
+      "needsFreshProjection": true,
+      "status": "older_verified"
     },
     "panthers": {
       "hasProjectedLines": true,
@@ -330,11 +354,11 @@
         "automatic",
         "archive"
       ],
-      "currentProjection": true,
+      "currentProjection": false,
       "publishedAt": "2026-12-03T17:11:41.306000+00:00",
       "source": "https://www.nhl.com/news/san-jose-sharks-new-york-rangers-game-preview-december-3-2026",
-      "needsFreshProjection": false,
-      "status": "recent_verified"
+      "needsFreshProjection": true,
+      "status": "older_verified"
     },
     "red wings": {
       "hasProjectedLines": true,
@@ -342,11 +366,11 @@
         "automatic",
         "archive"
       ],
-      "currentProjection": true,
+      "currentProjection": false,
       "publishedAt": "2026-12-03T18:17:34.622000+00:00",
       "source": "https://www.nhl.com/news/colorado-avalanche-detroit-red-wings-game-preview-december-3-2026",
-      "needsFreshProjection": false,
-      "status": "recent_verified"
+      "needsFreshProjection": true,
+      "status": "older_verified"
     },
     "sabres": {
       "hasProjectedLines": true,
@@ -366,11 +390,11 @@
         "automatic",
         "archive"
       ],
-      "currentProjection": true,
+      "currentProjection": false,
       "publishedAt": "2026-12-03T17:54:00+00:00",
       "source": "https://www.nhl.com/news/new-jersey-devils-ottawa-senators-game-preview-december-3-2026",
-      "needsFreshProjection": false,
-      "status": "recent_verified"
+      "needsFreshProjection": true,
+      "status": "older_verified"
     },
     "sharks": {
       "hasProjectedLines": true,
@@ -403,11 +427,11 @@
         "automatic",
         "archive"
       ],
-      "currentProjection": true,
+      "currentProjection": false,
       "publishedAt": "2026-12-03T19:37:18.887000+00:00",
       "source": "https://www.nhl.com/news/minnesota-wild-los-angeles-kings-game-preview-december-3-2026",
-      "needsFreshProjection": false,
-      "status": "recent_verified"
+      "needsFreshProjection": true,
+      "status": "older_verified"
     }
   }
 }
