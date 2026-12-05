@@ -2028,6 +2028,23 @@ function mergeLineupGoalieCards(){
   projected.style.display='none';
  }
 }
+// Completed-game presentation only; never used as a model input.
+function finalBoxscoreGoalies(game,box,key){
+ const id=game?.id||game?.gameId;
+ if(!id||String(box?.id)!==String(id)||!['FINAL','OFF'].includes(box?.gameState)||!game[key]?.abbrev||box[key]?.abbrev!==game[key].abbrev)return [];
+ const rows=box.playerByGameStats?.[key]?.goalies;
+ if(!Array.isArray(rows))return [];
+ const valid=rows.filter(p=>p&&Number.isSafeInteger(p.playerId)&&p.playerId>0&&p.position==='G');
+ const unique=valid.filter(p=>valid.filter(q=>q.playerId===p.playerId).length===1);
+ const played=unique.filter(p=>p.starter===true||typeof p.toi==='string'&&/^\d+:[0-5]\d$/.test(p.toi)&&/[1-9]/.test(p.toi)||Number(p.shotsAgainst)>0||Number(p.saves)>0);
+ return played.sort((a,b)=>Number(b.starter===true)-Number(a.starter===true));
+}
+function finalGoalieSavePercentage(p){
+ const raw=p.savePctg??p.savePercentage;
+ if(raw===null||raw===undefined||raw===''||p.shotsAgainst===0)return '—';
+ const v=Number(raw);
+ return Number.isFinite(v)&&v>=0&&v<=100?(v<=1?v*100:v).toFixed(1)+' %':'—';
+}
 async function showActualGameGoalies(game,root){
  const gameId=game?.id||game?.gameId;
  if(!gameId){root.textContent='Chybí identifikátor zápasu.';return}
@@ -2038,10 +2055,11 @@ async function showActualGameGoalies(game,root){
   const getName=p=>{const n=p?.name||p?.fullName;return typeof n==='string'?n:n?.default||[p?.firstName?.default,p?.lastName?.default].filter(Boolean).join(' ')||'Jméno není dostupné'};
   const fmt=x=>x===undefined||x===null||x===''?'—':String(x);
   const cards=['awayTeam','homeTeam'].map(key=>{
-   const ab=box[key]?.abbrev||game[key]?.abbrev||(key==='awayTeam'?'Hosté':'Domácí');
+   const completed=['FINAL','OFF'].includes(game?.gameState);
+   const ab=(completed?game[key]?.abbrev:box[key]?.abbrev||game[key]?.abbrev)||(key==='awayTeam'?'Hosté':'Domácí');
    const goalies=box.playerByGameStats?.[key]?.goalies||[];
-   const played=goalies.filter(p=>p.starter===true||/^\d+:[0-5]\d$/.test(p.toi)&&/[1-9]/.test(p.toi)||Number(p.saves)>0||Number(p.shotsAgainst)>0||p.decision);
-   return '<div class="lineup-team-item" data-team="'+safe(ab)+'" style="padding:12px;border:1px solid #306a8c;border-radius:14px;background:#0b1b35"><b>'+safe(ab)+'</b>'+(played.length?played.map(p=>'<div style="padding-top:10px"><strong style="font-size:17px">'+safe(getName(p))+'</strong>'+(p.starter===true?' · nastoupil od začátku':'')+'<div style="color:#9db2c6;margin-top:6px">Zákroky '+safe(fmt(p.saves))+' / '+safe(fmt(p.shotsAgainst))+' · SV% '+safe((()=>{const v=Number(p.savePctg??p.savePercentage);return Number.isFinite(v)?(v<=1?v*100:v).toFixed(1)+' %':'—'})())+' · Čas '+safe(fmt(p.toi))+'</div></div>').join(''):'<p style="color:#9db2c6">Zatím nejsou dostupné ověřené zápasové statistiky brankářů.</p>')+'</div>';
+   const played=completed?finalBoxscoreGoalies(game,box,key):goalies.filter(p=>p.starter===true||/^\d+:[0-5]\d$/.test(p.toi)&&/[1-9]/.test(p.toi)||Number(p.saves)>0||Number(p.shotsAgainst)>0||p.decision);
+   return '<div class="lineup-team-item" data-team="'+safe(ab)+'" style="padding:12px;border:1px solid #306a8c;border-radius:14px;background:#0b1b35"><b>'+safe(ab)+'</b>'+(played.length?played.map(p=>'<div style="padding-top:10px"><strong style="font-size:17px">'+safe(getName(p))+'</strong>'+(p.starter===true?' · nastoupil od začátku':completed&&p.starter===false?' · vystřídal startéra':'')+'<div style="color:#9db2c6;margin-top:6px">Zákroky '+safe(fmt(p.saves))+' / '+safe(fmt(p.shotsAgainst))+' · SV% '+safe(completed?finalGoalieSavePercentage(p):(()=>{const v=Number(p.savePctg??p.savePercentage);return Number.isFinite(v)?(v<=1?v*100:v).toFixed(1)+' %':'—'})())+' · Čas '+safe(fmt(p.toi))+'</div></div>').join(''):'<p style="color:#9db2c6">Zatím nejsou dostupné ověřené zápasové statistiky brankářů.</p>')+'</div>';
   }).join('');
   root.innerHTML='<div style="margin-bottom:12px"><b style="color:#48e3ff">🥅 Skuteční brankáři zápasu</b><p style="color:#9db2c6;font-size:12px">Údaje z oficiálního zápisu NHL, nikoli předzápasové projekce.</p></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px">'+cards+'</div>';mergeLineupGoalieCards()
  }catch(err){if($('actualGameGoalies')===root)root.innerHTML='<p style="color:#9db2c6">Skutečné statistiky brankářů se zatím nepodařilo načíst. Předzápasové projekce zde nezobrazujeme jako potvrzené starty.</p>'}
