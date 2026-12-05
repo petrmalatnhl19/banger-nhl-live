@@ -7,6 +7,7 @@ function fanGoalieSource(game, team, diagnostic, published, roster, starters, no
   const checked = Date.parse(diagnostic?.checkedAt);
   const updated = Date.parse(published?.updatedAt);
   const start = Date.parse(game?.startTimeUTC);
+  if (game?.gameState && !['FUT', 'PRE'].includes(game.gameState)) return null;
   if (!gameId || !opponent || !date || !starters || !Number.isFinite(checked) ||
       !Number.isFinite(updated) || !Number.isFinite(start) || now >= start ||
       checked > updated || updated > now || now - checked > 24 * 3600000 ||
@@ -24,13 +25,21 @@ function fanGoalieSource(game, team, diagnostic, published, roster, starters, no
       row.source !== diagnostic.source ||
       !/^https:\/\/www\.rotowire\.com\/hockey\/starting-goalies\.php(?:\?|$)/.test(row.source) ||
       !roster?.goalies?.some(name => typeof name === 'string' && name.toLowerCase() === row.goalie.toLowerCase())) return null;
-  return {name: row.goalie, sourceStatus: row.status, checkedAt: diagnostic.checkedAt, source: row.source,
+  if (Date.parse(row.startTimeUTC) !== start || Date.parse(validated.startTimeUTC) !== start ||
+      !['confirmed', 'projected'].includes(validated.status)) return null;
+  const expectedId = roster.playerIds?.[row.goalie];
+  if (!/^\d+$/.test(String(expectedId)) || String(validated.goalieId) !== String(expectedId)) return null;
+  const confirmed = row.status === 'confirmed' && validated.status === 'confirmed' &&
+    validated.confirmationBasis === 'explicit_pregame_report' &&
+    typeof validated.confirmationEvidence === 'string' && validated.confirmationEvidence.trim() && !conflict;
+  return {name: row.goalie, sourceStatus: row.status, status: confirmed ? 'confirmed' : 'projected', checkedAt: diagnostic.checkedAt, source: row.source,
     conflict, stale: now - checked > 30 * 60000};
 }
 function fanGoalieText(observation) {
   if (!observation) return 'Žádný ověřitelný údaj zdroje pro tento zápas.';
   const state = observation.stale ? 'Starší údaj (aktuálnost neověřena)' : 'Údaj zdroje';
-  const status = observation.sourceStatus === 'confirmed' ? 'potvrzen podle RotoWire' : 'očekávaný podle RotoWire';
+  const status = observation.status === 'confirmed' && !observation.stale ? 'potvrzen podle RotoWire' :
+    observation.sourceStatus === 'confirmed' ? 'zdroj uvádí potvrzení, aktuální start není ověřen' : 'očekávaný podle RotoWire';
   return `${state}: ${observation.name} · ${status}${observation.conflict ? ' · rozpor mezi zdroji, start není ověřen' : ''} · kontrola ${new Date(observation.checkedAt).toLocaleString('cs-CZ')}.`;
 }
 const fanGoalieReads = new WeakMap();
@@ -44,7 +53,13 @@ async function loadFanGoaliePanel(game, root, read = readFanGoalieFile, now = Da
   const request = () => Promise.all(files.map(async file => {
     try { return await read(file); } catch { return null; }
   }));
-  if (read === readFanGoalieFile && !fanGoalieReads.has(game)) fanGoalieReads.set(game, request());
+  // Share an in-flight request only. Never cache a failure or an old snapshot for
+  // the lifetime of a game object.
+  if (read === readFanGoalieFile && !fanGoalieReads.has(game)) {
+    const pending = request();
+    fanGoalieReads.set(game, pending);
+    pending.finally(() => { if (fanGoalieReads.get(game) === pending) fanGoalieReads.delete(game); });
+  }
   const [diagnostic, published, rosters, starters] = await (read === readFanGoalieFile ? fanGoalieReads.get(game) : request());
   if (!root.isConnected) return;
   root.replaceChildren();

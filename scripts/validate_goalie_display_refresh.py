@@ -16,7 +16,7 @@ def validate(feed, diagnostic, previous, now):
     checked = timestamp(diagnostic['checkedAt'])
     if not timestamp(previous['updatedAt']) < updated <= now:
         raise ValueError('non-monotonic or future export')
-    if not now - dt.timedelta(minutes=30) <= checked <= updated:
+    if not timestamp(previous['updatedAt']) < checked <= updated or not now - dt.timedelta(minutes=30) <= checked:
         raise ValueError('stale or future source check')
     rows = feed['games']
     candidates, matched = diagnostic['candidateCount'], diagnostic['matchedCount']

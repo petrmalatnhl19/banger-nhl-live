@@ -1,7 +1,9 @@
 name: Independent NHL goalie display refresh
 
-# Operator-reviewed pilot only; no automatic schedule or merge.
+# Scheduled candidate generation; publication still requires review.
 on:
+  schedule:
+    - cron: '4,19,34,49 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -33,6 +35,22 @@ jobs:
           python scripts/parse_rotowire_goalies.py
           python scripts/publish_rotowire_goalies.py
           python scripts/validate_goalie_display_refresh.py "$baseline"
+      - name: Summarize refresh candidate
+        if: always()
+        run: |
+          echo '### Independent goalie display refresh' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Candidate generation only; no production publication.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Trigger: ${{ github.event_name }}; job status: ${{ job.status }}' >> "$GITHUB_STEP_SUMMARY"
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, pathlib
+          for name, keys in [('rotowire_goalies_diagnostic.json', ['checkedAt', 'candidateCount', 'matchedCount']), ('rotowire_goalies.json', ['updatedAt', 'goalieCount'])]:
+              try:
+                  data = json.loads(pathlib.Path(name).read_text())
+                  for key in keys:
+                      print(f'- {key}: {data.get(key, "missing")}')
+              except (OSError, ValueError):
+                  print(f'- {name}: unavailable')
+          PY
       - name: Open data-only draft for review
         uses: peter-evans/create-pull-request@v7
         with:
@@ -46,7 +64,8 @@ jobs:
           body: |
             Standalone sports-data export. Review source freshness, conflicts,
             and any pending lineup data PR before approving publication.
-            No database writes or automatic merge.
+            No database writes or automatic merge. Compare the candidate timestamp
+            to current main again before review, since lineup publication can run later.
           add-paths: |
             starting_goalies.json
             rotowire_goalies.json

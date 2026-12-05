@@ -34,6 +34,10 @@ class DisplayRefreshTests(unittest.TestCase):
         self.previous['updatedAt'] = self.feed['updatedAt']
         with self.assertRaises(ValueError): self.check()
 
+    def test_reused_diagnostic(self):
+        self.previous['updatedAt'] = '2026-12-04T20:58:30Z'
+        with self.assertRaises(ValueError): self.check()
+
     def test_low_coverage(self):
         self.diag['candidateCount'] = 100
         with self.assertRaises(ValueError): self.check()
