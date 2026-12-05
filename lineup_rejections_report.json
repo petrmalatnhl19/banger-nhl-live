@@ -1,9 +1,9 @@
 {
-  "teamsWithRejectedLines": 4,
+  "teamsWithRejectedLines": 7,
   "teams": {
     "avalanche": {
       "team": "COL",
-      "rosterUpdatedAt": "2026-12-04T17:23:27.987302+00:00",
+      "rosterUpdatedAt": "2026-12-05T00:08:41.780748+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 3,
       "candidateDefensePairs": 4,
@@ -34,33 +34,83 @@
         }
       ]
     },
-    "flames": {
-      "team": "CGY",
-      "rosterUpdatedAt": "2026-12-04T17:23:27.835911+00:00",
+    "canucks": {
+      "team": "VAN",
+      "rosterUpdatedAt": "2026-12-05T00:08:43.274484+00:00",
       "rosterSnapshotPresent": true,
-      "candidateForwardLines": 3,
-      "candidateDefensePairs": 4,
+      "candidateForwardLines": 4,
+      "candidateDefensePairs": 3,
+      "validatedForwardLines": 4,
+      "validatedDefensePairs": 2,
+      "rejected": [
+        {
+          "group": "defense",
+          "sourceLineNumber": 3,
+          "sourceLine": [
+            "Kirill Kudryatsev",
+            "Luke Schenn"
+          ],
+          "unverifiedPlayers": [
+            {
+              "name": "Kirill Kudryatsev",
+              "reason": "not_in_current_roster",
+              "inLocalCurrentRoster": false,
+              "requiresIndependentGameEvidence": true
+            }
+          ]
+        }
+      ]
+    },
+    "devils": {
+      "team": "NJD",
+      "rosterUpdatedAt": "2026-12-05T00:08:42.340892+00:00",
+      "rosterSnapshotPresent": true,
+      "candidateForwardLines": 4,
+      "candidateDefensePairs": 3,
       "validatedForwardLines": 3,
       "validatedDefensePairs": 3,
       "rejected": [
         {
-          "group": "defense",
-          "sourceLineNumber": 1,
+          "group": "forwards",
+          "sourceLineNumber": 4,
           "sourceLine": [
-            "Maxim Tsyplakov",
-            "Jonathan Castagna"
+            "Stefan Noesen",
+            "Riley Tufte",
+            "Lenni Hameenaho"
           ],
           "unverifiedPlayers": [
             {
-              "name": "Maxim Tsyplakov",
-              "reason": "other_position_group",
-              "inLocalCurrentRoster": true,
+              "name": "Riley Tufte",
+              "reason": "not_in_current_roster",
+              "inLocalCurrentRoster": false,
               "requiresIndependentGameEvidence": true
-            },
+            }
+          ]
+        }
+      ]
+    },
+    "flames": {
+      "team": "CGY",
+      "rosterUpdatedAt": "2026-12-05T00:08:41.639235+00:00",
+      "rosterSnapshotPresent": true,
+      "candidateForwardLines": 4,
+      "candidateDefensePairs": 3,
+      "validatedForwardLines": 3,
+      "validatedDefensePairs": 3,
+      "rejected": [
+        {
+          "group": "forwards",
+          "sourceLineNumber": 3,
+          "sourceLine": [
+            "Yegor Sharangovich",
+            "Morgan Frost",
+            "Rory Kerins"
+          ],
+          "unverifiedPlayers": [
             {
-              "name": "Jonathan Castagna",
-              "reason": "other_position_group",
-              "inLocalCurrentRoster": true,
+              "name": "Rory Kerins",
+              "reason": "not_in_current_roster",
+              "inLocalCurrentRoster": false,
               "requiresIndependentGameEvidence": true
             }
           ]
@@ -69,7 +119,7 @@
     },
     "jets": {
       "team": "WPG",
-      "rosterUpdatedAt": "2026-12-04T17:23:29.917687+00:00",
+      "rosterUpdatedAt": "2026-12-05T00:08:43.408574+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -97,7 +147,7 @@
     },
     "mammoth": {
       "team": "UTA",
-      "rosterUpdatedAt": "2026-12-04T17:23:29.598858+00:00",
+      "rosterUpdatedAt": "2026-12-05T00:08:43.210756+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -116,6 +166,39 @@
               "name": "Gregor Biber",
               "reason": "not_in_current_roster",
               "inLocalCurrentRoster": false,
+              "requiresIndependentGameEvidence": true
+            }
+          ]
+        }
+      ]
+    },
+    "red wings": {
+      "team": "DET",
+      "rosterUpdatedAt": "2026-12-05T00:08:41.911034+00:00",
+      "rosterSnapshotPresent": true,
+      "candidateForwardLines": 3,
+      "candidateDefensePairs": 4,
+      "validatedForwardLines": 3,
+      "validatedDefensePairs": 3,
+      "rejected": [
+        {
+          "group": "defense",
+          "sourceLineNumber": 1,
+          "sourceLine": [
+            "Carter Mazur",
+            "Keegan Kolesar"
+          ],
+          "unverifiedPlayers": [
+            {
+              "name": "Carter Mazur",
+              "reason": "other_position_group",
+              "inLocalCurrentRoster": true,
+              "requiresIndependentGameEvidence": true
+            },
+            {
+              "name": "Keegan Kolesar",
+              "reason": "other_position_group",
+              "inLocalCurrentRoster": true,
               "requiresIndependentGameEvidence": true
             }
           ]

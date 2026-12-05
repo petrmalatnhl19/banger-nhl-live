@@ -1,5 +1,33 @@
 {
   "teams": {
+    "red wings": {
+      "players": [
+        {
+          "sourceName": "Carter Mazur",
+          "expectedRole": "defense",
+          "sameSurnameInRoster": [
+            {
+              "name": "Carter Mazur",
+              "role": "forwards"
+            }
+          ],
+          "classification": "possible_name_variant_needs_review",
+          "automaticApproval": false
+        },
+        {
+          "sourceName": "Keegan Kolesar",
+          "expectedRole": "defense",
+          "sameSurnameInRoster": [
+            {
+              "name": "Keegan Kolesar",
+              "role": "forwards"
+            }
+          ],
+          "classification": "possible_name_variant_needs_review",
+          "automaticApproval": false
+        }
+      ]
+    },
     "avalanche": {
       "players": [
         {
@@ -35,27 +63,10 @@
     "flames": {
       "players": [
         {
-          "sourceName": "Maxim Tsyplakov",
-          "expectedRole": "defense",
-          "sameSurnameInRoster": [
-            {
-              "name": "Maxim Tsyplakov",
-              "role": "forwards"
-            }
-          ],
-          "classification": "possible_name_variant_needs_review",
-          "automaticApproval": false
-        },
-        {
-          "sourceName": "Jonathan Castagna",
-          "expectedRole": "defense",
-          "sameSurnameInRoster": [
-            {
-              "name": "Jonathan Castagna",
-              "role": "forwards"
-            }
-          ],
-          "classification": "possible_name_variant_needs_review",
+          "sourceName": "Rory Kerins",
+          "expectedRole": "forwards",
+          "sameSurnameInRoster": [],
+          "classification": "not_on_current_roster",
           "automaticApproval": false
         }
       ]
@@ -83,6 +94,28 @@
             }
           ],
           "classification": "possible_name_variant_needs_review",
+          "automaticApproval": false
+        }
+      ]
+    },
+    "devils": {
+      "players": [
+        {
+          "sourceName": "Riley Tufte",
+          "expectedRole": "forwards",
+          "sameSurnameInRoster": [],
+          "classification": "not_on_current_roster",
+          "automaticApproval": false
+        }
+      ]
+    },
+    "canucks": {
+      "players": [
+        {
+          "sourceName": "Kirill Kudryatsev",
+          "expectedRole": "defense",
+          "sameSurnameInRoster": [],
+          "classification": "not_on_current_roster",
           "automaticApproval": false
         }
       ]
