@@ -33,19 +33,34 @@ function fanGoalieText(observation) {
   const status = observation.sourceStatus === 'confirmed' ? 'potvrzen podle RotoWire' : 'očekávaný podle RotoWire';
   return `${state}: ${observation.name} · ${status}${observation.conflict ? ' · rozpor mezi zdroji, start není ověřen' : ''} · kontrola ${new Date(observation.checkedAt).toLocaleString('cs-CZ')}.`;
 }
-async function loadFanGoaliePanel(game, root, read, now = Date.now()) {
+const fanGoalieReads = new WeakMap();
+async function readFanGoalieFile(path) {
+  const response = await fetch('./'+path+'?t='+Math.floor(Date.now()/60000), {cache:'no-store'});
+  return response.ok ? response.json() : null;
+}
+async function loadFanGoaliePanel(game, root, read = readFanGoalieFile, now = Date.now(), teams) {
   if (!root) return;
   const files = ['rotowire_goalies_diagnostic.json','rotowire_goalies.json','nhl_rosters.json','starting_goalies.json'];
-  const [diagnostic, published, rosters, starters] = await Promise.all(files.map(async file => {
+  const request = () => Promise.all(files.map(async file => {
     try { return await read(file); } catch { return null; }
   }));
+  if (read === readFanGoalieFile && !fanGoalieReads.has(game)) fanGoalieReads.set(game, request());
+  const [diagnostic, published, rosters, starters] = await (read === readFanGoalieFile ? fanGoalieReads.get(game) : request());
   if (!root.isConnected) return;
   root.replaceChildren();
-  for (const team of [game.awayTeam?.abbrev, game.homeTeam?.abbrev].filter(Boolean)) {
+  for (const team of (teams || [game.awayTeam?.abbrev, game.homeTeam?.abbrev]).filter(Boolean)) {
     const roster = Object.values(rosters?.teams || {}).find(row => row.abbrev === team);
-    const p = root.ownerDocument.createElement('p');
-    p.textContent = `${team}: ${fanGoalieText(fanGoalieSource(game, team, diagnostic, published, roster, starters, now))}`;
-    root.appendChild(p);
+    const observation = fanGoalieSource(game, team, diagnostic, published, roster, starters, now);
+    const card = root.ownerDocument.createElement('div');
+    card.className = 'fan-goalie-card';
+    card.style.cssText = 'padding:12px;border:1px solid #306a8c;border-radius:12px;background:#0b1b35;overflow-wrap:anywhere';
+    const title = root.ownerDocument.createElement('b'); title.textContent = team; card.appendChild(title);
+    const p = root.ownerDocument.createElement('p'); p.textContent = fanGoalieText(observation); card.appendChild(p);
+    if (observation) {
+      const link = root.ownerDocument.createElement('a'); link.href = observation.source;
+      link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = 'RotoWire ↗'; card.appendChild(link);
+    }
+    root.appendChild(card);
   }
 }
 if (typeof module !== 'undefined') module.exports = {fanGoalieSource, fanGoalieText, loadFanGoaliePanel};
