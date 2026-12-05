@@ -1,15 +1,23 @@
 {
-  "updatedAt": "2026-12-05T08:05:30.910816+00:00",
-  "rostersUpdatedAt": "2026-12-05T08:05:08.994073+00:00",
+  "updatedAt": "2026-12-05T17:09:19.741248+00:00",
+  "rostersUpdatedAt": "2026-12-05T17:08:43.100560+00:00",
   "projectionDate": "2026-12-05",
   "teamCount": 32,
-  "goalieCount": 72,
+  "goalieCount": 73,
   "goalies": [
     {
       "name": "Mackenzie Blackwood",
       "team": "COL",
       "teamKey": "avalanche",
       "playerId": 8478406,
+      "starterStatus": "unknown",
+      "starterGameDate": null
+    },
+    {
+      "name": "Ilya Nabokov",
+      "team": "COL",
+      "teamKey": "avalanche",
+      "playerId": 8484996,
       "starterStatus": "unknown",
       "starterGameDate": null
     },
@@ -256,9 +264,8 @@
       "team": "CAR",
       "teamKey": "hurricanes",
       "playerId": 8481611,
-      "starterStatus": "projected",
-      "starterGameDate": "2026-12-05",
-      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Ilya Sorokin",
@@ -412,9 +419,8 @@
       "team": "FLA",
       "teamKey": "panthers",
       "playerId": 8474593,
-      "starterStatus": "projected",
-      "starterGameDate": "2026-12-05",
-      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Akira Schmid",
