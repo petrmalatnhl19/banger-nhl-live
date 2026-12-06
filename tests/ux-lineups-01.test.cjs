@@ -5,7 +5,7 @@ test('actual rosters sourced from official boxscore, not projection',()=>{assert
 
 const vm=require('node:vm');
 const finalHelpers=html.slice(html.indexOf('function finalBoxscoreGoalies('),html.indexOf('async function showActualGameGoalies('));
-const finalContext=vm.createContext({});vm.runInContext(finalHelpers,finalContext);
+const finalContext=vm.createContext({teamLogo:code=>'https://assets.nhle.com/logos/nhl/svg/'+encodeURIComponent(code)+'_light.svg',dashClubColor:code=>code==='DAL'?'#006847':'#387a9e'});vm.runInContext(finalHelpers,finalContext);
 const finalRows=(game,box)=>Array.from(finalContext.finalBoxscoreGoalies(game,box,'awayTeam'),p=>p.playerId);
 function finalFixture(){
  const game={id:123,gameState:'OFF',awayTeam:{abbrev:'AAA'}};
@@ -57,4 +57,15 @@ test('completed overview suppresses duplicate projected goalie cards even when o
  const context=vm.createContext({document:{getElementById:id=>id==='actualGameGoalies'?{dataset:{finalBoxscore:'true'},querySelectorAll:()=>[]}:{querySelectorAll:()=>projected.map(p=>({...p,closest:()=>null}))}}});
  vm.runInContext(source+';mergeLineupGoalieCards()',context);
  assert.ok(projected.every(p=>p.style.display==='none'));
+});
+
+test('historical goalie card includes club branding without changing official metrics',()=>{
+ const [game,box]=finalFixture();game.awayTeam.abbrev=box.awayTeam.abbrev='DAL';
+ finalContext.safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+ const card=finalContext.finalGoalieTeamCard(game,box,'awayTeam',p=>'Goalie '+p.playerId,x=>x??'—');
+ assert.match(card,/DAL_light\.svg/);assert.match(card,/--final-club:#006847/);
+ assert.match(card,/width="84" height="84"/);assert.match(card,/Střídající brankář/);
+ game.awayTeam.abbrev=box.awayTeam.abbrev='<invalid>';
+ const unknown=finalContext.finalGoalieTeamCard(game,box,'awayTeam',p=>'Goalie '+p.playerId,x=>x??'—');
+ assert.doesNotMatch(unknown,/final-goalie-club-logo/);assert.match(unknown,/&lt;invalid&gt;/);
 });
