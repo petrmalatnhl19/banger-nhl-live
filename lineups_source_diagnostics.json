@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T04:06:33.617135+00:00",
+  "generatedAt": "2026-12-06T13:22:37.269648+00:00",
   "teams": {
     "golden knights": {
       "team": "VGK",
@@ -246,6 +246,13 @@
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
+      "gameEvidenceExceptions": [
+        {
+          "player": "Artem Duda",
+          "role": "defense",
+          "basis": "official game boxscore on projection publication date"
+        }
+      ],
       "roleMismatches": [],
       "rejectedLines": [],
       "rejectedPlayerReasons": [],
