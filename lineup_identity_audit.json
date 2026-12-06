@@ -47,11 +47,11 @@
           "automaticApproval": false
         },
         {
-          "sourceName": "Logan O’Connor",
+          "sourceName": "Adam Beckman",
           "expectedRole": "defense",
           "sameSurnameInRoster": [
             {
-              "name": "Logan O'Connor",
+              "name": "Adam Beckman",
               "role": "forwards"
             }
           ],
@@ -65,17 +65,6 @@
         {
           "sourceName": "Rory Kerins",
           "expectedRole": "forwards",
-          "sameSurnameInRoster": [],
-          "classification": "not_on_current_roster",
-          "automaticApproval": false
-        }
-      ]
-    },
-    "mammoth": {
-      "players": [
-        {
-          "sourceName": "Gregor Biber",
-          "expectedRole": "defense",
           "sameSurnameInRoster": [],
           "classification": "not_on_current_roster",
           "automaticApproval": false
@@ -101,7 +90,58 @@
     "devils": {
       "players": [
         {
-          "sourceName": "Riley Tufte",
+          "sourceName": "Stefan Noesen",
+          "expectedRole": "defense",
+          "sameSurnameInRoster": [
+            {
+              "name": "Stefan Noesen",
+              "role": "forwards"
+            }
+          ],
+          "classification": "possible_name_variant_needs_review",
+          "automaticApproval": false
+        },
+        {
+          "sourceName": "Lenni Hameenaho",
+          "expectedRole": "defense",
+          "sameSurnameInRoster": [
+            {
+              "name": "Lenni Hameenaho",
+              "role": "forwards"
+            }
+          ],
+          "classification": "possible_name_variant_needs_review",
+          "automaticApproval": false
+        }
+      ]
+    },
+    "lightning": {
+      "players": [
+        {
+          "sourceName": "Nick Abruzzese",
+          "expectedRole": "forwards",
+          "sameSurnameInRoster": [],
+          "classification": "not_on_current_roster",
+          "automaticApproval": false
+        },
+        {
+          "sourceName": "Jeff Viel",
+          "expectedRole": "forwards",
+          "sameSurnameInRoster": [
+            {
+              "name": "Jeffrey Viel",
+              "role": "forwards"
+            }
+          ],
+          "classification": "possible_name_variant_needs_review",
+          "automaticApproval": false
+        }
+      ]
+    },
+    "wild": {
+      "players": [
+        {
+          "sourceName": "Michael McCarrron",
           "expectedRole": "forwards",
           "sameSurnameInRoster": [],
           "classification": "not_on_current_roster",
