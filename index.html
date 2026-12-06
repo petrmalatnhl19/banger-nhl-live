@@ -4655,7 +4655,7 @@ if(!nav){nav=document.createElement('div');nav.className='lineup-switch';root.pa
 const selected=teams.includes(arena.dataset.lineupSelected)?arena.dataset.lineupSelected:teams[0];
 if(nav.dataset.teams!==teams.join('|')){
 nav.replaceChildren();
-teams.forEach(ab=>{const btn=document.createElement('button');btn.type='button';btn.dataset.team=ab;btn.textContent=ab;btn.onclick=()=>{arena.dataset.lineupSelected=ab;sync()};nav.appendChild(btn)});
+teams.forEach(ab=>{const btn=document.createElement('button');btn.type='button';btn.dataset.team=ab;btn.textContent=ab;btn.onclick=event=>{if(arena.querySelector('#actualGameGoalies')?.dataset.finalBoxscore==='true')event.stopPropagation();arena.dataset.lineupSelected=ab;sync()};nav.appendChild(btn)});
 nav.dataset.teams=teams.join('|');
 }
 arena.querySelectorAll('.lineup-team-item[data-team]').forEach(el=>{el.hidden=el.dataset.team!==selected});
