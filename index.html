@@ -2060,8 +2060,11 @@ function finalGoalieIdentity(game,box,play,key,id){
 function finalGoalieTeamCard(game,box,key,getName,fmt){
  const ab=game[key]?.abbrev||(key==='awayTeam'?'Hosté':'Domácí');
  const played=finalBoxscoreGoalies(game,box,key);
- const rows=played.map(p=>'<article class="final-goalie-player" data-final-goalie="'+p.playerId+'" data-side="'+key+'"><img class="final-goalie-portrait" hidden alt="" width="72" height="72"><div class="final-goalie-info"><strong>'+safe(getName(p))+'</strong><span class="final-goalie-role">'+(p.starter===true?'Startér':p.starter===false?'Střídající brankář':'Nastoupil v utkání')+'</span><div class="final-goalie-metrics"><span><small>ZÁKROKY</small><b>'+safe(fmt(p.saves))+' / '+safe(fmt(p.shotsAgainst))+'</b></span><span><small>SV%</small><b>'+safe(finalGoalieSavePercentage(p))+'</b></span><span><small>ČAS</small><b>'+safe(fmt(p.toi))+'</b></span></div></div></article>').join('');
- return '<div class="final-goalie-team" data-final-team="'+safe(ab)+'"><div class="final-goalie-team-title"><b>'+safe(ab)+'</b><small>'+(key==='awayTeam'?'Hosté':'Domácí')+'</small></div>'+(rows||'<p class="final-goalie-empty">Oficiální statistiky nejsou dostupné.</p>')+'</div>';
+ const club=/^[A-Z]{3}$/.test(ab)?ab:null;
+ const color=club?dashClubColor(club):'#387a9e';
+ const logo=club?'<img class="final-goalie-club-logo" src="'+safe(teamLogo(club))+'" width="38" height="38" alt="">':'';
+ const rows=played.map(p=>'<article class="final-goalie-player" data-final-goalie="'+p.playerId+'" data-side="'+key+'"><img class="final-goalie-portrait" hidden alt="" width="84" height="84"><div class="final-goalie-info"><strong>'+safe(getName(p))+'</strong><span class="final-goalie-role">'+(p.starter===true?'Startér':p.starter===false?'Střídající brankář':'Nastoupil v utkání')+'</span><div class="final-goalie-metrics"><span><small>ZÁKROKY</small><b>'+safe(fmt(p.saves))+' / '+safe(fmt(p.shotsAgainst))+'</b></span><span><small>SV%</small><b>'+safe(finalGoalieSavePercentage(p))+'</b></span><span><small>ČAS</small><b>'+safe(fmt(p.toi))+'</b></span></div></div></article>').join('');
+ return '<div class="final-goalie-team" data-final-team="'+safe(ab)+'" style="--final-club:'+safe(color)+'"><div class="final-goalie-team-title"><span class="final-goalie-club">'+logo+'<b>'+safe(ab)+'</b></span><small>'+(key==='awayTeam'?'Hosté':'Domácí')+'</small></div>'+(rows||'<p class="final-goalie-empty">Oficiální statistiky nejsou dostupné.</p>')+'</div>';
 }
 async function showActualGameGoalies(game,root){
  const gameId=game?.id||game?.gameId;
@@ -4641,22 +4644,25 @@ refresh();document.addEventListener("visibilitychange",()=>{if(!document.hidden)
 <style>
 .lineup-team-item[hidden]{display:none!important}
 #actualGameGoalies[data-final-boxscore="true"]{margin:18px 0}
-.final-goalie-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.final-goalie-team{min-width:0;padding:14px;border:1px solid #306a8c;border-radius:16px;background:linear-gradient(145deg,#102b46,#0b1b35)}
-.final-goalie-team-title{display:flex;justify-content:space-between;align-items:center;color:#48e3ff;padding-bottom:8px;border-bottom:1px solid #29455d}
+.final-goalie-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.final-goalie-team{min-width:0;padding:14px;border:1px solid #306a8c;border-top:3px solid var(--final-club,#387a9e);border-radius:18px;background:linear-gradient(145deg,#102b46,#0b1b35);box-shadow:0 6px 18px #06142688}
+.final-goalie-team-title{display:flex;justify-content:space-between;align-items:center;color:#e7f5ff;padding-bottom:10px;border-bottom:1px solid #29455d}
+.final-goalie-club{display:flex;align-items:center;gap:8px;min-width:0;font-size:17px}
+.final-goalie-club-logo{object-fit:contain;flex-shrink:0}
 .final-goalie-team-title small,.final-goalie-role,.final-goalie-empty{color:#a7bbce}
-.final-goalie-player{display:flex;gap:12px;align-items:flex-start;padding:12px 0}
+.final-goalie-player{display:flex;gap:12px;align-items:flex-start;padding:14px 0}
 .final-goalie-player+.final-goalie-player{border-top:1px solid #29455d}
-.final-goalie-portrait{object-fit:contain;flex-shrink:0;border-radius:10px;background:#102840}
+.final-goalie-portrait{object-fit:contain;flex-shrink:0;border-radius:14px;background:linear-gradient(145deg,var(--final-club,#387a9e),#102840 75%);border:1px solid #365773}
 .final-goalie-portrait[hidden]{display:none}
 .final-goalie-info{min-width:0;flex:1;overflow-wrap:anywhere}
-.final-goalie-info strong{display:block;font-size:17px}
-.final-goalie-role{display:block;font-size:12px;margin:3px 0 8px}
+.final-goalie-info strong{display:block;font-size:17px;line-height:1.2}
+.final-goalie-role{display:inline-block;font-size:11px;margin:5px 0 9px;padding:3px 8px;border:1px solid #365773;border-radius:999px;background:#102840}
 .final-goalie-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-.final-goalie-metrics span{min-width:0}
+.final-goalie-metrics span{min-width:0;padding:6px 4px;background:#09172b;border-radius:8px;text-align:center}
 .final-goalie-metrics small{display:block;color:#a7bbce;font-size:10px}
-.final-goalie-metrics b{display:block;font-size:13px}
-@media(max-width:600px){.final-goalie-grid{grid-template-columns:1fr}.final-goalie-team{padding:10px}.final-goalie-player{gap:8px}.final-goalie-portrait{width:56px;height:56px}}
+.final-goalie-metrics b{display:block;color:#f1f8ff;font-size:14px}
+@media(max-width:600px){.final-goalie-grid{grid-template-columns:1fr;gap:10px}.final-goalie-team{padding:10px}.final-goalie-player{gap:9px}.final-goalie-portrait{width:72px;height:72px}.final-goalie-metrics b{font-size:13px}}
+@media(max-width:360px){.final-goalie-player{flex-wrap:wrap}.final-goalie-info{flex-basis:100%}.final-goalie-portrait{width:64px;height:64px}}
 #lineupProjection details{overflow:hidden}
 .lineup-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 16px}
 .lineup-switch button{background:#0b213a;border:1px solid #356786;border-radius:12px;color:#c4d8e8;font:inherit;font-weight:700;padding:12px;cursor:pointer}
