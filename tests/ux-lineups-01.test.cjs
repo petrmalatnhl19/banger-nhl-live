@@ -21,3 +21,14 @@ function identityFixture(){const game={id:123},side={id:6,abbrev:'BOS'},box={awa
 test('historical full name and portrait use official same-game identity',()=>{const {game,box,play,row}=identityFixture();const info=finalContext.finalGoalieIdentity(game,box,play,'awayTeam',row.playerId);assert.equal(info.name,'Jeremy Swayman');assert.equal(info.photo,row.headshot);});
 test('historical identity rejects wrong team, duplicate IDs and unrelated game',()=>{const {game,box,play,row}=identityFixture();const identify=()=>finalContext.finalGoalieIdentity(game,box,play,'awayTeam',row.playerId);row.teamId=7;assert.equal(identify(),null);row.teamId=6;play.rosterSpots.push({...row});assert.equal(identify(),null);play.rosterSpots.pop();play.id=124;assert.equal(identify(),null);});
 test('historical portrait rejects mismatched IDs and third-party URLs',()=>{const {game,box,play,row}=identityFixture();const identify=()=>finalContext.finalGoalieIdentity(game,box,play,'awayTeam',row.playerId);row.headshot='https://example.com/8480280.png';assert.equal(identify().photo,null);row.headshot='https://assets.nhle.com/mugs/nhl/20262027/BOS/9999999.png';assert.equal(identify().photo,null);assert.equal(identify().name,'Jeremy Swayman');});
+
+
+test('completed goalie team switch does not open a second team profile',()=>{
+ const source=html.match(/btn\.onclick=(event=>\{[^\n]*?sync\(\)\});nav\.appendChild\(btn\)/)?.[1];
+ assert.ok(source,'team switch handler found');
+ const arena={dataset:{},querySelector:selector=>selector==='#actualGameGoalies'?{dataset:{finalBoxscore:'true'}}:null};
+ let stopped=0,synced=0;
+ const handler=vm.runInNewContext('('+source+')',{arena,ab:'VAN',sync:()=>synced++});
+ handler({stopPropagation:()=>stopped++});
+ assert.equal(stopped,1);assert.equal(synced,1);assert.equal(arena.dataset.lineupSelected,'VAN');
+});
