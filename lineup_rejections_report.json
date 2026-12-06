@@ -1,9 +1,9 @@
 {
-  "teamsWithRejectedLines": 7,
+  "teamsWithRejectedLines": 8,
   "teams": {
     "avalanche": {
       "team": "COL",
-      "rosterUpdatedAt": "2026-12-05T17:08:38.024540+00:00",
+      "rosterUpdatedAt": "2026-12-06T04:05:58.153514+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 3,
       "candidateDefensePairs": 4,
@@ -15,7 +15,7 @@
           "sourceLineNumber": 1,
           "sourceLine": [
             "Taylor Makar",
-            "Logan O’Connor"
+            "Adam Beckman"
           ],
           "unverifiedPlayers": [
             {
@@ -25,9 +25,9 @@
               "requiresIndependentGameEvidence": true
             },
             {
-              "name": "Logan O’Connor",
+              "name": "Adam Beckman",
               "reason": "other_position_group",
-              "inLocalCurrentRoster": false,
+              "inLocalCurrentRoster": true,
               "requiresIndependentGameEvidence": true
             }
           ]
@@ -36,7 +36,7 @@
     },
     "canucks": {
       "team": "VAN",
-      "rosterUpdatedAt": "2026-12-05T17:08:42.480287+00:00",
+      "rosterUpdatedAt": "2026-12-06T04:06:02.903572+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -63,26 +63,31 @@
     },
     "devils": {
       "team": "NJD",
-      "rosterUpdatedAt": "2026-12-05T17:08:39.595168+00:00",
+      "rosterUpdatedAt": "2026-12-06T04:05:59.668558+00:00",
       "rosterSnapshotPresent": true,
-      "candidateForwardLines": 4,
-      "candidateDefensePairs": 3,
+      "candidateForwardLines": 3,
+      "candidateDefensePairs": 4,
       "validatedForwardLines": 3,
       "validatedDefensePairs": 3,
       "rejected": [
         {
-          "group": "forwards",
-          "sourceLineNumber": 4,
+          "group": "defense",
+          "sourceLineNumber": 1,
           "sourceLine": [
             "Stefan Noesen",
-            "Riley Tufte",
             "Lenni Hameenaho"
           ],
           "unverifiedPlayers": [
             {
-              "name": "Riley Tufte",
-              "reason": "not_in_current_roster",
-              "inLocalCurrentRoster": false,
+              "name": "Stefan Noesen",
+              "reason": "other_position_group",
+              "inLocalCurrentRoster": true,
+              "requiresIndependentGameEvidence": true
+            },
+            {
+              "name": "Lenni Hameenaho",
+              "reason": "other_position_group",
+              "inLocalCurrentRoster": true,
               "requiresIndependentGameEvidence": true
             }
           ]
@@ -91,7 +96,7 @@
     },
     "flames": {
       "team": "CGY",
-      "rosterUpdatedAt": "2026-12-05T17:08:37.574489+00:00",
+      "rosterUpdatedAt": "2026-12-06T04:05:57.765830+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -119,7 +124,7 @@
     },
     "jets": {
       "team": "WPG",
-      "rosterUpdatedAt": "2026-12-05T17:08:42.960991+00:00",
+      "rosterUpdatedAt": "2026-12-06T04:06:03.599116+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -145,25 +150,43 @@
         }
       ]
     },
-    "mammoth": {
-      "team": "UTA",
-      "rosterUpdatedAt": "2026-12-05T17:08:42.248895+00:00",
+    "lightning": {
+      "team": "TBL",
+      "rosterUpdatedAt": "2026-12-06T04:06:02.299317+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
-      "validatedForwardLines": 4,
-      "validatedDefensePairs": 2,
+      "validatedForwardLines": 2,
+      "validatedDefensePairs": 3,
       "rejected": [
         {
-          "group": "defense",
+          "group": "forwards",
           "sourceLineNumber": 3,
           "sourceLine": [
-            "Nick DeSimone",
-            "Gregor Biber"
+            "Dylan Duke",
+            "Dominic James",
+            "Nick Abruzzese"
           ],
           "unverifiedPlayers": [
             {
-              "name": "Gregor Biber",
+              "name": "Nick Abruzzese",
+              "reason": "not_in_current_roster",
+              "inLocalCurrentRoster": false,
+              "requiresIndependentGameEvidence": true
+            }
+          ]
+        },
+        {
+          "group": "forwards",
+          "sourceLineNumber": 4,
+          "sourceLine": [
+            "Jeff Viel",
+            "Lucas Mercuri",
+            "Scott Sabourin"
+          ],
+          "unverifiedPlayers": [
+            {
+              "name": "Jeff Viel",
               "reason": "not_in_current_roster",
               "inLocalCurrentRoster": false,
               "requiresIndependentGameEvidence": true
@@ -174,7 +197,7 @@
     },
     "red wings": {
       "team": "DET",
-      "rosterUpdatedAt": "2026-12-05T17:08:38.400696+00:00",
+      "rosterUpdatedAt": "2026-12-06T04:05:58.545949+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 3,
       "candidateDefensePairs": 4,
@@ -199,6 +222,34 @@
               "name": "Keegan Kolesar",
               "reason": "other_position_group",
               "inLocalCurrentRoster": true,
+              "requiresIndependentGameEvidence": true
+            }
+          ]
+        }
+      ]
+    },
+    "wild": {
+      "team": "MIN",
+      "rosterUpdatedAt": "2026-12-06T04:05:59.337665+00:00",
+      "rosterSnapshotPresent": true,
+      "candidateForwardLines": 4,
+      "candidateDefensePairs": 3,
+      "validatedForwardLines": 3,
+      "validatedDefensePairs": 3,
+      "rejected": [
+        {
+          "group": "forwards",
+          "sourceLineNumber": 3,
+          "sourceLine": [
+            "Yakov Trenin",
+            "Michael McCarrron",
+            "Bobby Brink"
+          ],
+          "unverifiedPlayers": [
+            {
+              "name": "Michael McCarrron",
+              "reason": "not_in_current_roster",
+              "inLocalCurrentRoster": false,
               "requiresIndependentGameEvidence": true
             }
           ]
