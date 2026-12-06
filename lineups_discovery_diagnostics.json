@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-06T13:22:34.040194+00:00",
-  "checked": 22,
-  "articlesFound": 2,
+  "generatedAt": "2026-12-06T21:28:41.876899+00:00",
+  "checked": 17,
+  "articlesFound": 7,
   "errors": [],
   "fixtures": [
     {
@@ -128,43 +128,39 @@
   "attempts": [
     {
       "url": "https://www.nhl.com/news/edmonton-oilers-chicago-blackhawks-game-preview-december-6-2026",
-      "result": "no_complete_projection",
-      "teams": []
-    },
-    {
-      "url": "https://www.nhl.com/news/chicago-blackhawks-edmonton-oilers-game-preview-december-6-2026",
-      "result": "no_complete_projection",
-      "teams": []
+      "result": "parsed",
+      "teams": [
+        "oilers",
+        "blackhawks"
+      ],
+      "coversBothTeams": true
     },
     {
       "url": "https://www.nhl.com/news/ottawa-senators-montreal-canadiens-game-preview-december-6-2026",
-      "result": "no_complete_projection",
-      "teams": []
-    },
-    {
-      "url": "https://www.nhl.com/news/montreal-canadiens-ottawa-senators-game-preview-december-6-2026",
-      "result": "no_complete_projection",
-      "teams": []
+      "result": "parsed",
+      "teams": [
+        "senators",
+        "canadiens"
+      ],
+      "coversBothTeams": true
     },
     {
       "url": "https://www.nhl.com/news/winnipeg-jets-anaheim-ducks-game-preview-december-6-2026",
-      "result": "no_complete_projection",
-      "teams": []
-    },
-    {
-      "url": "https://www.nhl.com/news/anaheim-ducks-winnipeg-jets-game-preview-december-6-2026",
-      "result": "no_complete_projection",
-      "teams": []
+      "result": "parsed",
+      "teams": [
+        "jets",
+        "ducks"
+      ],
+      "coversBothTeams": true
     },
     {
       "url": "https://www.nhl.com/news/buffalo-sabres-seattle-kraken-game-preview-december-6-2026",
-      "result": "no_complete_projection",
-      "teams": []
-    },
-    {
-      "url": "https://www.nhl.com/news/seattle-kraken-buffalo-sabres-game-preview-december-6-2026",
-      "result": "no_complete_projection",
-      "teams": []
+      "result": "parsed",
+      "teams": [
+        "sabres",
+        "kraken"
+      ],
+      "coversBothTeams": true
     },
     {
       "url": "https://www.nhl.com/news/nashville-predators-st-louis-blues-game-preview-december-6-2026",
@@ -196,51 +192,50 @@
     },
     {
       "url": "https://www.nhl.com/news/colorado-avalanche-new-york-islanders-game-preview-december-7-2026",
+      "result": "parsed",
+      "teams": [
+        "avalanche",
+        "islanders"
+      ],
+      "coversBothTeams": true
+    },
+    {
+      "url": "https://www.nhl.com/news/chicago-blackhawks-pittsburgh-penguins-game-preview-december-8-2026",
       "result": "no_complete_projection",
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/new-york-islanders-colorado-avalanche-game-preview-december-7-2026",
+      "url": "https://www.nhl.com/news/pittsburgh-penguins-chicago-blackhawks-game-preview-december-8-2026",
       "result": "no_complete_projection",
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/new-york-rangers-carolina-hurricanes-game-preview-december-8-2026",
+      "url": "https://www.nhl.com/news/edmonton-oilers-minnesota-wild-game-preview-december-8-2026",
       "result": "no_complete_projection",
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/carolina-hurricanes-new-york-rangers-game-preview-december-8-2026",
+      "url": "https://www.nhl.com/news/minnesota-wild-edmonton-oilers-game-preview-december-8-2026",
       "result": "no_complete_projection",
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/philadelphia-flyers-winnipeg-jets-game-preview-december-8-2026",
+      "url": "https://www.nhl.com/news/nashville-predators-calgary-flames-game-preview-december-8-2026",
       "result": "no_complete_projection",
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/winnipeg-jets-philadelphia-flyers-game-preview-december-8-2026",
+      "url": "https://www.nhl.com/news/calgary-flames-nashville-predators-game-preview-december-8-2026",
       "result": "no_complete_projection",
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/seattle-kraken-san-jose-sharks-game-preview-december-8-2026",
+      "url": "https://www.nhl.com/news/colorado-avalanche-st-louis-blues-game-preview-december-8-2026",
       "result": "no_complete_projection",
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/san-jose-sharks-seattle-kraken-game-preview-december-8-2026",
-      "result": "no_complete_projection",
-      "teams": []
-    },
-    {
-      "url": "https://www.nhl.com/news/vegas-golden-knights-montreal-canadiens-game-preview-december-8-2026",
-      "result": "no_complete_projection",
-      "teams": []
-    },
-    {
-      "url": "https://www.nhl.com/news/montreal-canadiens-vegas-golden-knights-game-preview-december-8-2026",
+      "url": "https://www.nhl.com/news/st-louis-blues-colorado-avalanche-game-preview-december-8-2026",
       "result": "no_complete_projection",
       "teams": []
     }
@@ -249,11 +244,11 @@
   "fixturesSelected": 12,
   "fixturesDeferred": 8,
   "rotation": {
-    "window": 1996181,
+    "window": 1996213,
     "fixed": 8,
     "rotating": 4,
     "remainingPool": 12,
-    "rotationStart": 8
+    "rotationStart": 4
   },
   "selectedFixtures": [
     {
@@ -298,23 +293,23 @@
     },
     {
       "date": "2026-12-08",
-      "away": "NYR",
-      "home": "CAR"
+      "away": "CHI",
+      "home": "PIT"
     },
     {
       "date": "2026-12-08",
-      "away": "PHI",
-      "home": "WPG"
+      "away": "EDM",
+      "home": "MIN"
     },
     {
       "date": "2026-12-08",
-      "away": "SEA",
-      "home": "SJS"
+      "away": "NSH",
+      "home": "CGY"
     },
     {
       "date": "2026-12-08",
-      "away": "VGK",
-      "home": "MTL"
+      "away": "COL",
+      "home": "STL"
     }
   ]
 }

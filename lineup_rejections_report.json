@@ -1,33 +1,28 @@
 {
-  "teamsWithRejectedLines": 8,
+  "teamsWithRejectedLines": 9,
   "teams": {
     "avalanche": {
       "team": "COL",
-      "rosterUpdatedAt": "2026-12-06T13:22:13.250217+00:00",
+      "rosterUpdatedAt": "2026-12-06T21:28:14.057334+00:00",
       "rosterSnapshotPresent": true,
-      "candidateForwardLines": 3,
-      "candidateDefensePairs": 4,
+      "candidateForwardLines": 4,
+      "candidateDefensePairs": 3,
       "validatedForwardLines": 3,
       "validatedDefensePairs": 3,
       "rejected": [
         {
-          "group": "defense",
-          "sourceLineNumber": 1,
+          "group": "forwards",
+          "sourceLineNumber": 3,
           "sourceLine": [
-            "Taylor Makar",
+            "Jaden Schwartz",
+            "Nicholas Roy",
             "Adam Beckman"
           ],
           "unverifiedPlayers": [
             {
-              "name": "Taylor Makar",
-              "reason": "other_position_group",
-              "inLocalCurrentRoster": true,
-              "requiresIndependentGameEvidence": true
-            },
-            {
-              "name": "Adam Beckman",
-              "reason": "other_position_group",
-              "inLocalCurrentRoster": true,
+              "name": "Nicholas Roy",
+              "reason": "not_in_current_roster",
+              "inLocalCurrentRoster": false,
               "requiresIndependentGameEvidence": true
             }
           ]
@@ -36,7 +31,7 @@
     },
     "canucks": {
       "team": "VAN",
-      "rosterUpdatedAt": "2026-12-06T13:22:14.380484+00:00",
+      "rosterUpdatedAt": "2026-12-06T21:28:19.353259+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -63,7 +58,7 @@
     },
     "devils": {
       "team": "NJD",
-      "rosterUpdatedAt": "2026-12-06T13:22:13.625394+00:00",
+      "rosterUpdatedAt": "2026-12-06T21:28:16.095000+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 3,
       "candidateDefensePairs": 4,
@@ -96,7 +91,7 @@
     },
     "flames": {
       "team": "CGY",
-      "rosterUpdatedAt": "2026-12-06T13:22:13.169814+00:00",
+      "rosterUpdatedAt": "2026-12-06T21:28:13.744237+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -124,7 +119,7 @@
     },
     "jets": {
       "team": "WPG",
-      "rosterUpdatedAt": "2026-12-06T13:22:14.595405+00:00",
+      "rosterUpdatedAt": "2026-12-06T21:28:19.828079+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -150,9 +145,59 @@
         }
       ]
     },
+    "kraken": {
+      "team": "SEA",
+      "rosterUpdatedAt": "2026-12-06T21:28:17.945145+00:00",
+      "rosterSnapshotPresent": true,
+      "candidateForwardLines": 3,
+      "candidateDefensePairs": 4,
+      "validatedForwardLines": 2,
+      "validatedDefensePairs": 3,
+      "rejected": [
+        {
+          "group": "forwards",
+          "sourceLineNumber": 2,
+          "sourceLine": [
+            "Chandler Stephenson",
+            "Freddy Gaudreau",
+            "Jordan Eberle"
+          ],
+          "unverifiedPlayers": [
+            {
+              "name": "Freddy Gaudreau",
+              "reason": "not_in_current_roster",
+              "inLocalCurrentRoster": false,
+              "requiresIndependentGameEvidence": true
+            }
+          ]
+        },
+        {
+          "group": "defense",
+          "sourceLineNumber": 1,
+          "sourceLine": [
+            "Jacob Melanson",
+            "Ben Meyers"
+          ],
+          "unverifiedPlayers": [
+            {
+              "name": "Jacob Melanson",
+              "reason": "other_position_group",
+              "inLocalCurrentRoster": true,
+              "requiresIndependentGameEvidence": true
+            },
+            {
+              "name": "Ben Meyers",
+              "reason": "other_position_group",
+              "inLocalCurrentRoster": true,
+              "requiresIndependentGameEvidence": true
+            }
+          ]
+        }
+      ]
+    },
     "lightning": {
       "team": "TBL",
-      "rosterUpdatedAt": "2026-12-06T13:22:14.096181+00:00",
+      "rosterUpdatedAt": "2026-12-06T21:28:18.683261+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -168,6 +213,12 @@
             "Nick Abruzzese"
           ],
           "unverifiedPlayers": [
+            {
+              "name": "Dylan Duke",
+              "reason": "not_in_current_roster",
+              "inLocalCurrentRoster": false,
+              "requiresIndependentGameEvidence": true
+            },
             {
               "name": "Nick Abruzzese",
               "reason": "not_in_current_roster",
@@ -197,7 +248,7 @@
     },
     "red wings": {
       "team": "DET",
-      "rosterUpdatedAt": "2026-12-06T13:22:13.334032+00:00",
+      "rosterUpdatedAt": "2026-12-06T21:28:14.513624+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 3,
       "candidateDefensePairs": 4,
@@ -230,7 +281,7 @@
     },
     "wild": {
       "team": "MIN",
-      "rosterUpdatedAt": "2026-12-06T13:22:13.535972+00:00",
+      "rosterUpdatedAt": "2026-12-06T21:28:15.516330+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
