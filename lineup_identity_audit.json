@@ -31,27 +31,11 @@
     "avalanche": {
       "players": [
         {
-          "sourceName": "Taylor Makar",
-          "expectedRole": "defense",
+          "sourceName": "Nicholas Roy",
+          "expectedRole": "forwards",
           "sameSurnameInRoster": [
             {
-              "name": "Taylor Makar",
-              "role": "forwards"
-            },
-            {
-              "name": "Cale Makar",
-              "role": "defense"
-            }
-          ],
-          "classification": "ambiguous_same_surname",
-          "automaticApproval": false
-        },
-        {
-          "sourceName": "Adam Beckman",
-          "expectedRole": "defense",
-          "sameSurnameInRoster": [
-            {
-              "name": "Adam Beckman",
+              "name": "Nicolas Roy",
               "role": "forwards"
             }
           ],
@@ -118,6 +102,13 @@
     "lightning": {
       "players": [
         {
+          "sourceName": "Dylan Duke",
+          "expectedRole": "forwards",
+          "sameSurnameInRoster": [],
+          "classification": "not_on_current_roster",
+          "automaticApproval": false
+        },
+        {
           "sourceName": "Nick Abruzzese",
           "expectedRole": "forwards",
           "sameSurnameInRoster": [],
@@ -130,6 +121,46 @@
           "sameSurnameInRoster": [
             {
               "name": "Jeffrey Viel",
+              "role": "forwards"
+            }
+          ],
+          "classification": "possible_name_variant_needs_review",
+          "automaticApproval": false
+        }
+      ]
+    },
+    "kraken": {
+      "players": [
+        {
+          "sourceName": "Freddy Gaudreau",
+          "expectedRole": "forwards",
+          "sameSurnameInRoster": [
+            {
+              "name": "Frederick Gaudreau",
+              "role": "forwards"
+            }
+          ],
+          "classification": "possible_name_variant_needs_review",
+          "automaticApproval": false
+        },
+        {
+          "sourceName": "Jacob Melanson",
+          "expectedRole": "defense",
+          "sameSurnameInRoster": [
+            {
+              "name": "Jacob Melanson",
+              "role": "forwards"
+            }
+          ],
+          "classification": "possible_name_variant_needs_review",
+          "automaticApproval": false
+        },
+        {
+          "sourceName": "Ben Meyers",
+          "expectedRole": "defense",
+          "sameSurnameInRoster": [
+            {
+              "name": "Ben Meyers",
               "role": "forwards"
             }
           ],

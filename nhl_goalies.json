@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-06T13:22:41.208823+00:00",
-  "rostersUpdatedAt": "2026-12-06T13:22:14.702343+00:00",
+  "updatedAt": "2026-12-06T21:28:56.891224+00:00",
+  "rostersUpdatedAt": "2026-12-06T21:28:20.038618+00:00",
   "projectionDate": "2026-12-06",
   "teamCount": 32,
   "goalieCount": 74,
@@ -74,9 +74,8 @@
       "team": "STL",
       "teamKey": "blues",
       "playerId": 8480981,
-      "starterStatus": "projected",
-      "starterGameDate": "2026-12-06",
-      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Michael DiPietro",
@@ -99,8 +98,9 @@
       "team": "MTL",
       "teamKey": "canadiens",
       "playerId": 8482487,
-      "starterStatus": "unknown",
-      "starterGameDate": null
+      "starterStatus": "confirmed",
+      "starterGameDate": "2026-12-06",
+      "starterSource": "https://www.rotowire.com/hockey/headlines/jakub-dobes-news-tending-twine-sunday-602566"
     },
     {
       "name": "Jacob Fowler",
@@ -325,9 +325,8 @@
       "team": "SEA",
       "teamKey": "kraken",
       "playerId": 8478916,
-      "starterStatus": "projected",
-      "starterGameDate": "2026-12-06",
-      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Philipp Grubauer",
@@ -414,9 +413,9 @@
       "team": "EDM",
       "teamKey": "oilers",
       "playerId": 8482221,
-      "starterStatus": "projected",
+      "starterStatus": "confirmed",
       "starterGameDate": "2026-12-06",
-      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "starterSource": "https://www.rotowire.com/hockey/headlines/devon-levi-news-drawing-fourth-straight-start-602578"
     },
     {
       "name": "Jacob Markstrom",
@@ -439,9 +438,8 @@
       "team": "PIT",
       "teamKey": "penguins",
       "playerId": 8483703,
-      "starterStatus": "projected",
-      "starterGameDate": "2026-12-06",
-      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Arturs Silovs",
@@ -561,9 +559,8 @@
       "team": "SJS",
       "teamKey": "sharks",
       "playerId": 8482137,
-      "starterStatus": "projected",
-      "starterGameDate": "2026-12-06",
-      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Alex Nedeljkovic",
