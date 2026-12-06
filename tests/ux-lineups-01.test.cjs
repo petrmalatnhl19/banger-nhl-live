@@ -32,3 +32,29 @@ test('completed goalie team switch does not open a second team profile',()=>{
  handler({stopPropagation:()=>stopped++});
  assert.equal(stopped,1);assert.equal(synced,1);assert.equal(arena.dataset.lineupSelected,'VAN');
 });
+
+test('historical goalie cards render both teams independently from the projection filter',()=>{
+ const [game,box]=finalFixture();
+ game.homeTeam={abbrev:'BBB'};box.homeTeam={abbrev:'BBB'};
+ box.playerByGameStats.homeTeam={goalies:[{playerId:4,position:'G',starter:true,toi:'60:00',saves:21,shotsAgainst:23,savePctg:21/23}]};
+ finalContext.safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+ const render=key=>finalContext.finalGoalieTeamCard(game,box,key,p=>'Goalie '+p.playerId,x=>x??'—');
+ const away=render('awayTeam'),home=render('homeTeam');
+ assert.match(away,/data-final-team="AAA"/);assert.match(home,/data-final-team="BBB"/);
+ assert.match(away,/Startér/);assert.match(away,/Střídající brankář/);assert.doesNotMatch(away,/data-final-goalie="3"/);
+ assert.match(home,/21 \/ 23/);assert.match(home,/91.3 %/);
+ assert.doesNotMatch(away+home,/lineup-team-item|data-team=/);
+});
+test('completed overview owns the only historical goalie container',()=>{
+ assert.ok(html.includes('data-match-pane="overview"'));
+ assert.ok(html.includes("uxFinal?'<section id=\"actualGameGoalies\" data-final-boxscore=\"true\""));
+ assert.equal((html.match(/<section id="actualGameGoalies"/g)||[]).length,1);
+ assert.ok(html.includes("actual?.parentNode===root.parentNode?actual:root"));
+});
+test('completed overview suppresses duplicate projected goalie cards even when official rows are missing',()=>{
+ const source=html.slice(html.indexOf('function mergeLineupGoalieCards('),html.indexOf('function finalBoxscoreGoalies('));
+ const projected=[{style:{}},{style:{}}];
+ const context=vm.createContext({document:{getElementById:id=>id==='actualGameGoalies'?{dataset:{finalBoxscore:'true'},querySelectorAll:()=>[]}:{querySelectorAll:()=>projected.map(p=>({...p,closest:()=>null}))}}});
+ vm.runInContext(source+';mergeLineupGoalieCards()',context);
+ assert.ok(projected.every(p=>p.style.display==='none'));
+});
