@@ -1,17 +1,7 @@
 {
   "date": "2026-12-07",
-  "updatedAt": "2026-12-07T02:52:34.067354+00:00",
+  "updatedAt": "2026-12-07T12:30:37.301681+00:00",
   "teams": {
-    "NYI": {
-      "name": "Ilya Sorokin",
-      "status": "projected",
-      "date": "2026-12-07",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8478009",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-07T02:52:26.772239+00:00",
-      "gameId": 2026020482
-    },
     "CBJ": {
       "name": "Cam Talbot",
       "status": "projected",
@@ -19,7 +9,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8475660",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-07T02:52:26.772239+00:00",
+      "checkedAt": "2026-12-07T12:30:36.761544+00:00",
       "gameId": 2026020483
     },
     "COL": {
@@ -29,7 +19,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8475809",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-07T02:52:26.772239+00:00",
+      "checkedAt": "2026-12-07T12:30:36.761544+00:00",
       "gameId": 2026020482
     },
     "NJD": {
@@ -39,18 +29,18 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8476945",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-07T02:52:26.772239+00:00",
+      "checkedAt": "2026-12-07T12:30:36.761544+00:00",
       "gameId": 2026020484
     },
-    "NYR": {
-      "name": "Dylan Garand",
+    "NYI": {
+      "name": "Ilya Sorokin",
       "status": "projected",
       "date": "2026-12-07",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8482193",
+      "goalieId": "8478009",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-07T02:52:26.772239+00:00",
-      "gameId": 2026020484
+      "checkedAt": "2026-12-07T12:30:36.761544+00:00",
+      "gameId": 2026020482
     },
     "TBL": {
       "name": "Andrei Vasilevskiy",
@@ -59,18 +49,8 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8476883",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-07T02:52:26.772239+00:00",
+      "checkedAt": "2026-12-07T12:30:36.761544+00:00",
       "gameId": 2026020483
-    },
-    "VAN": {
-      "name": "Leevi Meriläinen",
-      "status": "projected",
-      "date": "2026-12-07",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8482447",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-07T02:52:26.772239+00:00",
-      "gameId": 2026020485
     },
     "WSH": {
       "name": "Logan Thompson",
@@ -79,13 +59,28 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8480313",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-07T02:52:26.772239+00:00",
+      "checkedAt": "2026-12-07T12:30:36.761544+00:00",
       "gameId": 2026020485
     }
   },
-  "conflicts": [],
-  "sourceErrors": [
-    "specialist [missing_current_date]: ValueError: Source does not show today's date"
+  "conflicts": [
+    {
+      "date": "2026-12-07",
+      "team": "NYR",
+      "gameId": 2026020484,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Joonas Korpisalo",
+      "rotowire": "Dylan Garand"
+    },
+    {
+      "date": "2026-12-07",
+      "team": "VAN",
+      "gameId": 2026020485,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Kevin Lankinen",
+      "rotowire": "Leevi Meriläinen"
+    }
   ],
+  "sourceErrors": [],
   "status": "partial"
 }
