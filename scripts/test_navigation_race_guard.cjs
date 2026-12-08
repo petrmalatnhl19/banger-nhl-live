@@ -2,7 +2,7 @@
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const vm=require("node:vm");
-const html=fs.readFileSync("index.html","utf8");
+const html=fs.readFileSync("classic.html","utf8");
 const from=html.indexOf("let bangerStatsRequestId=0;");
 const to=html.indexOf("function normalizeGoalieSavePct(",from);
 assert(from>=0&&to>from,"stats function must exist");

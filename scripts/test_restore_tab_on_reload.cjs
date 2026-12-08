@@ -2,7 +2,7 @@
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const vm=require("node:vm");
-const html=fs.readFileSync("index.html","utf8");
+const html=fs.readFileSync("classic.html","utf8");
 const navStart=html.indexOf("const bangerNavigationTabs=new Set(");
 const navEnd=html.indexOf("function activate(t)",navStart);
 const initStart=html.indexOf("const bangerInitialTab=bangerNavigationTabs.has(");

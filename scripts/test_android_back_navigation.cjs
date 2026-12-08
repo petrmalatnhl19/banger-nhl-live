@@ -2,7 +2,7 @@
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const vm=require("node:vm");
-const html=fs.readFileSync("index.html","utf8");
+const html=fs.readFileSync("classic.html","utf8");
 const begin=html.indexOf("const bangerNavigationTabs=new Set(");
 const end=html.indexOf("function activate(t)",begin);
 assert(begin>=0&&end>begin,"history navigation helpers must exist");

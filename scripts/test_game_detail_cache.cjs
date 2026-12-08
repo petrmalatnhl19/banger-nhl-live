@@ -1,6 +1,6 @@
 "use strict";
 const fs=require("node:fs"),vm=require("node:vm"),assert=require("node:assert/strict");
-const html=fs.readFileSync("index.html","utf8");
+const html=fs.readFileSync("classic.html","utf8");
 const a=html.indexOf("const bangerGameDetailCache=new Map();"),b=html.indexOf("function state(v)",a);
 assert(a>=0&&b>a);
 const code=html.slice(a,b);

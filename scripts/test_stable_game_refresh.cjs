@@ -1,6 +1,6 @@
 "use strict";
 const fs=require("node:fs"),assert=require("node:assert/strict");
-const html=fs.readFileSync("index.html","utf8");
+const html=fs.readFileSync("classic.html","utf8");
 const start=html.indexOf("let bangerGamesRequestId=0;");
 const end=html.indexOf("let bangerDetailRequestId=0;",start);
 assert(start>=0&&end>start,"game refresh module must exist");
