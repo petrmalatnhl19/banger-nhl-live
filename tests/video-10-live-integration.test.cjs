@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+const html=fs.readFileSync(path.join(__dirname,'../classic.html'),'utf8');
 test('live video refresh is wired into game detail and stops on close',()=>{
  assert.match(html,/video\/live-refresh\.js\?v=video10/);
  assert.match(html,/data-video-event/);
