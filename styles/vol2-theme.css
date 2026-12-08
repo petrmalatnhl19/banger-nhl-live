@@ -142,3 +142,18 @@ html body:not(#v2a):not(#v2b):not(#v2c) #dashPlayerRows .dash-leader-row{min-hei
 html body:not(#v2a):not(#v2b):not(#v2c) #dashPlayerRows .dash-leader-row .dash-portrait{width:50px!important;height:50px!important;min-width:50px!important;max-width:50px!important;flex:0 0 50px!important;object-fit:cover!important;object-position:center top!important;border-radius:8px}
 html body:not(#v2a):not(#v2b):not(#v2c) #dashPlayerRows .dash-player{font-weight:850!important}
 html body:not(#v2a):not(#v2b):not(#v2c) #dashTeamRows .dash-row-button{min-height:48px!important;height:auto!important;max-height:none!important}
+
+/* ===== design-v2.3: hlavička, pruh pod ní a odkazy panelů jako ve VOL2 (jen vzhled) ===== */
+html body:not(#v2a):not(#v2b):not(#v2c) header.top .brand-logo{transform:skew(-7deg);line-height:.9}
+html body:not(#v2a):not(#v2b):not(#v2c) header.top .brand-mark{font-weight:950;letter-spacing:-1.3px;background:linear-gradient(180deg,#fff 8%,#edfaff 37%,#a1c6dc 51%,#e7f8ff 68%,#9cc8df 98%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#eafaff;text-shadow:none;filter:drop-shadow(0 2px 2px #00111f) drop-shadow(0 0 5px #63bde638)}
+html body:not(#v2a):not(#v2b):not(#v2c) header.top .brand-sub{color:#fff;font-weight:950;font-size:12px;letter-spacing:2.5px;margin-top:5px;text-shadow:0 2px 6px #000}
+html body:not(#v2a):not(#v2b):not(#v2c) header.top .brand-sub b{background:none;border:0;box-shadow:none;padding:0;border-radius:0;color:#ff6983;-webkit-text-fill-color:#ff6983;font-style:normal;font-weight:950;letter-spacing:2.5px;transform:none}
+html body:not(#v2a):not(#v2b):not(#v2c) .wrap>details.lineup-health{border:1px solid #69c5df;border-radius:12px;background:linear-gradient(115deg,#11374a,#0a2133 67%,#123b4e);box-shadow:inset 0 1px 2px #c6f7ff9c,inset 0 0 12px #58c9ec25,0 0 13px #28b2e31c,0 6px 18px #0005}
+html body:not(#v2a):not(#v2b):not(#v2c) .wrap>details.lineup-health>summary{display:flex;align-items:center;gap:7px;min-height:33px;padding:3px 10px;color:#a6e2ef;font-weight:800;font-size:11.5px;letter-spacing:.35px;list-style:none}
+html body:not(#v2a):not(#v2b):not(#v2c) .wrap>details.lineup-health>summary::-webkit-details-marker{display:none}
+html body:not(#v2a):not(#v2b):not(#v2c) .wrap>details.lineup-health>summary::before{content:"";flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:#79edc0;box-shadow:0 0 8px #79edc0}
+html body:not(#v2a):not(#v2b):not(#v2c) .wrap>details.lineup-health>summary::after{content:"▾";margin-left:auto;color:#5fd8f0;font-size:18px;line-height:1}
+html body:not(#v2a):not(#v2b):not(#v2c) .wrap>details.lineup-health[open]>summary::after{content:"▴"}
+html body:not(#v2a):not(#v2b):not(#v2c) #content button.dash-link{background:none;border:0;box-shadow:none;padding:3px 4px;min-height:0;border-radius:0;color:#5fd8f0;font-size:12px;font-weight:800}
+html body:not(#v2a):not(#v2b):not(#v2c) #content #dashRefresh{background:none!important;border:0!important;box-shadow:none!important;color:#5fd8f0;font-size:21px;min-width:36px;min-height:36px;width:36px;height:36px;padding:0;border-radius:50%!important}
+html body:not(#v2a):not(#v2b):not(#v2c) #dashTeamRows .dash-row-button .dash-position{width:26px;height:26px;min-width:26px;font-size:13px}
