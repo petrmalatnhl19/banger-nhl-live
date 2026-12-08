@@ -1,0 +1,1140 @@
+/* BANGER FROZEN ART 2027 — phase 01: light, glass and club energy.
+   Decorative layer only. Existing layout, assets and data remain unchanged. */
+:root{--art-ice:#8beaff;--art-glow:#24bce0;--art-dark:#061725}
+body{background:radial-gradient(ellipse at 12% 6%,#27648340,transparent 28%),radial-gradient(ellipse at 94% 36%,#124c6940,transparent 25%),linear-gradient(180deg,#071827,#050e19)}
+.masthead.hero,.source-strip,.section,#nav{border-color:#69c5df;box-shadow:inset 0 1px 2px #c6f7ff9c,inset 0 0 12px #58c9ec25,0 0 13px #28b2e31c,0 6px 18px #0005}
+.masthead.hero,.section{position:relative;isolation:isolate}
+.masthead.hero::after,.section::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 32% 5px at 28% 0%,#d1faffb0,transparent),radial-gradient(ellipse 28% 4px at 78% 100%,#60dbff80,transparent);box-shadow:inset 0 1px 5px #8ee6ff20}
+.wordmark strong{color:#eafaff;background:linear-gradient(180deg,#fff 10%,#d1eafa 42%,#8db7ce 52%,#e9faff 90%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 2px 2px #00111f)}
+.club-badge,.flag{border-color:#83d8ea;box-shadow:inset 0 0 12px #60e7ff32,0 0 12px #38c8e54a}
+.source-strip{background:linear-gradient(115deg,#11374a,#0a2133 67%,#123b4e)}
+.section-head{border-color:#6dc2dc50}
+.match-row,.game-card{background:linear-gradient(160deg,#d9faff17,transparent 34%),linear-gradient(110deg,var(--away,#21455c),#081d32 48%,var(--home,#21455c));border-color:#81c9e6;box-shadow:inset 0 1px 3px #d6f8ff70,inset 0 -2px 6px #65cef230,0 2px 6px #0005}
+.match-row{border-left-color:color-mix(in srgb,var(--away,#21455c) 55%,#ffd1ed);border-right-color:color-mix(in srgb,var(--home,#21455c) 45%,#91eeff)}
+.score-box{background:linear-gradient(160deg,#b3e8fa35,transparent 45%),linear-gradient(180deg,#275c78,#092738);box-shadow:inset 0 1px 2px #d4f7ff80,0 2px 5px #0007;border:1px solid #78c5df55}
+.status-pill{border-color:#78cde5;background:#09273d;box-shadow:inset 0 0 7px #6ddfff12}
+.leader-row,.standing-row{background:linear-gradient(145deg,#b2edff0e,transparent 45%),linear-gradient(110deg,color-mix(in srgb,var(--club,#18424f) 62%,#263549),#0b2031 76%);box-shadow:inset 0 1px 2px #bdefff28,inset 0 -1px #5799b62b}
+.leader-row .rank{background:linear-gradient(145deg,#347e9b,#12405c);box-shadow:inset 0 1px #b8efff60}
+.value{border-color:#82e7f7;box-shadow:inset 0 0 6px #71ddff22}
+#nav{background:linear-gradient(160deg,#163d51,#081a2b 65%);border-top-color:#8ce5f7}
+#nav button.active{border-color:#a6f5f8;background:linear-gradient(145deg,#22646b,#0a2837);box-shadow:inset 0 0 10px #66faff50,0 0 12px #48dbe63a}
+@media (hover:hover){.match-row:hover,.game-card:hover{border-color:#ccf7ff;box-shadow:inset 0 0 12px #8ce9ff44,0 0 12px #48c8e44a}}
+
+/* ART 02 — crystalline corner facets and localized edge reflections. */
+.section::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:conic-gradient(from 224deg at 100% 0%,#b4efff25 0deg 17deg,#246b8c17 17deg 32deg,#78dfff33 32deg 33deg,#8fe7ff0c 33deg 49deg,transparent 49deg),conic-gradient(from 35deg at 0% 100%,#8fe7ff20 0deg 18deg,#276c8b13 18deg 42deg,#a4eaff38 42deg 43deg,transparent 43deg);clip-path:polygon(55% 0,100% 0,100% 38%,0 100%,0 70%,27% 100%,100% 100%,100% 60%);opacity:.65}
+.section{background:radial-gradient(ellipse 45% 75px at 50% 0%,#28759648,transparent),linear-gradient(145deg,#173e54,#091b2b 68%,#0a2436);box-shadow:inset 0 1px 2px #c6f7ff8c,inset 0 -1px 4px #52d8ff45,0 0 12px #28b2e31c,0 6px 18px #0005}
+.match-row,.game-card{background:radial-gradient(ellipse 60% 5px at 17% 0%,#fff5,transparent),radial-gradient(ellipse 55% 5px at 88% 100%,#b0efff55,transparent),linear-gradient(110deg,var(--away,#21455c),#081d32 48%,var(--home,#21455c));box-shadow:inset 0 1px 2px #e4faff50,inset 0 -1px 4px #65cef228,0 2px 6px #0005}
+.leader-row,.standing-row{background:radial-gradient(ellipse 48% 3px at 20% 0%,#e0f6ff40,transparent),linear-gradient(110deg,color-mix(in srgb,var(--club,#18424f) 72%,#263549),#0b2031 76%)}
+#nav button.active{background:radial-gradient(ellipse 70% 8px at 50% 0%,#b6ffff80,transparent),linear-gradient(145deg,#22646b,#0a2837);box-shadow:inset 0 0 8px #66faff50,0 0 10px #48dbe63a}
+
+/* ART 03 — arena spotlights and metallic club medallions. */
+.masthead.hero{background:radial-gradient(ellipse 32% 75% at 50% 100%,#4ccfff3b,transparent),linear-gradient(90deg,#06132180,#06132118,#06132166),url('rink-banner.svg') center center/cover;box-shadow:inset 0 1px 3px #d5faffb0,inset 0 -2px 6px #4bdcff70,0 0 13px #28b2e329}
+.masthead.hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:conic-gradient(from 147deg at 24% 0%,transparent 0deg,#8de8ff32 17deg,#45bfff10 33deg,transparent 45deg),conic-gradient(from 147deg at 76% 0%,transparent 0deg,#8de8ff30 17deg,#45bfff0d 33deg,transparent 45deg),radial-gradient(ellipse 5% 7% at 24% 2%,#e0fdffdc,transparent),radial-gradient(ellipse 5% 7% at 76% 2%,#e0fdffdc,transparent),radial-gradient(ellipse 55% 4px at 50% 98%,#84efff9c,transparent)}
+.masthead.hero::after{background:radial-gradient(ellipse 25% 4px at 30% 0%,#d1faffde,transparent),radial-gradient(ellipse 30% 4px at 72% 100%,#91edffb0,transparent),linear-gradient(135deg,#9eeaff20,transparent 17% 83%,#7edaff20);box-shadow:inset 0 0 5px #8ee6ff40}
+.masthead .club-badge,.masthead .flag{position:relative;background:radial-gradient(circle at 50% 18%,#346479,#0a2338 60%,#071b2b);border-color:#9beaff;box-shadow:inset 0 1px 3px #e1fbffbb,inset 0 0 9px #67dfff50,0 0 10px #43cbff60;isolation:isolate}
+.masthead .club-badge{padding:3px}
+.masthead .club-badge img{width:78%;height:78%;filter:drop-shadow(0 2px 3px #000b)}
+.masthead .wordmark strong{background:linear-gradient(180deg,#fff 8%,#edfaff 37%,#a1c6dc 51%,#e7f8ff 68%,#9cc8df 98%);filter:drop-shadow(0 2px 2px #00111f) drop-shadow(0 0 5px #63bde638)}
+.masthead .wordmark i{text-shadow:0 0 7px #fc527d55}
+
+/* ART 04 — colored edge lighting and broadcast-style score plates. */
+.match-row,.game-card{
+  --away-light:color-mix(in srgb,var(--away,#21455c) 55%,#fff);
+  --home-light:color-mix(in srgb,var(--home,#21455c) 55%,#b5efff);
+  border:1px solid transparent;
+  background:radial-gradient(ellipse 42% 8px at 12% 0%,var(--away-light),transparent) padding-box,
+    radial-gradient(ellipse 42% 7px at 89% 100%,var(--home-light),transparent) padding-box,
+    linear-gradient(118deg,color-mix(in srgb,var(--away,#21455c) 85%,#090f1c),#081b2d 45%,#081b2d 55%,color-mix(in srgb,var(--home,#21455c) 85%,#090f1c)) padding-box,
+    linear-gradient(110deg,var(--away-light),#537d99 47%,#537d99 53%,var(--home-light)) border-box;
+  box-shadow:inset 0 1px 3px #f0fbff25,inset 0 -1px 4px #a5eaff25,0 2px 6px #0006;
+}
+.match-row .club img{flex:none;filter:drop-shadow(0 2px 2px #000b) drop-shadow(0 0 3px #a6d9ff30)}
+.match-row .score-box{background:linear-gradient(155deg,#b3e8fa40,transparent 36%),linear-gradient(180deg,#32617c 0%,#193a50 48%,#092536 52%,#0b2a3e 100%);box-shadow:inset 0 1px 1px #e1faffb0,inset 0 -1px 2px #7bb7cf55,0 2px 5px #0009;border:1px solid #82c9de85;transform:skew(-4deg);}
+.match-row .status-pill{background:linear-gradient(150deg,#14374b,#071e31)}
+.match-row:active{filter:brightness(1.13)}
+@media(min-width:351px) and (max-width:699px){.match-row .club img{width:32px;height:32px}.match-row .club{gap:4px}.match-row .club:nth-child(2){padding-left:3px}.match-row .club:nth-child(4){padding-right:0}}
+@media(max-width:350px){.match-row .club img{width:23px;height:23px}}
+.match-row[data-live="true"] .status-pill{color:#8dffdb;border-color:#64e5bd;box-shadow:inset 0 0 7px #48f4b51c,0 0 6px #48f4b520}
+
+/* ART 04 — club-colored edge lighting and sculpted score plates. */
+.match-row,.game-card{background:
+radial-gradient(ellipse 42% 100% at 0% 50%,color-mix(in srgb,var(--away,#21455c) 80%,transparent),transparent),
+radial-gradient(ellipse 42% 100% at 100% 50%,color-mix(in srgb,var(--home,#21455c) 80%,transparent),transparent),
+linear-gradient(110deg,color-mix(in srgb,var(--away,#21455c) 82%,#101b2c),#071c2d 49%,color-mix(in srgb,var(--home,#21455c) 82%,#101b2c));
+border-color:#6eafcd;box-shadow:inset 0 1px 2px #e6faff55,inset 0 -1px 3px #8ce5ff33,0 3px 6px #0005}
+.match-row{position:relative;isolation:isolate;border-left-color:color-mix(in srgb,var(--away,#21455c) 65%,#fff);border-right-color:color-mix(in srgb,var(--home,#21455c) 65%,#fff)}
+.match-row::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 28% 2px at 15% 0%,#fff9,transparent),radial-gradient(ellipse 30% 2px at 85% 100%,#c9f8ff9c,transparent),linear-gradient(120deg,transparent 11%,#e0faff10 11.4% 12.2%,transparent 12.6% 87%,#ddf8ff12 87.4% 88%,transparent 88.4%)}
+.match-row .score-box{border-color:#88d4ed80;background:linear-gradient(155deg,#b3e8fa28,transparent 45%),linear-gradient(180deg,#32647f,#0b293e 60%,#123d52);box-shadow:inset 0 1px 2px #dafaffaa,inset 0 -1px 2px #50aacd55,0 3px 6px #0008;font-variant-numeric:tabular-nums}
+.match-row .club img{filter:drop-shadow(0 2px 2px #000a) drop-shadow(0 0 3px #d4f5ff30)}
+.match-row .club{ text-shadow:0 1px 3px #0009 }
+.match-row .status-pill{box-shadow:inset 0 1px #b1e6f52b;background:linear-gradient(155deg,#123b50,#081f32)}
+.masthead .club-badge img{max-width:42px;max-height:42px}
+
+/* ART 05 — premium player cards, no layout changes. */
+.leader-row{position:relative;isolation:isolate;background:radial-gradient(ellipse 32% 115% at 17% 80%,color-mix(in srgb,var(--club,#18424f) 85%,transparent),transparent),linear-gradient(115deg,color-mix(in srgb,var(--club,#18424f) 78%,#24394c),#0b2031 72%);box-shadow:inset 0 1px 2px #c9f5ff45,inset 0 -1px #58c0dd35,0 2px 4px #0004}
+.leader-row::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 45% 3px at 25% 0%,#d1f6ff72,transparent),linear-gradient(125deg,transparent 30%,#d6f5ff12 30.5% 31%,transparent 31.5%)}
+.leader-row .player-face{transform:scale(1.13);filter:drop-shadow(0 0 4px #a5eaff45) drop-shadow(0 2px 2px #0008)}
+.leader-row .rank{background:linear-gradient(160deg,#5ca5bd,#164b68 60%,#12384e);box-shadow:inset 0 1px 2px #d5faff80,0 2px 4px #0006}
+.leader-row .value{background:radial-gradient(ellipse 80% 6px at 50% 0%,#91edff55,transparent),linear-gradient(155deg,#17485c,#071e30 75%);box-shadow:inset 0 0 5px #8cecff30,0 0 6px #49cee42b;border-color:#94e9ff;font-variant-numeric:tabular-nums}
+.leader-row .mini-logo{filter:drop-shadow(0 1px 2px #000a) drop-shadow(0 0 3px #c9f7ff35)}
+.standing-row{box-shadow:inset 0 1px 2px #c9f5ff40,inset 0 -1px #58c0dd35}
+.standing-row .points{font-variant-numeric:tabular-nums;text-shadow:0 0 7px #65d9ff44}
+
+/* ART 06 — restrained dynamic energy, no layout shifts. */
+.match-row[data-live="true"]::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px #7af7e0,inset 0 0 9px #57d8c733;opacity:.65}
+.match-row[data-live="true"] .status-pill{color:#a1ffe3;border-color:#76efc8}
+#nav button.active{position:relative}
+#nav button.active::after{content:"";position:absolute;pointer-events:none;background:radial-gradient(ellipse 52% 3px at 50% 0%,#e0ffff,transparent),radial-gradient(ellipse 55% 3px at 50% 100%,#7df8ff,transparent)}
+@keyframes art-energy-breathe{0%,100%{opacity:.42}50%{opacity:.95}}
+@media(prefers-reduced-motion:no-preference){.match-row[data-live="true"]::after{animation:art-energy-breathe 4s ease-in-out infinite}#nav button.active::after{animation:art-energy-breathe 5s ease-in-out 2}}
+@media(prefers-reduced-motion:reduce){.match-row[data-live="true"]::after,#nav button.active::after{animation:none}}
+
+/* ART 07 — Frozen Match Center, decorative overrides only. */
+.match-center{border-color:#82d8ef;background:radial-gradient(ellipse at 50% 0%,#1d4b62,#081b2d 68%);box-shadow:inset 0 1px 3px #c6f7ff80,0 0 18px #3ec4e333,0 20px 70px #000b}
+.match-center .mc-top{background:radial-gradient(ellipse 42% 3px at 48% 0%,#b5f7ffaa,transparent),linear-gradient(145deg,#21485d,#0c283b);border-bottom-color:#69b9d260}
+.match-center .mc-score{background:radial-gradient(ellipse 36% 4px at 20% 0%,#e0faffaa,transparent),radial-gradient(ellipse 36% 4px at 80% 100%,#a1efffaa,transparent),linear-gradient(115deg,var(--away,#21455c),#081d32 48%,var(--home,#21455c));border-color:#8ad9ef;box-shadow:inset 0 1px 4px #d6f8ff70,inset 0 -2px 6px #65cef230}
+.match-center .mc-score>strong{text-shadow:0 2px 3px #000,0 0 10px #80dfff55;font-variant-numeric:tabular-nums}
+.match-center .mc-score img{filter:drop-shadow(0 2px 3px #0009) drop-shadow(0 0 5px #b8efff40)}
+.match-center .mc-summary>div,.match-center .mc-counts,.match-center .mc-table,.match-center .mc-compare,.match-center .mc-roster,.match-center .mc-period{background:radial-gradient(ellipse 45% 3px at 25% 0%,#b6efff55,transparent),linear-gradient(145deg,#163d51,#0a2033 75%);border-color:#5896ae;box-shadow:inset 0 1px 3px #bdefff24}
+.match-center .mc-tabs button.active,.match-center .mc-filters button.active{background:radial-gradient(ellipse 60% 5px at 50% 0%,#a6f7ff88,transparent),linear-gradient(145deg,#235b68,#0e3044);border-color:#9aeaff;box-shadow:inset 0 0 8px #78eaff38,0 0 6px #48dbe62a}
+.match-center .mc-bars i{background:linear-gradient(180deg,#9cefff,#2c9bd3 60%,#217ac4);box-shadow:inset 0 1px #d6f8ff88}
+.match-center .mc-bars i:last-child{background:linear-gradient(180deg,#ffc0d6,#dc719d 60%,#ab3677)}
+.match-center .mc-event{background:linear-gradient(115deg,#183c52,#10283b);box-shadow:inset 0 1px #bdefff18}
+.match-center .mc-event.goal{background:radial-gradient(ellipse at 0% 50%,#b6843b45,transparent 65%),linear-gradient(110deg,#5d492b,#132e43);box-shadow:inset 0 1px #ffdb8155}
+.match-center .mc-event.penalty{background:linear-gradient(110deg,#542a42,#102b40);box-shadow:inset 0 1px #ff9db633}
+.match-center .mc-event.period{background:linear-gradient(110deg,#16465a,#103044)}
+.match-center .mc-goal-score{background:linear-gradient(145deg,#735a3433,#122b3d);box-shadow:inset 0 1px #ffdc9544}
+.match-center .mc-player-list>div{background:linear-gradient(110deg,#15384a,#0d263a)}
+.match-center .mc-player-list>div:nth-child(even){background:linear-gradient(110deg,#194052,#123047)}
+
+/* ART 08 — unified secondary screens; decorative CSS only. */
+.arena-hero{position:relative;isolation:isolate;border-color:#84cfe1;border-bottom-color:var(--club,#369b83);box-shadow:inset 0 1px 5px #c4f4ff85,inset 0 -2px 9px #60d9ff35,0 6px 18px #0006}
+.arena-hero::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 70% 0%,#8ceaff38,transparent 58%),linear-gradient(135deg,transparent 72%,#9eeaff20 72.3% 82%,transparent 82.3%)}
+.arena-hero img{box-shadow:inset 0 0 10px #8ceaff35,0 0 12px #63d8ee38;border-color:#85d2e6}
+.arena-hero h1{text-shadow:0 2px 5px #000,0 0 12px #8bdcff40}
+.table-wrap{border-color:#65a9c2;box-shadow:inset 0 1px 3px #a9efff44,0 3px 9px #0004}
+.stats-table th{background:linear-gradient(155deg,#24536c,#103047);box-shadow:inset 0 1px #b4efff35}
+.stats-table td{font-variant-numeric:tabular-nums}
+.stats-table tr:nth-child(even){background:linear-gradient(90deg,#15364b,#102b41)}
+.roster-item{background:radial-gradient(ellipse 60% 3px at 30% 0%,#b4efff55,transparent),linear-gradient(145deg,#193c50,#0c263b);border-color:#558ba3;box-shadow:inset 0 1px 2px #c9f5ff25}
+.group-title{text-shadow:0 0 8px #65d9ff30}
+.news-card{background:radial-gradient(ellipse 42% 3px at 22% 0%,#c9f5ff80,transparent),linear-gradient(145deg,#193e52,#0a2133 75%);border-color:#619db6;border-left-color:#8ae8ff;box-shadow:inset 0 1px 3px #bdefff28,0 3px 7px #0004}
+.news-thumb,.club-news{border-color:#77b6cb;box-shadow:inset 0 1px 4px #d1f6ff65,inset 0 -2px 6px #65cef233,0 2px 5px #0005}
+.club-news .mini-logo{filter:drop-shadow(0 2px 3px #000b) drop-shadow(0 0 5px #c9f5ff38)}
+.control-line input,.control-line select,.date-rail button,.filters button,.table-controls button{border-color:#649cb6;background:linear-gradient(150deg,#1b455d,#0c2539);box-shadow:inset 0 1px #b9efff35}
+.date-rail button.active,.filters button.active,.table-controls button.active{border-color:#a1efff;background:radial-gradient(ellipse 60% 4px at 50% 0%,#a6f7ff88,transparent),linear-gradient(145deg,#235b68,#0e3044);box-shadow:inset 0 0 8px #78eaff38}
+
+/* ART 09 — final optical finish. Existing layout and functionality untouched. */
+.section,.masthead.hero{border-color:#83c9df;box-shadow:inset 0 1px 1px #e1fbff99,inset 0 -1px 2px #79e7ff66,0 0 10px #36c7ed25,0 6px 18px #0006}
+.section::before{clip-path:none;opacity:.62;background:conic-gradient(from 224deg at 100% 0%,#a9eaff20 0deg 12deg,#397d9a12 12deg 24deg,#9deaff40 24deg 24.6deg,#b3edff12 24.6deg 39deg,transparent 39deg) top right/43% 90px no-repeat,conic-gradient(from 35deg at 0% 100%,#a9eaff22 0deg 15deg,#81dfff35 15deg 15.6deg,#2c749b18 15.6deg 30deg,transparent 30deg) bottom left/35% 65px no-repeat,repeating-linear-gradient(123deg,transparent 0 17px,#c3efff09 17px 18px,transparent 18px 29px) top right/36% 65px no-repeat}
+.section::after,.masthead.hero::after{background:radial-gradient(ellipse 20% 1.5px at 28% 0%,#eaffff,transparent),radial-gradient(ellipse 9% 4px at 28% 0%,#79eaff90,transparent),radial-gradient(ellipse 19% 1.5px at 75% 100%,#b4faff,transparent),radial-gradient(ellipse 8% 4px at 75% 100%,#55cfff80,transparent);box-shadow:none}
+.match-row,.game-card{background:radial-gradient(ellipse 30% 3px at 15% 0%,var(--away-light),transparent) padding-box,radial-gradient(ellipse 30% 3px at 86% 100%,var(--home-light),transparent) padding-box,linear-gradient(112deg,color-mix(in srgb,var(--away,#21455c) 88%,#0a1322),#071b2c 46%,#071b2c 54%,color-mix(in srgb,var(--home,#21455c) 88%,#0a1322)) padding-box,linear-gradient(110deg,var(--away-light),#557f99 48%,var(--home-light)) border-box;border-color:transparent;box-shadow:inset 0 1px 1px #e6faff40,0 2px 6px #0006}
+.leader-row,.standing-row{box-shadow:inset 0 1px 1px #c9f5ff55,inset 0 -1px #58c0dd35,0 2px 4px #0004}
+#nav{box-shadow:inset 0 1px 1px #c6f7ff80,0 -4px 14px #0008}
+
+/* ART 20 — DARK STADIUM ICE: restore deep navy and black BANGER identity.
+   Preserve the ART 19 local ice texture and independent crops. */
+:root{--ice-photo:url("stadium-ice.webp?v=19");--ice-photo-position:50% 50%;--ice-photo-size:cover}
+body{
+  background:linear-gradient(165deg,#031020e8,#020811f7 75%),
+    var(--ice-photo) center top/cover no-repeat fixed,#030a13;
+}
+.section{
+  background:linear-gradient(145deg,#0e253a,#061423 70%,#0a1e30);
+  border-color:#6babc7;
+  box-shadow:inset 0 0 0 1px #d7f4ff20,inset 0 1px 4px #76caff29,0 3px 14px #0009;
+}
+.section::before,.match-row::before,.game-card::before,.leader-row::before,.standing-row::before,.news-card::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:var(--ice-photo) var(--ice-photo-position)/var(--ice-photo-size) no-repeat;
+  clip-path:none;transform:none;
+}
+.section::before{
+  background:linear-gradient(110deg,#071a2c9c,#041221bc 55%,#0922378f),
+    var(--ice-photo) var(--ice-photo-position)/var(--ice-photo-size) no-repeat;
+  opacity:.82;mix-blend-mode:normal;
+}
+.section::after{
+  background:radial-gradient(ellipse 32% 5px at 14% 0%,#b5e9ff85,transparent),
+    radial-gradient(ellipse 25% 3px at 83% 100%,#82c9ea55,transparent),
+    radial-gradient(ellipse 52% 30px at 28% 0%,#9ed8ff12,transparent);
+  box-shadow:inset 0 1px 1px #b6e8ff30;
+}
+.match-row,.game-card,.leader-row,.standing-row,.news-card{position:relative;isolation:isolate}
+.match-row::before,.leader-row::before,.standing-row::before{opacity:.18;mix-blend-mode:screen}
+.game-card::before,.news-card::before{opacity:.25;mix-blend-mode:screen}
+.masthead.hero::after{
+  background:var(--ice-photo) var(--ice-photo-position)/var(--ice-photo-size) no-repeat;
+  mask-image:linear-gradient(180deg,transparent 35%,#000 85%);
+  opacity:.25;mix-blend-mode:screen;
+}
+.source-strip,#nav{
+  background:linear-gradient(150deg,#071a2cd9,#030d1bf0 74%),
+    var(--ice-photo) var(--ice-photo-position)/var(--ice-photo-size) no-repeat,#0b263c;
+  border-color:#6fabc6;
+}
+.match-center{
+  background:linear-gradient(150deg,#07192dc5,#041121ed),
+    var(--ice-photo) var(--ice-photo-position)/var(--ice-photo-size) no-repeat,#081b2d;
+}
+.section-head,.section-sub{ text-shadow:0 1px 3px #031221cc }
+@media(forced-colors:active){
+  .section::before,.section::after,.masthead.hero::after,.match-row::before,.game-card::before,
+  .leader-row::before,.standing-row::before,.news-card::before{display:none}
+}
+
+
+
+/* ART 27 — CLEAN SCORE, BIG CLUBS.
+   Plain score text, larger original marks, dark ART 20 palette retained. */
+.match-row .club img,.game-card .game-top img{
+  filter:drop-shadow(0 1px 0 #020914) drop-shadow(0 2px 2px #0009);
+  flex:none;object-fit:contain;transform:none;
+}
+.match-row{
+  grid-template-columns:auto minmax(0,1fr) 48px minmax(0,1fr) 9px;
+  
+}
+.match-row .club{}
+.match-row .club:nth-child(2){padding-left:0}
+.match-row .club:nth-child(4){padding-right:0}
+.match-row .club img{width:40px;height:40px}
+.game-card .game-top img{width:82px;height:82px}
+.match-row .score-box,.game-card .big-score{
+  box-sizing:border-box;color:#f1faff;letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums;text-shadow:0 2px 2px #02060e;
+  transform:none;border:0;border-radius:0;background:none;box-shadow:none;
+  font-style:italic;font-weight:950;
+}
+.match-row .score-box::before,.match-row .score-box::after,
+.game-card .big-score::before,.game-card .big-score::after{content:none;display:none}
+.match-row .score-box{min-width:0;width:100%;padding:0;line-height:1.15;font-size:21px;}
+.game-card .big-score{display:table;margin:10px auto 6px;padding:0;min-width:0;max-width:100%;font-size:44px;line-height:1.1}
+@media(min-width:700px){.match-row .club img{width:48px;height:48px}.game-card .game-top img{width:94px;height:94px}}
+@media(max-width:390px){.match-row .club img{width:34px;height:34px}.match-row .club{}.match-row{grid-template-columns:auto minmax(0,1fr) 43px minmax(0,1fr) 8px;padding:5px 4px}.match-row .score-box{font-size:18px}}
+@media(max-width:350px){.match-row .club img{width:28px;height:28px}.match-row .club{}.game-card .game-top img{width:68px;height:68px}.game-card .big-score{font-size:38px}}
+@media(forced-colors:active){.match-row .score-box,.game-card .big-score{color:CanvasText;text-shadow:none}.match-row .club img,.game-card .game-top img{filter:none}}
+
+/* ART 28 — MATCH ROW PERFECTION.
+   Fixed status and score tracks keep every result aligned.
+   Winner decoration uses completed results only, not projections. */
+.match-row{
+  --match-status:58px;--match-score:50px;--match-logo:46px;
+  grid-template-columns:var(--match-status) minmax(0,1fr) var(--match-score) minmax(0,1fr) 9px;
+  align-items:center;gap:4px;padding:5px 5px;min-height:54px;
+}
+.match-row .status-pill{
+  width:100%;max-width:none;justify-self:stretch;
+  font-size:10px;padding:5px 1px;text-align:center;white-space:nowrap;
+}
+.match-row .club{gap:3px;white-space:nowrap;min-width:0}
+.match-row .club img{width:var(--match-logo);height:var(--match-logo)}
+.match-row .club:nth-child(2){justify-content:flex-start;padding:0}
+.match-row .club:nth-child(4){justify-content:flex-end;padding:0}
+.match-row .score-box{text-align:center;justify-self:center;white-space:nowrap;font-size:20px}
+.match-row[data-winner="away"] .club:nth-child(2),
+.match-row[data-winner="home"] .club:nth-child(4){color:#fff;text-shadow:0 1px 2px #000,0 0 5px #d5faff45}
+.match-row[data-winner="away"] .club:nth-child(2) img,
+.match-row[data-winner="home"] .club:nth-child(4) img,
+.game-card[data-winner="away"] .game-top img:first-child,
+.game-card[data-winner="home"] .game-top img:last-child{
+  filter:drop-shadow(0 1px 0 #020914) drop-shadow(0 2px 2px #0009) drop-shadow(0 0 2px #ddfaff85);
+}
+.match-row[data-winner="away"] .club:nth-child(4),
+.match-row[data-winner="home"] .club:nth-child(2){color:#b8cbd8}
+.game-card[data-live="true"]::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 0 0 1px #7af7e0,inset 0 0 9px #57d8c733;opacity:.65;
+}
+@media(prefers-reduced-motion:no-preference){.game-card[data-live="true"]::after{animation:art-energy-breathe 4s ease-in-out infinite}}
+@media(min-width:700px){.match-row{--match-status:68px;--match-score:62px;--match-logo:54px;min-height:64px}.match-row .score-box{font-size:23px}.match-row .status-pill{font-size:11px}}
+@media(max-width:390px){.match-row{--match-status:57px;--match-score:46px;--match-logo:40px;gap:3px;padding:4px;min-height:50px}.match-row .club{font-size:12px;gap:2px}.match-row .score-box{font-size:19px}}
+@media(max-width:350px){.match-row{--match-status:51px;--match-score:41px;--match-logo:32px;grid-template-columns:var(--match-status) minmax(0,1fr) var(--match-score) minmax(0,1fr) 8px;gap:2px;padding:4px 3px;min-height:44px}.match-row .club{font-size:11px}.match-row .score-box{font-size:17px}.match-row .status-pill{font-size:9px}}
+@media(forced-colors:active){.match-row[data-winner] .club{color:CanvasText;text-shadow:none}.match-row[data-winner] .club img,.game-card[data-winner] .game-top img{filter:none}.game-card[data-live="true"]::after{display:none}}
+
+/* ART 29R3 — COLLECTOR PLAYER CARDS / CLUB RANKINGS.
+   Inspired by the approved mockup; use original NHL photos and marks.
+   Match cards are intentionally untouched. */
+.leader-row{
+  --portrait-width:78px;--portrait-height:62px;--leader-rank:26px;
+  --rank-top:#4a839f;--rank-bottom:#102d42;--rank-edge:#83c1dc;
+  display:grid;grid-template-columns:var(--leader-rank) var(--portrait-width) minmax(0,1fr) max-content;
+  align-items:center;gap:7px;min-height:53px;height:auto;padding:2px 7px 0;margin:8px 0;
+  overflow:visible;border:1px solid #6facc5;border-radius:10px;
+  background:
+    radial-gradient(ellipse 38% 115% at 26% 96%,color-mix(in srgb,var(--club,#18424f) 72%,#d1e5ef 28%),transparent),
+    linear-gradient(110deg,color-mix(in srgb,var(--club,#18424f) 65%,#102334),#0a1d2c 64%,#081a29);
+  box-shadow:inset 0 1px 1px #e0f6ff85,inset 0 -1px 1px #75d2ef55,0 2px 4px #0006;
+}
+.leader-row::before{opacity:.08}
+.leader-row[data-rank="1"]{--rank-top:#b99a39;--rank-bottom:#49340b;--rank-edge:#e9d084}
+.leader-row[data-rank="2"]{--rank-top:#a0b1bc;--rank-bottom:#344755;--rank-edge:#dfedf5}
+.leader-row[data-rank="3"]{--rank-top:#bb8051;--rank-bottom:#4c2817;--rank-edge:#e6ad7d}
+.leader-row .rank{
+  position:relative;z-index:2;min-width:0;width:var(--leader-rank);height:27px;
+  border:1px solid var(--rank-edge);border-radius:7px;
+  background:linear-gradient(155deg,var(--rank-top),var(--rank-bottom) 70%);
+  color:#f8fcff;font-size:16px;line-height:1;font-weight:900;
+  box-shadow:inset 0 1px 1px #f4fcff83,inset 0 -1px 2px #0007,0 2px 3px #0007;
+  text-shadow:0 1px 1px #0009;
+}
+.leader-portrait{position:relative;display:block;width:100%;height:50px;align-self:end;isolation:isolate}
+.leader-watermark{
+  position:absolute;z-index:-1;right:-4px;bottom:1px;width:65px;height:58px;
+  object-fit:contain;opacity:.25;pointer-events:none;
+}
+.leader-row .player-face{
+  position:absolute;left:50%;bottom:0;width:100%;height:var(--portrait-height);
+  object-fit:contain;object-position:center bottom;transform:translateX(-50%) scale(1.15);transform-origin:center bottom;
+  filter:drop-shadow(0 1px 1px #0009);z-index:1;
+}
+.leader-row .player-face--fallback{
+  width:40px;height:40px;bottom:5px;transform:translateX(-50%);
+}
+.leader-player{position:relative;z-index:2;display:flex;align-items:center;gap:5px;min-width:0}
+.leader-row .player-name{
+  min-width:0;flex:0 1 auto;font-size:14px;line-height:1.16;font-weight:850;
+  overflow-wrap:anywhere;white-space:normal;
+}
+.leader-row .mini-logo{width:30px;height:30px;flex:none;object-fit:contain;filter:drop-shadow(0 1px 2px #0009)}
+.leader-row .value{
+  display:block;margin:0;padding:0 1px;min-width:0;text-align:right;white-space:nowrap;
+  background:none;border:0;border-radius:0;box-shadow:none;
+  font-size:21px;line-height:1.15;font-weight:950;color:#f1faff;text-shadow:0 1px 2px #0009;
+}
+.leader-row .point-unit{font-size:.64em;color:#a8cadc;font-weight:750}
+.standing-row{
+  display:grid;grid-template-columns:20px 37px minmax(0,1fr) 28px 30px;
+  gap:7px;align-items:center;min-height:44px;height:auto;padding:4px 8px;
+  border-color:#6196b0;border-radius:9px;
+  box-shadow:inset 0 1px 1px #c9f5ff66,inset 0 -1px #58c0dd48,0 2px 4px #0005;
+}
+.standing-row::before{opacity:.12}
+.standing-row .rank{width:20px;min-width:0;font-size:14px;font-weight:850}
+.standing-row .mini-logo{width:37px;height:35px;object-fit:contain}
+.standing-row .name{min-width:0;overflow-wrap:anywhere;line-height:1.15}
+.standing-row .played,.standing-row .points{min-width:0;text-align:right;font-variant-numeric:tabular-nums}
+.standing-row .points{font-size:17px}
+.standing-labels{display:grid;grid-template-columns:20px 37px minmax(0,1fr) 28px 30px;gap:7px;padding:4px 9px 5px}
+.standing-labels span:nth-child(2){grid-column:2/4}
+.standing-labels span:nth-child(n+3){text-align:right}
+@media(min-width:700px){.leader-row{--portrait-width:88px;--portrait-height:68px;min-height:60px}.leader-portrait{height:57px}.leader-row .mini-logo{width:33px;height:33px}}
+@media(max-width:390px){.leader-row{--portrait-width:65px;--portrait-height:58px;--leader-rank:24px;gap:5px;padding:2px 5px 0;min-height:51px}.leader-portrait{height:48px}.leader-row .rank{height:25px}.leader-player{gap:3px}.leader-row .player-name{font-size:13px}.leader-row .mini-logo{width:27px;height:27px}.leader-row .value{font-size:19px}}
+@media(max-width:350px){.leader-row{--portrait-width:51px;--portrait-height:53px;--leader-rank:22px;gap:4px}.leader-row .rank{font-size:14px}.leader-row .player-name{font-size:12px}.leader-row .mini-logo{width:23px;height:23px}.leader-row .player-face:not(.player-face--fallback){transform:translateX(-50%) scale(1.09)}.leader-watermark{width:49px;height:47px;right:-2px}.leader-row .value{font-size:17px}.standing-row,.standing-labels{grid-template-columns:17px 30px minmax(0,1fr) 25px 27px;gap:5px}.standing-row .mini-logo{width:30px;height:30px}.standing-row .points{font-size:15px}}
+@media(forced-colors:active){.leader-row .rank{border:1px solid CanvasText;color:CanvasText;background:Canvas;box-shadow:none;text-shadow:none}.leader-row .value,.leader-row .point-unit{color:CanvasText;text-shadow:none}.leader-watermark{display:none}.leader-row .player-face,.leader-row .mini-logo{filter:none}}
+
+/* ART 29R4 — PODIUM TRIM. Metallic edges only, with unchanged card geometry. */
+.leader-row[data-rank="1"],.home-grid .standing-row[data-rank="1"]{--podium-edge:#d6b253;--podium-light:#ffe7a0;--podium-shadow:#8f691c}
+.leader-row[data-rank="2"],.home-grid .standing-row[data-rank="2"]{--podium-edge:#aebfca;--podium-light:#edf7ff;--podium-shadow:#6a8294}
+.leader-row[data-rank="3"],.home-grid .standing-row[data-rank="3"]{--podium-edge:#bc8259;--podium-light:#f3c59d;--podium-shadow:#824c2e}
+.leader-row:is([data-rank="1"],[data-rank="2"],[data-rank="3"]),
+.home-grid .standing-row[data-rank]:is([data-rank="1"],[data-rank="2"],[data-rank="3"]){
+  border-color:var(--podium-edge);
+  box-shadow:inset 0 1px 1px var(--podium-light),inset 0 -1px 1px var(--podium-shadow),0 0 4px color-mix(in srgb,var(--podium-edge) 22%,transparent),0 2px 4px #0006;
+}
+@media(forced-colors:active){
+  .leader-row:is([data-rank="1"],[data-rank="2"],[data-rank="3"]),.home-grid .standing-row[data-rank]:is([data-rank="1"],[data-rank="2"],[data-rank="3"]){border-color:CanvasText;box-shadow:none}
+}
+
+/* ART 31 — NEWS MAGAZINE.
+   Compact editorial cards. Link-only source archive: official team marks,
+   not fabricated photos. The newest dated article has a distinct lead card. */
+.news-card{
+  margin:7px 0;padding:9px 10px 8px;border:1px solid #47778f;border-radius:11px;
+  background:linear-gradient(125deg,color-mix(in srgb,var(--club,#21455c) 27%,#102637),#081a2b 75%);
+  box-shadow:inset 0 1px 0 #bddcf326,0 2px 4px #0005;
+}
+.news-card::before{opacity:.07}
+.news-card .news-meta{
+  align-items:center;gap:6px;flex-wrap:wrap;font-size:10px;line-height:1.35;color:#a6c4d5;
+}
+.news-card .news-meta b{font-weight:750;color:#8fd7e9}
+.news-card .news-meta span{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.news-card .news-main{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;margin:6px 0 3px}
+.news-card .news-thumb{
+  width:58px;height:53px;align-self:start;border-radius:7px;
+  background:radial-gradient(ellipse at 38% 30%,color-mix(in srgb,var(--club,#21455c) 76%,#8ca5b5 24%),transparent 82%);
+  
+}
+.news-card .news-thumb .mini-logo{width:46px;height:46px;object-fit:contain;}
+.news-card .news-league-mark{font-size:17px;font-weight:950;letter-spacing:-.05em;color:#d4e5ef}
+.news-card .news-copy{min-width:0}
+.news-card .news-main h3{font-size:15px;line-height:1.25;font-weight:850;overflow-wrap:anywhere}
+.news-card .news-main h3 a{color:#eef8ff;font-size:inherit;font-weight:inherit}
+.news-card .news-copy summary{font-size:11px;color:#a6c4d5;margin-top:4px;cursor:pointer}
+.news-card .news-copy summary::before{content:"＋ ";color:#8ed4e6}
+.news-card .news-copy details[open] summary::before{content:"− "}
+.news-card .news-copy p{font-size:12px;line-height:1.45;margin:5px 0}
+.news-card .news-read{display:block;width:fit-content;margin-left:auto;font-size:11px;font-weight:750;color:#8ed8eb;padding:3px 0}
+.news-card.news-featured{
+  border-color:#79adc4;padding:11px 11px 8px;
+  background:radial-gradient(ellipse at 12% 65%,color-mix(in srgb,var(--club,#21455c) 52%,#102637),transparent 65%),linear-gradient(135deg,#102a40,#081b2c);
+  box-shadow:inset 0 1px 1px #e3faff55,0 3px 7px #0006;
+}
+.news-card.news-featured .news-main{grid-template-columns:78px minmax(0,1fr);margin:9px 0 5px}
+.news-card.news-featured .news-thumb{width:78px;height:70px}
+.news-card.news-featured .news-thumb .mini-logo{width:64px;height:64px}
+.news-card.news-featured .news-main h3{font-size:17px;line-height:1.24}
+@media(min-width:700px){.news-card .news-main{grid-template-columns:68px minmax(0,1fr)}.news-card .news-thumb{width:68px;height:58px}.news-card .news-thumb .mini-logo{width:52px;height:52px}.news-card.news-featured .news-main{grid-template-columns:90px minmax(0,1fr)}.news-card.news-featured .news-thumb{width:90px;height:76px}.news-card.news-featured .news-thumb .mini-logo{width:70px;height:70px}}
+@media(max-width:350px){.news-card .news-main{grid-template-columns:48px minmax(0,1fr);gap:7px}.news-card .news-thumb{width:48px;height:46px}.news-card .news-thumb .mini-logo{width:40px;height:40px}.news-card .news-main h3{font-size:14px}.news-card.news-featured .news-main{grid-template-columns:62px minmax(0,1fr);gap:8px}.news-card.news-featured .news-thumb{width:62px;height:59px}.news-card.news-featured .news-thumb .mini-logo{width:50px;height:50px}.news-card.news-featured .news-main h3{font-size:16px}}
+@media(forced-colors:active){.news-card,.news-card.news-featured{border-color:CanvasText;box-shadow:none;background:Canvas}.news-card .news-main h3 a,.news-card .news-read{color:LinkText}.news-card .news-thumb{background:Canvas}.news-card .news-thumb .mini-logo{filter:none}}
+
+/* ART 31R1 — COMPACT NEWS: bare marks, tighter copy, optional source photography. */
+.news-card{min-height:0;padding:7px 10px 7px;margin:6px 0}
+.news-card .news-main{grid-template-columns:66px minmax(0,1fr);gap:9px;margin:5px 0 0;align-items:center}
+.news-card .news-thumb{position:relative;overflow:hidden;width:66px;height:60px;background:none;border:0;box-shadow:none;align-self:center}
+.news-card .news-thumb .mini-logo{width:55px;height:55px;filter:drop-shadow(0 2px 2px #000b)}
+.news-card .news-copy{padding-left:8px;border-left:1px solid #6c9eb235}
+.news-card .news-main h3{line-height:1.22}
+.news-card .news-copy summary{margin-top:3px}
+.news-card .news-read{margin:2px 0 0 auto;padding:0;line-height:1.35}
+.news-card.news-featured{padding:9px 10px}
+.news-card.news-featured .news-main{grid-template-columns:86px minmax(0,1fr);margin:7px 0 0;gap:10px}
+.news-card.news-featured .news-thumb{width:86px;height:78px;background:none}
+.news-card.news-featured .news-thumb .mini-logo{width:76px;height:76px}
+.news-card .news-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px;opacity:0}
+.news-card .news-photo.news-photo-ready{opacity:1}
+@media(min-width:700px){.news-card .news-main{grid-template-columns:76px minmax(0,1fr)}.news-card .news-thumb{width:76px;height:66px}.news-card .news-thumb .mini-logo{width:62px;height:62px}.news-card.news-featured .news-main{grid-template-columns:100px minmax(0,1fr)}.news-card.news-featured .news-thumb{width:100px;height:85px}.news-card.news-featured .news-thumb .mini-logo{width:82px;height:82px}}
+@media(max-width:350px){.news-card .news-main{grid-template-columns:50px minmax(0,1fr);gap:6px}.news-card .news-thumb{width:50px;height:49px}.news-card .news-thumb .mini-logo{width:44px;height:44px}.news-card .news-copy{padding-left:6px}.news-card.news-featured .news-main{grid-template-columns:65px minmax(0,1fr);gap:7px}.news-card.news-featured .news-thumb{width:65px;height:61px}.news-card.news-featured .news-thumb .mini-logo{width:57px;height:57px}}
+
+/* ART 32 — ARENA SIGNATURE.
+   Only the header and primary navigation; all content card rules stay intact. */
+.masthead{
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  gap:8px;isolation:isolate;position:relative;
+  border-color:#6198b1;
+  background:linear-gradient(110deg,#0b2031,#071523 65%,#102839);
+  box-shadow:inset 0 1px 1px #e2f8ff65,0 3px 12px #0007;
+}
+.masthead.hero{
+  background:
+    linear-gradient(90deg,#030d1ab0 0%,#06132132 42%,#04101e29 65%,#04101e8a 100%),
+    url('rink-banner.svg') center center/cover;
+  box-shadow:inset 0 1px 2px #e3faff98,inset 0 -2px 3px #72c9e655,0 4px 14px #0009;
+}
+.masthead.hero::before{
+  background:
+    conic-gradient(from 147deg at 24% 0%,transparent 0deg,#b3eaff32 18deg,#75caff0e 35deg,transparent 46deg),
+    conic-gradient(from 147deg at 76% 0%,transparent 0deg,#b3eaff32 18deg,#75caff0e 35deg,transparent 46deg),
+    radial-gradient(ellipse 4% 5% at 24% 1%,#f0fcff,transparent),
+    radial-gradient(ellipse 4% 5% at 76% 1%,#f0fcff,transparent),
+    radial-gradient(ellipse 45% 3px at 50% 99%,#b0e8ff83,transparent);
+}
+.masthead .wordmark{position:relative;z-index:1;min-width:0;transform:skew(-6deg)}
+.masthead .wordmark strong{
+  font-size:clamp(22px,6.7vw,46px);letter-spacing:-.055em;line-height:1;
+  background:linear-gradient(180deg,#fff 3%,#e8f4fc 39%,#8facbf 50%,#dcebf5 59%,#9fbdd0 100%);
+  background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 0 #1c344b) drop-shadow(0 2px 0 #03101d) drop-shadow(0 3px 3px #000b);
+}
+.masthead .wordmark span{font-size:clamp(10px,2.7vw,16px);letter-spacing:.21em;margin-top:5px;text-shadow:0 2px 2px #000b}
+.masthead .wordmark i{color:#ff7189;text-shadow:0 1px 2px #270a16}
+.masthead .club-badge,.masthead .flag{
+  width:clamp(44px,13vw,64px);height:clamp(44px,13vw,64px);
+  border:1px solid #85b9d1;border-radius:50%;
+  background:radial-gradient(ellipse at 42% 14%,#35546b,#0d2539 55%,#050e1a);
+  box-shadow:inset 0 1px 2px #d8f6ff8c,inset 0 -2px 2px #020913,0 2px 5px #0009;
+}
+.masthead .club-badge{padding:5px}
+.masthead .club-badge img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;filter:drop-shadow(0 2px 2px #000b)}
+.masthead .flag{font-size:clamp(23px,7vw,34px)}
+#nav{
+  gap:2px;
+  background:linear-gradient(180deg,#0e273be8,#050e1cf5 85%),var(--ice-photo) center/cover;
+  border-top:1px solid #80b4c8;box-shadow:inset 0 1px 0 #c0e8ff45,0 -4px 16px #0009;
+}
+#nav button{position:relative;border-radius:12px;gap:4px;color:#a6c1d2;font-weight:750}
+#nav button span{display:grid;place-items:center;line-height:1;color:inherit}
+#nav button span svg{width:24px;height:24px;stroke-width:1.9}
+#nav button.active{
+  color:#f2fcff;border-color:#82c3d6;
+  background:linear-gradient(150deg,#214b5f,#0b2335 72%);
+  box-shadow:inset 0 1px 1px #c5f8ff55,inset 0 -1px 1px #55a9c24a,0 2px 4px #0006;
+}
+#nav button.active span{color:#eafaff}
+#nav button.active::after{
+  inset:0;border-radius:inherit;animation:none;
+  background:radial-gradient(ellipse 42% 2px at 50% 0%,#d8fbffb0,transparent),radial-gradient(ellipse 35% 2px at 50% 100%,#6ac9dd70,transparent);
+}
+@media(min-width:700px){#nav button span svg{width:26px;height:26px}}
+@media(max-width:350px){.masthead{gap:5px;padding-inline:9px}.masthead .wordmark strong{font-size:22px}.masthead .wordmark span{font-size:10px}#nav button span svg{width:22px;height:22px}#nav button{font-size:9px;gap:3px}}
+@media(forced-colors:active){.masthead .wordmark strong{background:none;-webkit-text-fill-color:CanvasText;color:CanvasText;filter:none}.masthead .wordmark i{color:CanvasText}#nav button.active{border:2px solid Highlight;color:Highlight;box-shadow:none}#nav button.active::after,.masthead.hero::before{display:none}}
+
+/* ART 32R2 — MUTED CLUB GRADIENTS.
+   Restore the original club identity, with approximately 45% of the former
+   color mixture and a neutral dark center. No separate colored edge strips. */
+.match-row,.game-card{
+  --away-muted:color-mix(in srgb,var(--away,#21455c) 40%,#0b1c2b);
+  --home-muted:color-mix(in srgb,var(--home,#21455c) 40%,#0b1c2b);
+  border:1px solid #568399;
+  background:
+    linear-gradient(180deg,#c1eaff0b,transparent 55%,#020b151e),
+    linear-gradient(108deg,var(--away-muted),#0b1d2e 43%,#0b1d2e 57%,var(--home-muted));
+  box-shadow:inset 0 1px 1px #d5f3ff48,0 2px 5px #0006;
+}
+.match-row::before,.game-card::before{opacity:.12}
+.match-row[data-live="true"]::after,.game-card[data-live="true"]::after{
+  box-shadow:inset 0 0 0 1px #7af7e0;
+}
+@media(hover:hover){
+  .match-row:hover,.game-card:hover{border-color:#83bdd2;box-shadow:inset 0 1px 1px #c9efff55,0 2px 6px #0007}
+}
+@media(forced-colors:active){
+  .match-row,.game-card{background:Canvas;border:1px solid CanvasText;box-shadow:none}
+  .match-row[data-live="true"]::after,.game-card[data-live="true"]::after{display:none}
+}
+
+/* ART 33 — UNIVERSAL DESIGN.
+   Subpages only: dark surfaces, quieter accents, consistent controls.
+   Home cards and their podium decoration remain unchanged. */
+.table-wrap{
+  border:1px solid #568399;border-radius:12px;background:#0a1c2b;
+  box-shadow:inset 0 1px 1px #cceeff35,0 3px 6px #0005;
+  overscroll-behavior-x:contain;scrollbar-color:#568399 #091b2b;
+}
+.table-wrap:focus-visible{outline:2px solid #85e7f6;outline-offset:2px}
+.stats-table{font-variant-numeric:tabular-nums}
+.stats-table th{
+  padding:10px 9px;color:#a6d8e9;font-weight:800;
+  background:linear-gradient(180deg,#1b384a,#102637);
+  border-bottom:1px solid #547f94;box-shadow:none;
+}
+.stats-table td{padding:9px 9px;border-bottom:1px solid #31566a77;color:#dcebf4}
+.stats-table tr:nth-child(even){background:#11283a}
+.stats-table td:nth-child(2){color:#eef8ff;font-weight:800;background:#16324640}
+.stats-table th:nth-child(2){text-align:left}
+.stats-table td:first-child{color:#8ed4e6}
+.stats-table .stats-club{display:flex;align-items:center;gap:7px;white-space:nowrap;justify-content:flex-end}
+.stats-table td:nth-child(2) .stats-club{justify-content:flex-start}
+.stats-table .stats-club .mini-logo{width:26px;height:26px;flex:none;filter:drop-shadow(0 1px 2px #0008)}
+@media(hover:hover){.stats-table tbody tr:hover{background:#1b3b4e}}
+.control-line input,.control-line select,.control-line button,
+.date-rail button,.table-controls button,.date-rail+.filters button{
+  background:linear-gradient(160deg,#18374a,#0b2031);
+  border:1px solid #568399;border-radius:9px;box-shadow:inset 0 1px 1px #cceeff24;
+}
+.table-controls button{min-height:44px;text-transform:none;font-weight:800}
+.date-rail button.active,.table-controls button.active,.date-rail+.filters button.active{
+  background:linear-gradient(150deg,#235365,#102c3e);
+  border-color:#8ad0e2;box-shadow:inset 0 1px 1px #cceeff55;color:#f3fbff;
+}
+.date-rail button.active span{color:#c6e7f0}
+.arena-hero{
+  background:linear-gradient(120deg,color-mix(in srgb,var(--club,#18424f) 28%,#071523) 0%,#07152355 48%,#071523d9 100%),
+    linear-gradient(0deg,#061321 0%,transparent 65%),url('arena.svg') center/cover;
+  min-height:200px;aspect-ratio:auto;border:1px solid #6198b1;
+  border-bottom:2px solid color-mix(in srgb,var(--club,#18424f) 72%,#b5d5e5);
+  box-shadow:inset 0 1px 2px #d4f1ff55,0 4px 10px #0006;
+}
+.arena-hero::before{background:radial-gradient(ellipse at 30% 0%,#b1e6ff20,transparent 58%)}
+.arena-hero img{width:92px;height:92px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(0 3px 3px #000b)}
+.arena-hero h1{color:#eff9ff;text-shadow:0 2px 3px #000b}
+.roster-grid{gap:6px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.roster-item,.formation-line{
+  background:linear-gradient(145deg,#142e40,#0b1d2c);
+  border:1px solid #49748b;border-radius:8px;
+  box-shadow:inset 0 1px 0 #cceeff22;min-width:0;
+}
+.roster-item{padding:9px 8px;line-height:1.35;overflow-wrap:anywhere}
+.group-title{color:#a6e2ef;text-shadow:none;border-left:2px solid #75bdd2;padding-left:7px}
+.formation-list{display:grid;gap:6px}
+.formation-line{padding:7px 8px}
+.formation-label{display:block;color:#9bc8da;font-size:10px;font-weight:800;letter-spacing:.04em;margin-bottom:6px}
+.formation-players{display:grid;grid-template-columns:repeat(var(--formation-cols),minmax(0,1fr));gap:5px}
+.formation-players span{min-width:0;padding:5px 3px;text-align:center;border-radius:5px;background:#0b1c2b80;color:#e5f3fa;font-size:12px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.formation-players span+span{border-left:1px solid #456b803d}
+.roster-empty{font-size:12px;color:#a6c1d1;padding:6px 0}
+.match-center .mc-score{
+  background:linear-gradient(180deg,#c1eaff0b,transparent 55%,#020b151e),
+    linear-gradient(108deg,color-mix(in srgb,var(--away,#21455c) 40%,#0b1c2b),#0b1d2e 43%,#0b1d2e 57%,color-mix(in srgb,var(--home,#21455c) 40%,#0b1c2b));
+  border-color:#568399;box-shadow:inset 0 1px 1px #d5f3ff48,0 2px 5px #0006;
+}
+.match-center .mc-score img{width:55px;height:55px;filter:drop-shadow(0 2px 2px #0009)}
+.match-center .mc-score>strong{text-shadow:0 2px 2px #000b}
+.match-center .mc-top{background:linear-gradient(150deg,#183548,#0c2132);border-bottom-color:#568399}
+.match-center .mc-summary>div,.match-center .mc-counts,.match-center .mc-table,.match-center .mc-compare,.match-center .mc-roster,.match-center .mc-period{
+  background:linear-gradient(145deg,#132c3e,#0a1d2d);border-color:#456d83;box-shadow:inset 0 1px 0 #cceeff22;
+}
+.match-center .mc-tabs button,.match-center .mc-filters button,.game-card .mc-open{
+  background:linear-gradient(150deg,#17374b,#0b2031);border-color:#568399;box-shadow:inset 0 1px 0 #cceeff24;
+}
+.match-center .mc-tabs button.active,.match-center .mc-filters button.active{
+  background:linear-gradient(150deg,#235365,#102c3e);border-color:#8ad0e2;box-shadow:inset 0 1px 0 #cceeff55;
+}
+.match-center .mc-event{background:#122b3d;box-shadow:none}
+.match-center .mc-event.goal{background:linear-gradient(110deg,#5b47284d,#10283a 80%)}
+.match-center .mc-event.penalty{background:linear-gradient(110deg,#73304442,#10283a 80%)}
+.match-center .mc-event.period{background:#122e40}
+.match-center .mc-player-list>div{background:#0d2435}
+.match-center .mc-player-list>div:nth-child(even){background:#142d40}
+@media(min-width:650px){.match-center .mc-score img{width:72px;height:72px}}
+@media(max-width:350px){.formation-players span{font-size:11px;padding-inline:1px}.stats-table .stats-club .mini-logo{width:23px;height:23px}.match-center .mc-score img{width:47px;height:47px}}
+@media(forced-colors:active){
+  .table-wrap,.roster-item,.formation-line,.arena-hero,.match-center .mc-score{border:1px solid CanvasText;box-shadow:none;background:Canvas}
+  .stats-table th,.stats-table td,.formation-players span{color:CanvasText;background:Canvas}
+  .stats-table .stats-club .mini-logo,.arena-hero img,.match-center .mc-score img{filter:none}
+}
+
+/* ART 33R1 — UNIFIED HOME RANKINGS.
+   Apply the muted match-card palette to the two home leaderboards.
+   Preserve full podium borders, portraits and original logos. */
+.home-grid .leader-row,.home-grid .standing-row{
+  --ranking-tint:color-mix(in srgb,var(--club,#18424f) 40%,#0b1c2b);
+  --ranking-rank-width:26px;
+  background:linear-gradient(180deg,#c1eaff0b,transparent 55%,#020b151e),
+    linear-gradient(108deg,var(--ranking-tint),#0b1d2e 65%,#0b1d2e);
+  border-radius:10px;
+}
+.home-grid .leader-row::before,.home-grid .standing-row::before{opacity:.12}
+.home-grid .standing-row,.home-grid .standing-labels{
+  grid-template-columns:var(--ranking-rank-width,26px) 37px minmax(0,1fr) 28px 30px;
+}
+.home-grid .standing-row .rank{
+  --rank-top:#4a839f;--rank-bottom:#102d42;--rank-edge:#83c1dc;
+  width:var(--ranking-rank-width);min-width:0;height:27px;
+  border:1px solid var(--rank-edge);border-radius:7px;
+  background:linear-gradient(155deg,var(--rank-top),var(--rank-bottom) 70%);
+  color:#f8fcff;font-size:16px;line-height:1;font-weight:900;
+  box-shadow:inset 0 1px 1px #f4fcff83,inset 0 -1px 2px #0007,0 2px 3px #0007;
+  text-shadow:0 1px 1px #0009;
+}
+.home-grid .standing-row[data-rank="1"] .rank{--rank-top:#b99a39;--rank-bottom:#49340b;--rank-edge:#e9d084}
+.home-grid .standing-row[data-rank="2"] .rank{--rank-top:#a0b1bc;--rank-bottom:#344755;--rank-edge:#dfedf5}
+.home-grid .standing-row[data-rank="3"] .rank{--rank-top:#bb8051;--rank-bottom:#4c2817;--rank-edge:#e6ad7d}
+.home-grid .standing-row .points{color:#f1faff;font-weight:950;font-size:21px;text-shadow:0 1px 2px #0009}
+.home-grid .standing-row .played{color:#a8cadc}
+@media(max-width:390px){
+  .home-grid .standing-row,.home-grid .standing-labels{--ranking-rank-width:24px}
+  .home-grid .standing-row .rank{height:25px}
+  .home-grid .standing-row .points{font-size:19px}
+}
+@media(max-width:350px){
+  .home-grid .standing-row,.home-grid .standing-labels{--ranking-rank-width:22px;grid-template-columns:var(--ranking-rank-width) 30px minmax(0,1fr) 25px 27px;gap:5px}
+  .home-grid .standing-row .rank{font-size:14px}
+  .home-grid .standing-row .points{font-size:17px}
+}
+@media(forced-colors:active){
+  .home-grid .leader-row,.home-grid .standing-row{background:Canvas}
+  .home-grid .standing-row .rank{background:Canvas;border:1px solid CanvasText;color:CanvasText;box-shadow:none;text-shadow:none}
+  .home-grid .standing-row .played,.home-grid .standing-row .points{color:CanvasText;text-shadow:none}
+}
+
+/* PERFORMANCE 02 — lightweight mobile scrolling.
+   Retain the section ice, club colors and podium borders; avoid repaint-heavy
+   fixed texture, backdrop blur and a separate blended texture on each row. */
+@media (max-width:699px), (pointer:coarse){
+  @media (forced-colors:none){
+    body{background:linear-gradient(165deg,#031020,#020811 75%);background-attachment:scroll}
+    #nav{
+      -webkit-backdrop-filter:none;backdrop-filter:none;
+      background:linear-gradient(180deg,#0e273b,#050e1c 85%);
+    }
+    .match-center::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none}
+    .match-row::before,.game-card::before,.leader-row::before,.standing-row::before,.news-card::before{
+      display:none;mix-blend-mode:normal;
+    }
+    .match-row[data-live="true"]::after,.game-card[data-live="true"]::after{animation:none;opacity:.85}
+    .match-row:active{filter:none}
+    .match-row .club img,.game-card .game-top img,
+    .match-row[data-winner="away"] .club:nth-child(2) img,
+    .match-row[data-winner="home"] .club:nth-child(4) img,
+    .game-card[data-winner="away"] .game-top img:first-child,
+    .game-card[data-winner="home"] .game-top img:last-child{
+      filter:drop-shadow(0 1px 1px #0009);
+    }
+  }
+}
+
+/* ART 36 — lightweight season-statistics presentation; no blur or animation. */
+.stats-page{min-width:0}
+.stats-page .stats-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.stats-page .stats-modes button{min-width:0}
+.stats-page .stats-controls{flex-wrap:wrap}
+.stats-page .stats-controls select{flex:1 1 100%;width:100%}
+.stats-page .stats-controls input{flex:1 1 120px}
+.stat-podium-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 15px}
+.stat-podium{min-width:0;position:relative;text-align:center;padding:7px 4px 10px;border:1px solid var(--medal,#568399);border-radius:11px;background:linear-gradient(145deg,color-mix(in srgb,var(--club,#18424f) 40%,#0b1c2b),#0b1d2e 75%);box-shadow:inset 0 1px 1px #d5f3ff48}
+.stat-podium[data-place="1"]{--medal:#d6b253}.stat-podium[data-place="2"]{--medal:#aebfca}.stat-podium[data-place="3"]{--medal:#bc8259}
+.stat-podium-top{display:flex;align-items:center;justify-content:space-between;padding:0 3px}
+.stat-podium-top b{display:grid;place-items:center;width:22px;height:24px;border:1px solid var(--medal);border-radius:6px;color:#fff;background:#142b3c}
+.stat-podium-top .mini-logo{width:26px;height:26px}
+.stat-podium-face{height:74px;display:grid;place-items:end center;overflow:hidden}
+.stat-podium-face img{width:100%;height:74px;object-fit:contain;object-position:center bottom}
+.stat-podium strong{display:block;min-height:2.5em;font-size:12px;line-height:1.2;overflow-wrap:anywhere}
+.stat-podium-value{display:block;font-weight:950;font-size:23px;font-variant-numeric:tabular-nums;color:#f1faff}
+.stat-podium small{font-size:10px;display:block;overflow-wrap:anywhere}
+.stats-page .stat-results{max-width:100%}
+.stats-page .stats-table th,.stats-page .stats-table td{padding:7px 6px}
+.stats-page .stats-table th.stat-active,.stats-page .stats-table td.stat-active{color:#8ce5f6;font-weight:900;background:#17394b}
+.stat-person{display:flex;align-items:center;gap:6px;text-align:left;white-space:normal;min-width:115px;max-width:155px}
+.stat-person img{width:38px;height:38px;flex:none;object-fit:contain;object-position:center bottom}
+.stats-more{width:100%;margin-top:8px;font-size:13px}
+@media(min-width:700px){.stat-podium-face,.stat-podium-face img{height:130px}.stat-podium strong{font-size:16px}.stat-podium-value{font-size:30px}}
+@media(forced-colors:active){.stat-podium{background:Canvas;border:1px solid CanvasText}.stat-podium-value{color:CanvasText}}
+
+/* ART 36R1 — compact broadcast statistics. Keep data, navigation and mobile
+   performance unchanged; only the statistics screen receives these rules. */
+.stats-page>.section:first-child{padding:10px;margin-bottom:10px}
+.stats-page .stats-modes{gap:5px}
+.stats-page .stats-modes button{min-height:34px;padding:6px 5px;font-size:12px;border-radius:8px}
+.stats-page .stats-modes button.active{border-color:#8ad0e2;background:linear-gradient(150deg,#24576b,#102f41);box-shadow:inset 0 1px 2px #cceeff55}
+.stats-page .stats-country{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:3px;border:1px solid #416e84;border-radius:10px;background:#0b2132;margin:5px 0}
+.stats-page .stats-country button{min-height:30px;padding:4px 5px;font-size:11px;border-radius:7px;box-shadow:none;background:#10293b}
+.stats-page .stats-country button.active{background:linear-gradient(150deg,#24576b,#102f41);border-color:#8ad0e2;box-shadow:inset 0 1px 1px #cceeff55}
+.stats-page .stats-controls{gap:5px;margin:6px 0}
+.stats-page .stats-controls select,.stats-page .stats-controls input,.stats-page .stats-controls button{min-height:34px;padding:6px 8px;font-size:12px;border-radius:8px}
+.stats-page>.section:first-child .section-sub{font-size:10px;line-height:1.35;margin:5px 0 0}
+.stats-czech>.section:first-child{border-top-color:#b9dbe9;border-bottom-color:#b35d67}
+.stat-podium-grid{gap:6px;margin:8px 0 11px}
+.stat-podium{padding:6px 4px 7px;overflow:hidden;border-radius:12px;background:radial-gradient(ellipse at 50% 27%,color-mix(in srgb,var(--club,#18424f) 34%,#102334),transparent 80%),linear-gradient(155deg,#142838,#081827);box-shadow:inset 0 1px 1px var(--medal-light),inset 0 -1px 1px var(--medal-dark),0 2px 3px #0005}
+.stat-podium[data-place="1"]{--medal:#d6b253;--medal-light:#ffe7a0;--medal-dark:#8f691c}
+.stat-podium[data-place="2"]{--medal:#b8cbd7;--medal-light:#edf7ff;--medal-dark:#6a8294}
+.stat-podium[data-place="3"]{--medal:#bc8259;--medal-light:#f3c59d;--medal-dark:#824c2e}
+.stat-podium-top{position:absolute;inset:5px 4px auto;z-index:2;padding:0;pointer-events:none}
+.stat-podium-top b{width:24px;height:24px;font-size:15px;border-color:var(--medal);color:#fff;background:linear-gradient(150deg,var(--medal),var(--medal-dark));text-shadow:0 1px 2px #0009;box-shadow:inset 0 1px 1px var(--medal-light)}
+.stat-podium-top .mini-logo{width:31px;height:31px;filter:none}
+.stat-podium-face{height:94px;margin-top:3px}
+.stat-podium-face img{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:none}
+.stat-podium strong{min-height:2.25em;font-size:12px;font-weight:850;line-height:1.1;margin:0 1px 2px;display:grid;align-content:center}
+.stat-podium-value{font-size:24px;line-height:1.12}
+.stat-podium small{font-size:10px;line-height:1.2;margin-top:2px;color:#a8cadc}
+.stats-page .stats-scroll-hint{font-size:10px;color:#a8cadc;margin:0 0 5px;text-align:right}
+.stats-page .table-wrap{max-width:100%;overflow-x:auto;border-radius:9px}
+.stats-page .stats-table{border-collapse:separate;border-spacing:0;font-size:12px}
+.stats-page .stats-table th,.stats-page .stats-table td{height:34px;padding:5px 5px;text-align:right;line-height:1.15;vertical-align:middle}
+.stats-page .stats-table th{height:34px;font-size:10px;background:#163447}
+.stats-page .stats-table td{background:#0d2435}
+.stats-page .stats-table tr:nth-child(even) td{background:#132d40}
+.stats-page .stats-table :is(th,td):first-child{position:sticky;left:0;z-index:2;width:24px;min-width:24px;max-width:24px;padding-inline:2px;text-align:center}
+.stats-page .stats-table :is(th,td):nth-child(2){position:sticky;left:24px;z-index:2;text-align:left;box-shadow:2px 0 0 #456b8050}
+.stats-page .stats-table th:nth-child(-n+2){z-index:3}
+.stats-page .stats-table td:nth-child(2){color:#eef8ff}
+.stats-page .stats-table .stat-active{background:#173e50;color:#8ce5f6;font-weight:900}
+.stats-page .stats-table .stats-club{gap:4px;font-size:11px}
+.stats-page .stats-table .stats-club .mini-logo{width:25px;height:25px;filter:none}
+.stats-page .stat-results .stats-table :is(th,td):nth-child(2){min-width:112px;width:112px}
+.stats-page .stat-person{gap:4px;min-width:102px;max-width:112px;font-size:11px;line-height:1.15;overflow-wrap:anywhere}
+.stats-page .stat-person img{width:32px;height:32px;filter:none}
+.stats-page>.section:last-child{padding:9px}
+@media(min-width:700px){.stat-podium-face{height:150px}.stat-podium-top .mini-logo{width:42px;height:42px}.stat-podium strong{font-size:16px}.stat-podium-value{font-size:30px}.stats-page .stats-table{font-size:13px}.stats-page .stat-person{min-width:145px;max-width:180px;font-size:13px}.stats-page .stat-results .stats-table :is(th,td):nth-child(2){min-width:155px;width:155px}}
+@media(max-width:350px){.stat-podium-face{height:82px}.stat-podium-top .mini-logo{width:26px;height:26px}.stat-podium strong{font-size:11px}.stat-podium-value{font-size:21px}.stats-page .stat-person{min-width:90px;max-width:98px;font-size:10px}.stats-page .stat-person img{width:27px;height:27px}.stats-page .stat-results .stats-table :is(th,td):nth-child(2){min-width:100px;width:100px}}
+@media(forced-colors:active){.stat-podium,.stat-podium-top b,.stats-page .stats-table :is(th,td),.stats-page .stats-table .stat-active{background:Canvas;color:CanvasText;border-color:CanvasText;box-shadow:none}.stat-podium-value{color:CanvasText}}
+
+/* ART 36R2 — statistics finishing pass. Opaque sticky cells, readable club tint,
+   continuous selected column and compact native controls. No extra animation. */
+.stats-page .stats-position{display:flex;gap:4px;margin:6px 0}
+.stats-page .stats-position button{flex:1;min-width:0;min-height:30px;padding:4px 3px;border-radius:7px;font-size:11px;background:#10293b;box-shadow:none}
+.stats-page .stats-position button.active{background:#1b485b;border-color:#8ad0e2}
+.stats-page .stat-results .stats-table tbody tr td:nth-child(2){background:linear-gradient(100deg,color-mix(in srgb,var(--club,#18424f) 24%,#0d2435),#0d2435 92%)}
+.stats-page .stat-results .stats-table tbody tr:nth-child(even) td:nth-child(2){background:linear-gradient(100deg,color-mix(in srgb,var(--club,#18424f) 24%,#132d40),#132d40 92%)}
+.stats-page .stats-table thead th.stat-active,.stats-page .stats-table tbody tr td.stat-active{background:#173e50;color:#8ce5f6;font-weight:900}
+.stats-page .stats-table .stat-sort{display:block;min-width:100%;border:0;border-radius:0;padding:5px 2px;background:none;color:inherit;font:inherit;font-weight:800;box-shadow:none;white-space:nowrap;cursor:pointer}
+.stats-page .stats-table .stat-sort:focus-visible{outline:2px solid #a6efff;outline-offset:-2px}
+.stats-page .stats-teams,.stats-page.stats-teams .section{min-width:0}
+.stats-page.stats-teams .section{padding:9px}
+@media(forced-colors:active){.stats-page .stat-results .stats-table tbody tr td:nth-child(2),.stats-page .stats-table thead th.stat-active,.stats-page .stats-table tbody tr td.stat-active{background:Canvas;color:CanvasText}.stats-page .stats-position button.active{border:2px solid Highlight}}
+
+/* ART 36R3 — premium standings. Scoped to team tables; lightweight static CSS. */
+.stats-teams .stand-legend{display:flex;flex-wrap:wrap;gap:4px 9px;margin-top:8px;font-size:10px;color:#bed7e5}
+.stats-teams .stand-key{display:inline-flex;align-items:center;gap:4px}
+.stats-teams .stand-note{font-size:10px;line-height:1.35;color:#a6c1d2;margin-top:5px}
+.stats-teams .stand-slot{display:inline-block;font-size:9px;font-weight:850;font-style:normal;line-height:1.2;padding:1px 3px;border:1px solid #639fa5;border-radius:4px;color:#a9efdc;background:#123a38;white-space:nowrap}
+.stats-teams .stand-slot[data-slot="wild"]{border-color:#b39352;background:#3b321e;color:#ffe0a2}
+.stats-teams .stand-favorite{color:#f7d884;font-size:12px;line-height:1}
+.stats-teams .standings-results{--rank-width:28px;--team-width:140px;--num-width:26px;--goal-width:30px}
+.stats-teams .premium-standings{table-layout:fixed;width:calc(var(--rank-width) + var(--team-width) + 5 * var(--num-width) + 2 * var(--goal-width));min-width:0;border-spacing:0;font-size:12px}
+.stats-teams .stand-rank-col{width:var(--rank-width)}
+.stats-teams .stand-team-col{width:var(--team-width)}
+.stats-teams .stand-num-col{width:var(--num-width)}
+.stats-teams .stand-goal-col{width:var(--goal-width)}
+.stats-teams .premium-standings :is(th,td){padding:3px 2px;white-space:nowrap;height:40px;text-align:right}
+.stats-teams .premium-standings :is(th,td):first-child{width:var(--rank-width);min-width:var(--rank-width);max-width:var(--rank-width);padding:3px 2px;text-align:center;left:0}
+.stats-teams .premium-standings :is(th,td):nth-child(2){width:var(--team-width);min-width:var(--team-width);max-width:var(--team-width);left:var(--rank-width);text-align:left}
+.stats-teams .premium-standings tbody td{background:#0d2435;border-bottom:1px solid #31566a77}
+.stats-teams .premium-standings tbody tr:nth-child(even) td{background:#132d40}
+.stats-teams .premium-standings tbody tr td:nth-child(2){background:linear-gradient(100deg,color-mix(in srgb,var(--club) 34%,#0d2435),#0d2435)}
+.stats-teams .premium-standings tbody tr:nth-child(even) td:nth-child(2){background:linear-gradient(100deg,color-mix(in srgb,var(--club) 34%,#132d40),#132d40)}
+.stats-teams .stand-club{position:relative;display:flex;align-items:center;gap:4px;min-width:0}
+.stats-teams .stand-club .mini-logo{width:33px;height:33px;flex:none;object-fit:contain;filter:none}
+.stats-teams .stand-club-copy{display:flex;align-items:center;justify-content:space-between;flex:1;min-width:0;gap:3px}
+.stats-teams .stand-name{font-size:11px;font-weight:800;line-height:1.15;white-space:normal;min-width:0;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.stats-teams .stand-name-full{display:none}
+.stats-teams .stand-name-short{display:inline}
+.stats-teams .stand-fav-star{position:absolute;left:23px;bottom:0;color:#ffe09a;text-shadow:0 1px 2px #000}
+.stats-teams .stand-markers{display:flex;align-items:center;flex:none;gap:3px}
+.stats-teams .stand-rank{display:inline-grid;place-items:center;min-width:22px;height:23px;border:1px solid #43677d;border-radius:6px;color:#b9e8f4;font-weight:900;background:#102b3b}
+.stats-teams .premium-standings tr[data-place="1"]{--medal:#e2bf61;--medal-dark:#674a16}
+.stats-teams .premium-standings tr[data-place="2"]{--medal:#d0dce5;--medal-dark:#465f70}
+.stats-teams .premium-standings tr[data-place="3"]{--medal:#d59c70;--medal-dark:#754327}
+.stats-teams .premium-standings tr:is([data-place="1"],[data-place="2"],[data-place="3"]) .stand-rank{background:linear-gradient(150deg,var(--medal),var(--medal-dark));border-color:var(--medal);color:white;text-shadow:0 1px 2px #000b}
+
+.stats-teams .premium-standings thead th.stand-points,.stats-teams .premium-standings tbody tr td.stand-points{background:#173e50;color:#9beafa;font-weight:950}
+@media(min-width:700px){.stats-teams .standings-results{--rank-width:40px;--team-width:220px;--num-width:50px;--goal-width:54px}.stats-teams .premium-standings{width:100%;min-width:calc(var(--rank-width) + var(--team-width) + 5 * var(--num-width) + 2 * var(--goal-width))}.stats-teams .premium-standings :is(th,td):nth-child(-n+2){position:static}.stats-teams .stand-club .mini-logo{width:41px;height:41px}.stats-teams .stand-name{font-size:13px}.stats-teams .stand-name-full{display:inline}.stats-teams .stand-name-short{display:none}.stats-teams .stand-fav-star{left:31px}.stats-teams .premium-standings :is(th,td){height:48px}}
+@media(max-width:350px){.stats-teams .standings-results{--rank-width:26px;--team-width:122px;--num-width:25px;--goal-width:29px}.stats-teams .stand-club .mini-logo{width:29px;height:29px}.stats-teams .stand-fav-star{left:19px}.stats-teams .stand-name{font-size:10px}.stats-teams .stand-rank{min-width:20px}}
+@media(forced-colors:active){.stats-teams .premium-standings :is(th,td),.stats-teams .stand-rank,.stats-teams .stand-slot,.stats-teams .stand-slot[data-slot="wild"],.stats-teams .premium-standings tr:is([data-place="1"],[data-place="2"],[data-place="3"]) .stand-rank{background:Canvas;color:CanvasText;border-color:CanvasText;text-shadow:none}.stats-teams .premium-standings tbody tr td:nth-child(2),.stats-teams .premium-standings tbody tr:nth-child(even) td:nth-child(2),.stats-teams .premium-standings tbody tr td.stand-points{background:Canvas;color:CanvasText}.stats-teams .stand-favorite{color:CanvasText}}
+
+/* ART 36R4 — consistent mobile rows, inline playoff badges, full favorite outline. */
+.stats-teams .premium-standings tbody tr[data-favorite="true"] td{
+ box-shadow:inset 0 1px #e8c66c,inset 0 -1px #e8c66c;
+}
+.stats-teams .premium-standings tbody tr[data-favorite="true"] td:first-child{
+ box-shadow:inset 2px 0 #e8c66c,inset 0 1px #e8c66c,inset 0 -1px #e8c66c;
+}
+.stats-teams .premium-standings tbody tr[data-favorite="true"] td:last-child{
+ box-shadow:inset -2px 0 #e8c66c,inset 0 1px #e8c66c,inset 0 -1px #e8c66c;
+}
+@media(forced-colors:active){
+ .stats-teams .premium-standings tbody tr[data-favorite="true"] td{box-shadow:none;border-top:1px solid Highlight;border-bottom:1px solid Highlight}
+}
+
+/* ART 37 — LINEUP ARENA. Static rink geometry, no blur, animation or new assets. */
+.lineup-page{min-width:0}
+.lineup-page .section{padding:10px}
+.lineup-select{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.lineup-select label{font-size:11px;color:#afd3e3;white-space:nowrap}
+.lineup-select select{flex:1;min-width:0;border:1px solid #568399;border-radius:8px;background:#102c40;padding:8px;color:#eef8ff;font-size:12px}
+.lineup-hero{display:flex;align-items:center;gap:13px;border:1px solid #568399;border-radius:12px;padding:12px;background:linear-gradient(115deg,color-mix(in srgb,var(--club) 36%,#102334),#0b1d2e 75%)}
+.lineup-hero>.mini-logo{width:63px;height:63px;flex:none;object-fit:contain;filter:none}
+.lineup-hero h2{font-size:20px;line-height:1.15;overflow-wrap:anywhere}
+.lineup-hero small{font-size:10px;letter-spacing:.13em;color:#9edce9;font-weight:800}
+.lineup-hero p{font-size:11px;color:#b1ccdc;margin-top:3px}
+.lineup-archive-note{padding:8px 9px;margin-bottom:10px;border:1px solid #8e7650;border-radius:8px;background:#2c2a22;color:#e9d8b8;font-size:11px;line-height:1.4}
+.lineup-archive-note strong{display:block;color:#ffdd96;letter-spacing:.05em;font-size:11px}
+.lineup-archive-note span{display:block;margin:2px 0}
+.lineup-source{display:inline-block;margin-top:4px;color:#a8e7f2;font-weight:750}
+.lineup-rink{position:relative;isolation:isolate;overflow:hidden;padding:9px 7px;border:2px solid #6895a9;border-radius:25px;background:linear-gradient(180deg,#193747,#0e273b 52%,#193747)}
+.lineup-rink::before{content:"";position:absolute;inset:5px;border:1px solid #a8cbd35c;border-radius:20px;z-index:-1;pointer-events:none;background:radial-gradient(circle at 23% 17%,transparent 0 29px,#b5d7e024 30px 31px,transparent 32px),radial-gradient(circle at 77% 17%,transparent 0 29px,#b5d7e024 30px 31px,transparent 32px),radial-gradient(circle at 23% 84%,transparent 0 29px,#b5d7e024 30px 31px,transparent 32px),radial-gradient(circle at 77% 84%,transparent 0 29px,#b5d7e024 30px 31px,transparent 32px),linear-gradient(to bottom,transparent 26%,#6598c34d 26% 26.4%,transparent 26.4% 49.8%,#af63744d 49.8% 50.2%,transparent 50.2% 73.6%,#6598c34d 73.6% 74%,transparent 74%)}
+.rink-center-mark{position:absolute;z-index:-1;top:50%;left:50%;width:112px;height:112px;border:1px solid #bad5e033;border-radius:50%;transform:translate(-50%,-50%);display:grid;place-items:center;opacity:.22;pointer-events:none}
+.rink-center-mark .mini-logo{width:80px;height:80px;object-fit:contain}
+.lineup-zone{position:relative;margin:0 0 10px}
+.lineup-zone:last-child{margin-bottom:0}
+.lineup-zone h3{margin:2px 0 6px;padding:5px 7px;border-bottom:1px solid #82acc655;color:#c5eaf4;font-size:13px;letter-spacing:.02em}
+.rink-line{margin:0 0 6px}
+.rink-line-label{display:block;margin:0 0 3px;padding-left:4px;font-size:10px;font-weight:850;color:#9fcbdc}
+.rink-players{display:grid;grid-template-columns:repeat(var(--line-size),minmax(0,1fr));gap:5px}
+.lineup-player{min-width:0;display:grid;justify-items:center;align-content:start;text-align:center;padding:4px 3px 6px;border:1px solid #527d91;border-radius:8px;background:linear-gradient(150deg,color-mix(in srgb,var(--club,#18424f) 28%,#102a3c),#091d2d);box-shadow:inset 0 1px 0 #c4e7f12b}
+.lineup-player .lineup-face{display:block;width:100%;height:50px;object-fit:contain;object-position:center bottom;filter:none}
+.lineup-player .lineup-fallback{width:40px;height:50px;padding:5px}
+.lineup-player strong{font-size:11px;line-height:1.16;min-height:2.32em;display:grid;align-content:center;overflow-wrap:anywhere;color:#f0f8fc}
+.rink-goalies .rink-players{max-width:320px;margin:auto}
+.lineup-caption,.lineup-missing{font-size:10px;color:#afcbd9;line-height:1.4;padding:5px}
+.lineup-roster-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.lineup-roster-grid .lineup-player .lineup-face{height:45px}
+@media(min-width:700px){.lineup-page .section{padding:14px}.lineup-rink{padding:15px;max-width:690px;margin:auto}.lineup-player .lineup-face{height:75px}.lineup-player strong{font-size:13px}.lineup-roster-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:350px){.lineup-rink{padding:7px 5px}.lineup-player strong{font-size:10px}.lineup-player .lineup-face{height:43px}.lineup-hero h2{font-size:18px}}
+@media(forced-colors:active){.lineup-hero,.lineup-rink,.lineup-player,.lineup-archive-note{background:Canvas;border-color:CanvasText;color:CanvasText;box-shadow:none}.lineup-rink::before,.rink-center-mark{display:none}.lineup-player strong,.lineup-archive-note strong{color:CanvasText}}
+
+/* ART 37R1 — archived availability, compact information cards. */
+.lineup-page .lineup-availability{margin-top:9px;padding:8px;border:1px solid #456e82;border-radius:10px;background:#0e2638}
+.lineup-page .lineup-availability h3{font-size:12px;color:#c5eaf4;margin-bottom:5px}
+.lineup-page .lineup-availability-row{padding:7px 4px;border-top:1px solid #456e8266}
+.lineup-page .lineup-availability-row strong{display:block;color:#a6d9e8;font-size:11px;margin-bottom:3px}
+.lineup-page .lineup-availability-row p{font-size:11px;line-height:1.4;color:#e3eff7;overflow-wrap:anywhere}
+@media(forced-colors:active){.lineup-page .lineup-availability{background:Canvas;border-color:CanvasText}.lineup-page .lineup-availability h3,.lineup-page .lineup-availability-row strong,.lineup-page .lineup-availability-row p{color:CanvasText}}
+
+/* ART 37R2 — premium lineup. One view at a time; static club marks and rink. */
+.lineup-page .lineup-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:8px;padding:3px;border:1px solid #416e84;border-radius:10px;background:#0b2132}
+.lineup-page .lineup-switch button{min-height:38px;padding:6px;border:1px solid #416e84;border-radius:7px;background:#10293b;color:#b9dbe8;font-size:12px;font-weight:800;box-shadow:none}
+.lineup-page .lineup-switch button.active{border-color:#8ad0e2;background:linear-gradient(145deg,#24576b,#102f41);color:#f3fbff;box-shadow:inset 0 1px 1px #cceeff44}
+.lineup-page .lineup-switch button:focus-visible{outline:2px solid #a6efff;outline-offset:1px}
+.lineup-page .lineup-archive-note{padding:6px 8px;margin-bottom:8px;font-size:11px;line-height:1.35}
+.lineup-page .lineup-archive-top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.lineup-page .lineup-archive-top .lineup-source{margin:0}
+.lineup-page .lineup-archive-note span{margin:2px 0}
+.lineup-page .lineup-rink{border-color:#8bb7c8;background:linear-gradient(180deg,#244757,#17364b 48%,#244757);padding:8px 6px}
+.lineup-page .lineup-rink::before{border-color:#d3edf17a;background:radial-gradient(circle at 23% 17%,transparent 0 29px,#c3e3ed66 30px 31px,transparent 32px),radial-gradient(circle at 77% 17%,transparent 0 29px,#c3e3ed66 30px 31px,transparent 32px),radial-gradient(circle at 23% 84%,transparent 0 29px,#c3e3ed66 30px 31px,transparent 32px),radial-gradient(circle at 77% 84%,transparent 0 29px,#c3e3ed66 30px 31px,transparent 32px),linear-gradient(to bottom,transparent 26%,#77b6ed99 26% 26.4%,transparent 26.4% 49.8%,#d87b8c99 49.8% 50.2%,transparent 50.2% 73.6%,#77b6ed99 73.6% 74%,transparent 74%)}
+.lineup-page .rink-center-mark{opacity:.34}
+.lineup-page .lineup-zone h3{font-weight:850;font-size:13px;border-bottom-color:#a5d2e077;padding:5px 4px;color:#e5f6fb}
+.lineup-page .rink-line{padding:0 0 6px;margin:0 0 5px;border-bottom:1px solid #8bb9cf44}
+.lineup-page .rink-line:last-child{border-bottom:0}
+.lineup-page .rink-line-label{display:table;margin:0 0 4px;padding:3px 7px;border-radius:5px;border:1px solid #6b9db2;background:#102b3c;color:#c9e8f3;font-size:10px;line-height:1.15;font-weight:850}
+.lineup-page .rink-line[data-line="1"] .rink-line-label{border-color:#b3d3de;color:#effaff}
+.lineup-page .lineup-player{--portrait-height:65px;min-width:0;display:grid;grid-template-rows:var(--portrait-height) minmax(2.4em,auto);align-content:start;justify-items:stretch;gap:2px;padding:3px 3px 4px;border-radius:9px;border-color:#648da0;background:linear-gradient(145deg,color-mix(in srgb,var(--club,#18424f) 36%,#102334),#0b1d2e 80%);box-shadow:inset 0 1px 1px #cceeff28;font-size:11px;line-height:1.2}
+.lineup-page .lineup-portrait{position:relative;isolation:isolate;width:100%;height:var(--portrait-height);display:grid;place-items:end center;overflow:hidden}
+.lineup-page .lineup-watermark{position:absolute;inset:0;display:grid;place-items:center;opacity:.20;pointer-events:none;z-index:-1}
+.lineup-page .lineup-watermark .mini-logo{width:62px;height:62px;object-fit:contain;filter:none}
+.lineup-page .lineup-player .lineup-face{width:100%;height:var(--portrait-height);object-fit:contain;object-position:center bottom;filter:none}
+.lineup-page .lineup-player .lineup-fallback{width:47px;height:var(--portrait-height);padding:5px;object-position:center}
+.lineup-page .lineup-player strong{font-size:inherit;line-height:1.2;min-height:2.4em;display:grid;align-content:center;overflow-wrap:anywhere;padding:0 1px}
+.lineup-page .lineup-roster-grid,.lineup-page .rink-players{gap:5px}
+@media(min-width:700px){.lineup-page .lineup-player{--portrait-height:96px;font-size:13px}.lineup-page .lineup-watermark .mini-logo{width:88px;height:88px}}
+@media(max-width:350px){.lineup-page .lineup-player{--portrait-height:56px;font-size:10px}.lineup-page .lineup-watermark .mini-logo{width:51px;height:51px}}
+@media(forced-colors:active){.lineup-page .lineup-rink,.lineup-page .lineup-player,.lineup-page .lineup-switch,.lineup-page .lineup-switch button,.lineup-page .rink-line-label{background:Canvas;color:CanvasText;border-color:CanvasText;box-shadow:none}.lineup-page .lineup-switch button.active{border-color:Highlight;color:Highlight}.lineup-page .lineup-watermark,.lineup-page .lineup-rink::before{display:none}.lineup-page .lineup-zone h3{color:CanvasText}}
+
+/* ART 38 — premium club arena, scoped and static for smooth mobile scrolling. */
+.club-arena-page{min-width:0}
+.club-arena-page .section{padding:10px}
+.club-arena-page .club-hero{min-height:0;aspect-ratio:auto;display:grid;justify-items:center;gap:4px;padding:13px 10px 10px;text-align:center;background:linear-gradient(180deg,color-mix(in srgb,var(--club) 31%,#071523) 0%,#071523ad 35%,#071523 92%),url('arena.svg') center/cover;border-bottom:2px solid color-mix(in srgb,var(--club) 70%,#b5d5e5);box-shadow:inset 0 1px 2px #cceeff55}
+.club-arena-page .club-hero::before{background:none}
+.club-arena-page .club-hero>.mini-logo{width:120px;height:120px;object-fit:contain;filter:none;padding:0}
+.club-arena-page .club-hero h1{font-size:clamp(23px,6vw,36px);line-height:1.08;overflow-wrap:anywhere;margin:3px 0;font-style:italic}
+.club-arena-page .club-hero p{font-size:11px;letter-spacing:0}
+.club-hero-overline{font-size:10px;letter-spacing:.16em;font-weight:850;color:#b9e4ed}
+.club-hero-summary,.club-arena-page .arena-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:100%;margin-top:8px}
+.club-arena-page .arena-metrics{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:4px}
+.club-arena-page .arena-metric{min-width:0;display:grid;align-content:center;justify-items:center;gap:3px;min-height:52px;padding:5px 3px;border:1px solid #456e82;border-radius:8px;background:linear-gradient(150deg,#18374a,#0b2031)}
+.club-arena-page .arena-metric strong{font-size:23px;line-height:1;color:#effaff;font-weight:900;font-variant-numeric:tabular-nums}
+.club-arena-page .arena-metric small{font-size:10px;line-height:1.15;text-align:center;color:#aacbdc;overflow-wrap:anywhere}
+.club-arena-page .arena-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:9px 0 12px}
+.club-arena-page .arena-actions button{min-width:0;min-height:40px;padding:6px 3px;border:1px solid #568399;border-radius:8px;background:linear-gradient(150deg,#1d4052,#0b2031);color:#eaf7fd;font-size:11px;font-weight:800;box-shadow:none}
+.club-arena-page .arena-note{font-size:10px;line-height:1.45;color:#a8c9da;margin:6px 0}
+.club-arena-page .arena-dated-match{margin:5px 0 8px}
+.club-arena-page .arena-dated-match>small{display:block;color:#a9d2e3;font-size:10px;margin:0 0 3px 3px}
+.club-arena-page .arena-player-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:8px}
+.club-arena-page .arena-player-grid .stat-podium{min-width:0;padding:5px 3px}
+.club-arena-page .arena-player-grid .stat-podium-face{height:80px}
+.club-arena-page .arena-player-grid .stat-podium strong{font-size:11px}
+.club-arena-page .arena-cup{display:flex;align-items:center;gap:14px;padding:13px;border:1px solid #b89a56;border-radius:12px;background:linear-gradient(125deg,#45381e,#132a3b 80%)}
+.club-arena-page .arena-cup-symbol{font-size:42px}
+.club-arena-page .arena-cup strong{font-size:34px;display:block;font-weight:950;color:#ffe4a0;line-height:1.1}
+.club-arena-page .arena-cup span,.club-arena-page .arena-cup small{display:block;font-size:11px;color:#e5dfcd;margin-top:3px}
+.club-arena-page .arena-cup-years{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0}
+.club-arena-page .arena-cup-years span{padding:4px 7px;border:1px solid #927743;border-radius:6px;background:#302b20;color:#ffe0a2;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+.club-arena-page .arena-awards{display:grid;gap:5px;margin:7px 0}
+.club-arena-page .arena-award{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:2px 7px;padding:7px 6px;border:1px solid #456e82;border-radius:8px;background:#10293b}
+.club-arena-page .arena-award-year{grid-row:span 2;color:#f7d884;font-weight:850;font-size:12px}
+.club-arena-page .arena-award strong{font-size:12px;line-height:1.2;overflow-wrap:anywhere}
+.club-arena-page .arena-award small{font-size:10px;color:#a8c9da}
+.club-arena-page .arena-history-link{display:block;color:#9be2ef;font-size:11px;font-weight:750;margin:5px 0;text-decoration:none}
+.club-arena-page .arena-record-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.club-arena-page .arena-record-links .arena-history-link{margin:0;padding:8px;border:1px solid #456e82;border-radius:8px;background:#10293b;line-height:1.3}
+@media(min-width:700px){.club-arena-page .section{padding:14px}.club-arena-page .club-hero>.mini-logo{width:160px;height:160px}.club-arena-page .arena-metrics{grid-template-columns:repeat(5,minmax(0,1fr))}.club-arena-page .arena-player-grid .stat-podium-face{height:130px}.club-arena-page .arena-player-grid .stat-podium strong{font-size:15px}}
+@media(max-width:350px){.club-arena-page .club-hero>.mini-logo{width:100px;height:100px}.club-arena-page .arena-player-grid .stat-podium-face{height:68px}.club-arena-page .arena-player-grid .stat-podium strong{font-size:10px}}
+@media(forced-colors:active){.club-arena-page .club-hero,.club-arena-page .arena-metric,.club-arena-page .arena-actions button,.club-arena-page .arena-cup,.club-arena-page .arena-cup-years span,.club-arena-page .arena-award,.club-arena-page .arena-record-links .arena-history-link{background:Canvas;color:CanvasText;border:1px solid CanvasText;box-shadow:none}.club-arena-page .arena-metric strong,.club-arena-page .arena-cup strong,.club-arena-page .arena-cup span,.club-arena-page .arena-award-year{color:CanvasText}}
+
+/* ART 38R1 — centered club identity and compact independent arena views. */
+.club-arena-page .club-hero{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:12px 9px 10px;gap:4px;min-height:0;background:linear-gradient(180deg,color-mix(in srgb,var(--club) 28%,#071523),#071523b8 45%,#071523 98%),url('stadium-ice.webp') center/cover;overflow:hidden}
+.club-arena-page .club-hero>.mini-logo{width:135px;height:135px;max-width:65%;margin:0 auto;align-self:center;object-fit:contain;filter:none}
+.club-arena-page .club-hero h1,.club-arena-page .club-hero p,.club-arena-page .club-hero-overline{width:100%;text-align:center;align-self:center}
+.club-arena-page .club-hero-summary{align-self:stretch;width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}
+.club-arena-page .arena-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.club-arena-page .arena-metric{min-height:48px}
+.club-arena-page .arena-metric[data-tone="win"] strong{color:#9fe4c3}
+.club-arena-page .arena-metric[data-tone="loss"] strong{color:#f4a8ae}
+.club-arena-page .arena-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border:1px solid #416e84;border-radius:10px;background:#0b2132;margin:8px 0 12px}
+.club-arena-page .arena-switch button{min-width:0;min-height:40px;padding:6px 3px;border:1px solid #416e84;border-radius:7px;background:#10293b;color:#b9dbe8;font-size:12px;font-weight:800;box-shadow:none}
+.club-arena-page .arena-switch button.active{border-color:#8ad0e2;background:linear-gradient(145deg,#24576b,#102f41);color:#f3fbff}
+.club-arena-page .arena-switch button:focus-visible{outline:2px solid #a6efff;outline-offset:1px}
+.club-arena-page .arena-cup-art{width:64px;height:98px;display:block}
+.club-arena-page .arena-cup-years{padding:9px 0 0;border-top:1px solid #927743}
+.club-arena-page .arena-cup-years span{position:relative}
+.club-arena-page .arena-cup-years span::before{content:'';position:absolute;top:-11px;left:50%;height:8px;width:1px;background:#927743}
+.club-arena-page .arena-record-holder{border:1px solid #568399;border-radius:10px;padding:9px;background:#10293b}
+.club-arena-page .arena-record-holder>strong{display:block;font-size:16px;color:#f4e0a6}
+.club-arena-page .arena-record-holder>small{display:block;font-size:10px;color:#b7d5e4;margin:3px 0 7px}
+.club-arena-page .arena-record-grid,.club-arena-page .arena-retired-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.club-arena-page .arena-record-grid>div,.club-arena-page .arena-retired{display:grid;justify-items:center;gap:3px;padding:7px 4px;background:#0a2031;border:1px solid #496f83;border-radius:8px;text-align:center}
+.club-arena-page .arena-record-grid b,.club-arena-page .arena-retired b{font-size:21px;color:#f5dc97;font-weight:900;font-variant-numeric:tabular-nums}
+.club-arena-page .arena-record-grid small,.club-arena-page .arena-retired span{font-size:11px;color:#d7eaf3;overflow-wrap:anywhere}
+.club-arena-page .arena-retired-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:700px){.club-arena-page .club-hero>.mini-logo{width:180px;height:180px}.club-arena-page .arena-metrics{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:350px){.club-arena-page .club-hero>.mini-logo{width:110px;height:110px}.club-arena-page .arena-metric small{font-size:9px}}
+@media(forced-colors:active){.club-arena-page .club-hero,.club-arena-page .arena-switch,.club-arena-page .arena-switch button,.club-arena-page .arena-record-holder,.club-arena-page .arena-record-grid>div,.club-arena-page .arena-retired{background:Canvas;color:CanvasText;border-color:CanvasText}.club-arena-page .arena-switch button.active{border-color:Highlight;color:Highlight}.club-arena-page .arena-metric[data-tone] strong,.club-arena-page .arena-record-grid b,.club-arena-page .arena-retired b{color:CanvasText}}
+
+/* ART 38R2 — Hall of Legends. Lightweight static graphics, no new animations. */
+.club-arena-page .club-hero{aspect-ratio:auto;min-height:0;padding:10px 9px 9px;gap:3px;background:radial-gradient(ellipse at 50% 20%,color-mix(in srgb,var(--club) 34%,#102334),transparent 65%),linear-gradient(180deg,#0715235c,#071523df),url('stadium-ice.webp') center/cover}
+.club-arena-page .arena-emblem{display:grid;place-items:center;width:100%;height:118px;margin:0}
+.club-arena-page .arena-emblem .mini-logo{width:156px;height:118px;max-width:90%;padding:0;border:0;border-radius:0;background:none;box-shadow:none;object-fit:contain;filter:none}
+.club-arena-page .club-hero h1{margin:0;line-height:1.12;font-size:clamp(23px,6vw,34px)}
+.club-arena-page .club-hero p{margin:2px 0;font-size:11px}
+.club-arena-page .club-hero-summary{margin-top:5px}
+.club-arena-page .club-hero-summary .arena-metric{min-height:43px}
+.club-arena-page .arena-cup{padding:10px;gap:11px;background:linear-gradient(120deg,#39321f,#102b3b 80%)}
+.club-arena-page .arena-cup-symbol{position:relative;width:80px;height:105px;flex:none;display:grid;place-items:center;overflow:hidden;border-radius:7px;background:#10212c}
+.club-arena-page .arena-cup-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.club-arena-page .arena-cup-art{width:62px;height:96px}
+.club-arena-page .arena-legends{display:grid;gap:6px;margin:7px 0}
+.club-arena-page .arena-legend{display:grid;grid-template-columns:45px minmax(0,1fr);align-items:center;gap:9px;padding:8px;border:1px solid #9a814a;border-radius:10px;background:linear-gradient(120deg,#3b3221,#10293b 72%)}
+.club-arena-page .arena-legend-mark{display:grid;place-items:center;min-height:38px;border:1px solid #ad9254;border-radius:7px;background:#25251e;color:#ffe0a2;font-size:14px;font-weight:900}
+.club-arena-page .arena-legend strong{display:block;color:#f5e1af;font-size:13px;font-weight:850}
+.club-arena-page .arena-legend small{display:block;margin-top:3px;color:#c0d8e6;font-size:11px;line-height:1.3}
+.club-arena-page .arena-retired{padding:6px 3px 8px;align-content:start;background:linear-gradient(180deg,#112f3e,#0a2031);border-color:#638191}
+.club-arena-page .arena-jersey{width:78px;max-width:100%;height:69px;display:grid;place-items:center;clip-path:polygon(24% 4%,39% 0,50% 8%,61% 0,76% 4%,100% 24%,87% 45%,76% 39%,76% 100%,24% 100%,24% 39%,13% 45%,0 24%);background:linear-gradient(180deg,color-mix(in srgb,var(--club) 70%,#102334) 0 67%,#dceaf0 67% 72%,#142a3b 72% 86%,color-mix(in srgb,var(--club) 70%,#102334) 86%);border-bottom:1px solid #d5e5e9}
+.club-arena-page .arena-jersey b{color:#fff;font-size:24px;text-shadow:0 1px 2px #000b}
+.club-arena-page .arena-retired span{min-height:2.4em;font-size:11px;line-height:1.2;display:grid;align-content:center}
+.club-arena-page .arena-record-holder{border-color:#9a814a;background:linear-gradient(120deg,#2c2d25,#10293b 80%)}
+@media(min-width:700px){.club-arena-page .arena-emblem{height:150px}.club-arena-page .arena-emblem .mini-logo{width:210px;height:150px}.club-arena-page .arena-jersey{width:94px;height:84px}}
+@media(max-width:350px){.club-arena-page .arena-emblem{height:100px}.club-arena-page .arena-emblem .mini-logo{height:100px;width:135px}.club-arena-page .arena-cup-symbol{width:65px;height:95px}.club-arena-page .arena-jersey{width:62px;height:61px}}
+@media(forced-colors:active){.club-arena-page .arena-legend,.club-arena-page .arena-legend-mark,.club-arena-page .arena-jersey,.club-arena-page .arena-retired{background:Canvas;color:CanvasText;border:1px solid CanvasText}.club-arena-page .arena-legend strong,.club-arena-page .arena-jersey b{color:CanvasText}.club-arena-page .arena-cup-photo{display:none}}
+
+/* ART 38R3 — transparent trophy, historical leaderboards; no animated effects. */
+.club-arena-page .arena-cup-symbol{width:78px;height:118px;background:transparent}
+.club-arena-page .arena-cup-photo{object-fit:contain;object-position:center;background:transparent}
+.club-arena-page .arena-legend-mark{position:relative;overflow:hidden}
+.club-arena-page .arena-legend-mark .arena-legacy-face{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#243545}
+.club-arena-page .arena-history-rank{margin:5px 0;border:1px solid #496f83;border-radius:8px;background:#10293b;overflow:hidden}
+.club-arena-page .arena-history-rank summary{cursor:pointer;padding:9px;color:#c5eaf4;font-size:12px;font-weight:850}
+.club-arena-page .arena-history-row{display:flex;align-items:center;gap:6px;min-height:35px;padding:4px 7px;border-top:1px solid #456e8266;font-size:11px}
+.club-arena-page .arena-history-row>span{width:18px;flex:none;color:#b9dbe8}
+.club-arena-page .arena-history-row .arena-legacy-face{width:32px;height:32px;object-fit:contain;flex:none}
+.club-arena-page .arena-history-row strong{flex:1;min-width:0;overflow-wrap:anywhere}
+.club-arena-page .arena-history-row b{color:#f5dc97;font-variant-numeric:tabular-nums}
+@media(forced-colors:active){.club-arena-page .arena-history-rank{background:Canvas;border-color:CanvasText}.club-arena-page .arena-history-row b{color:CanvasText}}
+
+/* ART 38R5 — back-view team sweaters, no external assets or animation. */
+.club-arena-page .arena-retired{min-width:0;padding:5px 3px 7px;gap:3px;grid-template-rows:auto minmax(2.4em,auto);align-items:center;justify-items:center}
+.club-arena-page .arena-jersey-back{display:block;width:100%;max-width:138px;height:auto;aspect-ratio:144/128;overflow:visible}
+.club-arena-page .arena-retired>span{font-size:11px;line-height:1.2;overflow-wrap:anywhere;min-width:0}
+@media(min-width:700px){.club-arena-page .arena-jersey-back{max-width:164px}}
+@media(max-width:350px){.club-arena-page .arena-retired>span{font-size:10px}}
+
+/* ART 38R6 — premium fabric and original trophy, compact source panel. */
+.club-arena-page .arena-retired{padding:4px 3px 6px;grid-template-rows:auto minmax(1.3em,auto);gap:1px;align-content:start;background:radial-gradient(ellipse at 50% 30%,#214657,#0a2031 80%)}
+.club-arena-page .arena-jersey-back{width:100%;max-width:151px;aspect-ratio:166/139;height:auto;filter:none}
+.club-arena-page .arena-retired>span{min-height:0;font-size:11px;line-height:1.2;padding:1px 0 3px}
+.club-arena-page .arena-cup-symbol{width:86px;height:135px;overflow:visible}
+.club-arena-page .arena-cup-original{width:100%;height:100%;object-fit:contain;display:block}
+.club-arena-page .arena-record-leaders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:6px 0}
+.club-arena-page .arena-record-leader{display:flex;align-items:center;gap:4px;min-width:0;padding:5px;background:#10293b;border:1px solid #857143;border-radius:8px}
+.club-arena-page .arena-record-leader .arena-legacy-face{width:36px;height:43px;object-fit:contain;flex:none;border-radius:5px}
+.club-arena-page .arena-record-leader div{display:grid;gap:2px;min-width:0}
+.club-arena-page .arena-record-leader small{color:#b4d7e5;font-size:9px}
+.club-arena-page .arena-record-leader strong{font-size:11px;overflow-wrap:anywhere;line-height:1.2}
+.club-arena-page .arena-record-leader b{font-size:17px;color:#f5dc97;line-height:1.1}
+.club-arena-page .arena-history-sources{margin-top:12px;padding:8px;border:1px solid #456e82;border-radius:8px;background:#10293b}
+.club-arena-page .arena-history-sources summary{cursor:pointer;font-size:11px;font-weight:700;color:#a8c9da}
+.club-arena-page .arena-history-sources .arena-history-link{font-size:11px;margin:8px 0}
+@media(min-width:700px){.club-arena-page .arena-jersey-back{max-width:180px}.club-arena-page .arena-record-leaders{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:350px){.club-arena-page .arena-record-leader .arena-legacy-face{width:28px;height:35px}.club-arena-page .arena-retired>span{font-size:10px}}
+
+/* ART 38R7 — deduplicated historical leaders and original award illustrations. */
+.club-arena-page .arena-record-leaders{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.club-arena-page .arena-record-leader{display:block;padding:8px;min-width:0}
+.club-arena-page .arena-record-leader .arena-record-person{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.club-arena-page .arena-record-person .arena-legacy-face{width:48px;height:48px}
+.club-arena-page .arena-record-person strong{font-size:13px;color:#f5e1af}
+.club-arena-page .arena-record-leader .arena-record-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.club-arena-page .arena-record-values>div{padding:5px;border:1px solid #456e82;border-radius:6px;background:#0a2031}
+.club-arena-page .arena-history-place{display:grid;place-items:center;min-height:22px;border:1px solid transparent;border-radius:5px;font-weight:800;font-variant-numeric:tabular-nums}
+.club-arena-page .arena-history-row[data-place="1"] .arena-history-place{background:linear-gradient(140deg,#e6ca82,#795715);border-color:#e4c673;color:#fff}
+.club-arena-page .arena-history-row[data-place="2"] .arena-history-place{background:linear-gradient(140deg,#c9d8e2,#5b7485);border-color:#b9c9d6;color:#fff}
+.club-arena-page .arena-history-row[data-place="3"] .arena-history-place{background:linear-gradient(140deg,#d2a27d,#774728);border-color:#d2a27d;color:#fff}
+.club-arena-page .arena-history-row[data-place="1"]{background:linear-gradient(90deg,#c4a24e22,transparent 65%)}
+.club-arena-page .arena-trophies{display:grid;gap:7px}
+.club-arena-page .arena-trophy-card{padding:8px;border:1px solid #927743;border-radius:9px;background:linear-gradient(140deg,#2c2d25,#10293b 70%)}
+.club-arena-page .arena-trophy-head{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.club-arena-page .arena-award-art{width:42px;height:42px;flex:none}
+.club-arena-page .arena-trophy-head strong,.club-arena-page .arena-trophy-head small,.club-arena-page .arena-trophy-winner small{display:block}
+.club-arena-page .arena-trophy-head strong{font-size:13px;color:#f5e1af}
+.club-arena-page .arena-trophy-head small,.club-arena-page .arena-trophy-winner small{font-size:10px;color:#b4d7e5}
+.club-arena-page .arena-trophy-winner{display:grid;gap:3px;padding:6px 4px;border-top:1px solid #456e8266;font-size:11px}
+.club-arena-page .arena-trophy-winner span{font-variant-numeric:tabular-nums;color:#f5dc97}
+@media(forced-colors:active){.club-arena-page .arena-history-row[data-place] .arena-history-place,.club-arena-page .arena-trophy-card{background:Canvas;color:CanvasText;border:1px solid CanvasText}}
+
+/* ART 38R8 — local artwork, loaded on demand, without motion. */
+.club-arena-page .arena-championship{border:1px solid #a68d50;border-radius:12px;overflow:hidden;background:linear-gradient(125deg,#302b20,#10293b 80%)}
+.club-arena-page .arena-champion-art{position:relative;margin:0;isolation:isolate;overflow:hidden;background:#101e29}
+.club-arena-page .arena-champion-photo{display:block;width:100%;height:auto;aspect-ratio:900/507;object-fit:contain}
+.club-arena-page .arena-champion-art figcaption{padding:9px 10px 10px;background:linear-gradient(120deg,color-mix(in srgb,var(--club) 28%,#091c27),#10293b);border-top:1px solid #a68d5077}
+.club-arena-page .arena-champion-kicker{font-size:9px;letter-spacing:.13em;color:#e4cf98;font-weight:800}
+.club-arena-page .arena-champion-title{display:flex;align-items:center;gap:8px;margin:3px 0}
+.club-arena-page .arena-champion-title strong{font-size:34px;line-height:1;font-weight:950;color:#ffe4a0;letter-spacing:-.03em}
+.club-arena-page .arena-champion-title span{font-size:10px;font-weight:850;letter-spacing:.08em;line-height:1.15;color:#f5e1af}
+.club-arena-page .arena-champion-art figcaption>b{display:block;font-size:15px;color:#effaff}
+.club-arena-page .arena-champion-art figcaption>small{display:block;margin-top:3px;color:#b5cbd6;font-size:10px;line-height:1.35}
+.club-arena-page .arena-championship .arena-cup{border:0;border-radius:0;gap:10px;background:transparent;padding:10px}
+.club-arena-page .arena-champion-art+.arena-cup{border-top:1px solid #a68d5055}
+.club-arena-page .arena-champion-art+.arena-cup .arena-cup-symbol{width:50px;height:67px}
+.club-arena-page .arena-champion-art+.arena-cup strong{font-size:26px}
+.club-arena-page .arena-trophy-art,.club-arena-page .arena-jersey-art{position:relative;display:grid;place-items:center;min-width:0;width:100%;height:100%}
+.club-arena-page .arena-trophy-art>.arena-art-fallback{height:100%;width:100%}
+.club-arena-page .arena-art-overlay{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;opacity:0}
+.club-arena-page .art-ready>.arena-art-overlay{opacity:1}
+.club-arena-page .art-ready>.arena-art-fallback{visibility:hidden}
+.club-arena-page .arena-jersey-art{height:auto;aspect-ratio:267/300;max-width:151px;overflow:hidden;border-radius:6px;background:#0b141a}
+.club-arena-page .arena-jersey-art>.arena-art-fallback{width:100%;height:100%;display:grid;place-items:center}
+.club-arena-page .arena-retired:has(.arena-jersey-art){background:linear-gradient(180deg,#0b141a 75%,#10293b);gap:4px;padding:4px 3px 7px}
+@media(min-width:700px){.club-arena-page .arena-champion-title strong{font-size:44px}.club-arena-page .arena-jersey-art{max-width:180px}}
+@media(forced-colors:active){.club-arena-page .arena-championship,.club-arena-page .arena-champion-art figcaption{background:Canvas;border-color:CanvasText}.club-arena-page .arena-champion-title strong,.club-arena-page .arena-champion-title span,.club-arena-page .arena-champion-art figcaption>b,.club-arena-page .arena-champion-kicker{color:CanvasText}}
+
+/* ART 38R10A: Franchise Legacy, original responsive club-branded arena treatment. */
+.club-arena-page .arena-franchise-legacy{border:1px solid color-mix(in srgb,var(--club) 50%,#a9c5d5);border-radius:12px;overflow:hidden;background:#10293b;box-shadow:0 6px 20px #0005}
+.club-arena-page .arena-franchise-stage{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:900/507;min-height:145px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;gap:7px;padding:13px 10px 15px;background:radial-gradient(ellipse at 50% 30%,color-mix(in srgb,var(--club) 80%,#a2b9c9) 0%,color-mix(in srgb,var(--club) 50%,#101b2c) 33%,#071321 78%)}
+.club-arena-page .arena-franchise-stage::before{content:'';position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(115deg,#e1faff0b 0 1px,transparent 1px 42px),linear-gradient(170deg,transparent 66%,#c9eeff26 67%,transparent 68%),linear-gradient(8deg,#d9f7ff24 0%,transparent 35%);pointer-events:none}
+.club-arena-page .arena-franchise-stage::after{content:'';position:absolute;z-index:-1;width:72%;height:34%;bottom:-17%;border:2px solid #c5e7ee54;border-radius:50%;box-shadow:0 0 18px #d5faff30,inset 0 0 18px #d5faff22;pointer-events:none}
+.club-arena-page .arena-franchise-overline{color:#e4f3fa;font-size:10px;font-weight:850;letter-spacing:.15em;text-shadow:0 2px 6px #000}
+.club-arena-page .arena-franchise-emblem{display:grid;place-items:center;min-height:0;width:min(60%,300px);height:100%}
+.club-arena-page .arena-franchise-emblem .mini-logo{width:100%;height:100%;max-height:160px;object-fit:contain;filter:drop-shadow(0 6px 12px #000a)}
+.club-arena-page .arena-franchise-motif{color:#f4faff;font-size:clamp(12px,4vw,25px);font-weight:950;letter-spacing:.15em;text-shadow:0 2px 7px #000;line-height:1.1}
+.club-arena-page .arena-franchise-stripe{position:absolute;height:3px;bottom:0;left:0;right:0;background:linear-gradient(90deg,transparent,#d4e9f4,var(--club),#d4e9f4,transparent)}
+.club-arena-page .arena-franchise-caption{padding:10px;background:linear-gradient(120deg,color-mix(in srgb,var(--club) 22%,#091c27),#10293b)}
+.club-arena-page .arena-franchise-caption h3{font-size:clamp(18px,5vw,25px);font-weight:950;letter-spacing:-.03em;color:#eefaff}
+.club-arena-page .arena-franchise-caption>p{font-size:11px;color:#c0d3de;margin:4px 0 10px}
+.club-arena-page .arena-franchise-leaders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.club-arena-page .arena-franchise-leader{display:flex;align-items:center;gap:5px;min-width:0;padding:6px;border:1px solid #94bccb40;border-radius:8px;background:#06152380}
+.club-arena-page .arena-franchise-leader .arena-legacy-face{width:38px;height:46px;object-fit:contain;flex:none;align-self:flex-end}
+.club-arena-page .arena-franchise-leader>div{min-width:0;flex:1}
+.club-arena-page .arena-franchise-leader small,.club-arena-page .arena-franchise-leader strong,.club-arena-page .arena-franchise-leader b{display:block;overflow-wrap:anywhere;line-height:1.2}
+.club-arena-page .arena-franchise-leader small{font-size:10px;color:#a9c6d6}
+.club-arena-page .arena-franchise-leader strong{font-size:12px;color:#f2faff;margin:3px 0}
+.club-arena-page .arena-franchise-leader b{font-size:20px;font-variant-numeric:tabular-nums;color:#ccefff}
+.club-arena-page .arena-franchise-source{display:block;font-size:10px;color:#a7c3d0;margin-top:8px}
+@media(max-width:350px){.club-arena-page .arena-franchise-leader .arena-legacy-face{width:27px;height:35px}.club-arena-page .arena-franchise-leader{gap:3px;padding:5px}.club-arena-page .arena-franchise-leader strong{font-size:11px}}
+@media(forced-colors:active){.club-arena-page .arena-franchise-legacy,.club-arena-page .arena-franchise-stage,.club-arena-page .arena-franchise-caption,.club-arena-page .arena-franchise-leader{background:Canvas;border:1px solid CanvasText;color:CanvasText}.club-arena-page .arena-franchise-caption h3,.club-arena-page .arena-franchise-overline,.club-arena-page .arena-franchise-motif,.club-arena-page .arena-franchise-leader b,.club-arena-page .arena-franchise-leader strong{color:CanvasText;text-shadow:none}}
+
+/* ART 38R10B: compact championship posters while bespoke artwork is added. */
+.club-arena-page .arena-champion-stage{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:900/507;min-height:145px;background:radial-gradient(ellipse at 68% 42%,#c9b2765c,transparent 45%),radial-gradient(ellipse at 20% 28%,color-mix(in srgb,var(--club) 84%,#d1e6f4),transparent 65%),linear-gradient(145deg,#102338,#070e19)}
+.club-arena-page .arena-champion-stage::before{content:'';position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(115deg,#e1faff0d 0 1px,transparent 1px 42px),linear-gradient(175deg,transparent 66%,#c9eeff26 67%,transparent 68%),linear-gradient(0deg,#0009,transparent 40%)}
+.club-arena-page .arena-champion-stage-logo{position:absolute;top:8%;left:5%;width:41%;height:64%;display:grid;place-items:center;filter:drop-shadow(0 6px 12px #000b)}
+.club-arena-page .arena-champion-stage-logo .mini-logo{width:100%;height:100%;object-fit:contain}
+.club-arena-page .arena-champion-stage-cup{position:absolute;right:9%;top:7%;height:82%;width:37%;display:grid;place-items:center}
+.club-arena-page .arena-champion-stage-cup img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 14px #000b)}
+.club-arena-page .arena-champion-stage-year{position:absolute;left:6%;bottom:12%;font-size:clamp(34px,10vw,76px);font-weight:950;line-height:1;letter-spacing:-.05em;color:#ffe4a0;text-shadow:0 3px 8px #000}
+.club-arena-page .arena-champion-stage-word{position:absolute;bottom:5%;left:6%;font-size:clamp(8px,2.4vw,16px);font-weight:850;letter-spacing:.18em;color:#f8e6bf;text-shadow:0 2px 6px #000}
+@media(forced-colors:active){.club-arena-page .arena-champion-stage{background:Canvas}.club-arena-page .arena-champion-stage-word,.club-arena-page .arena-champion-stage-year{color:CanvasText;text-shadow:none}}
+
+/* ART 38R10C: optional local artwork layer; club identity remains visible on fallback. */
+.club-arena-page .arena-franchise-has-art .arena-franchise-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.club-arena-page .arena-franchise-has-art::before{z-index:0;background:linear-gradient(180deg,#061321b0,transparent 30%,transparent 60%,#061321c0)}
+.club-arena-page .arena-franchise-has-art .arena-franchise-overline,.club-arena-page .arena-franchise-has-art .arena-franchise-emblem,.club-arena-page .arena-franchise-has-art .arena-franchise-motif{z-index:1}
+.club-arena-page .arena-franchise-has-art .arena-franchise-emblem{width:min(28%,120px);align-self:center}
+@media(forced-colors:active){.club-arena-page .arena-franchise-photo{display:none}}
+
+/* ART 38R11 — shared portrait sweater gallery; no per-player asset duplication. */
+.club-arena-page .arena-retired-grid{gap:7px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.club-arena-page .arena-retired{position:relative;align-content:start;align-items:start;gap:4px;padding:4px 3px 8px;min-width:0;background:linear-gradient(180deg,#0b141a 75%,#10293b);border-color:#638191}
+.club-arena-page .arena-jersey-art{width:100%;height:auto;aspect-ratio:267/300;background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--club) 37%,#172b39),#080f18 80%);box-shadow:inset 0 0 0 1px #b7d5e51c;isolation:isolate}
+.club-arena-page .arena-jersey-art .arena-jersey-back{display:block;width:100%;max-width:none;height:100%;aspect-ratio:267/300;filter:drop-shadow(0 3px 4px #0007)}
+.club-arena-page .arena-jersey-vector::before{content:'';position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(130deg,#d9f3ff07 0 1px,transparent 1px 17px);pointer-events:none}
+.club-arena-page .arena-retired>span{display:block;min-height:2.4em;font-size:11px;line-height:1.2;font-weight:650;padding:1px 2px 0;overflow-wrap:anywhere}
+@media(min-width:700px){.club-arena-page .arena-retired-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.club-arena-page .arena-retired>span{font-size:13px}}
+@media(max-width:350px){.club-arena-page .arena-retired-grid{gap:4px}.club-arena-page .arena-retired>span{font-size:10px}}
+@media(forced-colors:active){.club-arena-page .arena-jersey-art,.club-arena-page .arena-retired{background:Canvas;border:1px solid CanvasText}}
+
+/* ART 38R12 — Hall of Fame cards generated from validated club career records. */
+.club-arena-page .arena-hall{margin:12px 0 15px}
+.club-arena-page .arena-hall-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 11px;border:1px solid #aa9259;border-radius:10px;background:linear-gradient(115deg,#3b3020,color-mix(in srgb,var(--club) 28%,#10293b));color:#f7e2a8}
+.club-arena-page .arena-hall-heading small{font-size:9px;font-weight:850;letter-spacing:.15em;color:#e3c88d}
+.club-arena-page .arena-hall-heading h3{margin-top:3px;font-size:18px;font-weight:950;color:#f7edce}
+.club-arena-page .arena-hall-heading>b{font-size:26px;line-height:1;font-weight:950}
+.club-arena-page .arena-hall-note{font-size:11px;color:#b9d1de;margin:7px 2px 9px;line-height:1.35}
+.club-arena-page .arena-hall-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.club-arena-page .arena-hall-card{min-width:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid #a48b56;border-radius:10px;background:linear-gradient(150deg,#112c3e,#0a1a28);box-shadow:0 3px 9px #0004}
+.club-arena-page .arena-hall-portrait{height:clamp(90px,31vw,165px);position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 34%,color-mix(in srgb,var(--club) 70%,#78949f),#101d2a 78%)}
+.club-arena-page .arena-hall-portrait::before{content:'';position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(130deg,#d9f3ff0b 0 1px,transparent 1px 24px)}
+.club-arena-page .arena-hall-monogram{font-size:34px;font-weight:950;color:#d9ecf522}
+.club-arena-page .arena-hall-portrait .arena-legacy-face{position:absolute;inset:3px 0 0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 8px #0008)}
+.club-arena-page .arena-hall-role{position:absolute;left:5px;bottom:5px;max-width:calc(100% - 10px);padding:3px 5px;border-radius:4px;background:#07121de6;border:1px solid #c5ae7160;color:#e6d09b;font-size:9px;font-weight:800;line-height:1.2}
+.club-arena-page .arena-hall-body{padding:7px;display:grid;gap:6px;min-width:0}
+.club-arena-page .arena-hall-body>strong{font-size:13px;font-weight:900;color:#f4e3b2;overflow-wrap:anywhere;line-height:1.2}
+.club-arena-page .arena-hall-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.club-arena-page .arena-hall-metrics>div{min-width:0;padding:4px;border:1px solid #7d9bac45;border-radius:5px;background:#091b2b}
+.club-arena-page .arena-hall-metrics small{font-size:9px;line-height:1.2;color:#b6cbd6;display:block;overflow-wrap:anywhere}
+.club-arena-page .arena-hall-metrics b{font-size:17px;font-weight:900;color:#ffe0a2;display:block;font-variant-numeric:tabular-nums}
+.club-arena-page .arena-hall-detail{font-size:10px;color:#c5d9e4;line-height:1.35}
+@media(min-width:700px){.club-arena-page .arena-hall-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.club-arena-page .arena-hall-body>strong{font-size:16px}}
+@media(forced-colors:active){.club-arena-page .arena-hall-heading,.club-arena-page .arena-hall-card,.club-arena-page .arena-hall-metrics>div,.club-arena-page .arena-hall-role{background:Canvas;border:1px solid CanvasText;color:CanvasText}.club-arena-page .arena-hall-heading h3,.club-arena-page .arena-hall-body>strong,.club-arena-page .arena-hall-metrics b{color:CanvasText}}
+
+/* ART 38R12A — shared Dallas-inspired legacy presentation, preserving actual asset type. */
+.club-arena-page .arena-championship,.club-arena-page .arena-franchise-legacy{border:1px solid #a68d50;border-radius:12px;overflow:hidden;background:linear-gradient(125deg,#302b20,#10293b 80%);box-shadow:none}
+.club-arena-page .arena-legacy-picture,.club-arena-page .arena-franchise-stage{position:relative;overflow:hidden;aspect-ratio:900/507;min-height:0;background:#101e29}
+.club-arena-page .arena-legacy-picture .arena-champion-photo,.club-arena-page .arena-franchise-has-art .arena-franchise-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.club-arena-page .arena-franchise-has-art .arena-franchise-overline,.club-arena-page .arena-franchise-has-art .arena-franchise-motif,.club-arena-page .arena-franchise-has-art .arena-franchise-stripe{display:none}
+.club-arena-page .arena-franchise-has-art .arena-franchise-emblem{position:absolute;right:4%;bottom:5%;width:17%;height:26%;z-index:2;filter:drop-shadow(0 3px 5px #000b)}
+.club-arena-page .arena-franchise-has-art::before{background:linear-gradient(0deg,#06132170,transparent 35%)}
+.club-arena-page .arena-champion-art figcaption,.club-arena-page .arena-franchise-caption{padding:10px 11px 11px;background:linear-gradient(120deg,color-mix(in srgb,var(--club) 28%,#091c27),#10293b);border-top:1px solid #a68d5077}
+.club-arena-page .arena-franchise-caption h3{margin:4px 0 0;font-size:clamp(20px,5vw,29px);font-weight:950;color:#ffe4a0}
+.club-arena-page .arena-franchise-caption>p{margin:3px 0 5px;color:#d5e5ee;font-size:11px}
+.club-arena-page .arena-franchise-art-note{display:block;color:#b5cbd6;font-size:10px;margin-bottom:8px}
+.club-arena-page .arena-franchise-leaders{margin-top:8px;padding-top:8px;border-top:1px solid #a68d5055}
+@media(forced-colors:active){.club-arena-page .arena-franchise-caption,.club-arena-page .arena-champion-art figcaption{background:Canvas;border-color:CanvasText}.club-arena-page .arena-franchise-caption h3{color:CanvasText}}
