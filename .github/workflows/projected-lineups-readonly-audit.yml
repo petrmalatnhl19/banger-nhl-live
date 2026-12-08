@@ -5,6 +5,7 @@ on:
     paths:
       - 'scripts/update_lineups.py'
       - 'index.html'
+      - 'classic.html'
       - 'scripts/test-game-lineups.cjs'
       - '.github/workflows/projected-lineups-readonly-audit.yml'
 permissions:
