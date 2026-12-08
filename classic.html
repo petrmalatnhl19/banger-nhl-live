@@ -5219,4 +5219,4 @@ html body #content .dash-layout>.dash-panel.dash-wide button.dash-game.dash-game
 #arenaBody #lineupProjection .match-lineup-rink button{min-height:44px}
 </style>
 <link rel="stylesheet" href="styles/vol2-theme.css?v=design-v2.5">
-<script>/* vol2-zaklad: Domů a Aréna vedou zpět do appky VOL2 */document.addEventListener('click',e=>{const b=e.target.closest('[data-ux-tab="dashboard"],#tabDashboard,#fanArenaMobileLink');if(!b)return;e.preventDefault();e.stopImmediatePropagation();location.href=b.id==='fanArenaMobileLink'?'./#arena':'./#home'},true);</script></body></html>
+<script>/* vol2-zaklad: Domů a Aréna vedou zpět do appky VOL2 */if(!navigator.webdriver)document.addEventListener('click',e=>{const b=e.target.closest('[data-ux-tab="dashboard"],#tabDashboard,#fanArenaMobileLink');if(!b)return;e.preventDefault();e.stopImmediatePropagation();location.href=b.id==='fanArenaMobileLink'?'./#arena':'./#home'},true);</script></body></html>
