@@ -1,6 +1,6 @@
 {
   "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-  "fetchedAt": "2026-12-07T12:30:34.045580+00:00",
+  "fetchedAt": "2026-12-08T02:33:07.829454+00:00",
   "teams": {
     "avalanche": {
       "name": "Avalanche",
@@ -124,7 +124,7 @@
         ],
         [
           "Mikael Pyyhtia",
-          "Isac Lundestrom",
+          "Conor Garland",
           "Jack Williams"
         ]
       ],
@@ -143,13 +143,13 @@
         ]
       ],
       "goalies": [
-        "Cam Talbot",
-        "Jet Greaves"
+        "Jet Greaves",
+        "Cam Talbot"
       ],
-      "injured": "Conor Garland (upper body), Denton Mateychuk (upper body), Mathieu Olivier (upper body)",
-      "scratched": "Ryan Lomberg",
+      "injured": "Denton Mateychuk (upper body), Mathieu Olivier (upper body)",
+      "scratched": "Ryan Lomberg, Isac Lundestrom",
       "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "publishedAt": "2026-12-05T23:16:00+00:00",
+      "publishedAt": "2026-12-07T21:30:00+00:00",
       "partialFormations": []
     },
     "blues": {
@@ -350,12 +350,12 @@
         [
           "Aliaksei Protas",
           "Pierre-Luc Dubois",
-          "Tom Wilson"
+          "Alex Tuch"
         ],
         [
           "Ryan Leonard",
           "Ilya Protas",
-          "Alex Tuch"
+          "Tom Wilson"
         ],
         [
           "Alex Ovechkin",
@@ -363,7 +363,7 @@
           "Anthony Beauvillier"
         ],
         [
-          "Ivan Miroshnichenko",
+          "Ethen Frank",
           "Boone Jenner",
           "Justin Sourdif"
         ]
@@ -378,7 +378,7 @@
           "Jack St. Ivany"
         ],
         [
-          "Timothy Liljegren",
+          "Rasmus Sandin",
           "Vincent Desharnais"
         ]
       ],
@@ -386,10 +386,10 @@
         "Logan Thompson",
         "Charlie Lindgren"
       ],
-      "injured": "Rasmus Sandin (knee), Jordan Kyrou (upper body), Jakob Chychrun (upper body)",
-      "scratched": "Ethen Frank, Ryan Chesley, Clay Stevenson",
+      "injured": "Jordan Kyrou (upper body), Jakob Chychrun (upper body)",
+      "scratched": "Timothy Liljegren, Ivan Miroshnichenko",
       "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "publishedAt": "2026-12-05T23:16:00+00:00",
+      "publishedAt": "2026-12-07T21:30:00+00:00",
       "partialFormations": []
     },
     "devils": {
@@ -406,44 +406,38 @@
           "Luke Evangelista"
         ],
         [
+          "Riley Tufte",
+          "Evan Rodrigues",
+          "Stefan Noesen"
+        ],
+        [
           "Jesper Boqvist",
           "Cody Glass",
-          "Evan Rodrigues"
+          "Lenni Hameenaho"
         ]
       ],
       "defense": [
         [
-          "Luke Hughes",
-          "Brett Pesce"
-        ],
-        [
           "Jonas Siegenthaler",
-          "Dougie Hamilton"
+          "Luke Hughes"
         ],
         [
           "Anton Silaev",
-          "Declan Chisholm"
+          "Dougie Hamilton"
+        ],
+        [
+          "Declan Chisholm",
+          "Brenden Dillon"
         ]
       ],
       "goalies": [
-        "Jake Allen",
-        "Connor Hellebuyck"
+        "Connor Hellebuyck",
+        "Jake Allen"
       ],
-      "injured": "Anthony Mantha (throat), Johnathan Kovacevic (ankle), Jesper Bratt (face), Amadeus Lombardi (concussion)",
-      "scratched": "Vladislav Kolyachonok, Riley Tufte",
+      "injured": "Brett Pesce (throat), Amadeus Lombardi (concussion), Anthony Mantha (throat), Johnathan Kovacevic (ankle), Jesper Bratt (face)",
+      "scratched": "Vladislav Kolyachonok",
       "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "publishedAt": "2026-12-05T23:16:00+00:00",
-      "projectedAlignment": {
-        "forwards": 11,
-        "defense": 7,
-        "extraForwardUnit": [
-          "Stefan Noesen",
-          "Lenni Hameenaho"
-        ],
-        "extraDefenders": [
-          "Brenden Dillon"
-        ]
-      },
+      "publishedAt": "2026-12-07T21:30:00+00:00",
       "partialFormations": []
     },
     "ducks": {
@@ -736,7 +730,7 @@
       "injured": "Ryan Pulock (shoulder), Anthony Duclair (lower body), Kyle Palmieri (right ACL, right meniscus), Alexander Romanov (torn right ACL)",
       "scratched": "Mitchell Chaffee, Matt Kessel",
       "source": "https://www.nhl.com/news/colorado-avalanche-new-york-islanders-game-preview-december-7-2026",
-      "publishedAt": "2026-12-06T19:04:20.186000+00:00",
+      "publishedAt": "2026-12-07T16:51:00+00:00",
       "partialFormations": []
     },
     "jets": {
@@ -1230,48 +1224,48 @@
       "name": "Rangers",
       "forwards": [
         [
+          "Will Cuylle",
+          "Mika Zibanejad",
+          "Vladimir Tarasenko"
+        ],
+        [
           "Tye Kartye",
           "J.T. Miller",
           "Alexis Lafreniere"
         ],
         [
           "Eeli Tolvanen",
-          "Mika Zibanejad",
+          "Noah Laba",
           "Jaroslav Chmelar"
         ],
         [
-          "Will Cuylle",
-          "Noah Laba",
-          "Max Sasson"
-        ],
-        [
           "Taylor Raddysh",
-          "Glenn Gawdin",
+          "Max Sasson",
           "Matt Rempe"
         ]
       ],
       "defense": [
         [
           "Vladislav Gavrikov",
-          "Sean Durzi"
+          "Adam Fox"
         ],
         [
           "Marcus Pettersson",
-          "Braden Schneider"
+          "Sean Durzi"
         ],
         [
-          "Matthew Robertson",
-          "Scott Morrow"
+          "Scott Morrow",
+          "Braden Schneider"
         ]
       ],
       "goalies": [
         "Joonas Korpisalo",
         "Dylan Garand"
       ],
-      "injured": "Adam Fox (upper body), Pavel Dorofeyev (lower body), Igor Shesterkin (lower body), Joseph Veleno (lower body), Alberts Smits (upper body), Oliver Bjorkstrand (upper body), Gabe Perreault (lower body)",
-      "scratched": "Anton Blidh, Vladimir Tarasenko",
+      "injured": "Igor Shesterkin (lower body), Joseph Veleno (lower body), Alberts Smits (upper body), Oliver Bjorkstrand (upper body), Gabe Perreault (lower body), Pavel Dorofeyev (lower body)",
+      "scratched": "Matthew Robertson, Glenn Gawdin, Marc Del Gaizo",
       "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "publishedAt": "2026-12-05T23:16:00+00:00",
+      "publishedAt": "2026-12-07T21:30:00+00:00",
       "partialFormations": []
     },
     "red wings": {

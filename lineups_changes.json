@@ -132,68 +132,60 @@
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
     },
     "capitals": {
-      "updatedAt": "2026-12-04T17:23:59.003189+00:00",
-      "previousPublishedAt": "2026-11-28T15:57:52.550000+00:00",
-      "publishedAt": "2026-12-03T18:53:00+00:00",
-      "source": "https://www.nhl.com/news/washington-capitals-edmonton-oilers-game-preview-december-3-2026",
+      "updatedAt": "2026-12-08T02:33:07.827705+00:00",
+      "previousPublishedAt": "2026-12-05T23:16:00+00:00",
+      "publishedAt": "2026-12-07T21:30:00+00:00",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
       "events": [
         {
           "type": "moved",
-          "player": "Martin Fehervary",
-          "from": "Obrana 2",
-          "to": "Obrana 1"
+          "player": "Alex Tuch",
+          "from": "Útok 2",
+          "to": "Útok 1"
         },
         {
           "type": "moved",
-          "player": "Cole Hutson",
-          "from": "Obrana 3",
-          "to": "Obrana 2"
+          "player": "Tom Wilson",
+          "from": "Útok 1",
+          "to": "Útok 2"
         },
         {
           "type": "added",
-          "player": "Jack St. Ivany",
-          "to": "Obrana 2"
+          "player": "Ethen Frank",
+          "to": "Útok 4"
         },
         {
-          "type": "moved",
-          "player": "Timothy Liljegren",
-          "from": "Obrana 2",
+          "type": "added",
+          "player": "Rasmus Sandin",
           "to": "Obrana 3"
         },
         {
           "type": "removed",
-          "player": "Jakob Chychrun",
-          "from": "Obrana 1"
+          "player": "Ivan Miroshnichenko",
+          "from": "Útok 4"
+        },
+        {
+          "type": "removed",
+          "player": "Timothy Liljegren",
+          "from": "Obrana 3"
         }
       ],
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
     },
     "blue jackets": {
-      "updatedAt": "2026-12-04T17:23:59.002690+00:00",
-      "previousPublishedAt": "2026-11-26T19:29:28.639000+00:00",
-      "publishedAt": "2026-12-03T17:16:00+00:00",
-      "source": "https://www.nhl.com/news/columbus-blue-jackets-carolina-hurricanes-game-preview-december-3-2026",
+      "updatedAt": "2026-12-08T02:33:07.827539+00:00",
+      "previousPublishedAt": "2026-12-05T23:16:00+00:00",
+      "publishedAt": "2026-12-07T21:30:00+00:00",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
       "events": [
         {
           "type": "added",
-          "player": "Dmitri Voronkov",
-          "to": "Útok 1"
-        },
-        {
-          "type": "moved",
-          "player": "Charlie Coyle",
-          "from": "Útok 1",
-          "to": "Útok 3"
-        },
-        {
-          "type": "moved",
-          "player": "Jack Williams",
-          "from": "Útok 3",
+          "player": "Conor Garland",
           "to": "Útok 4"
         },
         {
           "type": "removed",
-          "player": "Ryan Lomberg",
+          "player": "Isac Lundestrom",
           "from": "Útok 4"
         }
       ],
@@ -550,90 +542,90 @@
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
     },
     "rangers": {
-      "updatedAt": "2026-12-06T04:06:33.621566+00:00",
-      "previousPublishedAt": "2026-12-03T17:11:41.306000+00:00",
-      "publishedAt": "2026-12-05T23:16:00+00:00",
+      "updatedAt": "2026-12-08T02:33:07.827956+00:00",
+      "previousPublishedAt": "2026-12-05T23:16:00+00:00",
+      "publishedAt": "2026-12-07T21:30:00+00:00",
       "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
       "events": [
         {
           "type": "moved",
-          "player": "Tye Kartye",
-          "from": "Útok 2",
-          "to": "Útok 1"
-        },
-        {
-          "type": "moved",
-          "player": "J.T. Miller",
-          "from": "Útok 2",
-          "to": "Útok 1"
-        },
-        {
-          "type": "moved",
-          "player": "Alexis Lafreniere",
-          "from": "Útok 2",
-          "to": "Útok 1"
-        },
-        {
-          "type": "moved",
-          "player": "Eeli Tolvanen",
+          "player": "Will Cuylle",
           "from": "Útok 3",
-          "to": "Útok 2"
+          "to": "Útok 1"
         },
         {
           "type": "moved",
           "player": "Mika Zibanejad",
+          "from": "Útok 2",
+          "to": "Útok 1"
+        },
+        {
+          "type": "added",
+          "player": "Vladimir Tarasenko",
+          "to": "Útok 1"
+        },
+        {
+          "type": "moved",
+          "player": "Tye Kartye",
           "from": "Útok 1",
           "to": "Útok 2"
+        },
+        {
+          "type": "moved",
+          "player": "J.T. Miller",
+          "from": "Útok 1",
+          "to": "Útok 2"
+        },
+        {
+          "type": "moved",
+          "player": "Alexis Lafreniere",
+          "from": "Útok 1",
+          "to": "Útok 2"
+        },
+        {
+          "type": "moved",
+          "player": "Eeli Tolvanen",
+          "from": "Útok 2",
+          "to": "Útok 3"
         },
         {
           "type": "moved",
           "player": "Jaroslav Chmelar",
-          "from": "Útok 3",
-          "to": "Útok 2"
-        },
-        {
-          "type": "moved",
-          "player": "Will Cuylle",
-          "from": "Útok 1",
+          "from": "Útok 2",
           "to": "Útok 3"
         },
         {
           "type": "moved",
           "player": "Max Sasson",
-          "from": "Útok 4",
-          "to": "Útok 3"
-        },
-        {
-          "type": "added",
-          "player": "Glenn Gawdin",
+          "from": "Útok 3",
           "to": "Útok 4"
         },
         {
-          "type": "moved",
-          "player": "Sean Durzi",
-          "from": "Obrana 2",
+          "type": "added",
+          "player": "Adam Fox",
           "to": "Obrana 1"
         },
         {
           "type": "moved",
-          "player": "Braden Schneider",
-          "from": "Obrana 3",
+          "player": "Sean Durzi",
+          "from": "Obrana 1",
           "to": "Obrana 2"
         },
         {
-          "type": "added",
-          "player": "Matthew Robertson",
+          "type": "moved",
+          "player": "Braden Schneider",
+          "from": "Obrana 2",
           "to": "Obrana 3"
         },
         {
           "type": "removed",
-          "player": "Pavel Dorofeyev",
-          "from": "Útok 1"
+          "player": "Glenn Gawdin",
+          "from": "Útok 4"
         },
         {
           "type": "removed",
-          "player": "Adam Fox",
-          "from": "Obrana 1"
+          "player": "Matthew Robertson",
+          "from": "Obrana 3"
         }
       ],
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"

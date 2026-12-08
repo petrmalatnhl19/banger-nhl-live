@@ -10,7 +10,6 @@
         "A.J. Greer",
         "Alex Killorn",
         "Jeff Malott",
-        "Roger McQueen",
         "Nikita Nesterenko",
         "Ryan Poehling",
         "Beckett Sennecke",
@@ -24,12 +23,10 @@
         "Jackson LaCombe",
         "Tristan Luneau",
         "Pavel Mintyukov",
-        "Travis Mitchell",
         "Ian Moore",
         "Stian Solberg"
       ],
       "goalies": [
-        "Laurent Brossoit",
         "Lukas Dostal",
         "Ville Husso"
       ],
@@ -42,7 +39,6 @@
         "A.J. Greer": 8478421,
         "Alex Killorn": 8473986,
         "Jeff Malott": 8482408,
-        "Roger McQueen": 8485400,
         "Nikita Nesterenko": 8481754,
         "Ryan Poehling": 8480068,
         "Beckett Sennecke": 8484762,
@@ -54,20 +50,19 @@
         "Jackson LaCombe": 8481605,
         "Tristan Luneau": 8483482,
         "Pavel Mintyukov": 8483490,
-        "Travis Mitchell": 8484262,
         "Ian Moore": 8482178,
         "Stian Solberg": 8484859,
-        "Laurent Brossoit": 8476316,
         "Lukas Dostal": 8480843,
         "Ville Husso": 8478024
       },
-      "updatedAt": "2026-12-07T12:30:07.792524+00:00",
+      "updatedAt": "2026-12-08T02:32:26.519894+00:00",
       "abbrev": "ANA"
     },
     "bruins": {
       "forwards": [
         "Morgan Geekie",
         "James Hagens",
+        "Ivan Ivan",
         "Tanner Jeannot",
         "Mark Kastelic",
         "Marat Khusnutdinov",
@@ -97,6 +92,7 @@
       "playerIds": {
         "Morgan Geekie": 8479987,
         "James Hagens": 8485395,
+        "Ivan Ivan": 8483930,
         "Tanner Jeannot": 8479661,
         "Mark Kastelic": 8480355,
         "Marat Khusnutdinov": 8482177,
@@ -119,7 +115,7 @@
         "Michael DiPietro": 8480022,
         "Jeremy Swayman": 8480280
       },
-      "updatedAt": "2026-12-07T12:30:07.848990+00:00",
+      "updatedAt": "2026-12-08T02:32:26.613123+00:00",
       "abbrev": "BOS"
     },
     "sabres": {
@@ -185,7 +181,7 @@
         "Ukko-Pekka Luukkonen": 8480045,
         "Alex Lyon": 8479312
       },
-      "updatedAt": "2026-12-07T12:30:07.916456+00:00",
+      "updatedAt": "2026-12-08T02:32:26.704738+00:00",
       "abbrev": "BUF"
     },
     "hurricanes": {
@@ -243,7 +239,7 @@
         "Brandon Bussi": 8483548,
         "Pyotr Kochetkov": 8481611
       },
-      "updatedAt": "2026-12-07T12:30:07.978789+00:00",
+      "updatedAt": "2026-12-08T02:32:26.807374+00:00",
       "abbrev": "CAR"
     },
     "blue jackets": {
@@ -303,7 +299,7 @@
         "Jet Greaves": 8482982,
         "Cam Talbot": 8475660
       },
-      "updatedAt": "2026-12-07T12:30:08.041708+00:00",
+      "updatedAt": "2026-12-08T02:32:26.914466+00:00",
       "abbrev": "CBJ"
     },
     "flames": {
@@ -326,6 +322,7 @@
       ],
       "defense": [
         "Kevin Bahl",
+        "Andreas Englund",
         "Joel Hanley",
         "Yan Kuznetsov",
         "Jake Middleton",
@@ -355,6 +352,7 @@
         "Aydar Suniev": 8484234,
         "Maxim Tsyplakov": 8484958,
         "Kevin Bahl": 8480860,
+        "Andreas Englund": 8477971,
         "Joel Hanley": 8477810,
         "Yan Kuznetsov": 8482165,
         "Jake Middleton": 8478136,
@@ -365,7 +363,7 @@
         "Devin Cooley": 8482445,
         "Dustin Wolf": 8481692
       },
-      "updatedAt": "2026-12-07T12:30:08.104075+00:00",
+      "updatedAt": "2026-12-08T02:32:27.001830+00:00",
       "abbrev": "CGY"
     },
     "blackhawks": {
@@ -394,6 +392,7 @@
         "Wyatt Kaiser",
         "Kevin Korchinski",
         "Artyom Levshunov",
+        "Connor Mackey",
         "Sam Rinzel",
         "Alex Vlasic"
       ],
@@ -424,12 +423,13 @@
         "Wyatt Kaiser": 8482176,
         "Kevin Korchinski": 8483466,
         "Artyom Levshunov": 8484783,
+        "Connor Mackey": 8482067,
         "Sam Rinzel": 8483506,
         "Alex Vlasic": 8481568,
         "Drew Commesso": 8482123,
         "Spencer Knight": 8481519
       },
-      "updatedAt": "2026-12-07T12:30:08.166114+00:00",
+      "updatedAt": "2026-12-08T02:32:27.098901+00:00",
       "abbrev": "CHI"
     },
     "avalanche": {
@@ -493,7 +493,7 @@
         "Ilya Nabokov": 8484996,
         "Scott Wedgewood": 8475809
       },
-      "updatedAt": "2026-12-07T12:30:08.242977+00:00",
+      "updatedAt": "2026-12-08T02:32:27.195790+00:00",
       "abbrev": "COL"
     },
     "stars": {
@@ -557,7 +557,7 @@
         "Casey DeSmith": 8479193,
         "Jake Oettinger": 8479979
       },
-      "updatedAt": "2026-12-07T12:30:08.315719+00:00",
+      "updatedAt": "2026-12-08T02:32:27.306606+00:00",
       "abbrev": "DAL"
     },
     "red wings": {
@@ -580,7 +580,6 @@
       "defense": [
         "Ben Chiarot",
         "Simon Edvinsson",
-        "Andreas Englund",
         "Justin Faulk",
         "Albert Johansson",
         "Anton Johansson",
@@ -609,7 +608,6 @@
         "Lucas Raymond": 8482078,
         "Ben Chiarot": 8475279,
         "Simon Edvinsson": 8482762,
-        "Andreas Englund": 8477971,
         "Justin Faulk": 8475753,
         "Albert Johansson": 8481607,
         "Anton Johansson": 8483679,
@@ -619,7 +617,7 @@
         "Samuel Montembeault": 8478470,
         "Daniil Tarasov": 8480193
       },
-      "updatedAt": "2026-12-07T12:30:08.380430+00:00",
+      "updatedAt": "2026-12-08T02:32:27.394818+00:00",
       "abbrev": "DET"
     },
     "oilers": {
@@ -687,7 +685,7 @@
         "Tristan Jarry": 8477465,
         "Devon Levi": 8482221
       },
-      "updatedAt": "2026-12-07T12:30:08.441783+00:00",
+      "updatedAt": "2026-12-08T02:32:27.488409+00:00",
       "abbrev": "EDM"
     },
     "panthers": {
@@ -747,7 +745,7 @@
         "Jacob Markstrom": 8474593,
         "Akira Schmid": 8481033
       },
-      "updatedAt": "2026-12-07T12:30:08.508536+00:00",
+      "updatedAt": "2026-12-08T02:32:27.609853+00:00",
       "abbrev": "FLA"
     },
     "kings": {
@@ -805,7 +803,7 @@
         "Anton Forsberg": 8476341,
         "Darcy Kuemper": 8475311
       },
-      "updatedAt": "2026-12-07T12:30:08.572537+00:00",
+      "updatedAt": "2026-12-08T02:32:27.732050+00:00",
       "abbrev": "LAK"
     },
     "wild": {
@@ -865,7 +863,7 @@
         "Filip Gustavsson": 8479406,
         "Jesper Wallstedt": 8482661
       },
-      "updatedAt": "2026-12-07T12:30:08.645709+00:00",
+      "updatedAt": "2026-12-08T02:32:27.850782+00:00",
       "abbrev": "MIN"
     },
     "canadiens": {
@@ -927,7 +925,7 @@
         "Jakub Dobes": 8482487,
         "Jacob Fowler": 8484170
       },
-      "updatedAt": "2026-12-07T12:30:08.708290+00:00",
+      "updatedAt": "2026-12-08T02:32:27.943961+00:00",
       "abbrev": "MTL"
     },
     "devils": {
@@ -945,7 +943,8 @@
         "Anthony Mantha",
         "Timo Meier",
         "Stefan Noesen",
-        "Evan Rodrigues"
+        "Evan Rodrigues",
+        "Riley Tufte"
       ],
       "defense": [
         "Declan Chisholm",
@@ -976,6 +975,7 @@
         "Timo Meier": 8478414,
         "Stefan Noesen": 8476474,
         "Evan Rodrigues": 8478542,
+        "Riley Tufte": 8479362,
         "Declan Chisholm": 8480990,
         "Brenden Dillon": 8475455,
         "Dougie Hamilton": 8476462,
@@ -987,7 +987,7 @@
         "Jake Allen": 8474596,
         "Connor Hellebuyck": 8476945
       },
-      "updatedAt": "2026-12-07T12:30:08.775229+00:00",
+      "updatedAt": "2026-12-08T02:32:28.049327+00:00",
       "abbrev": "NJD"
     },
     "predators": {
@@ -1045,7 +1045,7 @@
         "Justus Annunen": 8481020,
         "Juuse Saros": 8477424
       },
-      "updatedAt": "2026-12-07T12:30:08.833251+00:00",
+      "updatedAt": "2026-12-08T02:32:28.140672+00:00",
       "abbrev": "NSH"
     },
     "islanders": {
@@ -1109,7 +1109,7 @@
         "Ilya Sorokin": 8478009,
         "Semyon Varlamov": 8473575
       },
-      "updatedAt": "2026-12-07T12:30:08.904346+00:00",
+      "updatedAt": "2026-12-08T02:32:28.238123+00:00",
       "abbrev": "NYI"
     },
     "rangers": {
@@ -1181,7 +1181,7 @@
         "Joonas Korpisalo": 8476914,
         "Igor Shesterkin": 8478048
       },
-      "updatedAt": "2026-12-07T12:30:08.966937+00:00",
+      "updatedAt": "2026-12-08T02:32:28.327874+00:00",
       "abbrev": "NYR"
     },
     "senators": {
@@ -1239,7 +1239,7 @@
         "Samuel Ersson": 8481035,
         "Linus Ullmark": 8476999
       },
-      "updatedAt": "2026-12-07T12:30:09.035849+00:00",
+      "updatedAt": "2026-12-08T02:32:28.430275+00:00",
       "abbrev": "OTT"
     },
     "flyers": {
@@ -1301,7 +1301,7 @@
         "Dan Vladar": 8478435,
         "Joseph Woll": 8479361
       },
-      "updatedAt": "2026-12-07T12:30:09.103414+00:00",
+      "updatedAt": "2026-12-08T02:32:28.546710+00:00",
       "abbrev": "PHI"
     },
     "penguins": {
@@ -1365,7 +1365,7 @@
         "Sergei Murashov": 8483703,
         "Arturs Silovs": 8481668
       },
-      "updatedAt": "2026-12-07T12:30:09.181599+00:00",
+      "updatedAt": "2026-12-08T02:32:28.641362+00:00",
       "abbrev": "PIT"
     },
     "kraken": {
@@ -1431,7 +1431,7 @@
         "Philipp Grubauer": 8475831,
         "Nikke Kokko": 8483668
       },
-      "updatedAt": "2026-12-07T12:30:09.242643+00:00",
+      "updatedAt": "2026-12-08T02:32:28.727003+00:00",
       "abbrev": "SEA"
     },
     "sharks": {
@@ -1491,7 +1491,7 @@
         "Yaroslav Askarov": 8482137,
         "Alex Nedeljkovic": 8477968
       },
-      "updatedAt": "2026-12-07T12:30:09.305766+00:00",
+      "updatedAt": "2026-12-08T02:32:28.821278+00:00",
       "abbrev": "SJS"
     },
     "blues": {
@@ -1499,7 +1499,6 @@
         "Jonatan Berggren",
         "Pavel Buchnevich",
         "Dillon Dube",
-        "Dalibor Dvorsky",
         "Dylan Holloway",
         "Ross Johnston",
         "Aleksanteri Kaskimaki",
@@ -1517,9 +1516,9 @@
         "Philip Broberg",
         "Brandon Carlo",
         "Cam Fowler",
-        "Adam Jiricek",
         "Logan Mailloux",
         "Colton Parayko",
+        "Calle Rosen",
         "Tyler Tucker"
       ],
       "goalies": [
@@ -1530,7 +1529,6 @@
         "Jonatan Berggren": 8481013,
         "Pavel Buchnevich": 8477402,
         "Dillon Dube": 8479346,
-        "Dalibor Dvorsky": 8484164,
         "Dylan Holloway": 8482077,
         "Ross Johnston": 8477527,
         "Aleksanteri Kaskimaki": 8483463,
@@ -1546,18 +1544,19 @@
         "Philip Broberg": 8481598,
         "Brandon Carlo": 8478443,
         "Cam Fowler": 8475764,
-        "Adam Jiricek": 8484790,
         "Logan Mailloux": 8482733,
         "Colton Parayko": 8476892,
+        "Calle Rosen": 8480157,
         "Tyler Tucker": 8481006,
         "Jordan Binnington": 8476412,
         "Joel Hofer": 8480981
       },
-      "updatedAt": "2026-12-07T12:30:09.369526+00:00",
+      "updatedAt": "2026-12-08T02:32:28.917879+00:00",
       "abbrev": "STL"
     },
     "lightning": {
       "forwards": [
+        "Tristan Allard",
         "Anthony Cirelli",
         "Conor Geekie",
         "Zemgus Girgensons",
@@ -1591,6 +1590,7 @@
         "Andrei Vasilevskiy"
       ],
       "playerIds": {
+        "Tristan Allard": 8484310,
         "Anthony Cirelli": 8478519,
         "Conor Geekie": 8483447,
         "Zemgus Girgensons": 8476878,
@@ -1619,7 +1619,7 @@
         "Dennis Hildeby": 8483710,
         "Andrei Vasilevskiy": 8476883
       },
-      "updatedAt": "2026-12-07T12:30:09.435880+00:00",
+      "updatedAt": "2026-12-08T02:32:29.006669+00:00",
       "abbrev": "TBL"
     },
     "maple leafs": {
@@ -1634,7 +1634,6 @@
         "Gavin McKenna",
         "William Nylander",
         "Nick Paul",
-        "Aatu Räty",
         "Jack Roslovic",
         "Colton Sissons",
         "John Tavares",
@@ -1644,6 +1643,7 @@
         "Nick Blankenburg",
         "Oliver Ekman-Larsson",
         "Jake McCabe",
+        "Cole McWard",
         "Dakota Mermis",
         "Darren Raddysh",
         "Morgan Rielly",
@@ -1666,7 +1666,6 @@
         "Gavin McKenna": 8486067,
         "William Nylander": 8477939,
         "Nick Paul": 8477426,
-        "Aatu Räty": 8482691,
         "Jack Roslovic": 8478458,
         "Colton Sissons": 8476925,
         "John Tavares": 8475166,
@@ -1674,6 +1673,7 @@
         "Nick Blankenburg": 8483565,
         "Oliver Ekman-Larsson": 8475171,
         "Jake McCabe": 8476931,
+        "Cole McWard": 8484287,
         "Dakota Mermis": 8477541,
         "Darren Raddysh": 8478178,
         "Morgan Rielly": 8476853,
@@ -1683,7 +1683,7 @@
         "Sergei Bobrovsky": 8475683,
         "Anthony Stolarz": 8476932
       },
-      "updatedAt": "2026-12-07T12:30:09.499551+00:00",
+      "updatedAt": "2026-12-08T02:32:29.174188+00:00",
       "abbrev": "TOR"
     },
     "mammoth": {
@@ -1749,7 +1749,7 @@
         "Sebastian Cossa": 8482657,
         "Karel Vejmelka": 8478872
       },
-      "updatedAt": "2026-12-07T12:30:09.574300+00:00",
+      "updatedAt": "2026-12-08T02:32:29.270808+00:00",
       "abbrev": "UTA"
     },
     "canucks": {
@@ -1757,6 +1757,7 @@
         "Arshdeep Bains",
         "Brock Boeser",
         "Filip Chytil",
+        "Braeden Cootes",
         "Paul Cotter",
         "Jake DeBrusk",
         "Brendan Gallagher",
@@ -1791,6 +1792,7 @@
         "Arshdeep Bains": 8483395,
         "Brock Boeser": 8478444,
         "Filip Chytil": 8480078,
+        "Braeden Cootes": 8485385,
         "Paul Cotter": 8481032,
         "Jake DeBrusk": 8478498,
         "Brendan Gallagher": 8475848,
@@ -1816,7 +1818,7 @@
         "Kevin Lankinen": 8480947,
         "Leevi Meriläinen": 8482447
       },
-      "updatedAt": "2026-12-07T12:30:09.643957+00:00",
+      "updatedAt": "2026-12-08T02:32:29.432022+00:00",
       "abbrev": "VAN"
     },
     "golden knights": {
@@ -1872,7 +1874,7 @@
         "Carter Hart": 8479394,
         "Adin Hill": 8478499
       },
-      "updatedAt": "2026-12-07T12:30:09.718375+00:00",
+      "updatedAt": "2026-12-08T02:32:29.606077+00:00",
       "abbrev": "VGK"
     },
     "jets": {
@@ -1932,7 +1934,7 @@
         "Nico Daws": 8482076,
         "Stuart Skinner": 8479973
       },
-      "updatedAt": "2026-12-07T12:30:09.781279+00:00",
+      "updatedAt": "2026-12-08T02:32:29.774221+00:00",
       "abbrev": "WPG"
     },
     "capitals": {
@@ -1996,9 +1998,9 @@
         "Clay Stevenson": 8483532,
         "Logan Thompson": 8480313
       },
-      "updatedAt": "2026-12-07T12:30:09.847845+00:00",
+      "updatedAt": "2026-12-08T02:32:30.022313+00:00",
       "abbrev": "WSH"
     }
   },
-  "fetchedAt": "2026-12-07T12:30:09.847868+00:00"
+  "fetchedAt": "2026-12-08T02:32:30.022332+00:00"
 }
