@@ -157,3 +157,10 @@ html body:not(#v2a):not(#v2b):not(#v2c) .wrap>details.lineup-health[open]>summar
 html body:not(#v2a):not(#v2b):not(#v2c) #content button.dash-link{background:none;border:0;box-shadow:none;padding:3px 4px;min-height:0;border-radius:0;color:#5fd8f0;font-size:12px;font-weight:800}
 html body:not(#v2a):not(#v2b):not(#v2c) #content #dashRefresh{background:none!important;border:0!important;box-shadow:none!important;color:#5fd8f0;font-size:21px;min-width:36px;min-height:36px;width:36px;height:36px;padding:0;border-radius:50%!important}
 html body:not(#v2a):not(#v2b):not(#v2c) #dashTeamRows .dash-row-button .dash-position{width:26px;height:26px;min-width:26px;font-size:13px}
+
+/* ===== design-v2.4: vzor ledu v pozadí karet a lídři s portrétem nad řádkem a logem za ním (jen vzhled) ===== */
+html body:not(#v2a):not(#v2b):not(#v2c) .dash-panel,html body:not(#v2a):not(#v2b):not(#v2c) .dash-games-unified{
+  background:linear-gradient(110deg,#071a2c9c,#041221bc 55%,#0922378f),var(--v2-ice) 50% 50%/cover no-repeat,#061423!important}
+html body:not(#v2a):not(#v2b):not(#v2c) #dashPlayerRows .dash-leader-row{position:relative;isolation:isolate;overflow:visible!important;min-height:52px!important;height:52px!important;padding-top:0!important;padding-bottom:0!important;margin-top:9px}
+html body:not(#v2a):not(#v2b):not(#v2c) #dashPlayerRows .dash-leader-row .dash-portrait{position:relative;z-index:2;align-self:flex-end;width:62px!important;height:64px!important;min-width:62px!important;max-width:62px!important;flex:0 0 62px!important;margin-top:-12px;object-fit:contain!important;object-position:50% 100%!important;border-radius:0!important;background:none!important;border:0!important;box-shadow:none!important;filter:drop-shadow(0 0 4px #a5eaff45) drop-shadow(0 2px 2px #0008)}
+html body:not(#v2a):not(#v2b):not(#v2c) #dashPlayerRows .dash-leader-row .dash-leader-logo{position:absolute;z-index:1;left:44px;top:50%;margin:0!important;transform:translateY(-50%) scale(2.3);opacity:.3;pointer-events:none}
