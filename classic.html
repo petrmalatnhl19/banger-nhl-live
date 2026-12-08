@@ -2927,7 +2927,7 @@ function uxRenderDays(){
  strip.querySelector('.active')?.scrollIntoView({block:'nearest',inline:'center'});
 }
 const bangerInitialTab=bangerNavigationTabs.has(history.state?.bangerTab)?history.state.bangerTab:'dashboard';
-try{const bangerUrlGame=new URLSearchParams(location.search).get('game')||'';if(/^\d{6,12}$/.test(bangerUrlGame))window.addEventListener('load',()=>setTimeout(()=>{try{detail(bangerUrlGame,document.createElement('button'))}catch(e){console.warn('game',e)}},300))}catch(e){}
+try{const bangerUrlGame=new URLSearchParams(location.search).get('game')||'';if(/^\d{6,12}$/.test(bangerUrlGame))window.addEventListener('load',()=>setTimeout(()=>{try{analyzeGame(bangerUrlGame,document.createElement('button'))}catch(e){console.warn('game',e)}},300))}catch(e){}
 try{const bangerUrlTab=new URLSearchParams(location.search).get('tab')||'';if(!history.state?.bangerTab&&bangerUrlTab!=='dashboard'&&bangerNavigationTabs.has(bangerUrlTab))window.addEventListener('load',()=>setTimeout(()=>{try{activate(bangerUrlTab)}catch(e){console.warn('tab',e)}},0))}catch(e){}
 // Reload preserves the selected tab; an open LIVE modal is not restored after reload.
 if(!history.state||history.state.bangerTab!==bangerInitialTab||history.state.bangerModal)history.replaceState({bangerTab:bangerInitialTab},'',location.href);
