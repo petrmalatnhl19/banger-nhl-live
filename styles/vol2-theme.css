@@ -83,7 +83,8 @@ html body:not(#v2a):not(#v2b) .analyst-list>.analyst-list-card .btn[data-analyze
 html body:not(#v2a):not(#v2b) .analyst-list>.analyst-list-card .btn[data-game]{grid-column:2}
 @media (min-width:760px){html body:not(#v2a):not(#v2b) .analyst-list{grid-template-columns:1fr 1fr!important}html body:not(#v2a):not(#v2b) .analyst-list::before{grid-column:1/-1}}
 
-/* řádky zápasů pod sebou jako ve VOL2: čas vlevo, kluby a VS uprostřed */
+/* řádky zápasů pod sebou jako ve VOL2 – jen na širší obrazovce; na mobilu zůstává Petrovo kompaktní rozložení (testy 40–46 px) */
+@media (min-width:761px){
 html body:not(#v2a):not(#v2b) .dash-game-grid{grid-template-columns:1fr!important;gap:7px!important}
 html body:not(#v2a):not(#v2b) .dash-game{display:grid!important;grid-template-columns:64px minmax(0,1fr) 12px!important;align-items:center!important;
   gap:8px!important;min-height:62px!important;padding:7px 9px!important;border-radius:13px!important}
@@ -96,10 +97,12 @@ html body:not(#v2a):not(#v2b) .dash-game-hint{grid-column:3;grid-row:1;position:
 html body:not(#v2a):not(#v2b) .dash-game-hint{align-self:center!important;transform:none!important;top:auto!important;right:auto!important}
 html body:not(#v2a):not(#v2b) .dash-game-teams>strong{background:none!important;border:0!important;box-shadow:none!important;padding:0 4px!important;
   font-style:italic;font-weight:950;font-size:21px!important;color:#f1faff;text-shadow:0 2px 2px #02060e;letter-spacing:-.03em}
-html body:not(#v2a):not(#v2b) .dash-game-teams img{width:40px!important;height:40px!important;filter:drop-shadow(0 1px 1px #0009)}
+html body:not(#v2a):not(#v2b) .dash-game-teams img{width:46px!important;height:46px!important;filter:drop-shadow(0 1px 1px #0009)}
 html body:not(#v2a):not(#v2b) .dash-game-teams b{font-weight:900}
 html body:not(#v2a):not(#v2b) .dash-panel{align-content:start!important}
 html body:not(#v2a):not(#v2b) .dash-panel .dash-row{min-height:0!important;height:auto!important;padding-top:8px!important;padding-bottom:8px!important}
+
+}
 
 /* karty v sekci Zápasy: stejné tlumené panely jako řádky VOL2 */
 html body:not(#v2a):not(#v2b) #content .game{border:1px solid var(--v2-line)!important;border-radius:16px!important;
