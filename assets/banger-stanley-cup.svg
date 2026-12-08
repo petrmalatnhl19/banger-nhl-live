@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 270" role="img" aria-label="Original BANGER illustration of the Stanley Cup">
+<defs>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#364550"/><stop offset=".13" stop-color="#a1b0bb"/><stop offset=".25" stop-color="#eaf4f8"/><stop offset=".36" stop-color="#84939d"/><stop offset=".51" stop-color="#dfe8ef"/><stop offset=".69" stop-color="#596a77"/><stop offset=".82" stop-color="#f8fcff"/><stop offset="1" stop-color="#46545e"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#effaff"/><stop offset=".48" stop-color="#45535f"/><stop offset="1" stop-color="#c5d3dc"/></linearGradient>
+<radialGradient id="bowl"><stop stop-color="#25313c"/><stop offset=".8" stop-color="#53626d"/><stop offset="1" stop-color="#d2e0e9"/></radialGradient>
+<pattern id="engrave" width="12" height="6" patternUnits="userSpaceOnUse"><path d="M1 2h3m2 0h4M2 4h6" stroke="#263b49" stroke-width=".55" opacity=".65"/></pattern>
+</defs>
+<g stroke="#c6d4df" stroke-width=".7">
+<path d="M43 19 Q43 49 67 62 L67 69 H93 V62 Q117 49 117 19Z" fill="url(#metal)"/>
+<ellipse cx="80" cy="19" rx="38" ry="10" fill="url(#rim)"/><ellipse cx="80" cy="19" rx="34" ry="7" fill="url(#bowl)"/>
+<path d="M47 29 Q80 41 113 29 M53 46 Q80 57 107 46" fill="none" stroke="#edf4f8" stroke-opacity=".6"/>
+<path d="M64 63 H96 L99 76 Q80 83 61 76Z" fill="url(#metal)"/>
+<ellipse cx="80" cy="76" rx="23" ry="5" fill="url(#rim)"/>
+<path d="M57 77 L103 77 L108 94 Q80 103 52 94Z" fill="url(#metal)"/>
+<ellipse cx="80" cy="96" rx="30" ry="6" fill="url(#rim)"/>
+<path d="M47 97 Q80 106 113 97 L116 119 Q80 130 44 119Z" fill="url(#metal)"/>
+<path d="M41 120 Q80 132 119 120 L122 142 Q80 154 38 142Z" fill="url(#metal)"/>
+<path d="M35 144 Q80 157 125 144 L126 165 Q80 178 34 165Z" fill="url(#metal)"/>
+<path d="M32 167 Q80 180 128 167 L128 188 Q80 201 32 188Z" fill="url(#metal)"/>
+<path d="M30 190 Q80 203 130 190 L130 211 Q80 224 30 211Z" fill="url(#metal)"/>
+<path d="M28 213 Q80 226 132 213 L132 234 Q80 247 28 234Z" fill="url(#metal)"/>
+<path d="M25 236 Q80 250 135 236 L135 247 Q80 262 25 247Z" fill="url(#metal)"/>
+<path d="M24 247 Q80 261 136 247 L136 252 Q80 267 24 252Z" fill="url(#rim)"/>
+</g>
+<g fill="url(#engrave)" opacity=".75"><path d="M49 103 Q80 112 111 103 L112 116 Q80 126 48 116Z"/><path d="M43 126 Q80 138 117 126 L118 139 Q80 150 42 139Z"/><path d="M37 150 Q80 161 123 150 L123 162 Q80 174 37 162Z"/><path d="M35 173 Q80 185 125 173 L125 185 Q80 197 35 185Z"/><path d="M33 196 Q80 208 127 196 L127 208 Q80 220 33 208Z"/><path d="M31 219 Q80 231 129 219 L129 231 Q80 244 31 231Z"/></g>
+<g fill="none" stroke="#f4fbff" stroke-width="1.5" opacity=".56"><path d="M44 120 Q80 132 116 120 M38 143 Q80 155 122 143 M34 166 Q80 178 126 166 M32 189 Q80 201 128 189 M30 212 Q80 224 130 212 M28 235 Q80 248 132 235"/></g>
+</svg>
