@@ -20,7 +20,7 @@ const id=process.env.NHL_VIDEO_GAME_ID||'2026020335';
  try{
   const context=await browser.newContext({...devices['Pixel 7'],acceptDownloads:false});
   const page=await context.newPage();
-  await page.goto('http://127.0.0.1:8765/');
+  await page.goto('http://127.0.0.1:8765/classic.html');
   await page.addScriptTag({path:require('node:path').resolve('video/live-highlights.js')});
   await page.addScriptTag({path:require('node:path').resolve('video/goal-video-map.js')});
   await page.addScriptTag({path:require('node:path').resolve('video/live-highlights-ui.js')});

@@ -57,7 +57,7 @@ const {play, game} = require('./commentary_fixture.cjs');
       : kind === 'standings' ? { standings: [] } : { data: [], total: 0 };
     await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(data) });
   });
-  await page.goto(pathToFileURL(path.resolve('index.html')).href, { waitUntil: 'domcontentloaded' });
+  await page.goto(pathToFileURL(path.resolve('classic.html')).href, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => document.querySelector('#status')?.textContent.includes('Dashboard · aktualizováno'), { timeout: 15000 });
   await require('./test-game-lineups.cjs')(page, assert);
   if (errors.length) throw Error('JavaScript errors on startup: ' + errors.join(' | '));

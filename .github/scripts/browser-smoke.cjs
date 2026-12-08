@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   try {
-    const response = await page.goto('http://127.0.0.1:8765/', {
+    const response = await page.goto('http://127.0.0.1:8765/classic.html', {
       waitUntil: 'domcontentloaded',
       timeout: 30000
     });

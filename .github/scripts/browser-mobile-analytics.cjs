@@ -44,7 +44,7 @@ async function check(browser, width) {
         : { data: [], total: 0, games: [] };
       return route.fulfill({ json: data });
     });
-    await page.goto("http://127.0.0.1:8765/", { waitUntil: "domcontentloaded" });
+    await page.goto("http://127.0.0.1:8765/classic.html", { waitUntil: "domcontentloaded" });
     await page.locator("#dashRefresh").waitFor({ state: "attached" });
     const mobileNav = page.locator("#uxMobileNav");
     const analyst = mobileNav.getByRole("button", { name: "Analytika" });

@@ -15,7 +15,7 @@ if(k==='score')return r.fulfill({json:{games:p.get('date')===day?[{id:2026020100
 if(k==='skaters')return r.fulfill({json:{total:5,data:['Connor McDavid','Nathan MacKinnon','Jason Robertson','Leon Draisaitl','David Pastrnak'].map((name,i)=>({playerId:[8478402,8477492,8480027,8477934,8477956][i],skaterFullName:name,teamAbbrevs:['EDM','COL','DAL','EDM','BOS'][i],points:40-i}))}});
 return r.fulfill({json:{standings:['DAL','COL','CAR','BOS','MIN'].map((c,i)=>({teamAbbrev:{default:c},teamName:{default:c},points:35-i,gamesPlayed:25-i})),data:[]}});
 });
-await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
+await page.goto('http://127.0.0.1:8765/classic.html',{waitUntil:'domcontentloaded'});
 await page.locator('.dash-games-unified .dash-game').first().waitFor();
 await page.locator('#dashPlayerRows .dash-row').first().waitFor();
 assert.equal(await page.locator('.dash-games-unified .dash-game').count(),2);

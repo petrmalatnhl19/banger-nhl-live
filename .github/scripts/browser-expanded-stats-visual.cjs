@@ -14,7 +14,7 @@ for(const width of [360,390,430]){
  if(p.get('kind')==='advanced'){const data=[1,2,3].map(i=>({playerId:i,skaterFullName:'Test hráč '+i,goalieFullName:'Test brankář '+i,teamFullName:'Test tým '+i,points:30-i,goals:12-i,hits:20-i,wins:10-i,ppPoints:8-i}));return r.fulfill({json:{total:data.length,data}});}
  return r.fulfill({json:{games:[],standings:[],data:[]}});
  });
- await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
+ await page.goto('http://127.0.0.1:8765/classic.html',{waitUntil:'domcontentloaded'});
  await page.locator('#uxMobileNav [data-ux-tab="advanced"]').click();
  assert.equal(await page.locator('[data-adv-section]').count(),6);
  for(const id of ['attack','defense','goalies','special','xg','teams']){

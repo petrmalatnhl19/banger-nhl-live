@@ -2,6 +2,7 @@
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
 const BASE = "http://127.0.0.1:8765/";
+const APP = BASE + "classic.html";
 (async () => {
  const browser = await chromium.launch({headless:false,args:["--enable-features=BackForwardCache"]});
  try {

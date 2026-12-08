@@ -1,7 +1,7 @@
 """Apply small, idempotent goalie integration patches to the existing NHL UI."""
 from pathlib import Path
 
-path = Path(__file__).resolve().parent.parent / "index.html"
+path = Path(__file__).resolve().parent.parent / "classic.html"
 html = path.read_text(encoding="utf-8")
 changes = 0
 

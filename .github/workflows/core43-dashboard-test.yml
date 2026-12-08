@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'index.html'
+      - 'classic.html'
       - 'scripts/core43_verified_dashboard.js'
       - 'scripts/test_core43_verified_dashboard.cjs'
       - '.github/workflows/core43-dashboard-test.yml'

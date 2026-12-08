@@ -109,7 +109,7 @@ jobs:
           from urllib.parse import urlsplit, unquote
 
           root = Path.cwd()
-          html = (root / 'index.html').read_text(encoding='utf-8')
+          html = (root / 'classic.html').read_text(encoding='utf-8')
           class Scripts(HTMLParser):
               def __init__(self):
                   super().__init__()

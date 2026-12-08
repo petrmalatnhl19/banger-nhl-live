@@ -7,7 +7,7 @@ const assert=require('node:assert/strict');
  try{
   const context=await browser.newContext({...devices['Pixel 7']});
   const page=await context.newPage();
-  await page.goto('http://127.0.0.1:8765/');
+  await page.goto('http://127.0.0.1:8765/classic.html');
   await page.waitForFunction(()=>Boolean(window.BangerLiveHighlights&&window.BangerGoalVideoMap));
   const report=await page.evaluate(async()=>{
    const gameId='2026020335';

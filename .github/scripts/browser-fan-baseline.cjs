@@ -42,7 +42,7 @@ async function main() {
             }
             return route.abort();
           });
-          await page.goto(origin, {waitUntil: 'domcontentloaded'});
+          await page.goto(origin + '/classic.html', {waitUntil: 'domcontentloaded'});
           await page.locator('.dash-games-unified .dash-game').first().waitFor();
           await page.locator('#bangerLanguageSelect').selectOption(locale);
           await page.locator('#dashPlayerRows .dash-row').first().waitFor();

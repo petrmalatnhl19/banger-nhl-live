@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
-const html = fs.readFileSync('index.html', 'utf8');
+const html = fs.readFileSync('classic.html', 'utf8');
 const tags = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)];
 assert(tags.length > 0, 'No script tags found');
 let inlineCount = 0;
@@ -18,7 +18,7 @@ for (const [tag, attributes, source] of tags) {
     new vm.Script(fs.readFileSync(file, 'utf8'), { filename: relative });
     externalCount++;
   } else if (source.trim()) {
-    new vm.Script(source, { filename: 'index.html:inline-' + (++inlineCount) });
+    new vm.Script(source, { filename: 'classic.html:inline-' + (++inlineCount) });
   }
 }
 assert(inlineCount > 0, 'Expected app inline scripts');

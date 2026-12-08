@@ -6,7 +6,7 @@ const {chromium}=require("playwright");
  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
  const page=await context.newPage();
  try{
-  const response=await page.goto("http://127.0.0.1:8765/",{waitUntil:"domcontentloaded",timeout:30000});
+  const response=await page.goto("http://127.0.0.1:8765/classic.html",{waitUntil:"domcontentloaded",timeout:30000});
   assert(response?.ok(),"application must load before disconnect");
   await page.waitForFunction(()=>history.state?.bangerTab==="dashboard",{timeout:15000});
   await context.setOffline(true);

@@ -35,7 +35,7 @@ const game = (id, name) => ({
       }
       return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(game(Number(id), id === "71001" ? "DAL" : id === "71002" ? "NYR" : "UTA")) }).catch(() => {});
     });
-    const response = await page.goto("http://127.0.0.1:8765/", { waitUntil: "domcontentloaded" });
+    const response = await page.goto("http://127.0.0.1:8765/classic.html", { waitUntil: "domcontentloaded" });
     assert(response?.ok(), "application entrypoint must load");
 
     // Two concurrent reads of the same game must share exactly one in-flight fetch.

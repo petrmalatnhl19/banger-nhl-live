@@ -88,7 +88,7 @@ assert.equal(fixture('INVALID').ctx.window.BangerFavoriteTeam.get(),'','reject i
 console.log('FAN-06 offline preference and highlighting checks passed');
 
 // FAN-17: verify advanced statistics use the actual data team code, not only table column 3.
-const html=fs.readFileSync(require('node:path').join(__dirname,'../index.html'),'utf8');
+const html=fs.readFileSync(require('node:path').join(__dirname,'../classic.html'),'utf8');
 const advStart=html.indexOf('function renderAdvanced(){');
 const advEnd=html.indexOf('const bangerNavigationTabs=',advStart);
 assert(advStart>0&&advEnd>advStart,'advanced renderer exists');

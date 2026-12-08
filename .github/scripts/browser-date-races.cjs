@@ -46,7 +46,7 @@ const fixtures = {
         body: JSON.stringify({ games: fixtures[date] })
       }).catch(() => {});
     });
-    const response = await page.goto("http://127.0.0.1:8765/", {
+    const response = await page.goto("http://127.0.0.1:8765/classic.html", {
       waitUntil: "domcontentloaded", timeout: 30000
     });
     assert(response?.ok(), "application entrypoint must load");

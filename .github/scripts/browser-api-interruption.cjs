@@ -24,7 +24,7 @@ const { chromium } = require("playwright");
         body: JSON.stringify({ data: [{ playerId: 999999, skaterFullName: "Test Player", teamAbbrevs: "DAL", points: 1, goals: 1, assists: 0, gamesPlayed: 1 }], total: 1 })
       });
     });
-    const response = await page.goto("http://127.0.0.1:8765/", { waitUntil: "domcontentloaded", timeout: 30000 });
+    const response = await page.goto("http://127.0.0.1:8765/classic.html", { waitUntil: "domcontentloaded", timeout: 30000 });
     assert(response?.ok(), "app entrypoint must load");
 
     const openStats = async () => {
