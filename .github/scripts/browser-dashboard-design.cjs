@@ -42,9 +42,10 @@ assert.ok(await page.locator('#dashPlayerRows .dash-leader-row').first().evaluat
 assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
 
 if(width!==1280){
-for(const selector of ['.dash-games-unified .dash-game:not(.dash-game-live)','#dashPlayerRows .dash-leader-row','#dashTeamRows .dash-row-button']){
+// design-v2.2 (vzhled VOL2): řádky zápasů zůstávají kompaktní, lídři a týmy mají výšku jako ve VOL2
+for(const [selector,min,max] of [['.dash-games-unified .dash-game:not(.dash-game-live)',40,46],['#dashPlayerRows .dash-leader-row',50,62],['#dashTeamRows .dash-row-button',40,52]]){
  const heights=await page.locator(selector).evaluateAll(es=>es.map(e=>e.getBoundingClientRect().height));
- assert(heights.length&&heights.every(h=>h>=40&&h<=46),selector+' compact height: '+heights.join(','));
+ assert(heights.length&&heights.every(h=>h>=min&&h<=max),selector+' compact height: '+heights.join(','));
 }
 const liveGeometry=await page.locator('.dash-games-unified .dash-game-live').evaluate(e=>{
  const card=e.getBoundingClientRect();
