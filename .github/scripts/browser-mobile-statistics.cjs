@@ -50,7 +50,7 @@ async function testViewport(browser, width) {
     const column = key => table.locator(`[data-sort-key="${key}"]`);
     const category = key => page.locator(`#uxStatsHub [data-ux-tab="${key}"]`);
     const names = () => table.locator("tbody .playerlink").allTextContents();
-    const response = await page.goto("http://127.0.0.1:8765/", { waitUntil: "domcontentloaded" });
+    const response = await page.goto("http://127.0.0.1:8765/classic.html", { waitUntil: "domcontentloaded" });
     assert(response?.ok());
     await page.locator("#dashRefresh").waitFor({ state: "attached" });
     const statsNav = page.locator('#uxMobileNav [data-ux-tab="skaters"]');

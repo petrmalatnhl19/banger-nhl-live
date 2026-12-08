@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-const html = fs.readFileSync('index.html','utf8');
+const html = fs.readFileSync('classic.html','utf8');
 const css = fs.readFileSync('styles/ux-01-compact-games.css','utf8');
 const start = html.indexOf("let uxSelectedGameFilter='all';");
 const end = html.indexOf("function uxRenderDays()",start);

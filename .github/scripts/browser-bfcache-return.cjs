@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
 
 const BASE = "http://127.0.0.1:8765/";
+const APP = BASE + "classic.html";
 const AWAY = BASE + "stab-05-13-away.html";
 const DAY = "2026-11-16";
 const GAME_ID = 851316;
@@ -51,7 +52,7 @@ const fixture = (score) => ({ games: [{
       status: 200, contentType: "text/html",
       body: '<!doctype html><title>Away page</title><h1 id="away">Away</h1>'
     }));
-    const response = await page.goto(BASE, { waitUntil: "domcontentloaded" });
+    const response = await page.goto(APP, { waitUntil: "domcontentloaded" });
     assert(response?.ok(), "application must load");
     await page.locator('#uxMobileNav [data-ux-tab="games"]').click();
     await page.waitForFunction(() => S.tab === "games");

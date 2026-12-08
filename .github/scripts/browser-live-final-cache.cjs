@@ -38,7 +38,7 @@ const { chromium } = require("playwright");
       const body = kind === "score" ? score() : kind === "game" ? landing() : boxscore();
       return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) });
     });
-    const response = await page.goto("http://127.0.0.1:8765/", { waitUntil: "domcontentloaded", timeout: 30000 });
+    const response = await page.goto("http://127.0.0.1:8765/classic.html", { waitUntil: "domcontentloaded", timeout: 30000 });
     assert(response?.ok(), "app must load");
     await page.locator('#uxMobileNav [data-ux-tab="games"]').click();
     await page.waitForFunction(() => S.tab === "games" && document.querySelectorAll("#content .grid > article").length === 1, null, { timeout: 10000 });

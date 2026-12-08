@@ -11,7 +11,7 @@ const path=require('node:path');
   await context.route('https://www.nhl.com/video/video15-navigation-test',route=>
    route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>Official NHL navigation fixture</title><p id="fixture">Offline test page</p>'}));
   const page=await context.newPage();
-  await page.goto('http://127.0.0.1:8765/');
+  await page.goto('http://127.0.0.1:8765/classic.html');
   for(const script of ['video/live-highlights.js','video/live-highlights-ui.js'])
    await page.addScriptTag({path:path.resolve(script)});
   await page.evaluate(()=>{

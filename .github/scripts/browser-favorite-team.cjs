@@ -12,7 +12,7 @@ const { chromium } = require("playwright");
         const errors = [];
         page.on("pageerror", e => errors.push(e.message));
         await page.route("https://fonts.googleapis.com/**", r => r.abort());
-        await page.goto("http://127.0.0.1:8765/", { waitUntil: "domcontentloaded" });
+        await page.goto("http://127.0.0.1:8765/classic.html", { waitUntil: "domcontentloaded" });
         const picker = page.locator("header.top .fan-team-picker");
         await picker.waitFor({ state: "attached" });
         const summary = picker.locator("summary");

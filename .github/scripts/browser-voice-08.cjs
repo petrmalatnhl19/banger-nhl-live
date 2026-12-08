@@ -55,7 +55,7 @@ const {event, shooter, feed} = require('./voice-08-fixture.cjs');
             const data = kind === 'playbyplay' ? live : kind === 'game' ? {...live, summary: {scoring: []}} : {games: []};
             return route.fulfill({json: data});
         });
-        const response = await page.goto('http://127.0.0.1:8765/', {waitUntil: 'domcontentloaded'});
+        const response = await page.goto('http://127.0.0.1:8765/classic.html', {waitUntil: 'domcontentloaded'});
         assert.ok(response?.ok());
         await page.evaluate(id => { void detail(id, document.createElement('button')); }, id);
         await page.locator('[data-match-tab="commentary"]').click();

@@ -1,7 +1,8 @@
 "use strict";
 const assert=require("node:assert/strict");
 const {chromium}=require("playwright");
-const BASE="http://127.0.0.1:8765/";
+const BASE = "http://127.0.0.1:8765/";
+const APP = BASE + "classic.html";
 (async()=>{
  const browser=await chromium.launch({headless:true});
  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
@@ -9,7 +10,7 @@ const BASE="http://127.0.0.1:8765/";
  const errors=[];
  page.on("pageerror",e=>errors.push(e.message));
  try{
-  const response=await page.goto(BASE,{waitUntil:"domcontentloaded",timeout:30000});
+  const response=await page.goto(APP,{waitUntil:"domcontentloaded",timeout:30000});
   assert(response&&response.ok(),"application must load");
   await page.waitForFunction(()=>window.history.state?.bangerTab==="dashboard",{timeout:15000});
   const state=()=>page.evaluate(()=>({tab:history.state?.bangerTab,ui:S.tab,modal:history.state?.bangerModal,href:location.href}));

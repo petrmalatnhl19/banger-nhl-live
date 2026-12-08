@@ -9,7 +9,7 @@ const path=require('node:path');
  try{
   const context=await browser.newContext({...devices['Pixel 7'],acceptDownloads:false});
   const page=await context.newPage();
-  await page.goto('http://127.0.0.1:8765/');
+  await page.goto('http://127.0.0.1:8765/classic.html');
   await page.addScriptTag({path:path.resolve('video/live-highlights.js')});
   await page.addScriptTag({path:path.resolve('video/goal-video-map.js')});
   await page.addScriptTag({path:path.resolve('video/live-highlights-ui.js')});

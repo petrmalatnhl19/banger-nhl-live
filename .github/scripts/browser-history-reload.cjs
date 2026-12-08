@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
 
 const BASE = "http://127.0.0.1:8765/";
+const APP = BASE + "classic.html";
 const DAY = "2026-11-16";
 const GAME_ID = 851216;
 const score = date => ({ games: date === DAY ? [{
@@ -52,7 +53,7 @@ const landing = {
         body: JSON.stringify({ games: [], data: [], total: 0 })
       });
     });
-    const response = await page.goto(BASE, { waitUntil: "domcontentloaded", timeout: 30000 });
+    const response = await page.goto(APP, { waitUntil: "domcontentloaded", timeout: 30000 });
     assert(response?.ok(), "app must load");
 
     await page.locator('#uxMobileNav [data-ux-tab="games"]').click();

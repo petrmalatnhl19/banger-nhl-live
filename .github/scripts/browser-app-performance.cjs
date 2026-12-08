@@ -46,7 +46,7 @@ const { chromium } = require("playwright");
     const dashboardScore = page.locator(".dash-games-unified .dash-game-teams strong").first();
     const waitForScore = value => page.waitForFunction(expected =>
       document.querySelector(".dash-games-unified .dash-game-teams strong")?.textContent.trim().startsWith(expected), String(value));
-    await page.goto("http://127.0.0.1:8765/", { waitUntil: "domcontentloaded" });
+    await page.goto("http://127.0.0.1:8765/classic.html", { waitUntil: "domcontentloaded" });
     await waitForScore(2);
     await page.locator("#dashPlayerRows .dash-row").waitFor();
     assert(requested.includes("/splash-portrait.webp"));

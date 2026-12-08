@@ -33,7 +33,7 @@ const { chromium } = require("playwright");
             gamesPlayed: 20, points: request === 1 ? 11 : 99
           }] } });
         });
-        await page.goto("http://127.0.0.1:8765/", { waitUntil: "domcontentloaded" });
+        await page.goto("http://127.0.0.1:8765/classic.html", { waitUntil: "domcontentloaded" });
         await page.locator('#uxMobileNav [data-ux-tab="skaters"]').click();
         const tab = page.locator('#uxStatsHub [data-ux-tab="standings"]');
         await tab.click();
