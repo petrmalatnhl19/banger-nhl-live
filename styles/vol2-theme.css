@@ -1,0 +1,113 @@
+/* BANGER NHL LIVE – vzhled VOL2 (design-v2.0, 8. 12. 2026)
+   Petrův nový vzhled z banger-nhl-live-vol2 přenesený na původní aplikaci.
+   Mění se jen vzhled: navigace, funkce, data a HTML zůstávají beze změny.
+   Vrácení: v index.html smazat jeden řádek <link … styles/vol2-theme.css>. */
+
+:root{--v2-ink:#eefbff;--v2-muted:#a0bacd;--v2-cyan:#83e5fa;--v2-line:#568399;--v2-edge:#83c9df;
+  --v2-ice:url("../assets/vol2/stadium-ice.webp")}
+
+/* ---------- pozadí ---------- */
+html body:not(#v2a){background:radial-gradient(ellipse at 12% 6%,#27648340,transparent 28%),radial-gradient(ellipse at 94% 36%,#124c6940,transparent 25%),linear-gradient(180deg,#071827,#050e19)!important;background-attachment:scroll!important;color:var(--v2-ink)}
+
+/* ---------- hlavička: stadion jako ve VOL2 ---------- */
+html body:not(#v2a):not(#v2b) header.top{background:linear-gradient(90deg,#030d1ab0 0%,#06132132 42%,#04101e29 65%,#04101e8a 100%),url("../assets/vol2/rink-banner.svg") center center/cover!important;
+  border:1px solid var(--v2-edge)!important;border-radius:20px!important;
+  box-shadow:inset 0 1px 2px #e3faff98,inset 0 -2px 3px #72c9e655,0 4px 14px #0009!important}
+
+/* ---------- panely (sekce) ---------- */
+html body:not(#v2a):not(#v2b) .dash-panel,html body:not(#v2a):not(#v2b) .dash-games-unified,html body:not(#v2a):not(#v2b) #content>section,html body:not(#v2a):not(#v2b) .core-panel,
+html body:not(#v2a):not(#v2b) #corePerformancePanel,html body:not(#v2a):not(#v2b) .analyst-panel,html body:not(#v2a):not(#v2b) .stats-panel{
+  position:relative;isolation:isolate;
+  border:1px solid var(--v2-edge)!important;border-radius:20px!important;
+  background:linear-gradient(110deg,#071a2ce6,#041221f0 55%,#092237e6),var(--v2-ice) 50% 50%/cover no-repeat!important;
+  box-shadow:inset 0 1px 1px #e1fbff99,inset 0 -1px 2px #79e7ff66,0 0 10px #36c7ed25,0 6px 18px #0006!important}
+
+/* nadpis sekce: čára pod ním a odkaz vpravo jako ve VOL2 */
+html body:not(#v2a):not(#v2b) .dash-panel-title,html body:not(#v2a):not(#v2b) .dash-games-title,html body:not(#v2a):not(#v2b) #corePerformancePanel>h3{
+  padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid #6dc2dc50;text-shadow:0 1px 3px #031221cc;
+  font-weight:850;letter-spacing:-.4px}
+
+/* ---------- řádky zápasů: tlumené barvy klubů (VOL2 ART 32R2) ---------- */
+html body:not(#v2a):not(#v2b) .dash-game{
+  --v2-away:color-mix(in srgb,var(--dash-away,#21455c) 40%,#0b1c2b);
+  --v2-home:color-mix(in srgb,var(--dash-home,#21455c) 40%,#0b1c2b);
+  border:1px solid var(--v2-line)!important;
+  background:linear-gradient(180deg,#c1eaff0b,transparent 55%,#020b151e),
+    linear-gradient(108deg,var(--v2-away),#0b1d2e 43%,#0b1d2e 57%,var(--v2-home))!important;
+  box-shadow:inset 0 1px 1px #d5f3ff48,0 2px 5px #0006!important}
+html body:not(#v2a):not(#v2b) .dash-game::before,html body:not(#v2a):not(#v2b) .dash-game::after{opacity:.35}
+html body:not(#v2a):not(#v2b) .dash-game:hover{border-color:#83bdd2!important;box-shadow:inset 0 1px 1px #c9efff55,0 2px 6px #0007!important}
+html body:not(#v2a):not(#v2b) .dash-game-live{border-color:#64e5bd!important;box-shadow:inset 0 0 0 1px #7af7e0,0 2px 5px #0006!important}
+html body:not(#v2a):not(#v2b) .dash-game-state{color:#a9d8e9}
+
+/* řádky žebříčků (lídři, tabulky) */
+html body:not(#v2a):not(#v2b) .dash-row,html body:not(#v2a):not(#v2b) .dash-leader-row{
+  border:1px solid #4d7a90!important;border-radius:13px!important;
+  background:linear-gradient(180deg,#c1eaff0a,transparent 55%),linear-gradient(110deg,#0e2a3f,#0a1d2e)!important;
+  box-shadow:inset 0 1px 1px #d5f3ff30,0 2px 5px #0005!important}
+
+/* tlačítka uvnitř obsahu (navigaci nechává původní) */
+html body:not(#v2a):not(#v2b) #content .btn,html body:not(#v2a):not(#v2b) #content .core-tabs button,html body:not(#v2a):not(#v2b) #content button.dash-link{
+  border:1px solid #407d9b;border-radius:11px;background:linear-gradient(145deg,#193c56,#0d263b);color:var(--v2-ink)}
+html body:not(#v2a):not(#v2b) #content .core-tabs button[aria-pressed="true"]{background:#18576c;border-color:#94edf5;box-shadow:inset 0 0 12px #63e3e32e,0 0 10px #6de0f12b}
+
+/* ---------- ANALYTIKA: sladěná s ostatními sekcemi VOL2 ---------- */
+html body:not(#v2a):not(#v2b) #corePerformancePanel{padding:14px!important;margin-bottom:12px}
+html body:not(#v2a):not(#v2b) #corePerformancePanel>p{color:var(--v2-muted)}
+html body:not(#v2a):not(#v2b) #corePerformancePanel table{border-collapse:separate;border-spacing:0 6px;width:100%}
+html body:not(#v2a):not(#v2b) #corePerformancePanel thead th{background:none!important;color:#8fd6ea;font-size:11px;letter-spacing:.6px;text-transform:uppercase;border:0!important}
+html body:not(#v2a):not(#v2b) #corePerformancePanel tbody tr td{background:#0d2436!important;box-shadow:none!important;padding-top:10px!important;padding-bottom:10px!important;border-top:1px solid #4d7a90;border-bottom:1px solid #4d7a90}
+html body:not(#v2a):not(#v2b) #corePerformancePanel tbody tr td:first-child{border-left:1px solid #4d7a90;border-radius:11px 0 0 11px}
+html body:not(#v2a):not(#v2b) #corePerformancePanel tbody tr td:last-child{border-right:1px solid #4d7a90;border-radius:0 11px 11px 0}
+html body:not(#v2a):not(#v2b) #corePerformancePanel .core-best{color:#8dffdb!important}
+html body:not(#v2a):not(#v2b) #corePerformancePanel .core-note{color:var(--v2-muted)}
+
+/* seznam zápasů k analýze = řádky zápasů jako na Domů */
+html body:not(#v2a):not(#v2b) .analyst-list{display:grid!important;grid-template-columns:1fr!important;gap:8px!important;
+  border:1px solid var(--v2-edge);border-radius:20px;padding:13px;
+  background:linear-gradient(110deg,#071a2ce6,#041221f0 55%,#092237e6),var(--v2-ice) 50% 50%/cover no-repeat;
+  box-shadow:inset 0 1px 1px #e1fbff99,inset 0 -1px 2px #79e7ff66,0 0 10px #36c7ed25,0 6px 18px #0006}
+html body:not(#v2a):not(#v2b) .analyst-list::before{content:"🎯 Analýzy zápasů";display:block;font-size:clamp(20px,4.7vw,27px);font-weight:850;letter-spacing:-.7px;
+  padding-bottom:8px;border-bottom:1px solid #6dc2dc50;text-shadow:0 1px 3px #031221cc}
+html body:not(#v2a):not(#v2b) .analyst-list>.analyst-list-card{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:center;gap:7px 8px;
+  margin:0!important;padding:10px!important;min-height:0!important;border-radius:13px!important;
+  border:1px solid var(--v2-line)!important;
+  background:linear-gradient(180deg,#c1eaff0b,transparent 55%,#020b151e),linear-gradient(108deg,#13324a,#0b1d2e 45%,#0b1d2e 55%,#13324a)!important;
+  box-shadow:inset 0 1px 1px #d5f3ff48,0 2px 5px #0006!important}
+html body:not(#v2a):not(#v2b) .analyst-list>.analyst-list-card .analyst-teams{grid-column:1/-1;display:grid!important;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:6px;margin:0!important}
+html body:not(#v2a):not(#v2b) .analyst-list>.analyst-list-card .analyst-teams img{width:42px!important;height:42px!important;object-fit:contain;filter:drop-shadow(0 1px 1px #0009)}
+html body:not(#v2a):not(#v2b) .analyst-list>.analyst-list-card .analyst-teams strong{text-align:center;font-size:16px;font-weight:900;font-style:italic;letter-spacing:-.2px}
+html body:not(#v2a):not(#v2b) .analyst-list>.analyst-list-card p{grid-column:1/-1;margin:0!important;font-size:11px;color:#a9d8e9;text-align:center}
+html body:not(#v2a):not(#v2b) .analyst-list>.analyst-list-card .btn{grid-row:auto!important;margin:0!important;padding:9px 6px!important;font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;width:100%}
+html body:not(#v2a):not(#v2b) .analyst-list>.analyst-list-card .btn[data-analyze]{grid-column:1;border-color:#94edf5!important;background:#18576c!important;box-shadow:inset 0 0 12px #63e3e32e}
+html body:not(#v2a):not(#v2b) .analyst-list>.analyst-list-card .btn[data-game]{grid-column:2}
+@media (min-width:760px){html body:not(#v2a):not(#v2b) .analyst-list{grid-template-columns:1fr 1fr!important}html body:not(#v2a):not(#v2b) .analyst-list::before{grid-column:1/-1}}
+
+/* řádky zápasů pod sebou jako ve VOL2 – jen na širší obrazovce; na mobilu zůstává Petrovo kompaktní rozložení (testy 40–46 px) */
+@media (min-width:761px){
+html body:not(#v2a):not(#v2b) .dash-game-grid{grid-template-columns:1fr!important;gap:7px!important}
+html body:not(#v2a):not(#v2b) .dash-game{display:grid!important;grid-template-columns:64px minmax(0,1fr) 12px!important;align-items:center!important;
+  gap:8px!important;min-height:62px!important;padding:7px 9px!important;border-radius:13px!important}
+html body:not(#v2a):not(#v2b) .dash-game-state{grid-column:1;grid-row:1;justify-self:stretch;text-align:center;padding:6px 2px!important;
+  border:1px solid #78cde5;border-radius:8px;background:linear-gradient(155deg,#123b50,#081f32)!important;box-shadow:inset 0 1px #b1e6f52b;
+  font-size:11px!important;line-height:1.1;white-space:nowrap;position:static!important}
+html body:not(#v2a):not(#v2b) .dash-game-live .dash-game-state{color:#a1ffe3;border-color:#76efc8}
+html body:not(#v2a):not(#v2b) .dash-game-teams{grid-column:2;grid-row:1}
+html body:not(#v2a):not(#v2b) .dash-game-hint{grid-column:3;grid-row:1;position:static!important;margin:0!important;color:#9fc3d6}
+html body:not(#v2a):not(#v2b) .dash-game-hint{align-self:center!important;transform:none!important;top:auto!important;right:auto!important}
+html body:not(#v2a):not(#v2b) .dash-game-teams>strong{background:none!important;border:0!important;box-shadow:none!important;padding:0 4px!important;
+  font-style:italic;font-weight:950;font-size:21px!important;color:#f1faff;text-shadow:0 2px 2px #02060e;letter-spacing:-.03em}
+html body:not(#v2a):not(#v2b) .dash-game-teams img{width:46px!important;height:46px!important;filter:drop-shadow(0 1px 1px #0009)}
+html body:not(#v2a):not(#v2b) .dash-game-teams b{font-weight:900}
+html body:not(#v2a):not(#v2b) .dash-panel{align-content:start!important}
+html body:not(#v2a):not(#v2b) .dash-panel .dash-row{min-height:0!important;height:auto!important;padding-top:8px!important;padding-bottom:8px!important}
+
+}
+
+/* karty v sekci Zápasy: stejné tlumené panely jako řádky VOL2 */
+html body:not(#v2a):not(#v2b) #content .game{border:1px solid var(--v2-line)!important;border-radius:16px!important;
+  background:linear-gradient(180deg,#c1eaff0b,transparent 55%,#020b151e),linear-gradient(150deg,#10304a,#0b1d2e 60%)!important;
+  box-shadow:inset 0 1px 1px #d5f3ff48,0 2px 5px #0006!important}
+html body:not(#v2a):not(#v2b) #content .game:hover{border-color:#83bdd2!important}
+html body:not(#v2a):not(#v2b) #content .metric{border:1px solid var(--v2-edge)!important;border-radius:16px!important;
+  background:linear-gradient(110deg,#071a2ce6,#041221f0 55%,#092237e6)!important;box-shadow:inset 0 1px 1px #e1fbff99,0 6px 18px #0006!important}
