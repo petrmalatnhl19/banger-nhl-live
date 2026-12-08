@@ -2735,7 +2735,8 @@ function newsArticleCard(article){
  const description=teaser?'<p class="banger-news-description">'+newsEscape(teaser)+'</p>':'';
  const teams=newsArticleTeams(article,verifiedHeadline||headline);
  const crest=teams.length?teams.map(team=>'<img class="banger-news-crest" src="'+teamLogo(team)+'" alt="'+newsEscape(team)+'" loading="lazy">').join(''):'<span class="banger-news-league-logo" aria-label="NHL">NHL</span>';
- const artwork='<span class="banger-news-artwork" style="--news-art-color:'+dashClubColor(teams[0]||'')+';--news-art-secondary:'+dashClubColor(teams[1]||teams[0]||'')+'">'+crest+'</span>';
+ const photo=(()=>{try{const u=new URL(String(article.imageUrl||''));return u.protocol==='https:'&&/^(media\.d3\.nhle\.com|assets\.nhle\.com|www\.nhl\.com|nhl\.com)$/.test(u.hostname)?u.href:''}catch(e){return ''}})();
+ const artwork='<span class="banger-news-artwork'+(photo?' banger-news-has-photo':'')+'" style="--news-art-color:'+dashClubColor(teams[0]||'')+';--news-art-secondary:'+dashClubColor(teams[1]||teams[0]||'')+'">'+crest+(photo?'<img class="banger-news-photo" src="'+newsEscape(photo)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'</span>';
  const published=article.publishedAt||article.published_at||article.published;
  const validPublished=published&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(String(published))&&Number.isFinite(Date.parse(published));
  const date=validPublished?new Intl.DateTimeFormat(article.language==='cs'?'cs-CZ':'en-GB',{timeZone:'Europe/Prague',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(published)):(dateMatch?Number(dateMatch[1])+'. '+dateMatch[2].toLowerCase()+'. '+dateMatch[3]:'');
@@ -5215,5 +5216,5 @@ html body #content .dash-layout>.dash-panel.dash-wide button.dash-game.dash-game
 #arenaBody #lineupProjection .match-lineup-rink>div:nth-child(2){border-color:#4384b8!important}
 #arenaBody #lineupProjection .match-lineup-rink button{min-height:44px}
 </style>
-<link rel="stylesheet" href="styles/vol2-theme.css?v=design-v2.3">
+<link rel="stylesheet" href="styles/vol2-theme.css?v=design-v2.5">
 </body></html>
