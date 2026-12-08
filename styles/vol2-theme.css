@@ -1,4 +1,4 @@
-/* BANGER NHL LIVE – vzhled VOL2 (design-v2.0, 8. 12. 2026)
+/* BANGER NHL LIVE – vzhled VOL2 (design-v2.2, 8. 12. 2026)
    Petrův nový vzhled z banger-nhl-live-vol2 přenesený na původní aplikaci.
    Mění se jen vzhled: navigace, funkce, data a HTML zůstávají beze změny.
    Vrácení: v index.html smazat jeden řádek <link … styles/vol2-theme.css>. */
@@ -111,3 +111,34 @@ html body:not(#v2a):not(#v2b) #content .game{border:1px solid var(--v2-line)!imp
 html body:not(#v2a):not(#v2b) #content .game:hover{border-color:#83bdd2!important}
 html body:not(#v2a):not(#v2b) #content .metric{border:1px solid var(--v2-edge)!important;border-radius:16px!important;
   background:linear-gradient(110deg,#071a2ce6,#041221f0 55%,#092237e6)!important;box-shadow:inset 0 1px 1px #e1fbff99,0 6px 18px #0006!important}
+
+/* ---------- design-v2.2: věrnější VOL2 i na mobilu (výšky řádků zůstávají v Petrových mezích 40–46 px) ---------- */
+/* VS a čas zápasu jako ve VOL2 na všech šířkách */
+html body:not(#v2a):not(#v2b) .dash-game-teams>strong{background:none!important;border:0!important;box-shadow:none!important;padding:0 2px!important;
+  font-style:italic;font-weight:950;color:#f1faff;text-shadow:0 2px 2px #02060e;letter-spacing:-.03em}
+html body:not(#v2a):not(#v2b) .dash-game-state{border:1px solid #78cde5!important;border-radius:7px!important;
+  background:linear-gradient(155deg,#123b50,#081f32)!important;box-shadow:inset 0 1px #b1e6f52b!important;color:#a9d8e9!important;font-weight:750!important}
+html body:not(#v2a):not(#v2b) .dash-game-live .dash-game-state{color:#a1ffe3!important;border-color:#76efc8!important}
+html body:not(#v2a):not(#v2b) .dash-game-teams b{font-weight:850}
+
+/* lídři a nejlepší týmy: tónování barvou klubu, medailové pořadí 1–3, body bez rámečku */
+html body:not(#v2a):not(#v2b) #dashPlayerRows .dash-leader-row,html body:not(#v2a):not(#v2b) #dashTeamRows .dash-row-button{
+  background:linear-gradient(180deg,#c1eaff0b,transparent 55%,#020b151e),linear-gradient(108deg,color-mix(in srgb,var(--dash-club,#21455c) 32%,#0b1d2e),#0b1d2e 65%,#0b1d2e)!important;
+  border:1px solid #4d7a90!important;border-radius:10px!important;box-shadow:inset 0 1px 1px #d5f3ff40,0 2px 5px #0006!important}
+html body:not(#v2a):not(#v2b) :is(#dashPlayerRows .dash-leader-row,#dashTeamRows .dash-row-button):nth-child(1 of .dash-row){border-color:#d6b253!important}
+html body:not(#v2a):not(#v2b) :is(#dashPlayerRows .dash-leader-row,#dashTeamRows .dash-row-button):nth-child(2 of .dash-row){border-color:#aebfca!important}
+html body:not(#v2a):not(#v2b) :is(#dashPlayerRows .dash-leader-row,#dashTeamRows .dash-row-button):nth-child(3 of .dash-row){border-color:#bc8259!important}
+html body:not(#v2a):not(#v2b) :is(#dashPlayerRows,#dashTeamRows) .dash-position{display:inline-grid!important;place-items:center;min-width:24px;height:25px;
+  border-radius:7px!important;border:1px solid #43677d!important;background:#102b3b!important;color:#f8fcff!important;font-weight:900!important;box-shadow:none!important}
+html body:not(#v2a):not(#v2b) :is(#dashPlayerRows .dash-leader-row,#dashTeamRows .dash-row-button):nth-child(1 of .dash-row) .dash-position{background:linear-gradient(155deg,#b99a39,#49340b 70%)!important;border-color:#e9d084!important}
+html body:not(#v2a):not(#v2b) :is(#dashPlayerRows .dash-leader-row,#dashTeamRows .dash-row-button):nth-child(2 of .dash-row) .dash-position{background:linear-gradient(155deg,#a0b1bc,#344755 70%)!important;border-color:#dfedf5!important}
+html body:not(#v2a):not(#v2b) :is(#dashPlayerRows .dash-leader-row,#dashTeamRows .dash-row-button):nth-child(3 of .dash-row) .dash-position{background:linear-gradient(155deg,#bb8051,#4c2817 70%)!important;border-color:#e6ad7d!important}
+html body:not(#v2a):not(#v2b) :is(#dashPlayerRows .dash-leader-row,#dashTeamRows .dash-row-button)>b{background:none!important;border:0!important;box-shadow:none!important;
+  padding:0 2px!important;color:#f1faff!important;font-weight:950!important;font-size:19px!important;text-shadow:0 1px 2px #0009}
+html body:not(#v2a):not(#v2b) #dashTeamRows .dash-team-gp{color:#a8cadc!important}
+
+/* VOL2 naplno (design-v2.2): vyšší řádky lídrů s větší fotkou a o něco vyšší týmy jako ve VOL2 */
+html body:not(#v2a):not(#v2b):not(#v2c) #dashPlayerRows .dash-leader-row{min-height:56px!important;height:auto!important;max-height:none!important;padding-top:3px!important;padding-bottom:3px!important;align-items:center!important}
+html body:not(#v2a):not(#v2b):not(#v2c) #dashPlayerRows .dash-leader-row .dash-portrait{width:50px!important;height:50px!important;min-width:50px!important;max-width:50px!important;flex:0 0 50px!important;object-fit:cover!important;object-position:center top!important;border-radius:8px}
+html body:not(#v2a):not(#v2b):not(#v2c) #dashPlayerRows .dash-player{font-weight:850!important}
+html body:not(#v2a):not(#v2b):not(#v2c) #dashTeamRows .dash-row-button{min-height:48px!important;height:auto!important;max-height:none!important}
