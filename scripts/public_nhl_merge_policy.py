@@ -31,3 +31,19 @@ def eligible(pr, files, checks):
     if not REQUIRED.issubset(good):
         return False
     return all(c.get("status") == "completed" and c.get("conclusion") in ("success", "skipped", "neutral") for c in checks)
+
+def fresh_snapshot(candidate, baseline, now, max_age_seconds):
+    """Require timezone-aware, strictly newer snapshots within the freshness window."""
+    from datetime import datetime
+    def stamp(record):
+        value = datetime.fromisoformat(record["updatedAt"].replace("Z", "+00:00"))
+        if value.tzinfo is None:
+            raise ValueError("missing timezone")
+        return value
+    try:
+        current = stamp(candidate)
+        previous = stamp(baseline)
+        age = (now - current).total_seconds()
+        return current > previous and -120 <= age <= max_age_seconds
+    except (KeyError, ValueError, TypeError, AttributeError):
+        return False
