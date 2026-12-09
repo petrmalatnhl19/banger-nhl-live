@@ -35,7 +35,7 @@ def main():
             continue
         baseline = api("/branches/main", token)["commit"]["sha"]
         now = dt.datetime.now(dt.timezone.utc)
-        max_age = 7200 if branch.endswith("-season") else 1800
+        max_age = 7200 if branch.endswith(("-season", "-historical")) else 1800
         for file in files:
             path = file["filename"]
             added = file["status"] == "added"
