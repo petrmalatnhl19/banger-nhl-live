@@ -85,9 +85,9 @@ class SpecialTeamsTests(unittest.TestCase):
 
 class SpecialUnitIdentityTests(unittest.TestCase):
  def roster(self):
-  return {"forwards":[{"id":i,"firstName":{"default":"Player"},"lastName":{"default":str(i)}} for i in range(1,11)],"goalies":[{"id":99,"firstName":"Goalie","lastName":"Test"}]}
+  return {"forwards":[{"id":i,"firstName":{"default":"Player"},"lastName":{"default":chr(64+i)}} for i in range(1,11)],"goalies":[{"id":99,"firstName":"Goalie","lastName":"Test"}]}
  def units(self):
-  return [["Player "+str(i) for i in range(1,6)],["Player "+str(i) for i in range(6,11)]]
+  return [["Player "+chr(64+i) for i in range(1,6)],["Player "+chr(64+i) for i in range(6,11)]]
  def test_verified_ids(self):
   team={"powerplay":self.units()}
   namespace["validate_special_units"](team,self.roster())
