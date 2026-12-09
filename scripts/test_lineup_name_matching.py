@@ -138,4 +138,34 @@ class SpecialCoverageTests(unittest.TestCase):
   self.record["powerplayPlayerIds"][0][0]=2
   self.assertFalse(self.verify(self.record,self.roster,"powerplay",5))
 
+class IndependentSpecialPublicationTests(unittest.TestCase):
+ def setUp(self):
+  from copy import deepcopy
+  self.base={"stars":{"publishedAt":"2026-12-05T12:00:00Z","forwards":[["A","B","C"]],"defense":[["D","E"]]}}
+  self.selected=deepcopy(self.base)
+  self.special={"stars":{"powerplay":[["A","B","C","D","E"],["F","G","H","I","J"]],"powerplayPlayerIds":[list(range(1,6)),list(range(6,11))],"powerplaySource":{"status":"undated_projection"}}}
+ def test_special_only_preserves_dated_projection(self):
+  from scripts.lineups_team_selection import apply_special_units
+  self.assertTrue(apply_special_units(self.selected,self.special,self.base))
+  for k,v in self.base["stars"].items():
+   self.assertEqual(self.selected["stars"][k],v)
+  self.assertEqual(self.selected["stars"]["powerplay"],self.special["stars"]["powerplay"])
+  self.assertNotIn("powerplay",self.base["stars"])
+ def test_unverified_removal_does_not_authorize_publication(self):
+  from scripts.lineups_team_selection import apply_special_units
+  self.selected["stars"].update(self.special["stars"])
+  self.assertFalse(apply_special_units(self.selected,{},self.base))
+  self.assertNotIn("powerplay",self.selected["stars"])
+ def test_identical_verified_units_are_not_new(self):
+  from copy import deepcopy
+  from scripts.lineups_team_selection import apply_special_units
+  self.base["stars"].update(deepcopy(self.special["stars"]))
+  self.selected=deepcopy(self.base)
+  self.assertFalse(apply_special_units(self.selected,self.special,self.base))
+ def test_unrelated_fields_not_overwritten(self):
+  from scripts.lineups_team_selection import apply_special_units
+  self.special["stars"]["publishedAt"]="2026-12-09T12:00:00Z"
+  apply_special_units(self.selected,self.special,self.base)
+  self.assertEqual(self.selected["stars"]["publishedAt"],self.base["stars"]["publishedAt"])
+
 if __name__=="__main__":unittest.main()
