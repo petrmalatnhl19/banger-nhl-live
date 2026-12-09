@@ -440,6 +440,12 @@ function refreshBlocked(){
     Boolean(document.activeElement?.closest?.('input,select,textarea,[contenteditable]'))||
     Boolean(window.getSelection?.()?.toString());
 }
+async function goalieDirectory(){
+ const d=await request('nhl_goalies.json');
+ if(!Array.isArray(d?.goalies)||!Number.isFinite(Date.parse(d.updatedAt)))throw Error('Neplatný zdroj brankářů');
+ const rows=d.goalies.filter(p=>Number.isInteger(p.playerId)&&typeof p.name==='string'&&/^[A-Z]{2,3}$/.test(p.team)).sort((a,b)=>a.team.localeCompare(b.team)||a.name.localeCompare(b.name));
+ return section('Brankáři NHL', '<p class="section-sub">Soupisky · aktualizace '+esc(new Date(d.updatedAt).toLocaleString('cs-CZ'))+'</p>'+table(['Hráč','Klub'],rows.map(p=>[p.name,p.team]),rows.map(p=>p.team)), '<button data-refresh>Obnovit</button>',true);
+}
 async function show(force=false,quiet=false){
   const id=++seq,view=tab;viewBusy=id;
   const rosterLoad=view==='home'&&!rosters?rosterData().catch(()=>null):null;
@@ -448,7 +454,8 @@ async function show(force=false,quiet=false){
   $('#masthead').classList.toggle('hero',view==='home');
   try{
     let html,d;
-    if(view==='news')html=await news(force);
+    if(view==='goalies')html=await goalieDirectory();
+    else if(view==='news')html=await news(force);
     else if(view==='stats'){d=await data(force);const [full,r]=await Promise.all([seasonData(force),rosterData().catch(()=>null)]);html=stats(d,full,r)}
     else if(view==='arena'){d=await data(force);html=await arena(d,force)}
     else{d=await data(force);html=await ({home,games,stats,arena,lineups:rosterPage}[view]||home)(d)}
