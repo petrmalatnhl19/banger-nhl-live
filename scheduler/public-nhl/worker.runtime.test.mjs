@@ -43,7 +43,7 @@ function fixture({dispatchStatus=200,failRead=false,redirectRead=false}={}){
         run_attempt:1,created_at:created,updated_at:new Date().toISOString(),
         status:terminal?'completed':'in_progress',conclusion:terminal?'success':null});
     }
-    if(u.pathname.includes('/actions/workflows/'))return Response.json({total_count:0,workflow_runs:[]});
+    if(u.pathname.includes('/actions/workflows/')||u.pathname.endsWith('/actions/runs'))return Response.json({total_count:0,workflow_runs:[]});
     if(u.pathname.includes('/contents/')){
       assert.equal(u.searchParams.get('ref'),MAIN);
       const key=['basic','season','historical'].find(k=>u.pathname.endsWith('/'+JOBS[k].path));
@@ -77,15 +77,15 @@ test('real workerd: shadow cron reads only, never calls dispatcher',async t=>{
   const f=fixture();
   await isolated(t,f,{MODE:'shadow',GITHUB_READ_TOKEN:'read-fixture'},async({tick})=>{
     assert.equal((await tick()).outcome,'ok');assert.equal(f.posts(),0);
-    assert.equal(f.calls.length,30);
+    assert.equal(f.calls.length,15);
   });
 });
 test('real workerd: controlled ticks persist one acknowledged run and reconcile after restart',async t=>{
   const f=fixture();
   await isolated(t,f,inputs,async({start,mf,tick})=>{
     const a=await tick();assert.equal(a.outcome,'ok');assert.equal(f.posts(),1);
-    // Outer worker has 30 GETs, internal coordinator 30 GETs + 1 POST.
-    assert.equal(f.calls.length,61);
+    // Outer worker has 15 GETs, internal coordinator 15 GETs + 1 POST.
+    assert.equal(f.calls.length,31);
     const results=await Promise.all([tick(),tick()]);
     assert.ok(results.every(x=>x.outcome==='ok'));assert.equal(f.posts(),1);
     await start();
