@@ -3,7 +3,13 @@ import {REPO,JOBS,IMPORTS,ACTIVE,validSHA,identifyPR,decide} from './policy.mjs'
 
 export const API='https://api.github.com/repos/'+REPO;
 const paths=Object.values(JOBS).map(j=>j.file);
-const requireShape=(ok)=>{if(!ok)throw new Error('invalid_github_response');};
+const requireShape=(ok,stage)=>{if(!ok)throw new Error('invalid_github_response:'+stage);};
+const validRunList=result=>Number.isSafeInteger(result?.total_count)&&result.total_count>=0&&Array.isArray(result.workflow_runs)
+    && result.workflow_runs.length===Math.min(1,result.total_count);
+export function observationReason(error){
+  const message=error?.message;
+  return typeof message==='string'&&/^(invalid_github_response:(main_sha|main_changed|workflow_activity|workflow_history|history_branch|snapshot_identity|snapshot_payload|directory_shape|pull_list|pull_identity|check_list|json_decode)|github_http_\d{3}|missing_read_token|invalid_or_delayed_tick|unsupported_mode)$/.test(message)?message:null;
+}
 export function createReader(token,fetcher=(...args)=>globalThis.fetch(...args)) {
   if(typeof token!=='string'||!token.trim()) throw new Error('missing_read_token');
   return async function read(path,raw=false) {
@@ -19,28 +25,27 @@ export function createReader(token,fetcher=(...args)=>globalThis.fetch(...args))
         'X-GitHub-Api-Version':'2022-11-28','User-Agent':'banger-public-nhl-scheduler'}
     });
     if(!response.ok)throw new Error('github_http_'+response.status);
-    return response.json();
+    try{return await response.json();}catch{throw new Error('invalid_github_response:json_decode');}
   };
 }
 async function mainSHA(read) {
   const branch=await read('/branches/main');
   const sha=branch?.commit?.sha;
-  requireShape(validSHA(sha));
+  requireShape(validSHA(sha),'main_sha');
   return sha;
 }
 function runsPath(file,status=null) {
   if(!paths.includes(file)||status!==null&&!ACTIVE.includes(status))throw new Error('invalid_workflow');
   return '/actions/workflows/'+file+'/runs?branch=main&per_page=1'+(status?'&status='+status:'');
 }
-function runList(result) {
-  requireShape(Number.isSafeInteger(result?.total_count)&&result.total_count>=0&&Array.isArray(result.workflow_runs)
-    && result.workflow_runs.length===Math.min(1,result.total_count));
+function runList(result,stage) {
+  requireShape(validRunList(result),stage);
   return result.workflow_runs;
 }
 async function snapshot(read,key,sha) {
-  const j=JOBS[key];requireShape(validSHA(sha)&&IMPORTS.includes(key));
+  const j=JOBS[key];requireShape(validSHA(sha)&&IMPORTS.includes(key),'snapshot_identity');
   const data=await read('/contents/'+j.path+'?ref='+sha,true);
-  requireShape(data&&typeof data==='object'&&typeof data[j.field]==='string');
+  requireShape(data&&typeof data==='object'&&typeof data[j.field]==='string','snapshot_payload');
   return data[j.field];
 }
 export function metadataPath(path){return path.replace(/\.json$/,'-meta.json');}
@@ -49,11 +54,11 @@ function exactFile(entries,path){
   return found.length===1&&found[0].type==='file'&&validSHA(found[0].sha)?found[0]:null;
 }
 export async function publishedSnapshots(read,sha){
-  requireShape(validSHA(sha));
+  requireShape(validSHA(sha),'snapshot_identity');
   // GitHub directory entries give the actual immutable blob identities without
   // fetching file contents. A truncated or absent directory cannot prove a match.
   const entries=await read('/contents/data?ref='+sha);
-  requireShape(Array.isArray(entries));
+  requireShape(Array.isArray(entries),'directory_shape');
   const usable=entries.length<1000;
   const snapshots={},sources={};
   for(const key of IMPORTS){
@@ -85,46 +90,48 @@ export async function observe(read) {
   for(const key of Object.keys(JOBS))active[key]=false;
   const probes=await Promise.all(ACTIVE.map(status=>
     read('/actions/runs?branch=main&per_page=1&status='+status)));
-  probes.forEach(runList);
+  const fallbackStatuses=[];
   for(let i=0;i<ACTIVE.length;i++){
-    if(probes[i].total_count===0)continue;
+    const valid=validRunList(probes[i]);
+    if(valid&&probes[i].total_count===0)continue;
+    if(!valid)fallbackStatuses.push(ACTIVE[i]);
     const keys=Object.keys(JOBS);
     const checks=await Promise.all(keys.map(key=>read(runsPath(JOBS[key].file,ACTIVE[i]))));
-    checks.forEach(runList);
+    checks.forEach(result=>runList(result,'workflow_activity'));
     for(let j=0;j<keys.length;j++)active[keys[j]] ||= checks[j].total_count>0;
   }
   // An active workflow blocks all dispatch. Do not fetch large snapshots or
   // PR/check bodies just to arrive at the same blocked decision.
   if(Object.values(active).some(Boolean)){
-    requireShape(await mainSHA(read)===main);
-    return {main,active,latest,snapshots,prs:[],complete:true};
+    requireShape(await mainSHA(read)===main,'main_changed');
+    return {main,active,latest,snapshots,prs:[],complete:true,fallbackStatuses};
   }
   for(const key of Object.keys(JOBS)){
-    const history=runList(await read(runsPath(JOBS[key].file)));
+    const history=runList(await read(runsPath(JOBS[key].file)),'workflow_history');
     latest[key]=history[0]??null;
-    if(latest[key])requireShape(latest[key].head_branch==='main');
+    if(latest[key])requireShape(latest[key].head_branch==='main','history_branch');
   }
   const published=await publishedSnapshots(read,main);
   snapshots=published.snapshots;
   const open=await read('/pulls?state=open&base=main&per_page=100');
-  requireShape(Array.isArray(open)&&open.length<100);
+  requireShape(Array.isArray(open)&&open.length<100,'pull_list');
   const prs=open.filter(p=>IMPORTS.some(k=>p?.head?.ref===JOBS[k].branch));
-  const obs={main,active,latest,snapshots,metadataSources:published.sources,prs,complete:false};
+  const obs={main,active,latest,snapshots,metadataSources:published.sources,fallbackStatuses,prs,complete:false};
   if(prs.length===1) {
     const key=identifyPR(prs[0]);
     if(key) {
       const pr=await read('/pulls/'+prs[0].number);
-      requireShape(identifyPR(pr)===key&&pr.head.sha===prs[0].head.sha);
+      requireShape(identifyPR(pr)===key&&pr.head.sha===prs[0].head.sha,'pull_identity');
       obs.prs=[pr];
       // The workflow is the authoritative full payload and branch protection gate.
       obs.comparison=await read('/compare/'+main+'...'+pr.head.sha);
       const checks=await read('/commits/'+pr.head.sha+'/check-runs?per_page=100');
-      requireShape(Array.isArray(checks?.check_runs)&&checks.total_count===checks.check_runs.length);
+      requireShape(Array.isArray(checks?.check_runs)&&checks.total_count===checks.check_runs.length,'check_list');
       obs.checks=checks.check_runs;
       obs.candidateTimestamp=await snapshot(read,key,pr.head.sha);
     }
   }
-  requireShape(await mainSHA(read)===main);
+  requireShape(await mainSHA(read)===main,'main_changed');
   obs.complete=true;
   return obs;
 }
@@ -137,7 +144,7 @@ export async function shadowTick(env,scheduledTime,{fetcher=(...args)=>globalThi
   const plan=decide(obs,now);
   log(JSON.stringify({kind:'PUBLIC_NHL_SCHEDULER_SHADOW',checkedAt:new Date(now).toISOString(),
     scheduledAt:new Date(scheduledTime).toISOString(),main:obs.main,active:obs.active,
-    snapshots:obs.snapshots,metadataSources:obs.metadataSources??{},latest:Object.fromEntries(Object.entries(obs.latest).map(([k,v])=>[k,v?{id:v.id,status:v.status,conclusion:v.conclusion,createdAt:v.created_at}:null])),
+    snapshots:obs.snapshots,metadataSources:obs.metadataSources??{},fallbackStatuses:obs.fallbackStatuses??[],latest:Object.fromEntries(Object.entries(obs.latest).map(([k,v])=>[k,v?{id:v.id,status:v.status,conclusion:v.conclusion,createdAt:v.created_at}:null])),
     openPRs:obs.prs.map(p=>p.number),plan,dispatched:false}));
   return plan;
 }
@@ -146,8 +153,7 @@ export default {
   scheduled(event,env,ctx){
     ctx.waitUntil(shadowTick(env,event.scheduledTime).catch(error=>{
       // Never log a request, response body, header, or credential.
-      const reason=/^(github_http_\d{3}|missing_read_token|invalid_github_response|invalid_or_delayed_tick|unsupported_mode)$/.test(error?.message)
-        ? error.message:'observation_failed';
+      const reason=observationReason(error)??'observation_failed';
       console.error(JSON.stringify({kind:'PUBLIC_NHL_SCHEDULER_BLOCKED',reason,dispatched:false}));
       throw new Error(reason);
     }));
