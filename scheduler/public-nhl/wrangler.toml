@@ -1,14 +1,25 @@
 name = "banger-public-nhl-scheduler"
-main = "worker.mjs"
+main = "integrated-worker.mjs"
 compatibility_date = "2025-11-01"
 workers_dev = false
 preview_urls = false
 
 [vars]
 MODE = "disabled"
+PUBLIC_NHL_DISPATCH_ENABLED = "no"
+PUBLIC_NHL_NATIVE_SCHEDULES_DISABLED = "no"
+PUBLIC_NHL_PILOT_POLICY = ""
 
 [triggers]
 crons = []
 
 [observability]
 enabled = true
+
+[[durable_objects.bindings]]
+name = "PUBLIC_NHL_COORDINATOR"
+class_name = "PublicNHLCoordinator"
+
+[[migrations]]
+tag = "public-nhl-v1"
+new_sqlite_classes = ["PublicNHLCoordinator"]
