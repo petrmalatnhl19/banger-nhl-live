@@ -51,4 +51,6 @@ jobs:
           commit-message: Refresh public NHL historical special teams
           title: Automated public NHL historical special teams refresh
           body: Validated historical shift combinations only. Required checks and review must pass before merge.
-          add-paths: data/historical-special-teams.json
+          add-paths: |
+            data/historical-special-teams.json
+            data/historical-special-teams-meta.json
