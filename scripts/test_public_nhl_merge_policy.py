@@ -47,3 +47,21 @@ class PublicMergePolicyTests(unittest.TestCase):
         self.assertFalse(self.ok())
         self.files[0]["filename"]="data/player-stats.json"
         self.assertTrue(self.ok())
+
+class FreshnessTests(unittest.TestCase):
+    def test_freshness_cases(self):
+        from datetime import datetime, timezone
+        from scripts.public_nhl_merge_policy import fresh_snapshot
+        now = datetime(2026,12,9,12,tzinfo=timezone.utc)
+        baseline = {"updatedAt":"2026-12-09T11:45:00Z"}
+        for stamp, expected in [
+            ("2026-12-09T11:55:00Z",True),
+            ("2026-12-09T11:45:00Z",False),
+            ("2026-12-09T11:44:00Z",False),
+            ("2026-12-09T12:05:00Z",False),
+            ("2026-12-09T11:55:00",False),
+            ("invalid",False)
+        ]:
+            with self.subTest(stamp=stamp):
+                self.assertEqual(fresh_snapshot({"updatedAt":stamp},baseline,now,1800),expected)
+        self.assertFalse(fresh_snapshot({"updatedAt":"2026-12-09T11:55:00Z"},baseline,now,60))
