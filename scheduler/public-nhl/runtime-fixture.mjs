@@ -9,7 +9,7 @@ export default {
     if(env.GITHUB_READ_TOKEN!=='read-fixture')return new Response('Not found',{status:404});
     const result={timeoutType:typeof AbortSignal.timeout,fetchType:typeof globalThis.fetch};
     try {
-      const response=await globalThis.fetch(API+'/branches/main',{method:'GET',redirect:'error',
+      const response=await globalThis.fetch(API+'/branches/main',{method:'GET',redirect:'manual',
         headers:{Authorization:'Bearer read-fixture'}});
       result.directStatus=response.status;
       await response.text();
