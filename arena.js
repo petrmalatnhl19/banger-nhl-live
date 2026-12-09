@@ -426,11 +426,25 @@ function lineupArena(archive,club,code){
 function lineupRoster(club,code){
  return [['Útočníci',club?.forwards],['Obránci',club?.defense],['Brankáři',club?.goalies]].map(([label,list])=>'<h3 class="group-title">'+label+'</h3><div class="lineup-roster-grid">'+((Array.isArray(list)?list:[]).filter(n=>typeof n==='string'&&n.trim()).map(name=>lineupPlayer(name,club,code)).join('')||'<p class="lineup-missing">Údaje nejsou dostupné.</p>')+'</div>').join('');
 }
+function verifiedSpecialUnits(l,club,field,size){
+ const units=l?.[field],ids=l?.[field+'PlayerIds'],source=l?.[field+'Source'];
+ const key=n=>String(n).normalize('NFKD').toLowerCase().replace(/[^a-z]/g,'');
+ const players=new Map();
+ for(const role of ['forwards','defense']){
+  if(!Array.isArray(club?.[role]))return false;
+  for(const name of club[role]){
+   const id=club.playerIds?.[name];
+   if(typeof name!=='string'||!Number.isInteger(id)||id<=0)continue;
+   const k=key(name);if(!players.has(k))players.set(k,new Set());players.get(k).add(id);
+  }
+ }
+ return Array.isArray(units)&&units.length===2&&Array.isArray(ids)&&ids.length===2&&source?.status==='undated_projection'&&units.every((u,i)=>Array.isArray(u)&&u.length===size&&Array.isArray(ids[i])&&ids[i].length===size&&new Set(ids[i]).size===size&&u.every((name,j)=>typeof name==='string'&&name.trim()&&Number.isInteger(ids[i][j])&&ids[i][j]>0&&players.get(key(name))?.size===1&&players.get(key(name)).has(ids[i][j])));
+}
 function specialTeamsView(l,club,code){
  const groups=[['powerplay','Přesilovka','PP',5],['penaltykill','Oslabení','PK',4]];
  return section('Speciální formace',groups.map(([field,label,prefix,size])=>{
   const units=l?.[field],ids=l?.[field+'PlayerIds'],source=l?.[field+'Source'];
-  const valid=Array.isArray(units)&&units.length===2&&Array.isArray(ids)&&ids.length===2&&source?.status==='undated_projection'&&units.every((u,i)=>Array.isArray(u)&&u.length===size&&u.every(p=>typeof p==='string'&&p.trim())&&Array.isArray(ids[i])&&ids[i].length===size&&ids[i].every(n=>Number.isInteger(n)&&n>0)&&new Set(ids[i]).size===size);
+  const valid=verifiedSpecialUnits(l,club,field,size);
   return '<div class="lineup-archive-note"><strong>'+label+'</strong>'+ (valid?'<p>Projekce · datum publikace neověřeno · získáno '+esc(lineupDate(source.retrievedAt))+'</p>'+units.map((u,i)=>'<div class="rink-line"><span class="rink-line-label">'+prefix+(i+1)+'</span><div class="rink-players" style="--line-size:'+size+'">'+u.map((name,j)=>lineupPlayer(name,club,code,ids[i][j])).join('')+'</div></div>').join(''):'<p>Ověřené jednotky nejsou dostupné.</p>')+'</div>';
  }).join(''));
 }
