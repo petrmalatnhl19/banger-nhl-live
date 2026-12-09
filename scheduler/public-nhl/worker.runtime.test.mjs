@@ -21,8 +21,8 @@ function fixture({dispatchStatus=200,failRead=false}={}){
   const calls=[];let created=null,terminal=false;
   async function outbound(req){
     const u=new URL(req.url);
-    assert.ok(req.url.startsWith(API+'/'),'unexpected outbound URL');
     calls.push({method:req.method,path:u.pathname,query:u.search});
+    assert.ok(req.url.startsWith(API+'/'),'unexpected outbound URL');
     if(req.method==='POST'){
       assert.equal(req.headers.get('authorization'),'Bearer write-fixture');
       assert.equal(u.pathname,'/repos/'+REPO+'/actions/workflows/'+JOBS.basic.file+'/dispatches');
@@ -56,10 +56,10 @@ function fixture({dispatchStatus=200,failRead=false}={}){
 const options=(dir,bindings,outbound)=>({modules:true,modulesRoot:root,scriptPath:join(root,'integrated-worker.mjs'),
   compatibilityDate:'2025-11-01',cf:false,bindings,durableObjects:{PUBLIC_NHL_COORDINATOR:{className:'PublicNHLCoordinator',useSQLite:true}},
   durableObjectsPersist:dir,outboundService:outbound});
-async function isolated(t,fixture,bindings,fn){
+async function isolated(t,fixture,bindings,fn,diagnostic=false){
   const dir=await mkdtemp(join(tmpdir(),'public-nhl-workerd-'));
   let mf;
-  const start=async (b=bindings)=>{if(mf)await mf.dispose();mf=new Miniflare(options(dir,b,fixture.outbound));return mf;};
+  const start=async (b=bindings)=>{if(mf)await mf.dispose();const opts=options(dir,b,fixture.outbound);if(diagnostic)opts.scriptPath=join(root,'runtime-fixture.mjs');mf=new Miniflare(opts);return mf;};
   try{await start();await fn({start,mf:()=>mf,tick:async()=> (await mf.getWorker()).scheduled({cron:'*/5 * * * *'})});}
   finally{if(mf)await mf.dispose();await rm(dir,{recursive:true,force:true});}
 }
@@ -110,4 +110,17 @@ test('real workerd: API 429 prevents any dispatch',async t=>{
     const result=await tick();assert.notEqual(result.outcome,'ok');
     assert.equal(f.posts(),0);assert.equal(f.calls.length,1);
   });
+});
+
+test('real workerd diagnostic: direct HTTP, authenticated reader and scheduled exception',async t=>{
+  const f=fixture();
+  await isolated(t,f,{MODE:'shadow',GITHUB_READ_TOKEN:'read-fixture'},async({mf,tick})=>{
+    const report=await (await mf().dispatchFetch('https://example.test/test-runtime-probe')).json();
+    console.log('ISOLATED_PUBLIC_NHL_RUNTIME_PROBE',JSON.stringify(report));
+    const result=await tick();
+    console.log('ISOLATED_PUBLIC_NHL_SCHEDULED_PROBE',JSON.stringify({result,calls:f.calls.length}));
+    assert.equal(report.directStatus,200);
+    assert.deepEqual(report.reader,{commit:{sha:MAIN}});
+    assert.equal(result.outcome,'ok');
+  },true);
 });
