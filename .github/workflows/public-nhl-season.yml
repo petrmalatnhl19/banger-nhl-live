@@ -29,6 +29,8 @@ jobs:
         run: node --test tests/player-stats.test.mjs
       - name: Refresh season statistics
         run: node scripts/refresh-player-stats.mjs
+      - name: Generate exact-blob compact metadata
+        run: python3 -B -m scripts.public_nhl_metadata write season
       - name: Validate season output against checkout
         run: python3 -B -m scripts.check_public_nhl_output season
       - name: Retain validated manual preview
@@ -38,6 +40,7 @@ jobs:
           name: manual-public-nhl-season-preview
           path: |
             data/player-stats.json
+            data/player-stats-meta.json
           if-no-files-found: error
           retention-days: 3
       - name: Open or update data-only pull request
@@ -53,3 +56,4 @@ jobs:
           body: Validated public NHL data only. Required checks and review must pass before merge.
           add-paths: |
             data/player-stats.json
+            data/player-stats-meta.json
