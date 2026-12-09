@@ -448,8 +448,39 @@ function specialTeamsView(l,club,code){
   return '<div class="lineup-archive-note"><strong>'+label+'</strong>'+ (valid?'<p>Projekce · datum publikace neověřeno · získáno '+esc(lineupDate(source.retrievedAt))+'</p>'+units.map((u,i)=>'<div class="rink-line"><span class="rink-line-label">'+prefix+(i+1)+'</span><div class="rink-players" style="--line-size:'+size+'">'+u.map((name,j)=>lineupPlayer(name,club,code,ids[i][j])).join('')+'</div></div>').join(''):'<p>Ověřené jednotky nejsou dostupné.</p>')+'</div>';
  }).join(''));
 }
+// Historical shift overlaps are separate from projected special teams.
+let historicalUnits=null,historicalUnitsPending=null;
+async function historicalUnitsData(force=false){
+ if(historicalUnits&&!force)return historicalUnits;
+ if(historicalUnitsPending)return historicalUnitsPending;
+ historicalUnitsPending=(async()=>{
+  try{
+   const data=await request('data/historical-special-teams.json');
+   if(data?.mode!=='historical_regulation_5v4_shift_overlap'||data.totalTeams!==32||!data.teams||Object.keys(data.teams).length!==32||!Number.isFinite(Date.parse(data.generatedAt))||Date.parse(data.generatedAt)>Date.now()+120000||(historicalUnits&&Date.parse(data.generatedAt)<Date.parse(historicalUnits.generatedAt)))throw Error('Invalid historical snapshot');
+   historicalUnits=data;
+  }catch{}
+  return historicalUnits;
+ })();
+ try{return await historicalUnitsPending}finally{historicalUnitsPending=null}
+}
+function validHistoricalGroup(group,size,total){
+ return Boolean(group&&Number.isInteger(total)&&total>=10&&total<=3600&&Number.isInteger(group.seconds)&&group.seconds>=10&&group.seconds<=total&&Array.isArray(group.playerIds)&&group.playerIds.length===size&&group.playerIds.every(id=>Number.isSafeInteger(id)&&id>0)&&new Set(group.playerIds).size===size&&Array.isArray(group.names)&&group.names.length===size&&group.names.every(n=>typeof n==='string'&&n.trim()));
+}
+function historicalSpecialTeamsView(report,code){
+ const title='Historické kombinace z posledního utkání';
+ const record=report?.teams?.[code];
+ if(report?.mode!=='historical_regulation_5v4_shift_overlap'||!record?.available||!Number.isSafeInteger(record.gameId)||record.gameId<=0||!Number.isFinite(Date.parse(record.startTimeUTC))||Date.parse(record.startTimeUTC)>Date.now())return section(title,'<p class="lineup-caption">Historická data zatím nejsou k dispozici.</p>');
+ const clockText=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+ const header='<div class="lineup-archive-note"><strong>ODEHRANÉ UTKÁNÍ · '+esc(lineupDate(record.startTimeUTC))+'</strong><p>Výpočet z oficiálních střídání NHL. Pouze 5 na 4 a 4 na 5 v základní hrací době; nejde o oficiální PP1/PP2 ani budoucí sestavu. Společný čas je odhad z překryvu střídání.</p></div>';
+ const body=[['powerplay','5 na 4',5],['penaltykill','4 na 5',4]].map(([field,label,size])=>{
+  const data=record[field];
+  const groups=Array.isArray(data?.combinations)?data.combinations.filter(g=>validHistoricalGroup(g,size,data.observedSeconds)).slice(0,5):[];
+  return '<div class="lineup-archive-note"><strong>'+label+'</strong>'+ (groups.length?groups.map((g,i)=>'<div class="rink-line"><span class="rink-line-label">Kombinace '+(i+1)+' · '+esc(clockText(g.seconds))+'</span><div class="rink-players" style="--line-size:'+size+'">'+g.names.map((name,j)=>lineupPlayer(name,null,code,g.playerIds[j])).join('')+'</div></div>').join(''):'<p>Žádná dostatečně doložená kombinace.</p>')+'</div>';
+ }).join('');
+ return section(title,header+body);
+}
 async function rosterPage(d,force=false){
- const [r,archive]=await Promise.all([rosterData().catch(()=>({teams:{}})),lineupData(force).catch(()=>({teams:{}}))]);
+ const [r,archive,historical]=await Promise.all([rosterData().catch(()=>({teams:{}})),lineupData(force).catch(()=>({teams:{}})),historicalUnitsData(force)]);
  const club=Object.entries(r.teams||{}).find(([,t])=>t.abbrev===selected);
  const team=d.standings.find(t=>t.teamAbbrev===selected);
  const key=club?.[0]||standingsShortNames[selected]?.toLowerCase();
@@ -458,7 +489,7 @@ async function rosterPage(d,force=false){
  const source=l?.source==='https://www.nhl.com/news/nhl-lineup-projections-2026-27-season'?'<a class="lineup-source" href="'+esc(l.source)+'" target="_blank" rel="noopener noreferrer">Zdroj: NHL ↗</a>':'';
  const archiveNote='<div class="lineup-archive-note"><div class="lineup-archive-top"><strong>ARCHIVNÍ PROJEKCE</strong>'+source+'</div><span>'+(l?.publishedAt?'Publikováno: ':'Archiv stažen: ')+esc(lineupDate(l?.publishedAt||archive.fetchedAt))+'</span><p>Není aktuální ani potvrzená pro dnešní zápas.</p></div>';
  const content=lineupView==='roster'?section('Uložená soupiska','<p class="section-sub">Stav k '+esc(lineupDate(roster?.updatedAt||r.fetchedAt))+' · bez přiřazení do formací</p>'+(roster?lineupRoster(roster,selected):empty('Soupiska není dostupná.'))):section('Formace na ledě',l?archiveNote+lineupArena(l,roster,selected)+lineupArchiveStatus(l)+specialTeamsView(l,roster,selected):empty('Archivní sestava tohoto klubu není dostupná. Soupisku lze zobrazit přepínačem výše; nenahrazuje formace.'));
- return '<div class="lineup-page" style="--club:'+color(selected)+'">'+section('Sestavy NHL',controls+lineupViewControls())+content+'</div>';
+ return '<div class="lineup-page" style="--club:'+color(selected)+'">'+section('Sestavy NHL',controls+lineupViewControls())+content+(lineupView==='formations'?historicalSpecialTeamsView(historical,selected):'')+'</div>';
 }
 async function news(force=false){const d=await newsData(force);return section('▤ NHL Novinky',`<p class="section-sub">Archivní články z oficiálního webu NHL · ${esc(d.updatedAt||'')}</p><div class="filters">${chip('🇨🇿 Česky','data-lang="cs"',lang==='cs')}${chip('🌐 English','data-lang="en"',lang==='en')}</div>`+ (newsOrder(safeNews(d).filter(a=>a.language===lang)).map(newsCard).join('')||empty()))}
 
