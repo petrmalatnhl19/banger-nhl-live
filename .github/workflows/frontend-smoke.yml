@@ -202,9 +202,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Test official historical shift availability checks
-        run: python -B -m unittest -v scripts.test_official_shift_probe
+        run: python -B -m unittest -v scripts.test_official_shift_probe scripts.test_observed_special_teams
       - name: Probe official completed-game shift records
-        run: python -B -m scripts.probe_official_shift_data --output "$RUNNER_TEMP/official-shift-preview.json"
+        run: python -B -m scripts.probe_official_shift_data --combinations --output "$RUNNER_TEMP/official-shift-preview.json"
       - name: Retain historical source availability report
         uses: actions/upload-artifact@v4
         if: always()
