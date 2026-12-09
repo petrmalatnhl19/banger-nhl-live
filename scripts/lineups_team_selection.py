@@ -78,3 +78,25 @@ def select_snapshot(candidates, baseline, expected_teams, now):
         selected[key] = record
         decisions[key] = reason
     return selected, decisions
+
+
+def apply_special_units(selected, verified, baseline):
+    """Update independent, roster-verified special units without changing 5v5.
+
+    Missing or unverified units are removed from the selected snapshot.
+    Removal alone does not authorize a new publication.
+    """
+    fields = tuple(field + suffix for field in ("powerplay", "penaltykill")
+                   for suffix in ("", "PlayerIds", "Source"))
+    changed = False
+    for key, record in selected.items():
+        incoming = {field: deepcopy(verified.get(key, {})[field])
+                    for field in fields if field in verified.get(key, {})}
+        previous = baseline.get(key, {})
+        if any(field in incoming and incoming[field] != previous.get(field)
+               for field in fields):
+            changed = True
+        for field in fields:
+            record.pop(field, None)
+        record.update(incoming)
+    return changed
