@@ -5,29 +5,41 @@ const colors={ANA:'#8d431c',BOS:'#74601d',BUF:'#103d83',CAR:'#751d30',CBJ:'#132e
 const logo=(code,cls='mini-logo')=>`<img class="${cls}" loading="lazy" decoding="async" src="https://assets.nhle.com/logos/nhl/svg/${esc(code)}_dark.svg" alt="${esc(code)}">`;
 const color=code=>colors[code]||'#23435e', gameStyle=g=>`style="--away:${color(g.awayTeam.abbrev)};--home:${color(g.homeTeam.abbrev)}"`, chip=(name,attr,active=false)=>`<button ${attr} class="${active?'active':''}">${esc(name)}</button>`;
 const settled=g=>['FINAL','OFF'].includes(g.gameState), playing=g=>['LIVE','CRIT'].includes(g.gameState), score=g=>g.awayTeam.score!=null&&g.homeTeam.score!=null?`${g.awayTeam.score} : ${g.homeTeam.score}`:'VS', state=g=>settled(g)?'UKONČENO':playing(g)?'ŽIVĚ':'NAPLÁNOVÁNO';
-const raw='https://raw.githubusercontent.com/petrmalatnhl19/banger-nhl-live-vol2/main/data/nhl.json';
+// Explicit local-only preview; default source stays unchanged until production publication is verified.
+const localDataOnly=new URLSearchParams(location.search).get('data')==='local';
+const legacyDataRoot='https://raw.githubusercontent.com/petrmalatnhl19/banger-nhl-live-vol2/main/';
+async function readPublishedData(path,validate,previous){
+  const paths=localDataOnly?[{url:path,source:'local'}]:[{url:legacyDataRoot+path,source:'legacy'},{url:path,source:'local'}];
+  let error;
+  for(const entry of paths){
+    try{
+      const data=await request(entry.url);
+      if(!validate(data)||snapshotStamp(data)<snapshotStamp(previous))throw Error('Starší nebo neplatný snímek');
+      return {data,source:entry.source};
+    }catch(e){error=e}
+  }
+  throw error||Error('Data nejsou dostupná');
+}
 const request=async (url,cache='no-store')=>{const r=await fetch(url,{cache,signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error('HTTP '+r.status);return r.json()};
 let snapshot=null, last=0, rosters=null,lineups=null,articles=null, tab='home', date=today(), filter='all', stat='players', rankBy='points', term='', lang='cs', seq=0, selected='DAL';
 try{const f=localStorage.getItem('banger-vol2-team');if(colors[f])selected=f}catch{}
 const setLogo=()=>{const img=$('#favorite-logo');img.src=`https://assets.nhle.com/logos/nhl/svg/${selected}_dark.svg`;img.alt=selected};setLogo();
 
 // RELIABILITY 01: monotonic validated snapshots; share overlapping requests.
-let dataPending=null,dataFailed=false;
+let dataPending=null,dataFailed=false,dataSource=null;
 const snapshotStamp=d=>{const t=Date.parse(d?.updatedAt);return Number.isFinite(t)?t:-Infinity};
 const validSnapshot=d=>Boolean(d&&Number.isFinite(snapshotStamp(d))&&snapshotStamp(d)<=Date.now()+300000&&d.scores&&typeof d.scores==='object'&&!Array.isArray(d.scores)&&Object.values(d.scores).every(games=>Array.isArray(games)&&games.every(g=>g&&g.id!=null&&g.awayTeam?.abbrev&&g.homeTeam?.abbrev))&&Array.isArray(d.standings));
 function updateSourceLabel(){
   if(!snapshot)return;
-  $('#source-label').textContent='NHL DATA · '+new Date(snapshot.updatedAt).toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Prague'})+(Date.now()-snapshotStamp(snapshot)>3600000?' · STARŠÍ DATA':'')+(dataFailed?' · BEZ AKTUALIZACE':'');
+  $('#source-label').textContent='NHL DATA · '+(dataSource==='local'?'VLASTNÍ · ':dataSource==='legacy'?'VOL2 · ':'')+new Date(snapshot.updatedAt).toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Prague'})+(Date.now()-snapshotStamp(snapshot)>3600000?' · STARŠÍ DATA':'')+(dataFailed?' · BEZ AKTUALIZACE':'');
 }
 async function data(force=false){
   if(dataPending)return dataPending;
   if(snapshot&&!force&&Date.now()-last<60000){updateSourceLabel();return snapshot}
   dataPending=(async()=>{
     try{
-      let d;
-      try{d=await request(raw);if(!validSnapshot(d)||snapshotStamp(d)<snapshotStamp(snapshot))throw Error('Starší nebo neplatný snímek')}
-      catch{d=await request('data/nhl.json');if(!validSnapshot(d)||snapshotStamp(d)<snapshotStamp(snapshot))throw Error('Starší nebo neplatný snímek')}
-      snapshot=d;last=Date.now();dataFailed=false;updateSourceLabel();return snapshot;
+      const result=await readPublishedData('data/nhl.json',validSnapshot,snapshot);
+      dataSource=result.source;snapshot=result.data;last=Date.now();dataFailed=false;updateSourceLabel();return snapshot;
     }catch(e){dataFailed=true;updateSourceLabel();if(snapshot)return snapshot;throw e}
   })();
   try{return await dataPending}finally{dataPending=null}
@@ -105,7 +117,7 @@ function validSeasonStats(d){return d?.season===currentSeason()&&Number.isFinite
 async function seasonData(force=false){
  if(seasonPending)return seasonPending;
  if(seasonStats&&!force&&Date.now()-seasonLast<300000)return seasonStats;
- seasonPending=(async()=>{const check=d=>{if(!validSeasonStats(d)||snapshotStamp(d)<snapshotStamp(seasonStats))throw Error('Neplatné nebo starší statistiky');return d};try{let d;try{d=check(await request('https://raw.githubusercontent.com/petrmalatnhl19/banger-nhl-live-vol2/main/data/player-stats.json'))}catch{d=check(await request('data/player-stats.json'))}seasonLast=Date.now();return seasonStats=d}catch{return seasonStats}})();
+ seasonPending=(async()=>{try{const result=await readPublishedData('data/player-stats.json',validSeasonStats,seasonStats);seasonLast=Date.now();return seasonStats=result.data}catch{return seasonStats}})();
  try{return await seasonPending}finally{seasonPending=null}
 }
 function statValue(v,k){if(!Number.isFinite(v))return '–';if(k==='timeOnIcePerGame'){const s=Math.round(v);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}return format(v,k)}
