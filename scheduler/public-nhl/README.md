@@ -17,3 +17,8 @@ Target intervals: basic 15 min, season 120 min, historical 360 min, review coold
 node --test scheduler/public-nhl/scheduler.test.mjs
 
 Do not deploy the isolated pilot module as an active dispatcher. The initial stage is only shadow observation plus tested request/reservation contract.
+
+## Stage 02 — persistence contract
+The separate SQLite-backed dispatch ledger now has atomic reserve/acknowledge/reconcile transitions and permanent history. Reopening the ledger preserves unresolved reservations and cooldown. Only independently verified exact run identity and terminal conclusion can close an acknowledged reservation. Unacknowledged or ambiguous dispatch remains locked, never expires automatically. Tested with Node's real SQLite engine; the Cloudflare adapter and controlled integration remain unbound and require runtime testing. A new optional PUBLIC_NHL_REVIEW_SCHEDULE_DISABLED repository variable lets the native review cron be suppressed without disabling authorized manual merge; absent or false preserves existing behavior. Do not set it until the replacement scheduler is approved. No production settings changed.
+
+Test both suites: `node --test scheduler/public-nhl/scheduler.test.mjs scheduler/public-nhl/dispatch-ledger.test.mjs`.
