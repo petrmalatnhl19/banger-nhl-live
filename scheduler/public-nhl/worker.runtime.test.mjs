@@ -17,7 +17,7 @@ const inputs={MODE:'controlled',PUBLIC_NHL_DISPATCH_ENABLED:'yes',
   PUBLIC_NHL_NATIVE_SCHEDULES_DISABLED:'yes',PUBLIC_NHL_PILOT_POLICY:'public-nhl-pilot-v1',
   GITHUB_DISPATCH_ACTOR_ID:String(ACTOR),GITHUB_READ_TOKEN:'read-fixture',GITHUB_DISPATCH_TOKEN:'write-fixture'};
 const when=m=>new Date(Date.now()-m*MIN).toISOString();
-function fixture({dispatchStatus=200,failRead=false}={}){
+function fixture({dispatchStatus=200,failRead=false,redirectRead=false}={}){
   const calls=[];let created=null,terminal=false;
   async function outbound(req){
     const u=new URL(req.url);
@@ -28,11 +28,12 @@ function fixture({dispatchStatus=200,failRead=false}={}){
       assert.equal(u.pathname,'/repos/'+REPO+'/actions/workflows/'+JOBS.basic.file+'/dispatches');
       assert.deepEqual(await req.json(),{ref:'main',inputs:{publish:true}});
       created=new Date().toISOString();
-      return dispatchStatus===200?Response.json({workflow_run_id:RUN}):new Response(null,{status:dispatchStatus});
+      return dispatchStatus===200?Response.json({workflow_run_id:RUN}):new Response(null,{status:dispatchStatus,headers:dispatchStatus===302?{Location:'https://example.invalid/never-follow'}:{}});
     }
     assert.equal(req.method,'GET');
     assert.equal(req.headers.get('authorization'),'Bearer read-fixture');
     if(failRead)return new Response(null,{status:429});
+    if(redirectRead)return new Response(null,{status:302,headers:{Location:'https://example.invalid/never-follow'}});
     if(u.pathname.endsWith('/branches/main'))return Response.json({commit:{sha:MAIN}});
     if(u.pathname.endsWith('/actions/runs/'+RUN)){
       assert.ok(created);
@@ -123,4 +124,20 @@ test('real workerd diagnostic: direct HTTP, authenticated reader and scheduled e
     assert.deepEqual(report.reader,{commit:{sha:MAIN}});
     assert.equal(result.outcome,'ok');
   },true);
+});
+
+test('real workerd: read redirect never followed and prevents dispatch',async t=>{
+  const f=fixture({redirectRead:true});
+  await isolated(t,f,inputs,async({tick})=>{
+    assert.notEqual((await tick()).outcome,'ok');
+    assert.equal(f.calls.length,1);assert.equal(f.posts(),0);
+  });
+});
+test('real workerd: dispatch redirect is uncertain and cannot trigger a second POST',async t=>{
+  const f=fixture({dispatchStatus:302});
+  await isolated(t,f,inputs,async({start,tick})=>{
+    assert.equal((await tick()).outcome,'ok');assert.equal(f.posts(),1);
+    await start();assert.equal((await tick()).outcome,'ok');assert.equal(f.posts(),1);
+    assert.ok(f.calls.every(c=>c.path.startsWith('/repos/'+REPO+'/')));
+  });
 });
