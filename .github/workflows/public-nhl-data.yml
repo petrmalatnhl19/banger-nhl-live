@@ -1,0 +1,39 @@
+name: Refresh public NHL basic data
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: public-nhl-basic-data
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate collector regression tests
+        run: node --test tests/nhl-snapshot.test.mjs
+      - name: Refresh basic snapshot
+        run: node scripts/refresh-nhl.mjs
+      - name: Refresh game details
+        run: node scripts/game-details.mjs
+      - name: Open or update data-only pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.LINEUPS_PR_TOKEN }}
+          base: main
+          branch: automation/refresh-public-nhl-basic
+          delete-branch: true
+          commit-message: Refresh public NHL basic data
+          title: Automated public NHL basic data refresh
+          body: Validated public NHL data only. Required checks and review must pass before merge.
+          add-paths: |
+            data/nhl.json
+            data/games/*.json
