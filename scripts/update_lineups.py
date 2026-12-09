@@ -264,27 +264,41 @@ def strip_player(cell):
  return cell
 def parse_secondary(raw):
  parser=TableParser();parser.feed(re.sub(r"<(script|style)\b[^>]*>[\s\S]*?</\1>","",raw,flags=re.I))
- fw=[];df=[];pp=[]
+ fw=[];df=[];pp={};pk={}
  for section,cells in parser.rows:
   names=[strip_player(c) for c in cells]
   if section=="forwards" and len(names)>=4 and len(fw)<4 and re.search(r"line\s*\d",names[0],re.I):
    fw.append(names[1:4])
   elif section=="defense" and len(names)>=3 and len(df)<3 and re.search(r"pair\s*\d",names[0],re.I):
    df.append(names[1:3])
-  elif section=="powerplay" and len(names)>=6 and len(pp)<2 and re.search(r"PP\s*[12]|power\s*play\s*[12]",names[0],re.I):pp.append(names[1:6])
- return fw,df,pp,len(parser.rows)
+  elif section in ("powerplay","penaltykill") and names:
+   pattern=r"(?:PP|power\s*play)\s*([12])" if section=="powerplay" else r"(?:PK|penalty\s*kill)\s*([12])"
+   match=re.fullmatch(pattern,names[0],re.I)
+   size=5 if section=="powerplay" else 4
+   players=names[1:]
+   if match and len(players)==size and all(players) and len({p.casefold() for p in players})==size:
+    units=pp if section=="powerplay" else pk
+    number=int(match.group(1))
+    if number in units:units[number]=None
+    else:units[number]=players
+ return fw,df,pp,pk,len(parser.rows)
+secondary_special={}
 for key,slug in SLUGS.items():
- if key in teams:continue
  url="https://www.fsroundup.com/nhl/line-combinations/"+slug
  try:
   req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 (compatible; BangerNHL/1.0)","Accept":"text/html"})
   with urllib.request.urlopen(req,timeout=12) as resp:
    raw=resp.read().decode("utf-8","replace")
    print("Secondary HTTP",key,resp.status,"bytes",len(raw))
-  fw,df,pp,row_count=parse_secondary(raw)
+  fw,df,pp,pk,row_count=parse_secondary(raw)
   print("Secondary parsed",key,"rows",row_count,"forwards",len(fw),"defense",len(df))
-  if len(fw)>=3 and len(df)>=2:
-   teams[key]={"name":key.title(),"forwards":fw,"defense":df,"goalies":[],"injured":"","scratched":"","powerplay":pp,"source":url,"sourceType":"secondary"}
+  if key not in teams and len(fw)>=3 and len(df)>=2:
+   teams[key]={"name":key.title(),"forwards":fw,"defense":df,"goalies":[],"injured":"","scratched":"","source":url,"sourceType":"secondary"}
+  for field,units in (("powerplay",pp),("penaltykill",pk)):
+   if all(units.get(n) for n in (1,2)):
+    candidate=secondary_special.setdefault(key,{})
+    candidate[field]=[units[n] for n in (1,2)]
+    candidate[field+"Source"]={"url":url,"retrievedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"publishedAt":None,"status":"undated_projection"}
  except Exception as err:print("Secondary unavailable",key,str(err))
 # Diagnostic: distinguish source discovery failures from roster validation failures.
 source_diagnostics={}
@@ -337,13 +351,53 @@ def verified_recent_game_player(team, abbr, player_name, diagnostic_file):
           any(datetime.date.fromisoformat(g["gameDate"])==date for g in appearances))
  except (OSError,KeyError,ValueError,TypeError):return False
 
+def validate_special_units(team,roster):
+ # Resolve uniquely to current NHL skaters; publish official roster spelling.
+ skater_ids={}
+ canonical={}
+ for group in ("forwards","defensemen"):
+  for player in roster.get(group,[]):
+   first=player.get("firstName",{})
+   last=player.get("lastName",{})
+   display=(str(first.get("default","") if isinstance(first,dict) else first)+" "+str(last.get("default","") if isinstance(last,dict) else last)).strip()
+   label=normalize(display)
+   pid=player.get("id")
+   if type(pid) is int and pid>0 and label:
+    skater_ids.setdefault(label,set()).add(pid)
+    canonical.setdefault(pid,set()).add(display)
+ for field,size in (("powerplay",5),("penaltykill",4)):
+  units=team.pop(field,[])
+  metadata=team.pop(field+"Source",None)
+  team.pop(field+"PlayerIds",None)
+  verified=[]
+  official=[]
+  if not isinstance(units,list) or len(units)!=2:continue
+  for unit in units:
+   if not isinstance(unit,list) or len(unit)!=size or any(not isinstance(p,str) or not p.strip() for p in unit):continue
+   ids=[skater_ids.get(normalize(p),set()) for p in unit]
+   if all(len(matches)==1 for matches in ids):
+    resolved=[next(iter(matches)) for matches in ids]
+    if len(set(resolved))==size and all(len(canonical[pid])==1 for pid in resolved):
+     verified.append(resolved)
+     official.append([next(iter(canonical[pid])) for pid in resolved])
+  if len(verified)==2:
+   team[field]=official
+   team[field+"PlayerIds"]=verified
+   if metadata:team[field+"Source"]=metadata
+
 validated={}
-for name,team in teams.items():
+verified_special={}
+for name in sorted(set(teams)|set(secondary_special)):
+ team=teams.get(name,{})
  abbr=TEAM_ABBREVS.get(name)
  if not abbr:continue
  try:
   req=urllib.request.Request("https://api-web.nhle.com/v1/roster/"+abbr+"/current",headers={"User-Agent":"BangerNHL/1.0"})
   with urllib.request.urlopen(req,timeout=12) as resp: roster=json.load(resp)
+  special=dict(secondary_special.get(name,{}))
+  validate_special_units(special,roster)
+  verified_special[name]={k:special[k] for field in ("powerplay","penaltykill") for k in (field,field+"PlayerIds",field+"Source") if k in special}
+  if name not in teams:continue
   names=set()
   for group in ("forwards","defensemen","goalies"):
    for player in roster.get(group,[]):
@@ -478,6 +532,9 @@ with open("lineups.json",encoding="utf-8") as baseline_file:
 if baseline.get("rosterValidated") is not True:
  raise SystemExit("Baseline roster validation missing")
 selected,decisions=select_snapshot(validated,baseline["teams"],TEAM_ABBREVS,datetime.datetime.now(datetime.timezone.utc))
+# Refresh special units independently; never inherit unverified old units.
+from lineups_team_selection import apply_special_units
+special_changed=apply_special_units(selected,verified_special,baseline["teams"])
 teams={key:record for key,record in selected.items() if decisions[key]=="accepted"}
 for key in sorted(selected):
  entry=source_diagnostics.setdefault(key,{"team":TEAM_ABBREVS[key],"candidateFound":False,"rosterValidation":"not_attempted"})
@@ -489,7 +546,7 @@ for key in sorted(selected):
 with open("lineups_source_diagnostics.json","w",encoding="utf-8") as diagnostic_file:
  json.dump({"generatedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"teams":source_diagnostics},diagnostic_file,ensure_ascii=False,indent=2)
 print("SOURCE DIAGNOSTICS:",json.dumps(source_diagnostics,ensure_ascii=False))
-if len(teams)<1:raise SystemExit("No new accepted projections; retaining previous data")
+if len(teams)<1 and not special_changed:raise SystemExit("No new accepted projections or verified special-unit changes; retaining previous data")
 # Keep a dated archive of validated projections for teams not featured today.
 # Historical records remain explicitly labelled and are never promoted to today's projection.
 ARCHIVE_FILE="lineups_archive.json"

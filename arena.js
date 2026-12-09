@@ -5,29 +5,41 @@ const colors={ANA:'#8d431c',BOS:'#74601d',BUF:'#103d83',CAR:'#751d30',CBJ:'#132e
 const logo=(code,cls='mini-logo')=>`<img class="${cls}" loading="lazy" decoding="async" src="https://assets.nhle.com/logos/nhl/svg/${esc(code)}_dark.svg" alt="${esc(code)}">`;
 const color=code=>colors[code]||'#23435e', gameStyle=g=>`style="--away:${color(g.awayTeam.abbrev)};--home:${color(g.homeTeam.abbrev)}"`, chip=(name,attr,active=false)=>`<button ${attr} class="${active?'active':''}">${esc(name)}</button>`;
 const settled=g=>['FINAL','OFF'].includes(g.gameState), playing=g=>['LIVE','CRIT'].includes(g.gameState), score=g=>g.awayTeam.score!=null&&g.homeTeam.score!=null?`${g.awayTeam.score} : ${g.homeTeam.score}`:'VS', state=g=>settled(g)?'UKONČENO':playing(g)?'ŽIVĚ':'NAPLÁNOVÁNO';
-const raw='https://raw.githubusercontent.com/petrmalatnhl19/banger-nhl-live-vol2/main/data/nhl.json';
+// Explicit local-only preview; default source stays unchanged until production publication is verified.
+const localDataOnly=new URLSearchParams(location.search).get('data')==='local';
+const legacyDataRoot='https://raw.githubusercontent.com/petrmalatnhl19/banger-nhl-live-vol2/main/';
+async function readPublishedData(path,validate,previous){
+  const paths=localDataOnly?[{url:path,source:'local'}]:[{url:legacyDataRoot+path,source:'legacy'},{url:path,source:'local'}];
+  let error;
+  for(const entry of paths){
+    try{
+      const data=await request(entry.url);
+      if(!validate(data)||snapshotStamp(data)<snapshotStamp(previous))throw Error('Starší nebo neplatný snímek');
+      return {data,source:entry.source};
+    }catch(e){error=e}
+  }
+  throw error||Error('Data nejsou dostupná');
+}
 const request=async (url,cache='no-store')=>{const r=await fetch(url,{cache,signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error('HTTP '+r.status);return r.json()};
 let snapshot=null, last=0, rosters=null,lineups=null,articles=null, tab='home', date=today(), filter='all', stat='players', rankBy='points', term='', lang='cs', seq=0, selected='DAL';
 try{const f=localStorage.getItem('banger-vol2-team');if(colors[f])selected=f}catch{}
 const setLogo=()=>{const img=$('#favorite-logo');img.src=`https://assets.nhle.com/logos/nhl/svg/${selected}_dark.svg`;img.alt=selected};setLogo();
 
 // RELIABILITY 01: monotonic validated snapshots; share overlapping requests.
-let dataPending=null,dataFailed=false;
+let dataPending=null,dataFailed=false,dataSource=null;
 const snapshotStamp=d=>{const t=Date.parse(d?.updatedAt);return Number.isFinite(t)?t:-Infinity};
 const validSnapshot=d=>Boolean(d&&Number.isFinite(snapshotStamp(d))&&snapshotStamp(d)<=Date.now()+300000&&d.scores&&typeof d.scores==='object'&&!Array.isArray(d.scores)&&Object.values(d.scores).every(games=>Array.isArray(games)&&games.every(g=>g&&g.id!=null&&g.awayTeam?.abbrev&&g.homeTeam?.abbrev))&&Array.isArray(d.standings));
 function updateSourceLabel(){
   if(!snapshot)return;
-  $('#source-label').textContent='NHL DATA · '+new Date(snapshot.updatedAt).toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Prague'})+(Date.now()-snapshotStamp(snapshot)>3600000?' · STARŠÍ DATA':'')+(dataFailed?' · BEZ AKTUALIZACE':'');
+  $('#source-label').textContent='NHL DATA · '+(dataSource==='local'?'VLASTNÍ · ':dataSource==='legacy'?'VOL2 · ':'')+new Date(snapshot.updatedAt).toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Prague'})+(Date.now()-snapshotStamp(snapshot)>3600000?' · STARŠÍ DATA':'')+(dataFailed?' · BEZ AKTUALIZACE':'');
 }
 async function data(force=false){
   if(dataPending)return dataPending;
   if(snapshot&&!force&&Date.now()-last<60000){updateSourceLabel();return snapshot}
   dataPending=(async()=>{
     try{
-      let d;
-      try{d=await request(raw);if(!validSnapshot(d)||snapshotStamp(d)<snapshotStamp(snapshot))throw Error('Starší nebo neplatný snímek')}
-      catch{d=await request('data/nhl.json');if(!validSnapshot(d)||snapshotStamp(d)<snapshotStamp(snapshot))throw Error('Starší nebo neplatný snímek')}
-      snapshot=d;last=Date.now();dataFailed=false;updateSourceLabel();return snapshot;
+      const result=await readPublishedData('data/nhl.json',validSnapshot,snapshot);
+      dataSource=result.source;snapshot=result.data;last=Date.now();dataFailed=false;updateSourceLabel();return snapshot;
     }catch(e){dataFailed=true;updateSourceLabel();if(snapshot)return snapshot;throw e}
   })();
   try{return await dataPending}finally{dataPending=null}
@@ -41,10 +53,10 @@ async function rosterData(){
   rosterPending=(async()=>{const d=await request('nhl_rosters.json','default');if(!d?.teams||typeof d.teams!=='object')throw Error('Neplatné soupisky');return rosters=d})();
   try{return await rosterPending}finally{rosterPending=null}
 }
-async function lineupData(){
-  if(lineups)return lineups;
+async function lineupData(force=false){
+  if(lineups&&!force)return lineups;
   if(lineupPending)return lineupPending;
-  lineupPending=(async()=>{const d=await request('lineups.json','default');if(!d?.teams||typeof d.teams!=='object')throw Error('Neplatné sestavy');return lineups=d})();
+  lineupPending=(async()=>{const d=await request('lineups.json','no-store');if(!d?.teams||typeof d.teams!=='object')throw Error('Neplatné sestavy');return lineups=d})();
   try{return await lineupPending}finally{lineupPending=null}
 }
 async function newsData(force=false){
@@ -53,7 +65,7 @@ async function newsData(force=false){
   newsPending=(async()=>{
     const check=d=>{if(!Array.isArray(d?.articles)||!Number.isFinite(snapshotStamp(d))||snapshotStamp(d)<snapshotStamp(articles))throw Error('Starší nebo neplatné novinky');return d};
     try{
-      let d;try{d=check(await request('https://raw.githubusercontent.com/petrmalatnhl19/banger-nhl-live-vol2/main/nhl_news.json'))}catch{d=check(await request('nhl_news.json'))}
+      const d=check(await request('nhl_news.json'));
       newsLast=Date.now();return articles=d;
     }catch(e){if(articles)return articles;throw e}
   })();
@@ -105,7 +117,7 @@ function validSeasonStats(d){return d?.season===currentSeason()&&Number.isFinite
 async function seasonData(force=false){
  if(seasonPending)return seasonPending;
  if(seasonStats&&!force&&Date.now()-seasonLast<300000)return seasonStats;
- seasonPending=(async()=>{const check=d=>{if(!validSeasonStats(d)||snapshotStamp(d)<snapshotStamp(seasonStats))throw Error('Neplatné nebo starší statistiky');return d};try{let d;try{d=check(await request('https://raw.githubusercontent.com/petrmalatnhl19/banger-nhl-live-vol2/main/data/player-stats.json'))}catch{d=check(await request('data/player-stats.json'))}seasonLast=Date.now();return seasonStats=d}catch{return seasonStats}})();
+ seasonPending=(async()=>{try{const result=await readPublishedData('data/player-stats.json',validSeasonStats,seasonStats);seasonLast=Date.now();return seasonStats=result.data}catch{return seasonStats}})();
  try{return await seasonPending}finally{seasonPending=null}
 }
 function statValue(v,k){if(!Number.isFinite(v))return '–';if(k==='timeOnIcePerGame'){const s=Math.round(v);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}return format(v,k)}
@@ -400,8 +412,8 @@ function lineupDate(value){
 }
 let lineupView='formations';
 function lineupViewControls(){return '<div class="lineup-switch" role="group" aria-label="Zobrazení sestav">'+[['formations','Formace'],['roster','Soupiska']].map(([key,label])=>'<button type="button" data-lineup-view="'+key+'" aria-pressed="'+(lineupView===key)+'" class="'+(lineupView===key?'active':'')+'">'+label+'</button>').join('')+'</div>'}
-function lineupPlayer(name,club,code){
- const id=lineupPlayerId(name,club);
+function lineupPlayer(name,club,code,verifiedId=null){
+ const id=Number.isInteger(verifiedId)&&verifiedId>0?verifiedId:lineupPlayerId(name,club);
  const photo=Number.isInteger(id)?'<img class="lineup-face" data-lineup-team="'+esc(code)+'" loading="lazy" decoding="async" alt="" src="https://assets.nhle.com/mugs/nhl/'+currentSeason()+'/'+esc(code)+'/'+id+'.png">':logo(code,'lineup-face lineup-fallback');
  return '<div class="lineup-player"><div class="lineup-portrait">'+(Number.isInteger(id)?'<span class="lineup-watermark" aria-hidden="true">'+logo(code)+'</span>':'')+photo+'</div><strong>'+esc(name)+'</strong></div>';
 }
@@ -414,8 +426,61 @@ function lineupArena(archive,club,code){
 function lineupRoster(club,code){
  return [['Útočníci',club?.forwards],['Obránci',club?.defense],['Brankáři',club?.goalies]].map(([label,list])=>'<h3 class="group-title">'+label+'</h3><div class="lineup-roster-grid">'+((Array.isArray(list)?list:[]).filter(n=>typeof n==='string'&&n.trim()).map(name=>lineupPlayer(name,club,code)).join('')||'<p class="lineup-missing">Údaje nejsou dostupné.</p>')+'</div>').join('');
 }
-async function rosterPage(d){
- const [r,archive]=await Promise.all([rosterData().catch(()=>({teams:{}})),lineupData().catch(()=>({teams:{}}))]);
+function verifiedSpecialUnits(l,club,field,size){
+ const units=l?.[field],ids=l?.[field+'PlayerIds'],source=l?.[field+'Source'];
+ const key=n=>String(n).normalize('NFKD').toLowerCase().replace(/[^a-z]/g,'');
+ const players=new Map();
+ for(const role of ['forwards','defense']){
+  if(!Array.isArray(club?.[role]))return false;
+  for(const name of club[role]){
+   const id=club.playerIds?.[name];
+   if(typeof name!=='string'||!Number.isInteger(id)||id<=0)continue;
+   const k=key(name);if(!players.has(k))players.set(k,new Set());players.get(k).add(id);
+  }
+ }
+ return Array.isArray(units)&&units.length===2&&Array.isArray(ids)&&ids.length===2&&source?.status==='undated_projection'&&units.every((u,i)=>Array.isArray(u)&&u.length===size&&Array.isArray(ids[i])&&ids[i].length===size&&new Set(ids[i]).size===size&&u.every((name,j)=>typeof name==='string'&&name.trim()&&Number.isInteger(ids[i][j])&&ids[i][j]>0&&players.get(key(name))?.size===1&&players.get(key(name)).has(ids[i][j])));
+}
+function specialTeamsView(l,club,code){
+ const groups=[['powerplay','Přesilovka','PP',5],['penaltykill','Oslabení','PK',4]];
+ return section('Speciální formace',groups.map(([field,label,prefix,size])=>{
+  const units=l?.[field],ids=l?.[field+'PlayerIds'],source=l?.[field+'Source'];
+  const valid=verifiedSpecialUnits(l,club,field,size);
+  return '<div class="lineup-archive-note"><strong>'+label+'</strong>'+ (valid?'<p>Projekce · datum publikace neověřeno · získáno '+esc(lineupDate(source.retrievedAt))+'</p>'+units.map((u,i)=>'<div class="rink-line"><span class="rink-line-label">'+prefix+(i+1)+'</span><div class="rink-players" style="--line-size:'+size+'">'+u.map((name,j)=>lineupPlayer(name,club,code,ids[i][j])).join('')+'</div></div>').join(''):'<p>Ověřené jednotky nejsou dostupné.</p>')+'</div>';
+ }).join(''));
+}
+// Historical shift overlaps are separate from projected special teams.
+let historicalUnits=null,historicalUnitsPending=null;
+async function historicalUnitsData(force=false){
+ if(historicalUnits&&!force)return historicalUnits;
+ if(historicalUnitsPending)return historicalUnitsPending;
+ historicalUnitsPending=(async()=>{
+  try{
+   const data=await request('data/historical-special-teams.json');
+   if(data?.mode!=='historical_regulation_5v4_shift_overlap'||data.totalTeams!==32||!data.teams||Object.keys(data.teams).length!==32||!Number.isFinite(Date.parse(data.generatedAt))||Date.parse(data.generatedAt)>Date.now()+120000||(historicalUnits&&Date.parse(data.generatedAt)<Date.parse(historicalUnits.generatedAt)))throw Error('Invalid historical snapshot');
+   historicalUnits=data;
+  }catch{}
+  return historicalUnits;
+ })();
+ try{return await historicalUnitsPending}finally{historicalUnitsPending=null}
+}
+function validHistoricalGroup(group,size,total){
+ return Boolean(group&&Number.isInteger(total)&&total>=10&&total<=3600&&Number.isInteger(group.seconds)&&group.seconds>=10&&group.seconds<=total&&Array.isArray(group.playerIds)&&group.playerIds.length===size&&group.playerIds.every(id=>Number.isSafeInteger(id)&&id>0)&&new Set(group.playerIds).size===size&&Array.isArray(group.names)&&group.names.length===size&&group.names.every(n=>typeof n==='string'&&n.trim()));
+}
+function historicalSpecialTeamsView(report,code){
+ const title='Historické kombinace z posledního utkání';
+ const record=report?.teams?.[code];
+ if(report?.mode!=='historical_regulation_5v4_shift_overlap'||!record?.available||!Number.isSafeInteger(record.gameId)||record.gameId<=0||!Number.isFinite(Date.parse(record.startTimeUTC))||Date.parse(record.startTimeUTC)>Date.now())return section(title,'<p class="lineup-caption">Historická data zatím nejsou k dispozici.</p>');
+ const clockText=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+ const header='<div class="lineup-archive-note"><strong>ODEHRANÉ UTKÁNÍ · '+esc(lineupDate(record.startTimeUTC))+'</strong><p>Výpočet z oficiálních střídání NHL. Pouze 5 na 4 a 4 na 5 v základní hrací době; nejde o oficiální PP1/PP2 ani budoucí sestavu. Společný čas je odhad z překryvu střídání.</p></div>';
+ const body=[['powerplay','5 na 4',5],['penaltykill','4 na 5',4]].map(([field,label,size])=>{
+  const data=record[field];
+  const groups=Array.isArray(data?.combinations)?data.combinations.filter(g=>validHistoricalGroup(g,size,data.observedSeconds)).slice(0,5):[];
+  return '<div class="lineup-archive-note"><strong>'+label+'</strong>'+ (groups.length?groups.map((g,i)=>'<div class="rink-line"><span class="rink-line-label">Kombinace '+(i+1)+' · '+esc(clockText(g.seconds))+'</span><div class="rink-players" style="--line-size:'+size+'">'+g.names.map((name,j)=>lineupPlayer(name,null,code,g.playerIds[j])).join('')+'</div></div>').join(''):'<p>Žádná dostatečně doložená kombinace.</p>')+'</div>';
+ }).join('');
+ return section(title,header+body);
+}
+async function rosterPage(d,force=false){
+ const [r,archive,historical]=await Promise.all([rosterData().catch(()=>({teams:{}})),lineupData(force).catch(()=>({teams:{}})),historicalUnitsData(force)]);
  const club=Object.entries(r.teams||{}).find(([,t])=>t.abbrev===selected);
  const team=d.standings.find(t=>t.teamAbbrev===selected);
  const key=club?.[0]||standingsShortNames[selected]?.toLowerCase();
@@ -423,8 +488,8 @@ async function rosterPage(d){
  const controls='<div class="lineup-select"><label for="club">Vyber klub</label><select id="club">'+d.standings.slice().sort((a,b)=>a.teamName.localeCompare(b.teamName)).map(t=>'<option value="'+esc(t.teamAbbrev)+'" '+(t.teamAbbrev===selected?'selected':'')+'>'+esc(t.teamName)+'</option>').join('')+'</select></div><div class="lineup-hero" style="--club:'+color(selected)+'">'+logo(selected)+'<div><small>LINEUP ARENA</small><h2>'+esc(team?.teamName||selected)+'</h2><p>Formace a soupisky NHL</p></div></div>';
  const source=l?.source==='https://www.nhl.com/news/nhl-lineup-projections-2026-27-season'?'<a class="lineup-source" href="'+esc(l.source)+'" target="_blank" rel="noopener noreferrer">Zdroj: NHL ↗</a>':'';
  const archiveNote='<div class="lineup-archive-note"><div class="lineup-archive-top"><strong>ARCHIVNÍ PROJEKCE</strong>'+source+'</div><span>'+(l?.publishedAt?'Publikováno: ':'Archiv stažen: ')+esc(lineupDate(l?.publishedAt||archive.fetchedAt))+'</span><p>Není aktuální ani potvrzená pro dnešní zápas.</p></div>';
- const content=lineupView==='roster'?section('Uložená soupiska','<p class="section-sub">Stav k '+esc(lineupDate(roster?.updatedAt||r.fetchedAt))+' · bez přiřazení do formací</p>'+(roster?lineupRoster(roster,selected):empty('Soupiska není dostupná.'))):section('Formace na ledě',l?archiveNote+lineupArena(l,roster,selected)+lineupArchiveStatus(l):empty('Archivní sestava tohoto klubu není dostupná. Soupisku lze zobrazit přepínačem výše; nenahrazuje formace.'));
- return '<div class="lineup-page" style="--club:'+color(selected)+'">'+section('Sestavy NHL',controls+lineupViewControls())+content+'</div>';
+ const content=lineupView==='roster'?section('Uložená soupiska','<p class="section-sub">Stav k '+esc(lineupDate(roster?.updatedAt||r.fetchedAt))+' · bez přiřazení do formací</p>'+(roster?lineupRoster(roster,selected):empty('Soupiska není dostupná.'))):section('Formace na ledě',l?archiveNote+lineupArena(l,roster,selected)+lineupArchiveStatus(l)+specialTeamsView(l,roster,selected):empty('Archivní sestava tohoto klubu není dostupná. Soupisku lze zobrazit přepínačem výše; nenahrazuje formace.'));
+ return '<div class="lineup-page" style="--club:'+color(selected)+'">'+section('Sestavy NHL',controls+lineupViewControls())+content+(lineupView==='formations'?historicalSpecialTeamsView(historical,selected):'')+'</div>';
 }
 async function news(force=false){const d=await newsData(force);return section('▤ NHL Novinky',`<p class="section-sub">Archivní články z oficiálního webu NHL · ${esc(d.updatedAt||'')}</p><div class="filters">${chip('🇨🇿 Česky','data-lang="cs"',lang==='cs')}${chip('🌐 English','data-lang="en"',lang==='en')}</div>`+ (newsOrder(safeNews(d).filter(a=>a.language===lang)).map(newsCard).join('')||empty()))}
 
@@ -440,6 +505,32 @@ function refreshBlocked(){
     Boolean(document.activeElement?.closest?.('input,select,textarea,[contenteditable]'))||
     Boolean(window.getSelection?.()?.toString());
 }
+// Roster directory only: no inference of a future starting goalie.
+let goalieClub='all';
+function verifiedGoalieRows(catalog,roster){
+ const teams=Object.values(roster?.teams||{}),counts=new Map();
+ for(const p of catalog?.goalies||[])if(Number.isSafeInteger(p?.playerId))counts.set(p.playerId,(counts.get(p.playerId)||0)+1);
+ return (catalog?.goalies||[]).filter(p=>{
+  if(!p||!Number.isSafeInteger(p.playerId)||p.playerId<=0||counts.get(p.playerId)!==1||typeof p.name!=='string'||!p.name.trim()||!Object.hasOwn(colors,p.team))return false;
+  const matching=teams.filter(t=>t?.abbrev===p.team);
+  return matching.length===1&&Array.isArray(matching[0].goalies)&&matching[0].goalies.includes(p.name)&&matching[0].playerIds?.[p.name]===p.playerId;
+ }).sort((a,b)=>a.team.localeCompare(b.team)||a.name.localeCompare(b.name));
+}
+function goalieCatalogView(catalog,roster,filter='all'){
+ const rows=verifiedGoalieRows(catalog,roster),codes=Object.keys(colors).sort();
+ const controls='<div class="lineup-select"><label for="goalie-club">Vyber klub</label><select id="goalie-club"><option value="all" '+(filter==='all'?'selected':'')+'>Všechny kluby</option>'+codes.map(code=>'<option value="'+esc(code)+'" '+(filter===code?'selected':'')+'>'+esc(code)+'</option>').join('')+'</select></div>';
+ const groups=codes.filter(code=>filter==='all'||filter===code).map(code=>{
+  const players=rows.filter(p=>p.team===code);
+  return '<section class="goalie-club-card" data-goalie-team="'+code+'" style="--club:'+color(code)+'"><div class="lineup-hero">'+logo(code)+'<div><small>KLUBOVÁ SOUPISKA</small><h2>'+esc(code)+'</h2><p>'+players.length+' brankářů</p></div></div><div class="goalie-card-grid">'+(players.map(p=>'<div data-goalie-id="'+p.playerId+'">'+lineupPlayer(p.name,null,code,p.playerId)+'</div>').join('')||empty('Ověřený brankář není dostupný.'))+'</div></section>';
+ }).join('');
+ const note='<p class="section-sub">Klubové soupisky · '+esc(lineupDate(catalog.updatedAt))+' · '+rows.length+' ověřených identit · '+new Set(rows.map(p=>p.team)).size+'/32 klubů. Údaj neoznačuje startujícího brankáře.</p>';
+ return '<div class="lineup-page goalie-directory">'+section('Brankáři NHL',note+controls,'<button data-refresh>Obnovit</button>',true)+'<div class="goalie-directory-grid">'+groups+'</div></div>';
+}
+async function goalieDirectory(){
+ const [catalog,roster]=await Promise.all([request('nhl_goalies.json'),request('nhl_rosters.json')]);
+ if(!Array.isArray(catalog?.goalies)||!Number.isFinite(Date.parse(catalog.updatedAt))||Date.parse(catalog.updatedAt)>Date.now()+120000||!roster?.teams)throw Error('Neplatný zdroj brankářů');
+ return goalieCatalogView(catalog,roster,goalieClub);
+}
 async function show(force=false,quiet=false){
   const id=++seq,view=tab;viewBusy=id;
   const rosterLoad=view==='home'&&!rosters?rosterData().catch(()=>null):null;
@@ -448,9 +539,11 @@ async function show(force=false,quiet=false){
   $('#masthead').classList.toggle('hero',view==='home');
   try{
     let html,d;
-    if(view==='news')html=await news(force);
+    if(view==='goalies')html=await goalieDirectory();
+    else if(view==='news')html=await news(force);
     else if(view==='stats'){d=await data(force);const [full,r]=await Promise.all([seasonData(force),rosterData().catch(()=>null)]);html=stats(d,full,r)}
     else if(view==='arena'){d=await data(force);html=await arena(d,force)}
+    else if(view==='lineups'){d=await data(force);html=await rosterPage(d,force)}
     else{d=await data(force);html=await ({home,games,stats,arena,lineups:rosterPage}[view]||home)(d)}
     if(id===seq){
       if(quiet&&refreshBlocked())return;
@@ -478,7 +571,18 @@ async function refreshVisible(){
 setInterval(refreshVisible,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshVisible()});
 
-function nav(t){if(t==='standings'){stat='standings';t='stats'}else if(t==='stats')stat='players';tab=t;document.querySelectorAll('#nav button').forEach(b=>{const active=b.dataset.tab===tab;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo(0,0);show()}
+// Carry only the explicit local preview flag across the shared shell.
+function openUnifiedClassic(){
+ const url=new URL('classic.html',location.href);
+ url.searchParams.set('tab','analyst');
+ url.searchParams.set('shell','unified');
+ if(localDataOnly)url.searchParams.set('data','local');
+ location.assign(url.href);
+}
+const fanRoutes=new Set(['arena','home','games','stats','standings','lineups','goalies','news']);
+function nav(t,recordHistory=true){if(!fanRoutes.has(t))return;const route=t;if(recordHistory&&location.hash!=='#'+route)history.pushState(null,'','#'+route);if(t==='standings'){stat='standings';t='stats'}else if(t==='stats')stat='players';tab=t;document.querySelectorAll('#nav button').forEach(b=>{const active=b.dataset.tab===tab;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo(0,0);show()}
+
+window.addEventListener('hashchange',()=>{const route=location.hash.slice(1)||'home';if(fanRoutes.has(route))nav(route,false)});
 
 // ART 35 — SWIPE NAVIGATION. Follow the actual order of the bottom navigation.
 // Do not intercept vertical scrolling, nested horizontal scrollers or native controls.
@@ -522,10 +626,13 @@ function installSwipeNavigation(){
 }
 installSwipeNavigation();
 document.addEventListener('click',e=>{const b=e.target.closest('button,a[data-tab]');if(!b)return;const d=b.dataset;if(d.tab){e.preventDefault();if(d.tab==='lineups'&&['formations','roster'].includes(d.lineupTarget))lineupView=d.lineupTarget;nav(d.tab)}else if(d.refresh!==undefined)show(true);else if(tab==='arena'&&arenaViews.some(([k])=>k===d.arenaView)){arenaView=d.arenaView;show()}else if(['formations','roster'].includes(d.lineupView)&&tab==='lineups'){lineupView=d.lineupView;show()}else if(d.gameDay){date=d.gameDay;filter='all';nav('games')}else if(d.date){date=d.date;filter='all';show()}else if(d.step){date=shift(date,Number(d.step));filter='all';show()}else if(d.filter){filter=d.filter;show()}else if(d.stat){stat=d.stat;term='';statPosition='all';rankDirection=null;statsLimit=30;show()}else if(d.statPosition){statPosition=d.statPosition;statsLimit=30;show()}else if(d.teamGroup){teamGroup=d.teamGroup;show()}else if(d.rankSort){const k=d.rankSort;rankDirection=rankBy===k?(sortDirection(k)==='asc'?'desc':'asc'):defaultDirection(k);rankBy=k;statsLimit=30;show()}else if(d.statsMore!==undefined){statsLimit+=30;show()}else if(d.search!==undefined){term=$('#search')?.value||'';statsLimit=30;show()}else if(d.lang){lang=d.lang;show()}});
-document.addEventListener('change',e=>{const t=e.target;if(t.id==='date'){date=t.value;filter='all';show()}else if(t.id==='rank-by'){rankBy=t.value;rankDirection=null;statsLimit=30;show()}else if(t.id==='club'){selected=t.value;try{localStorage.setItem('banger-vol2-team',selected)}catch{}setLogo();show()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='date'){date=t.value;filter='all';show()}else if(t.id==='rank-by'){rankBy=t.value;rankDirection=null;statsLimit=30;show()}else if(t.id==='goalie-club'){goalieClub=t.value;show()}else if(t.id==='club'){selected=t.value;try{localStorage.setItem('banger-vol2-team',selected)}catch{}setLogo();show()}});
 document.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement&&e.target.classList.contains('news-photo')&&e.target.naturalWidth>0)e.target.classList.add('news-photo-ready')},true);
 document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement&&e.target.classList.contains('news-photo'))e.target.remove()},true);
 document.addEventListener('error',e=>{if(!(e.target instanceof HTMLImageElement))return;const img=e.target;if(img.classList.contains('arena-champion-photo'))img.closest('.arena-champion-art')?.remove();else if(img.classList.contains('arena-art-overlay')){img.parentElement?.classList.remove('art-ready');img.remove()}else if(img.classList.contains('arena-cup-photo')||img.classList.contains('arena-legacy-face'))img.remove()},true);
 document.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement&&e.target.classList.contains('arena-art-overlay'))e.target.parentElement?.classList.add('art-ready')},true);
 document.addEventListener('error',e=>{const img=e.target;if(!(img instanceof HTMLImageElement)||!img.classList.contains('lineup-face'))return;const code=img.dataset.lineupTeam;if(!code)return;delete img.dataset.lineupTeam;if(Object.hasOwn(colors,code)){img.classList.add('lineup-fallback');img.parentElement?.querySelector('.lineup-watermark')?.remove();img.src='https://assets.nhle.com/logos/nhl/svg/'+code+'_dark.svg'}},true);
-document.addEventListener('keydown',e=>{if(e.target.id==='search'&&e.key==='Enter'){term=e.target.value;statsLimit=30;show()}});show();
+document.addEventListener('keydown',e=>{if(e.target.id==='search'&&e.key==='Enter'){term=e.target.value;statsLimit=30;show()}});
+const initialRoute=location.hash.slice(1);
+if(fanRoutes.has(initialRoute))nav(initialRoute,false);
+else show();

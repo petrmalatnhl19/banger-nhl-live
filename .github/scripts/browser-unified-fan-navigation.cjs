@@ -1,0 +1,154 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const { chromium } = require('playwright');
+
+// Wait for visible image requests only; never let a remote portrait block CI indefinitely.
+async function capture(page,name){
+ const images=await page.evaluate(async()=>{
+  const visible=Array.from(document.images).filter(img=>{const r=img.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight});
+  for(const img of visible)img.loading='eager';
+  await Promise.race([Promise.allSettled(visible.map(img=>img.decode())),new Promise(resolve=>setTimeout(resolve,3000))]);
+  return {visible:visible.length,loaded:visible.filter(img=>img.complete&&img.naturalWidth>0).length};
+ });
+ await page.screenshot({path:'unified-nav-screenshots/'+name+'.png'});
+ console.log('Screenshot asset coverage',name,images);
+}
+
+async function checkLocalOnly(browser){
+  const basic=JSON.parse(await fs.readFile('data/nhl.json','utf8'));
+  const season=JSON.parse(await fs.readFile('data/player-stats.json','utf8'));
+  const catalog=JSON.parse(await fs.readFile('nhl_goalies.json','utf8'));
+  const game=Object.values(basic.scores).flat().find(g=>['OFF','FINAL'].includes(g.gameState));
+  assert.ok(game,'committed schedule contains a completed game');
+  const page=await browser.newPage({viewport:{width:390,height:800}});
+  const remote=[],local=[];
+  let failBasic=false;
+  try{
+    await page.clock.setFixedTime(new Date(Math.max(Date.parse(basic.updatedAt),Date.parse(season.updatedAt),Date.parse(catalog.updatedAt))+60000));
+    page.on('request',req=>{const url=req.url();if(url.includes('banger-nhl-live-vol2'))remote.push(url);if(url.includes('/data/'))local.push(url)});
+    await page.route('https://raw.githubusercontent.com/**',r=>r.abort());
+    await page.route('**/data/nhl.json',r=>failBasic?r.fulfill({status:503,json:{}}):r.continue());
+    const detail={id:game.id,updatedAt:basic.updatedAt,state:'FINAL',period:3,
+      away:{...game.awayTeam,groups:{forwards:[],defense:[],goalies:[]}},
+      home:{...game.homeTeam,groups:{forwards:[],defense:[],goalies:[]}},
+      events:[{type:'game-end',period:3,time:'20:00',assists:[]}]};
+    // Detail is a controlled fixture: the real independent collector is tested in import-preview.
+    await page.route('**/data/games/'+game.id+'.json',r=>r.fulfill({json:detail}));
+    await page.goto('http://127.0.0.1:8765/index.html?data=local#home',{waitUntil:'load'});
+    await page.waitForFunction(()=>document.querySelector('#source-label').textContent.includes('VLASTNÍ'));
+    await page.locator('#nav button[data-tab="goalies"]').click();
+    await page.locator('[data-goalie-team="DAL"]').waitFor();
+    assert.equal(await page.locator('[data-goalie-team]').count(),32);
+    assert.equal(await page.locator('[data-goalie-id]').count(),catalog.goalies.length);
+    await page.locator('#goalie-club').selectOption('DAL');
+    await page.waitForFunction(()=>document.querySelectorAll('[data-goalie-team]').length===1&&document.querySelector('[data-goalie-team]')?.dataset.goalieTeam==='DAL');
+    assert.equal(await page.locator('[data-goalie-id]').count(),catalog.goalies.filter(p=>p.team==='DAL').length);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'goalie cards must fit mobile viewport');
+    await capture(page,'goalie-directory-390');
+    console.log('Goalie directory PASS: 32 clubs, '+catalog.goalies.length+' matched identities, DAL filter');
+    await page.locator('#nav button[data-tab="stats"]').click();
+    await page.waitForFunction(()=>typeof seasonStats!=='undefined'&&seasonStats?.skaters?.length>0);
+    assert.equal(await page.evaluate(()=>seasonStats.skaters.length),season.skaters.length);
+    await page.evaluate(id=>openMatch(id),game.id);
+    await page.locator('.match-center[open] .mc-heading').first().waitFor();
+    assert.equal(await page.evaluate(()=>mcData?.id),game.id);
+    await page.locator('[data-mc-close]').click();
+    failBasic=true;
+    const retained=await page.evaluate(async()=>{const before=snapshot.updatedAt;await data(true);return {same:snapshot.updatedAt===before,failed:dataFailed}});
+    assert.deepEqual(retained,{same:true,failed:true});
+    assert.ok(local.some(url=>url.endsWith('/data/nhl.json')));
+    assert.ok(local.some(url=>url.endsWith('/data/player-stats.json')));
+    assert.ok(local.some(url=>url.endsWith('/data/games/'+game.id+'.json')));
+    failBasic=false;
+    await page.route('**/rest/v1/**',r=>r.fulfill({json:[]}));
+    await page.route('**/functions/v1/nhl-feed?**',r=>r.fulfill({json:{games:[],standings:[],data:[],total:0}}));
+    await page.locator('#nav .nav-ext').click();
+    await page.waitForURL(/classic\.html\?tab=analyst&shell=unified&data=local/);
+    const unified=page.locator('.unified-fan-nav.banger-shell-nav');
+    await unified.waitFor();
+    await unified.getByRole('link',{name:'Brankáři'}).click();
+    await page.waitForURL(/index\.html\?data=local#goalies/);
+    await page.locator('[data-goalie-team="DAL"]').waitFor();
+    assert.equal(await page.evaluate(()=>localDataOnly),true);
+    console.log('Local preview survives shared-shell round trip PASS');
+    assert.deepEqual(remote,[],'local-only mode must never contact VOL2, including failures');
+    console.log('Local-only public data PASS: schedule, season, game fixture, outage retention; VOL2 requests=0');
+  }catch(error){console.error('Local preview failure:',await page.locator('#panel').innerText().catch(()=>''));throw error}finally{await page.close()}
+}
+
+(async () => {
+  const browser = await chromium.launch({headless:true});
+  await fs.mkdir('unified-nav-screenshots',{recursive:true});
+  try {
+    for (const width of [360,390,430,1280]) {
+      const page = await browser.newPage({viewport:{width,height:width<480?800:900}});
+      try {
+        // Keep navigation deterministic and independent of VOL2 availability.
+        await page.route('https://raw.githubusercontent.com/**', route=>route.abort());
+        await page.goto('http://127.0.0.1:8765/index.html#home',{waitUntil:'load'});
+        await page.locator('#nav button[data-tab="home"][aria-current="page"]').waitFor();
+        const layout = await page.locator('#nav').evaluate(el=>{
+          const buttons=Array.from(el.querySelectorAll('button'));
+          return {count:buttons.length,columns:getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length,
+            fits:buttons.every(b=>{const r=b.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&r.height>=44;})};
+        });
+        assert.equal(layout.count,8,'all eight navigation items');
+        assert.equal(layout.columns,width<480?4:8,'responsive columns');
+        assert.ok(layout.fits,'navigation must fit viewport and retain touch targets');
+        const select=async name=>{
+          await page.locator('#nav button[data-tab="'+name+'"]').click();
+          await page.waitForFunction(t=>location.hash==='#'+t&&document.querySelector('#nav button[data-tab="'+t+'"]')?.getAttribute('aria-current')==='page',name);
+        };
+        for(const [name,heading] of [['arena',null],['home','Dnešní zápasy'],['lineups','Sestavy NHL'],['goalies','Brankáři NHL'],['news','NHL Novinky']]){
+          await select(name);
+          await page.waitForFunction(()=>!document.querySelector('#panel .loading')&&document.querySelector('#panel')?.textContent.trim().length>0);
+          assert.equal(await page.getByRole('heading',{name:'Data nejsou dostupná',exact:true}).count(),0,'section '+name+' rendered without fatal data error');
+          if(heading)await page.locator('#panel').getByRole('heading',{name:heading,exact:false}).first().waitFor();
+          assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'section '+name+' must fit viewport');
+          await capture(page,name+'-'+width);
+          console.log('Unified section PASS',name,width);
+        }
+        await select('games');
+        await page.locator('#panel').getByRole('heading',{name:'Kalendář zápasů',exact:false}).waitFor();
+        await capture(page,'games-'+width);
+        await select('stats');
+        await page.locator('#panel').getByRole('heading',{name:'Statistiky NHL',exact:true}).waitFor();
+        await capture(page,'stats-'+width);
+        console.log('Unified section PASS games and stats',width);
+        await page.goBack();
+        await page.waitForFunction(()=>location.hash==='#games'&&document.querySelector('#nav button[data-tab="games"]')?.getAttribute('aria-current')==='page');
+        await page.reload({waitUntil:'load'});
+        await page.locator('#nav button[data-tab="games"][aria-current="page"]').waitFor();
+        await select('home');
+        await capture(page,'fan-'+width);
+        console.log('Unified fan navigation PASS',width,layout);
+        const fanHeader=await page.locator('.banger-shell-header').evaluate(e=>({height:e.getBoundingClientRect().height,display:getComputedStyle(e).display}));
+        await page.route('**/rest/v1/**',r=>r.fulfill({json:[]}));
+        await page.route('**/functions/v1/nhl-feed?**',r=>r.fulfill({json:{games:[],standings:[],data:[],total:0}}));
+        await page.locator('#nav .nav-ext').click();
+        await page.waitForURL(/classic\.html\?tab=analyst&shell=unified/);
+        await page.locator('body.banger-unified-classic .banger-shell-header').waitFor();
+        const unified=page.locator('.unified-fan-nav.banger-shell-nav');
+        await unified.waitFor();
+        assert.equal(await unified.locator('a').count(),8);
+        assert.equal(await page.locator('#uxMobileNav').isVisible(),false);
+        assert.equal(await page.locator('header.top').isVisible(),false);
+        assert.equal(await unified.getByRole('link',{name:'Analytika'}).getAttribute('aria-current'),'page');
+        const classicHeader=await page.locator('.banger-shell-header').evaluate(e=>({height:e.getBoundingClientRect().height,display:getComputedStyle(e).display}));
+        assert.equal(classicHeader.display,fanHeader.display);
+        assert.ok(Math.abs(classicHeader.height-fanHeader.height)<=4,'shared header height');
+        const classicLayout=await unified.evaluate(el=>({columns:getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length,fits:Array.from(el.querySelectorAll('a')).every(a=>{const r=a.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&r.height>=44;})}));
+        assert.equal(classicLayout.columns,width<480?4:8);
+        assert.ok(classicLayout.fits,'classic navigation fits');
+        await capture(page,'classic-'+width);
+        await unified.getByRole('link',{name:'Domů'}).click();
+        await page.waitForURL(/index\.html#home/);
+        await page.locator('#nav button[data-tab="home"][aria-current="page"]').waitFor();
+        await page.goBack();
+        await page.locator('body.banger-unified-classic .banger-shell-nav').waitFor();
+        console.log('Unified classic shell PASS',width,classicLayout);
+      } finally { await page.close(); }
+    }
+    await checkLocalOnly(browser);
+  } finally { await browser.close(); }
+})().catch(err=>{console.error(err);process.exitCode=1;});

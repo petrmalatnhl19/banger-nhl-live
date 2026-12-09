@@ -17,6 +17,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Public NHL merge policy regression
+        run: python3 -m unittest scripts.test_public_nhl_merge_policy
+      - name: Public NHL season statistics regression
+        run: node --test tests/player-stats.test.mjs tests/nhl-snapshot.test.mjs
+      - name: Public NHL collector syntax checks
+        run: |
+          node --check scripts/refresh-nhl.mjs
+          node --check scripts/game-details.mjs
+          node --check scripts/refresh-player-stats.mjs
       - name: RW-01C publication reliability regression
         run: python -m unittest -v scripts.test_auto_merge_lineup_data
       - name: Independent goalie display refresh guards
@@ -179,6 +188,143 @@ jobs:
           print('Frontend smoke checks passed')
           PY
 
+  official-historical-shifts-preview:
+    if: github.event_name == 'pull_request' && github.event.pull_request.number == 534
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test official historical shift availability checks
+        run: python -B -m unittest -v scripts.test_official_shift_probe scripts.test_observed_special_teams
+      - name: Probe official completed-game shift records
+        run: python -B -m scripts.probe_official_shift_data --combinations --output "$RUNNER_TEMP/official-shift-preview.json"
+      - name: Validate historical public output against checkout
+        run: |
+          cp "$RUNNER_TEMP/official-shift-preview.json" data/historical-special-teams.json
+          python -B -m scripts.check_public_nhl_output historical
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser for historical lineup rendering
+        run: |
+          npm install --no-save --no-package-lock playwright@1.58.2
+          npx playwright install chromium
+      - name: Render actual isolated historical data in fan interface
+        run: |
+          cp "$RUNNER_TEMP/official-shift-preview.json" data/historical-special-teams.json
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/historical-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          node .github/scripts/browser-historical-special-teams.cjs
+      - name: Retain historical lineup screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: historical-lineup-screenshots
+          path: historical-lineup-screenshots/
+          retention-days: 3
+      - name: Retain historical source availability report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: official-historical-shifts-preview
+          path: ${{ runner.temp }}/official-shift-preview.json
+          retention-days: 3
+
+  public-lineups-import-preview:
+    if: github.event_name == 'pull_request' && github.event.pull_request.number == 534
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Save immutable lineup baseline
+        run: cp lineups.json "$RUNNER_TEMP/lineups-baseline.json"
+      - name: Refresh official NHL rosters locally
+        run: python -B scripts/update_rosters.py
+      - name: Import projected lineups and special units locally
+        id: import_lineups
+        run: python -B scripts/update_lineups.py
+      - name: Measure coverage of independently collected units
+        if: steps.import_lineups.outcome == 'success'
+        run: |
+          python -B scripts/check_lineups_coverage.py
+          python -B -m scripts.check_special_lineups_preview --baseline "$RUNNER_TEMP/lineups-baseline.json"
+      - name: Retain isolated import evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-lineups-import-preview
+          path: |
+            lineups.json
+            lineups_coverage.json
+            lineups_source_diagnostics.json
+            lineups_discovery_diagnostics.json
+            nhl_rosters.json
+            special_lineups_preview.json
+          retention-days: 3
+
+  public-nhl-import-preview:
+    if: github.event_name == 'pull_request' && github.event.pull_request.number == 534
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Collect and validate public NHL snapshot locally
+        run: node scripts/refresh-nhl.mjs
+      - name: Collect observed game details locally
+        run: node scripts/game-details.mjs
+      - name: Validate basic output against checkout
+        run: python3 -B -m scripts.check_public_nhl_output basic
+      - name: Retain preview data for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-nhl-import-preview
+          path: |
+            data/nhl.json
+            data/games/*.json
+          retention-days: 3
+
+  public-nhl-season-preview:
+    if: github.event_name == 'pull_request' && github.event.pull_request.number == 534
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Collect expanded public season statistics locally
+        run: node scripts/refresh-player-stats.mjs
+      - name: Validate season output against checkout
+        run: python3 -B -m scripts.check_public_nhl_output season
+      - name: Retain freshly collected season statistics
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-nhl-season-preview
+          path: data/player-stats.json
+          retention-days: 3
+
   database-grants:
     runs-on: ubuntu-24.04
     services:
@@ -241,6 +387,16 @@ jobs:
         run: node .github/scripts/browser-tv-grants.cjs
       - name: Test application startup in Chromium
         run: node .github/scripts/browser-smoke.cjs
+      - name: Test unified fan navigation on mobile and desktop
+        if: github.event_name == 'pull_request' && github.event.pull_request.number == 534
+        run: node .github/scripts/browser-unified-fan-navigation.cjs
+      - name: Upload unified fan navigation screenshots
+        if: always() && github.event_name == 'pull_request' && github.event.pull_request.number == 534
+        uses: actions/upload-artifact@v4
+        with:
+          name: unified-nav-screenshots
+          path: unified-nav-screenshots/
+          if-no-files-found: warn
       - name: Test FAN-08 favorite team picker on 360, 390 and 430 px
         run: node .github/scripts/browser-favorite-team.cjs
       - name: Test UX-03 mobile Statistics search, sorting and categories

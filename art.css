@@ -1138,3 +1138,14 @@ body{
 .club-arena-page .arena-franchise-art-note{display:block;color:#b5cbd6;font-size:10px;margin-bottom:8px}
 .club-arena-page .arena-franchise-leaders{margin-top:8px;padding-top:8px;border-top:1px solid #a68d5055}
 @media(forced-colors:active){.club-arena-page .arena-franchise-caption,.club-arena-page .arena-champion-art figcaption{background:Canvas;border-color:CanvasText}.club-arena-page .arena-franchise-caption h3{color:CanvasText}}
+
+/* UNIFICATION 29E — reuse the lineup portrait system in the goalie directory. */
+.goalie-directory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px}
+.goalie-club-card{min-width:0;padding:10px;border:1px solid #41657b;border-radius:14px;background:linear-gradient(155deg,color-mix(in srgb,var(--club) 26%,#122639),#091929)}
+.goalie-club-card .lineup-hero{margin:0 0 8px;padding:8px;min-height:0}
+.goalie-club-card .lineup-hero>.mini-logo{width:53px;height:53px}
+.goalie-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,105px),1fr));gap:7px}
+.goalie-card-grid>div{min-width:0}
+.goalie-card-grid .lineup-player{height:100%;--portrait-height:96px;font-size:13px}
+@media(min-width:700px){.goalie-directory-grid{grid-template-columns:repeat(auto-fit,minmax(295px,1fr))}}
+@media(forced-colors:active){.goalie-club-card{background:Canvas;border-color:CanvasText}}

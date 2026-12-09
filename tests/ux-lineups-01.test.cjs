@@ -69,3 +69,47 @@ test('historical goalie card includes club branding without changing official me
  const unknown=finalContext.finalGoalieTeamCard(game,box,'awayTeam',p=>'Goalie '+p.playerId,x=>x??'—');
  assert.doesNotMatch(unknown,/final-goalie-club-logo/);assert.match(unknown,/&lt;invalid&gt;/);
 });
+
+
+// The fan-facing special-unit cards independently enforce the roster identity contract.
+const fanSource=fs.readFileSync(require('node:path').join(__dirname,'../arena.js'),'utf8');
+const specialHelper=fanSource.slice(fanSource.indexOf('function verifiedSpecialUnits('),fanSource.indexOf('function specialTeamsView('));
+const specialContext=vm.createContext({});
+vm.runInContext(specialHelper,specialContext);
+function specialFixture(){
+ const names=Array.from({length:10},(_,i)=>'Player '+String.fromCharCode(65+i));
+ return [{powerplay:[names.slice(0,5),names.slice(5)],powerplayPlayerIds:[[1,2,3,4,5],[6,7,8,9,10]],powerplaySource:{status:'undated_projection'}},{forwards:names.slice(0,6),defense:names.slice(6),goalies:['Goalie Test'],playerIds:{...Object.fromEntries(names.map((n,i)=>[n,i+1])),'Goalie Test':99}}];
+}
+test('fan PP accepts roster-matched units',()=>{const [l,r]=specialFixture();assert.equal(specialContext.verifiedSpecialUnits(l,r,'powerplay',5),true)});
+test('fan PP rejects swapped player IDs and foreign IDs',()=>{const [l,r]=specialFixture();l.powerplayPlayerIds[0]=[2,1,3,4,5];assert.equal(specialContext.verifiedSpecialUnits(l,r,'powerplay',5),false);l.powerplayPlayerIds[0][0]=999;assert.equal(specialContext.verifiedSpecialUnits(l,r,'powerplay',5),false)});
+test('fan PP rejects goalies and missing roster',()=>{const [l,r]=specialFixture();l.powerplay[0][0]='Goalie Test';l.powerplayPlayerIds[0][0]=99;assert.equal(specialContext.verifiedSpecialUnits(l,r,'powerplay',5),false);assert.equal(specialContext.verifiedSpecialUnits(l,null,'powerplay',5),false)});
+test('fan PP rejects ambiguous names and missing source',()=>{const [l,r]=specialFixture();r.forwards.push('Player-A');r.playerIds['Player-A']=100;assert.equal(specialContext.verifiedSpecialUnits(l,r,'powerplay',5),false);delete l.powerplaySource;assert.equal(specialContext.verifiedSpecialUnits(l,r,'powerplay',5),false)});
+
+
+// Historical overlaps are not promoted to projected or confirmed PP1/PK1.
+const historySource=fanSource.slice(fanSource.indexOf('function validHistoricalGroup('),fanSource.indexOf('async function rosterPage('));
+const historyContext=vm.createContext({section:(title,body)=>'<section><h2>'+title+'</h2>'+body+'</section>',esc:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),lineupDate:()=> '08.12.2026',lineupPlayer:(name,club,code,id)=>'<span data-player="'+id+'">'+name.replaceAll('<','&lt;').replaceAll('>','&gt;')+'</span>'});
+vm.runInContext(historySource,historyContext);
+function historyFixture(){
+ const pp={playerIds:[1,2,3,4,5],names:['A','B','C','D','E'],seconds:75};
+ const pk={playerIds:[6,7,8,9],names:['F','G','H','I'],seconds:43};
+ return {mode:'historical_regulation_5v4_shift_overlap',teams:{DAL:{available:true,gameId:2026020001,startTimeUTC:'2025-12-08T01:00:00Z',powerplay:{observedSeconds:100,combinations:[pp]},penaltykill:{observedSeconds:50,combinations:[pk]}}}};
+}
+test('historical groups display shared time, not projected depth chart',()=>{const html=historyContext.historicalSpecialTeamsView(historyFixture(),'DAL');assert.match(html,/ODEHRANÉ UTKÁNÍ/);assert.match(html,/1:15/);assert.match(html,/0:43/);assert.match(html,/5 na 4/);assert.match(html,/4 na 5/);assert.match(html,/nejde o oficiální PP1\/PP2/);assert.doesNotMatch(html,/<span class="rink-line-label">PP1/);});
+test('historical groups reject duplicate identities and invalid time',()=>{const d=historyFixture();const pp=d.teams.DAL.powerplay;pp.combinations[0].playerIds=[1,1,3,4,5];assert.doesNotMatch(historyContext.historicalSpecialTeamsView(d,'DAL'),/1:15/);pp.combinations[0].playerIds=[1,2,3,4,5];pp.combinations[0].seconds=101;assert.doesNotMatch(historyContext.historicalSpecialTeamsView(d,'DAL'),/data-player="1"/);});
+test('historical report cannot be read as a different club or future game',()=>{const d=historyFixture();assert.match(historyContext.historicalSpecialTeamsView(d,'BOS'),/nejsou k dispozici/);d.teams.DAL.startTimeUTC='2999-01-01T00:00:00Z';assert.match(historyContext.historicalSpecialTeamsView(d,'DAL'),/nejsou k dispozici/);});
+test('historical missing or wrong mode is explicitly unavailable',()=>{assert.match(historyContext.historicalSpecialTeamsView(null,'DAL'),/nejsou k dispozici/);const d=historyFixture();d.mode='projection';assert.match(historyContext.historicalSpecialTeamsView(d,'DAL'),/nejsou k dispozici/);});
+
+
+const goalieSource=fanSource.slice(fanSource.indexOf('function verifiedGoalieRows('),fanSource.indexOf('function goalieCatalogView('));
+const goalieContext=vm.createContext({colors:{DAL:'#13624d',BOS:'#74601d'}});
+vm.runInContext(goalieSource,goalieContext);
+function directoryFixture(){
+ const catalog={goalies:[{playerId:1,name:'First Goalie',team:'DAL'},{playerId:2,name:'Second Goalie',team:'BOS'}]};
+ const roster={teams:{stars:{abbrev:'DAL',goalies:['First Goalie'],playerIds:{'First Goalie':1}},bruins:{abbrev:'BOS',goalies:['Second Goalie'],playerIds:{'Second Goalie':2}}}};
+ return [catalog,roster];
+}
+test('goalie directory matches both club and official player identity',()=>{const [d,r]=directoryFixture();assert.equal(goalieContext.verifiedGoalieRows(d,r).length,2);d.goalies[0].team='BOS';assert.equal(goalieContext.verifiedGoalieRows(d,r).length,1);});
+test('goalie directory rejects wrong and duplicate IDs',()=>{const [d,r]=directoryFixture();d.goalies[0].playerId=2;assert.equal(goalieContext.verifiedGoalieRows(d,r).length,0);d.goalies[0].playerId=99;assert.equal(goalieContext.verifiedGoalieRows(d,r).length,1);});
+test('goalie directory rejects a player absent from goalie roster and unknown club',()=>{const [d,r]=directoryFixture();r.teams.stars.goalies=[];d.goalies[1].team='XXX';assert.equal(goalieContext.verifiedGoalieRows(d,r).length,0);});
+test('actual committed goalie catalog matches roster for all 32 clubs',()=>{const d=JSON.parse(fs.readFileSync('nhl_goalies.json','utf8')),r=JSON.parse(fs.readFileSync('nhl_rosters.json','utf8'));const codes=Object.fromEntries(Object.values(r.teams).map(t=>[t.abbrev,'#123']));const ctx=vm.createContext({colors:codes});vm.runInContext(goalieSource,ctx);const rows=ctx.verifiedGoalieRows(d,r);assert.equal(rows.length,d.goalies.length);assert.equal(new Set(rows.map(p=>p.team)).size,32);});

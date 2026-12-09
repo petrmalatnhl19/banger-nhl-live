@@ -1,0 +1,41 @@
+/* Shared visual shell for native fan views and the preserved classic application. */
+header.banger-shell-header:is(.masthead,.banger-classic-only){box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;min-height:110px;margin:0;padding:12px 15px;border:1px solid #83c9df;border-radius:20px;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(90deg,#030d1ab0,#06132132 42%,#04101e29 65%,#04101e8a),url('../rink-banner.svg') center/cover;box-shadow:inset 0 1px 2px #e3faff98,inset 0 -2px 3px #72c9e655,0 4px 14px #0009;font-family:system-ui,sans-serif}
+.banger-shell-header .wordmark{display:flex;flex-direction:column;justify-self:start;min-width:0;line-height:1;text-decoration:none;transform:skew(-6deg);font-weight:950;white-space:nowrap;color:#eafaff}
+.banger-shell-header .wordmark strong{font-size:clamp(22px,6.7vw,46px);letter-spacing:-.055em;background:linear-gradient(180deg,#fff 3%,#e8f4fc 39%,#8facbf 50%,#dcebf5 59%,#9fbdd0);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 2px #00111f)}
+.banger-shell-header .wordmark span{font-size:clamp(10px,2.7vw,16px);letter-spacing:.21em;margin-top:5px}
+.banger-shell-header .wordmark i{color:#ff7189;font-style:normal}
+.banger-shell-header .club-badge,.banger-shell-header .flag{box-sizing:border-box;display:grid;place-items:center;justify-self:center;width:clamp(44px,13vw,64px);height:clamp(44px,13vw,64px);padding:5px;border:1px solid #85b9d1;border-radius:50%;background:radial-gradient(ellipse at 42% 14%,#35546b,#0d2539 55%,#050e1a);box-shadow:inset 0 1px 2px #d8f6ff8c,0 2px 5px #0009;color:#eefbff}
+.banger-shell-header .club-badge img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
+.banger-shell-header .flag{justify-self:end;font-size:clamp(23px,7vw,34px)}
+.banger-shell-source{display:flex;align-items:center;gap:7px;margin:9px 0 12px;padding:7px 10px;border:1px solid #6fabc6;border-radius:12px;background:linear-gradient(150deg,#071a2cd9,#030d1bf0 74%),url('../stadium-ice.webp') center/cover;color:#a6e2ef;font:800 11px system-ui,sans-serif;letter-spacing:.35px}
+.banger-shell-source .signal{width:8px;height:8px;border-radius:50%;background:#79edc0;box-shadow:0 0 8px #79edc0}
+.banger-shell-nav:is(#nav,.unified-fan-nav){box-sizing:border-box;position:fixed;z-index:10;inset:auto 0 0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;max-width:970px;margin:0 auto;padding:6px 5px calc(8px + env(safe-area-inset-bottom));overflow:visible;background:linear-gradient(180deg,#0e273be8,#050e1cf5 85%),url('../stadium-ice.webp') center/cover;border:0;border-top:1px solid #80b4c8;border-radius:0;box-shadow:inset 0 1px 0 #c0e8ff45,0 -4px 16px #0009;backdrop-filter:blur(15px)}
+.banger-shell-nav:is(#nav,.unified-fan-nav)>:is(a,button){box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:58px;padding:6px 1px;color:#a6c1d2;background:none;border:1px solid transparent;border-radius:12px;text-decoration:none;font:750 10px/1.15 system-ui,sans-serif;white-space:nowrap;box-shadow:none}
+.banger-shell-nav:is(#nav,.unified-fan-nav)>:is(a,button) span{display:grid;place-items:center;line-height:1;color:inherit}
+.banger-shell-nav:is(#nav,.unified-fan-nav)>:is(a,button) svg{width:24px;height:24px}
+.banger-shell-nav:is(#nav,.unified-fan-nav)>:is(a,button)[aria-current="page"]{color:#f2fcff;border-color:#82c3d6;background:linear-gradient(150deg,#214b5f,#0b2335 72%);box-shadow:inset 0 1px 1px #c5f8ff55,0 2px 4px #0006}
+.banger-shell-nav :is(a,button):focus-visible,.banger-shell-header :is(a,button):focus-visible{outline:2px solid #93f4ff;outline-offset:-2px}
+@media(min-width:700px){header.banger-shell-header:is(.masthead,.banger-classic-only){min-height:175px}.banger-shell-nav:is(#nav,.unified-fan-nav){border-radius:20px 20px 0 0}}
+@media(max-width:479px){.banger-shell-nav:is(#nav,.unified-fan-nav){grid-template-columns:repeat(4,minmax(0,1fr));padding:3px 5px calc(6px + env(safe-area-inset-bottom));gap:1px}.banger-shell-nav:is(#nav,.unified-fan-nav)>:is(a,button){min-height:44px;padding:4px 1px}}
+/* Legacy controls remain available on the original direct classic route. */
+body:not(.banger-unified-classic) .banger-classic-only{display:none!important}
+body.banger-unified-classic .wrap{max-width:970px;padding:12px 12px calc(100px + env(safe-area-inset-bottom))!important}
+body.banger-unified-classic header.top,body.banger-unified-classic #uxMobileNav,body.banger-unified-classic #brandSplash{display:none!important}
+body.banger-unified-classic nav.toolbar>.btn[id^="tab"]:not(#tabAdvanced),body.banger-unified-classic nav.toolbar>a.btn{display:none!important}
+body.banger-unified-classic nav.toolbar{position:relative}
+body.banger-unified-classic nav.toolbar>#tabAdvanced{display:inline-flex!important}
+body.banger-unified-classic .banger-shell-nav:is(#nav,.unified-fan-nav){z-index:9999}
+body.banger-unified-classic .banger-shell-nav:has([aria-current="page"]){display:grid}
+@media(max-width:479px){body.banger-unified-classic .wrap{padding-bottom:calc(140px + env(safe-area-inset-bottom))!important}}
+@media(min-width:700px){body.banger-unified-classic .wrap{padding:20px 24px 100px!important}}
+@media(forced-colors:active){.banger-shell-header .wordmark strong{background:none;-webkit-text-fill-color:CanvasText;color:CanvasText}.banger-shell-nav [aria-current="page"]{border:2px solid Highlight}}
+
+/* Match the existing fan performance profile, including mobile low-repaint mode. */
+html body.banger-unified-classic{background:linear-gradient(165deg,#031020e8,#020811f7 75%),url('../stadium-ice.webp') center top/cover no-repeat fixed,#030a13!important;background-attachment:fixed!important;font-family:system-ui,sans-serif}
+.banger-shell-source .banger-legacy-link{margin-left:auto;color:#a6e2ef;text-decoration:underline;text-underline-offset:2px;white-space:nowrap;font-size:11px}
+@media (max-width:699px),(pointer:coarse){
+ @media(forced-colors:none){
+  html body.banger-unified-classic{background:linear-gradient(165deg,#031020,#020811 75%)!important;background-attachment:scroll!important}
+  .banger-shell-nav:is(#nav,.unified-fan-nav){-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(180deg,#0e273b,#050e1c 85%)}
+ }
+}

@@ -1,0 +1,50 @@
+name: Refresh public NHL historical special teams
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Open or update the validated historical data-only PR (false = read-only preview)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: public-nhl-historical-data
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate historical collector and publication regressions
+        run: python -B -m unittest -v scripts.test_official_shift_probe scripts.test_observed_special_teams scripts.test_public_nhl_merge_policy
+      - name: Refresh historical shift combinations
+        run: python -B -m scripts.probe_official_shift_data --combinations --output data/historical-special-teams.json
+      - name: Validate historical output against checkout
+        run: python -B -m scripts.check_public_nhl_output historical
+      - name: Retain validated preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: manual-public-nhl-historical-preview
+          path: data/historical-special-teams.json
+          if-no-files-found: error
+          retention-days: 3
+      - name: Open or update data-only pull request
+        if: inputs.publish == true
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.LINEUPS_PR_TOKEN }}
+          base: main
+          branch: automation/refresh-public-nhl-historical
+          delete-branch: true
+          commit-message: Refresh public NHL historical special teams
+          title: Automated public NHL historical special teams refresh
+          body: Validated historical shift combinations only. Required checks and review must pass before merge.
+          add-paths: data/historical-special-teams.json
