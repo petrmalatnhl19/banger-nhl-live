@@ -1,5 +1,5 @@
 // Separate public data scheduler candidate. Disabled by default; no public endpoint.
-import shadow,{API,createReader,observe,shadowTick} from './worker.mjs';
+import shadow,{API,createReader,observe,shadowTick,observationReason} from './worker.mjs';
 import {JOBS,decide} from './policy.mjs';
 import {DispatchLedger} from './dispatch-ledger.mjs';
 import {controlledTick} from './controlled-tick.mjs';
@@ -92,6 +92,7 @@ export class PublicNHLCoordinator {
   }
 }
 function safeRuntimeReason(error){
+  const reason=observationReason(error);if(reason)return reason;
   const message=error?.message;
   if(typeof message==='string'&&/^(github_http_\d{3}|missing_read_token|invalid_github_response|invalid_or_delayed_tick|unsupported_mode|coordinator_failed)$/.test(message))return message;
   if(typeof message==='string'&&/illegal invocation/i.test(message))return 'runtime_illegal_invocation';
