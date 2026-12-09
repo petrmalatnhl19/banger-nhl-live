@@ -64,10 +64,13 @@ def review_one(fetch, read, number, branch, clock, merge=None):
             or current.get("base", {}).get("sha") != baseline):
         return "blocked: source or target changed during review"
     checks = good_checks()
-    if checks is None or not eligible(current, files, checks) or not fresh():
+    if (current.get("head", {}).get("ref") != branch or checks is None
+            or not eligible(current, files, checks) or not fresh()):
         return "blocked: final checks or freshness"
     if merge is None:
         return "preview passed; no merge performed"
+    if fetch("/branches/main")["commit"]["sha"] != baseline:
+        return "blocked: target changed before merge"
     result = merge(number, sha)
     if result.get("merged") is not True:
         return "blocked: GitHub did not merge"
