@@ -19,6 +19,11 @@ jobs:
           node-version: '22'
       - name: Public NHL merge policy regression
         run: python3 -m unittest scripts.test_public_nhl_merge_policy scripts.test_public_nhl_review
+      - name: Verify published public NHL data from GitHub Pages
+        if: github.event_name == 'pull_request' && github.event.pull_request.number == 539
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 -B -m scripts.verify_public_nhl_pages
       - name: Public NHL season statistics regression
         run: node --test tests/player-stats.test.mjs tests/nhl-snapshot.test.mjs
       - name: Public NHL collector syntax checks
