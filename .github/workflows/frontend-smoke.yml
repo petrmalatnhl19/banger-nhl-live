@@ -295,6 +295,16 @@ jobs:
         run: node .github/scripts/browser-tv-grants.cjs
       - name: Test application startup in Chromium
         run: node .github/scripts/browser-smoke.cjs
+      - name: Test unified fan navigation on mobile and desktop
+        if: github.event_name == 'pull_request' && github.event.pull_request.number == 534
+        run: node .github/scripts/browser-unified-fan-navigation.cjs
+      - name: Upload unified fan navigation screenshots
+        if: always() && github.event_name == 'pull_request' && github.event.pull_request.number == 534
+        uses: actions/upload-artifact@v4
+        with:
+          name: unified-nav-screenshots
+          path: unified-nav-screenshots/
+          if-no-files-found: warn
       - name: Test FAN-08 favorite team picker on 360, 390 and 430 px
         run: node .github/scripts/browser-favorite-team.cjs
       - name: Test UX-03 mobile Statistics search, sorting and categories
