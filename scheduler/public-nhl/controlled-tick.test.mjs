@@ -4,6 +4,7 @@ import {JOBS,REPO} from './policy.mjs';
 import {controlledTick} from './controlled-tick.mjs';
 import integrated,{integratedTick,createSender,PublicNHLCoordinator} from './integrated-worker.mjs';
 import {dispatchRequest} from './dispatch-pilot.mjs';
+import {metadataFixture} from './metadata-fixture.mjs';
 
 const NOW=Date.parse('2026-12-09T15:00:00Z'),MIN=60000,MAIN='a'.repeat(40);
 const stamp=m=>new Date(NOW-m*MIN).toISOString();
@@ -76,10 +77,12 @@ test('outer controlled tick forwards only internal projected observation, no POS
       assert.equal(body.firstObservation.main,MAIN);assert.equal(body.firstObservedAt,NOW);
       assert.ok(!init.body.includes('test-secret'));return Response.json({status:'blocked',reason:'test_only'});
     }}}}};
+  const compact=metadataFixture(obs().snapshots);
   const fetcher=async(url,init)=>{assert.equal(init.method,'GET');calls.push(url);let data;
     if(url.endsWith('/branches/main'))data={commit:{sha:MAIN}};
     else if(url.includes('/actions/workflows/')||url.includes('/actions/runs?'))data={total_count:0,workflow_runs:[]};
-    else if(url.includes('/contents/')){const k=Object.keys(obs().snapshots).find(key=>url.includes(JOBS[key].path));data={[JOBS[k].field]:obs().snapshots[k]}}
+    else if(url.includes('/contents/data?'))data=compact.directory;
+    else if(url.includes('/contents/')){data=compact.payloads[url.split('/contents/')[1].split('?')[0]];assert.ok(data)}
     else if(url.includes('/pulls?'))data=[];else throw Error('unexpected url');
     return {ok:true,status:200,json:async()=>data};};
   const result=await integratedTick(env,NOW,{fetcher,clock:()=>NOW,log:()=>{}});

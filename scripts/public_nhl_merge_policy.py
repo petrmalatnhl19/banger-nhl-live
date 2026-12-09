@@ -4,6 +4,7 @@ import math
 from datetime import datetime, timedelta
 from scripts.auto_merge_lineup_data import REPO, REQUIRED
 from scripts.historical_special_publication import PATH as HISTORICAL_PATH, valid_historical_report
+from scripts.public_nhl_metadata import META_BY_SOURCE
 
 POLICIES = {
     "automation/refresh-public-nhl-basic": "Automated public NHL basic data refresh",
@@ -26,12 +27,14 @@ def eligible(pr, files, checks):
     if any(f.get("status") not in ("added", "modified") for f in files):
         return False
     if branch.endswith("-historical"):
-        if names != [HISTORICAL_PATH]:
-            return False
+        source = HISTORICAL_PATH
     elif branch.endswith("-season"):
-        if names != ["data/player-stats.json"]:
-            return False
-    elif "data/nhl.json" not in names or any(n != "data/nhl.json" and not re.fullmatch(r"data/games/[0-9]{10}\.json", n) for n in names):
+        source = "data/player-stats.json"
+    else:
+        source = "data/nhl.json"
+    allowed = {source, META_BY_SOURCE[source]}
+    if source not in names or any(n not in allowed and not (
+            source == "data/nhl.json" and re.fullmatch(r"data/games/[0-9]{10}\.json", n)) for n in names):
         return False
     good = {c.get("name") for c in checks if c.get("status") == "completed"
             and c.get("conclusion") == "success" and c.get("app", {}).get("slug") == "github-actions"}

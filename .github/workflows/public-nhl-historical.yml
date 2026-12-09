@@ -27,13 +27,17 @@ jobs:
         run: python -B -m unittest -v scripts.test_official_shift_probe scripts.test_observed_special_teams scripts.test_public_nhl_merge_policy
       - name: Refresh historical shift combinations
         run: python -B -m scripts.probe_official_shift_data --combinations --output data/historical-special-teams.json
+      - name: Generate exact-blob compact metadata
+        run: python3 -B -m scripts.public_nhl_metadata write historical
       - name: Validate historical output against checkout
         run: python -B -m scripts.check_public_nhl_output historical
       - name: Retain validated preview
         uses: actions/upload-artifact@v4
         with:
           name: manual-public-nhl-historical-preview
-          path: data/historical-special-teams.json
+          path: |
+            data/historical-special-teams.json
+            data/historical-special-teams-meta.json
           if-no-files-found: error
           retention-days: 3
       - name: Open or update data-only pull request
@@ -47,4 +51,6 @@ jobs:
           commit-message: Refresh public NHL historical special teams
           title: Automated public NHL historical special teams refresh
           body: Validated historical shift combinations only. Required checks and review must pass before merge.
-          add-paths: data/historical-special-teams.json
+          add-paths: |
+            data/historical-special-teams.json
+            data/historical-special-teams-meta.json

@@ -43,9 +43,41 @@ async function snapshot(read,key,sha) {
   requireShape(data&&typeof data==='object'&&typeof data[j.field]==='string');
   return data[j.field];
 }
+export function metadataPath(path){return path.replace(/\.json$/,'-meta.json');}
+function exactFile(entries,path){
+  const found=entries.filter(item=>item?.path===path);
+  return found.length===1&&found[0].type==='file'&&validSHA(found[0].sha)?found[0]:null;
+}
+export async function publishedSnapshots(read,sha){
+  requireShape(validSHA(sha));
+  // GitHub directory entries give the actual immutable blob identities without
+  // fetching file contents. A truncated or absent directory cannot prove a match.
+  const entries=await read('/contents/data?ref='+sha);
+  requireShape(Array.isArray(entries));
+  const usable=entries.length<1000;
+  const snapshots={},sources={};
+  for(const key of IMPORTS){
+    const job=JOBS[key], metaPath=metadataPath(job.path);
+    const source=usable?exactFile(entries,job.path):null;
+    const meta=usable?exactFile(entries,metaPath):null;
+    let value=null;
+    if(source&&meta&&Number.isSafeInteger(meta.size)&&meta.size>0&&meta.size<=512){
+      const record=await read('/contents/'+metaPath+'?ref='+sha,true);
+      if(record&&typeof record==='object'&&Object.keys(record).length===4&&
+         record.version===1&&record.path===job.path&&record.blobSha===source.sha&&
+         typeof record.timestamp==='string'&&/(Z|[+-]\d\d:\d\d)$/.test(record.timestamp)&&
+         Number.isFinite(Date.parse(record.timestamp)))value=record.timestamp;
+    }
+    // A missing, oversized or mismatched sidecar never establishes freshness.
+    // Read the original pinned payload in those cases. API failures still abort.
+    snapshots[key]=value??await snapshot(read,key,sha);
+    sources[key]=value===null?'full':'metadata';
+  }
+  return {snapshots,sources};
+}
 export async function observe(read) {
   const main=await mainSHA(read);
-  const active={},latest={},snapshots={};
+  const active={},latest={};let snapshots={};
   // Probe all five active statuses repository-wide, with no age cutoff.
   // A verified zero result rules out activity for every target workflow.
   // Any nonzero result triggers the original exact per-workflow query.
@@ -72,11 +104,12 @@ export async function observe(read) {
     latest[key]=history[0]??null;
     if(latest[key])requireShape(latest[key].head_branch==='main');
   }
-  for(const key of IMPORTS)snapshots[key]=await snapshot(read,key,main);
+  const published=await publishedSnapshots(read,main);
+  snapshots=published.snapshots;
   const open=await read('/pulls?state=open&base=main&per_page=100');
   requireShape(Array.isArray(open)&&open.length<100);
   const prs=open.filter(p=>IMPORTS.some(k=>p?.head?.ref===JOBS[k].branch));
-  const obs={main,active,latest,snapshots,prs,complete:false};
+  const obs={main,active,latest,snapshots,metadataSources:published.sources,prs,complete:false};
   if(prs.length===1) {
     const key=identifyPR(prs[0]);
     if(key) {
@@ -104,7 +137,7 @@ export async function shadowTick(env,scheduledTime,{fetcher=(...args)=>globalThi
   const plan=decide(obs,now);
   log(JSON.stringify({kind:'PUBLIC_NHL_SCHEDULER_SHADOW',checkedAt:new Date(now).toISOString(),
     scheduledAt:new Date(scheduledTime).toISOString(),main:obs.main,active:obs.active,
-    snapshots:obs.snapshots,latest:Object.fromEntries(Object.entries(obs.latest).map(([k,v])=>[k,v?{id:v.id,status:v.status,conclusion:v.conclusion,createdAt:v.created_at}:null])),
+    snapshots:obs.snapshots,metadataSources:obs.metadataSources??{},latest:Object.fromEntries(Object.entries(obs.latest).map(([k,v])=>[k,v?{id:v.id,status:v.status,conclusion:v.conclusion,createdAt:v.created_at}:null])),
     openPRs:obs.prs.map(p=>p.number),plan,dispatched:false}));
   return plan;
 }
