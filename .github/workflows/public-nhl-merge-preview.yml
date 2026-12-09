@@ -30,6 +30,11 @@ jobs:
           python-version: '3.12'
       - name: Verify merge policy
         run: python -B -m unittest scripts.test_public_nhl_merge_policy scripts.test_public_nhl_review
+      - name: Reject manual merge request when activation flag is disabled
+        if: github.event_name == 'workflow_dispatch' && inputs.merge == true && vars.PUBLIC_NHL_AUTO_MERGE_ENABLED != 'true'
+        run: |
+          echo "Automatic publication is disabled"
+          exit 1
       - name: Review generated data PRs without merging
         if: github.event_name == 'workflow_dispatch' && inputs.merge == false
         env:
