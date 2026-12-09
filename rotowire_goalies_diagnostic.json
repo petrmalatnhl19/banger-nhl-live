@@ -1,21 +1,10 @@
 {
-  "checkedAt": "2026-12-09T00:23:25.491909+00:00",
+  "checkedAt": "2026-12-09T11:56:45.913998+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-  "candidateCount": 100,
-  "matchedCount": 100,
+  "candidateCount": 102,
+  "matchedCount": 102,
   "gameIdentityIssues": [],
   "matches": [
-    {
-      "team": "ANA",
-      "goalie": "Lukas Dostal",
-      "opponent": "OTT",
-      "venue": "away",
-      "status": "confirmed",
-      "date": "2026-12-08",
-      "gameId": 2026020487,
-      "startTimeUTC": "2026-12-09T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
-    },
     {
       "team": "ANA",
       "goalie": "Lukas Dostal",
@@ -52,17 +41,6 @@
     {
       "team": "BOS",
       "goalie": "Jeremy Swayman",
-      "opponent": "FLA",
-      "venue": "away",
-      "status": "confirmed",
-      "date": "2026-12-08",
-      "gameId": 2026020488,
-      "startTimeUTC": "2026-12-09T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
-    },
-    {
-      "team": "BOS",
-      "goalie": "Jeremy Swayman",
       "opponent": "TBL",
       "venue": "away",
       "status": "projected",
@@ -91,6 +69,17 @@
       "date": "2026-12-13",
       "gameId": 2026020527,
       "startTimeUTC": "2026-12-13T18:00:00Z",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+    },
+    {
+      "team": "BOS",
+      "goalie": "Jeremy Swayman",
+      "opponent": "FLA",
+      "venue": "home",
+      "status": "projected",
+      "date": "2026-12-15",
+      "gameId": 2026020536,
+      "startTimeUTC": "2026-12-16T00:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
@@ -127,14 +116,14 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
-      "team": "CAR",
-      "goalie": "Pyotr Kochetkov",
-      "opponent": "NYR",
+      "team": "BUF",
+      "goalie": "Colten Ellis",
+      "opponent": "CGY",
       "venue": "home",
-      "status": "confirmed",
-      "date": "2026-12-08",
-      "gameId": 2026020490,
-      "startTimeUTC": "2026-12-09T00:00:00Z",
+      "status": "projected",
+      "date": "2026-12-15",
+      "gameId": 2026020537,
+      "startTimeUTC": "2026-12-16T00:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
@@ -157,6 +146,17 @@
       "date": "2026-12-13",
       "gameId": 2026020527,
       "startTimeUTC": "2026-12-13T18:00:00Z",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+    },
+    {
+      "team": "CAR",
+      "goalie": "Pyotr Kochetkov",
+      "opponent": "CBJ",
+      "venue": "away",
+      "status": "projected",
+      "date": "2026-12-15",
+      "gameId": 2026020541,
+      "startTimeUTC": "2026-12-16T00:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
@@ -193,14 +193,14 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
-      "team": "CGY",
-      "goalie": "Devin Cooley",
-      "opponent": "NSH",
+      "team": "CBJ",
+      "goalie": "Cam Talbot",
+      "opponent": "CAR",
       "venue": "home",
-      "status": "confirmed",
-      "date": "2026-12-08",
-      "gameId": 2026020493,
-      "startTimeUTC": "2026-12-09T01:00:00Z",
+      "status": "projected",
+      "date": "2026-12-15",
+      "gameId": 2026020541,
+      "startTimeUTC": "2026-12-16T00:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
@@ -226,14 +226,14 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
-      "team": "CHI",
-      "goalie": "Spencer Knight",
-      "opponent": "PIT",
+      "team": "CGY",
+      "goalie": "Dustin Wolf",
+      "opponent": "BUF",
       "venue": "away",
-      "status": "confirmed",
-      "date": "2026-12-08",
-      "gameId": 2026020489,
-      "startTimeUTC": "2026-12-09T00:30:00Z",
+      "status": "projected",
+      "date": "2026-12-15",
+      "gameId": 2026020537,
+      "startTimeUTC": "2026-12-16T00:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
@@ -256,17 +256,6 @@
       "date": "2026-12-12",
       "gameId": 2026020522,
       "startTimeUTC": "2026-12-13T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
-    },
-    {
-      "team": "COL",
-      "goalie": "Scott Wedgewood",
-      "opponent": "STL",
-      "venue": "away",
-      "status": "confirmed",
-      "date": "2026-12-08",
-      "gameId": 2026020491,
-      "startTimeUTC": "2026-12-09T01:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
@@ -314,6 +303,17 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
+      "team": "DAL",
+      "goalie": "Jake Oettinger",
+      "opponent": "WSH",
+      "venue": "home",
+      "status": "projected",
+      "date": "2026-12-15",
+      "gameId": 2026020546,
+      "startTimeUTC": "2026-12-16T02:30:00Z",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+    },
+    {
       "team": "DET",
       "goalie": "Daniil Tarasov",
       "opponent": "NJD",
@@ -347,14 +347,14 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
-      "team": "EDM",
-      "goalie": "Devon Levi",
-      "opponent": "MIN",
-      "venue": "away",
-      "status": "confirmed",
-      "date": "2026-12-08",
-      "gameId": 2026020494,
-      "startTimeUTC": "2026-12-09T01:00:00Z",
+      "team": "DET",
+      "goalie": "John Gibson",
+      "opponent": "LAK",
+      "venue": "home",
+      "status": "projected",
+      "date": "2026-12-15",
+      "gameId": 2026020538,
+      "startTimeUTC": "2026-12-16T00:30:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
@@ -393,17 +393,6 @@
     {
       "team": "FLA",
       "goalie": "Jacob Markstrom",
-      "opponent": "BOS",
-      "venue": "home",
-      "status": "confirmed",
-      "date": "2026-12-08",
-      "gameId": 2026020488,
-      "startTimeUTC": "2026-12-09T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
-    },
-    {
-      "team": "FLA",
-      "goalie": "Jacob Markstrom",
       "opponent": "PIT",
       "venue": "home",
       "status": "projected",
@@ -432,6 +421,17 @@
       "date": "2026-12-14",
       "gameId": 2026020532,
       "startTimeUTC": "2026-12-15T00:00:00Z",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+    },
+    {
+      "team": "FLA",
+      "goalie": "Akira Schmid",
+      "opponent": "BOS",
+      "venue": "away",
+      "status": "projected",
+      "date": "2026-12-15",
+      "gameId": 2026020536,
+      "startTimeUTC": "2026-12-16T00:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
@@ -468,14 +468,14 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
-      "team": "MIN",
-      "goalie": "Jesper Wallstedt",
-      "opponent": "EDM",
-      "venue": "home",
-      "status": "confirmed",
-      "date": "2026-12-08",
-      "gameId": 2026020494,
-      "startTimeUTC": "2026-12-09T01:00:00Z",
+      "team": "LAK",
+      "goalie": "Darcy Kuemper",
+      "opponent": "DET",
+      "venue": "away",
+      "status": "projected",
+      "date": "2026-12-15",
+      "gameId": 2026020538,
+      "startTimeUTC": "2026-12-16T00:30:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
@@ -501,14 +501,14 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
-      "team": "MTL",
-      "goalie": "Jacob Fowler",
-      "opponent": "VGK",
+      "team": "MIN",
+      "goalie": "Jesper Wallstedt",
+      "opponent": "TOR",
       "venue": "home",
-      "status": "confirmed",
-      "date": "2026-12-08",
-      "gameId": 2026020486,
-      "startTimeUTC": "2026-12-09T00:00:00Z",
+      "status": "projected",
+      "date": "2026-12-15",
+      "gameId": 2026020544,
+      "startTimeUTC": "2026-12-16T01:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
@@ -567,14 +567,14 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
-      "team": "NSH",
-      "goalie": "Juuse Saros",
-      "opponent": "CGY",
-      "venue": "away",
-      "status": "confirmed",
-      "date": "2026-12-08",
-      "gameId": 2026020493,
-      "startTimeUTC": "2026-12-09T01:00:00Z",
+      "team": "NJD",
+      "goalie": "Connor Hellebuyck",
+      "opponent": "NYR",
+      "venue": "home",
+      "status": "projected",
+      "date": "2026-12-15",
+      "gameId": 2026020539,
+      "startTimeUTC": "2026-12-16T00:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
@@ -600,6 +600,17 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
+      "team": "NSH",
+      "goalie": "Juuse Saros",
+      "opponent": "SEA",
+      "venue": "home",
+      "status": "projected",
+      "date": "2026-12-15",
+      "gameId": 2026020543,
+      "startTimeUTC": "2026-12-16T01:00:00Z",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+    },
+    {
       "team": "NYI",
       "goalie": "Ilya Sorokin",
       "opponent": "CGY",
@@ -622,14 +633,14 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
-      "team": "NYR",
-      "goalie": "Dylan Garand",
-      "opponent": "CAR",
+      "team": "NYI",
+      "goalie": "Ilya Sorokin",
+      "opponent": "UTA",
       "venue": "away",
-      "status": "confirmed",
-      "date": "2026-12-08",
-      "gameId": 2026020490,
-      "startTimeUTC": "2026-12-09T00:00:00Z",
+      "status": "projected",
+      "date": "2026-12-15",
+      "gameId": 2026020545,
+      "startTimeUTC": "2026-12-16T02:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
@@ -655,14 +666,14 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
-      "team": "OTT",
-      "goalie": "Linus Ullmark",
-      "opponent": "ANA",
-      "venue": "home",
-      "status": "confirmed",
-      "date": "2026-12-08",
-      "gameId": 2026020487,
-      "startTimeUTC": "2026-12-09T00:00:00Z",
+      "team": "NYR",
+      "goalie": "Joonas Korpisalo",
+      "opponent": "NJD",
+      "venue": "away",
+      "status": "projected",
+      "date": "2026-12-15",
+      "gameId": 2026020539,
+      "startTimeUTC": "2026-12-16T00:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
@@ -701,17 +712,6 @@
     {
       "team": "PHI",
       "goalie": "Joseph Woll",
-      "opponent": "WPG",
-      "venue": "away",
-      "status": "confirmed",
-      "date": "2026-12-08",
-      "gameId": 2026020492,
-      "startTimeUTC": "2026-12-09T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
-    },
-    {
-      "team": "PHI",
-      "goalie": "Joseph Woll",
       "opponent": "CGY",
       "venue": "home",
       "status": "projected",
@@ -729,17 +729,6 @@
       "date": "2026-12-14",
       "gameId": 2026020532,
       "startTimeUTC": "2026-12-15T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
-    },
-    {
-      "team": "PIT",
-      "goalie": "Sergei Murashov",
-      "opponent": "CHI",
-      "venue": "home",
-      "status": "confirmed",
-      "date": "2026-12-08",
-      "gameId": 2026020489,
-      "startTimeUTC": "2026-12-09T00:30:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
@@ -765,14 +754,14 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
-      "team": "SEA",
-      "goalie": "Nikke Kokko",
-      "opponent": "SJS",
-      "venue": "away",
+      "team": "PIT",
+      "goalie": "Arturs Silovs",
+      "opponent": "TBL",
+      "venue": "home",
       "status": "projected",
-      "date": "2026-12-08",
-      "gameId": 2026020495,
-      "startTimeUTC": "2026-12-09T03:00:00Z",
+      "date": "2026-12-15",
+      "gameId": 2026020540,
+      "startTimeUTC": "2026-12-16T00:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
@@ -798,18 +787,15 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
-      "team": "SJS",
-      "goalie": "Yaroslav Askarov",
-      "opponent": "SEA",
-      "venue": "home",
-      "status": "confirmed",
-      "date": "2026-12-08",
-      "gameId": 2026020495,
-      "startTimeUTC": "2026-12-09T03:00:00Z",
-      "source": "https://www.rotowire.com/hockey/headlines/yaroslav-askarov-news-tending-twine-tuesday-602801",
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Askarov will patrol the home crease against Seattle on Tuesday, Max Miller of NHL.com reports.",
-      "sourcePublishedAt": "2026-12-08T19:09:14Z"
+      "team": "SEA",
+      "goalie": "Joey Daccord",
+      "opponent": "NSH",
+      "venue": "away",
+      "status": "projected",
+      "date": "2026-12-15",
+      "gameId": 2026020543,
+      "startTimeUTC": "2026-12-16T01:00:00Z",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
       "team": "SJS",
@@ -847,17 +833,6 @@
     {
       "team": "STL",
       "goalie": "Joel Hofer",
-      "opponent": "COL",
-      "venue": "home",
-      "status": "confirmed",
-      "date": "2026-12-08",
-      "gameId": 2026020491,
-      "startTimeUTC": "2026-12-09T01:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
-    },
-    {
-      "team": "STL",
-      "goalie": "Joel Hofer",
       "opponent": "UTA",
       "venue": "away",
       "status": "projected",
@@ -886,6 +861,17 @@
       "date": "2026-12-13",
       "gameId": 2026020530,
       "startTimeUTC": "2026-12-14T01:00:00Z",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+    },
+    {
+      "team": "STL",
+      "goalie": "Joel Hofer",
+      "opponent": "WPG",
+      "venue": "home",
+      "status": "projected",
+      "date": "2026-12-15",
+      "gameId": 2026020542,
+      "startTimeUTC": "2026-12-16T01:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
@@ -922,6 +908,17 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
+      "team": "TBL",
+      "goalie": "Andrei Vasilevskiy",
+      "opponent": "PIT",
+      "venue": "away",
+      "status": "projected",
+      "date": "2026-12-15",
+      "gameId": 2026020540,
+      "startTimeUTC": "2026-12-16T00:00:00Z",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+    },
+    {
       "team": "TOR",
       "goalie": "Anthony Stolarz",
       "opponent": "DAL",
@@ -955,6 +952,17 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
+      "team": "TOR",
+      "goalie": "Anthony Stolarz",
+      "opponent": "MIN",
+      "venue": "away",
+      "status": "projected",
+      "date": "2026-12-15",
+      "gameId": 2026020544,
+      "startTimeUTC": "2026-12-16T01:00:00Z",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+    },
+    {
       "team": "UTA",
       "goalie": "Karel Vejmelka",
       "opponent": "STL",
@@ -985,6 +993,17 @@
       "date": "2026-12-14",
       "gameId": 2026020534,
       "startTimeUTC": "2026-12-15T02:00:00Z",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+    },
+    {
+      "team": "UTA",
+      "goalie": "Sebastian Cossa",
+      "opponent": "NYI",
+      "venue": "home",
+      "status": "projected",
+      "date": "2026-12-15",
+      "gameId": 2026020545,
+      "startTimeUTC": "2026-12-16T02:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
@@ -1022,17 +1041,6 @@
     },
     {
       "team": "VGK",
-      "goalie": "Adin Hill",
-      "opponent": "MTL",
-      "venue": "away",
-      "status": "confirmed",
-      "date": "2026-12-08",
-      "gameId": 2026020486,
-      "startTimeUTC": "2026-12-09T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
-    },
-    {
-      "team": "VGK",
       "goalie": "Carter Hart",
       "opponent": "OTT",
       "venue": "away",
@@ -1051,17 +1059,6 @@
       "date": "2026-12-12",
       "gameId": 2026020519,
       "startTimeUTC": "2026-12-13T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
-    },
-    {
-      "team": "WPG",
-      "goalie": "Nico Daws",
-      "opponent": "PHI",
-      "venue": "home",
-      "status": "confirmed",
-      "date": "2026-12-08",
-      "gameId": 2026020492,
-      "startTimeUTC": "2026-12-09T00:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
@@ -1087,6 +1084,17 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
+      "team": "WPG",
+      "goalie": "Stuart Skinner",
+      "opponent": "STL",
+      "venue": "away",
+      "status": "projected",
+      "date": "2026-12-15",
+      "gameId": 2026020542,
+      "startTimeUTC": "2026-12-16T01:00:00Z",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+    },
+    {
       "team": "WSH",
       "goalie": "Logan Thompson",
       "opponent": "SEA",
@@ -1106,6 +1114,17 @@
       "date": "2026-12-12",
       "gameId": 2026020524,
       "startTimeUTC": "2026-12-13T02:00:00Z",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+    },
+    {
+      "team": "WSH",
+      "goalie": "Logan Thompson",
+      "opponent": "DAL",
+      "venue": "away",
+      "status": "projected",
+      "date": "2026-12-15",
+      "gameId": 2026020546,
+      "startTimeUTC": "2026-12-16T02:30:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     }
   ],
