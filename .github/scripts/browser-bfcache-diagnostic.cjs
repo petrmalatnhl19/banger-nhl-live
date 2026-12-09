@@ -4,7 +4,7 @@ const { chromium } = require("playwright");
 const BASE = "http://127.0.0.1:8765/";
 const APP = BASE + "classic.html";
 (async () => {
- const browser = await chromium.launch({headless:false,args:["--enable-features=BackForwardCache"]});
+ const browser = await chromium.launch({headless:false,ignoreDefaultArgs:["--disable-back-forward-cache"],args:["--enable-features=BackForwardCache"]});
  try {
   const context = await browser.newContext();
   context.setDefaultTimeout(8000);
