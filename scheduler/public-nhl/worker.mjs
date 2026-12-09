@@ -10,9 +10,12 @@ export function createReader(token,fetcher=(...args)=>globalThis.fetch(...args))
     // All callers construct repository-local paths from fixed filenames and validated IDs.
     if(typeof path!=='string'||!path.startsWith('/')||path.startsWith('//')||path.includes('..')&&!path.startsWith('/compare/'))
       throw new Error('invalid_api_path');
+    const publicChecks=/^\/commits\/[a-f0-9]{40}\/check-runs\?per_page=100$/.test(path);
+    // Fine-grained personal tokens do not support Checks. This repository is public.
+    // Only the exact pinned public check-runs endpoint is read without a credential.
     const response=await fetcher(API+path,{
       method:'GET', redirect:'manual', signal:AbortSignal.timeout(10_000),
-      headers:{'Authorization':'Bearer '+token,'Accept':raw?'application/vnd.github.raw+json':'application/vnd.github+json',
+      headers:{...(publicChecks?{}:{'Authorization':'Bearer '+token}),'Accept':raw?'application/vnd.github.raw+json':'application/vnd.github+json',
         'X-GitHub-Api-Version':'2022-11-28','User-Agent':'banger-public-nhl-scheduler'}
     });
     if(!response.ok)throw new Error('github_http_'+response.status);
@@ -43,16 +46,31 @@ async function snapshot(read,key,sha) {
 export async function observe(read) {
   const main=await mainSHA(read);
   const active={},latest={},snapshots={};
-  // Keep the number of simultaneous outgoing requests below Workers' connection limit.
-  for(const key of Object.keys(JOBS)) {
-    const file=JOBS[key].file;
-    const history=runList(await read(runsPath(file)));
+  // Probe all five active statuses repository-wide, with no age cutoff.
+  // A verified zero result rules out activity for every target workflow.
+  // Any nonzero result triggers the original exact per-workflow query.
+  // Never infer absence from a truncated list or from the most recent run.
+  for(const key of Object.keys(JOBS))active[key]=false;
+  const probes=await Promise.all(ACTIVE.map(status=>
+    read('/actions/runs?branch=main&per_page=1&status='+status)));
+  probes.forEach(runList);
+  for(let i=0;i<ACTIVE.length;i++){
+    if(probes[i].total_count===0)continue;
+    const keys=Object.keys(JOBS);
+    const checks=await Promise.all(keys.map(key=>read(runsPath(JOBS[key].file,ACTIVE[i]))));
+    checks.forEach(runList);
+    for(let j=0;j<keys.length;j++)active[keys[j]] ||= checks[j].total_count>0;
+  }
+  // An active workflow blocks all dispatch. Do not fetch large snapshots or
+  // PR/check bodies just to arrive at the same blocked decision.
+  if(Object.values(active).some(Boolean)){
+    requireShape(await mainSHA(read)===main);
+    return {main,active,latest,snapshots,prs:[],complete:true};
+  }
+  for(const key of Object.keys(JOBS)){
+    const history=runList(await read(runsPath(JOBS[key].file)));
     latest[key]=history[0]??null;
     if(latest[key])requireShape(latest[key].head_branch==='main');
-    const checks=await Promise.all(ACTIVE.map(status=>read(runsPath(file,status))));
-    active[key]=checks.some(result=>runList(result).length>0);
-    // Validate every response, even if an earlier response already showed an active run.
-    checks.forEach(runList);
   }
   for(const key of IMPORTS)snapshots[key]=await snapshot(read,key,main);
   const open=await read('/pulls?state=open&base=main&per_page=100');
