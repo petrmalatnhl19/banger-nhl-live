@@ -1,0 +1,36 @@
+name: Refresh public NHL season statistics
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: public-nhl-season-data
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate collector regression tests
+        run: node --test tests/player-stats.test.mjs
+      - name: Refresh season statistics
+        run: node scripts/refresh-player-stats.mjs
+      - name: Open or update data-only pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.LINEUPS_PR_TOKEN }}
+          base: main
+          branch: automation/refresh-public-nhl-season
+          delete-branch: true
+          commit-message: Refresh public NHL season statistics
+          title: Automated public NHL season statistics refresh
+          body: Validated public NHL data only. Required checks and review must pass before merge.
+          add-paths: |
+            data/player-stats.json
