@@ -7,6 +7,7 @@ import {tmpdir} from 'node:os';
 import {join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {REPO,JOBS} from './policy.mjs';
+import {metadataFixture} from './metadata-fixture.mjs';
 
 const root=dirname(fileURLToPath(import.meta.url));
 const require=createRequire(new URL('../../failover/core43/package.json',import.meta.url));
@@ -19,6 +20,7 @@ const inputs={MODE:'controlled',PUBLIC_NHL_DISPATCH_ENABLED:'yes',
 const when=m=>new Date(Date.now()-m*MIN).toISOString();
 function fixture({dispatchStatus=200,failRead=false,redirectRead=false}={}){
   const calls=[];let created=null,terminal=false;
+  const compact=metadataFixture({basic:when(45),season:when(1),historical:when(1)});
   async function outbound(req){
     const u=new URL(req.url);
     calls.push({method:req.method,path:u.pathname,query:u.search});
@@ -46,8 +48,8 @@ function fixture({dispatchStatus=200,failRead=false,redirectRead=false}={}){
     if(u.pathname.includes('/actions/workflows/')||u.pathname.endsWith('/actions/runs'))return Response.json({total_count:0,workflow_runs:[]});
     if(u.pathname.includes('/contents/')){
       assert.equal(u.searchParams.get('ref'),MAIN);
-      const key=['basic','season','historical'].find(k=>u.pathname.endsWith('/'+JOBS[k].path));
-      assert.ok(key);return Response.json({[JOBS[key].field]:when(key==='basic'?45:1)});
+      if(u.pathname.endsWith('/contents/data'))return Response.json(compact.directory);
+      const name=u.pathname.split('/contents/')[1];assert.ok(compact.payloads[name]);return Response.json(compact.payloads[name]);
     }
     if(u.pathname.endsWith('/pulls'))return Response.json([]);
     throw new Error('unexpected fixture route');
@@ -77,15 +79,15 @@ test('real workerd: shadow cron reads only, never calls dispatcher',async t=>{
   const f=fixture();
   await isolated(t,f,{MODE:'shadow',GITHUB_READ_TOKEN:'read-fixture'},async({tick})=>{
     assert.equal((await tick()).outcome,'ok');assert.equal(f.posts(),0);
-    assert.equal(f.calls.length,15);
+    assert.equal(f.calls.length,16);assert.equal(f.calls.filter(c=>['basic','season','historical'].some(k=>c.path.endsWith('/contents/'+JOBS[k].path))).length,0);
   });
 });
 test('real workerd: controlled ticks persist one acknowledged run and reconcile after restart',async t=>{
   const f=fixture();
   await isolated(t,f,inputs,async({start,mf,tick})=>{
     const a=await tick();assert.equal(a.outcome,'ok');assert.equal(f.posts(),1);
-    // Outer worker has 15 GETs, internal coordinator 15 GETs + 1 POST.
-    assert.equal(f.calls.length,31);
+    // Outer worker has 16 GETs, internal coordinator 16 GETs + 1 POST.
+    assert.equal(f.calls.length,33);
     const results=await Promise.all([tick(),tick()]);
     assert.ok(results.every(x=>x.outcome==='ok'));assert.equal(f.posts(),1);
     await start();
