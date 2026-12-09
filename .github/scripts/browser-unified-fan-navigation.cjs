@@ -47,6 +47,18 @@ async function checkLocalOnly(browser){
     assert.ok(local.some(url=>url.endsWith('/data/nhl.json')));
     assert.ok(local.some(url=>url.endsWith('/data/player-stats.json')));
     assert.ok(local.some(url=>url.endsWith('/data/games/'+game.id+'.json')));
+    failBasic=false;
+    await page.route('**/rest/v1/**',r=>r.fulfill({json:[]}));
+    await page.route('**/functions/v1/nhl-feed?**',r=>r.fulfill({json:{games:[],standings:[],data:[],total:0}}));
+    await page.locator('#nav .nav-ext').click();
+    await page.waitForURL(/classic\.html\?tab=analyst&shell=unified&data=local/);
+    const unified=page.locator('.unified-fan-nav.banger-shell-nav');
+    await unified.waitFor();
+    await unified.getByRole('link',{name:'Brankáři'}).click();
+    await page.waitForURL(/index\.html\?data=local#goalies/);
+    await page.locator('[data-goalie-team="DAL"]').waitFor();
+    assert.equal(await page.evaluate(()=>localDataOnly),true);
+    console.log('Local preview survives shared-shell round trip PASS');
     assert.deepEqual(remote,[],'local-only mode must never contact VOL2, including failures');
     console.log('Local-only public data PASS: schedule, season, game fixture, outage retention; VOL2 requests=0');
   }finally{await page.close()}
@@ -75,7 +87,16 @@ async function checkLocalOnly(browser){
           await page.locator('#nav button[data-tab="'+name+'"]').click();
           await page.waitForFunction(t=>location.hash==='#'+t&&document.querySelector('#nav button[data-tab="'+t+'"]')?.getAttribute('aria-current')==='page',name);
         };
+        for(const [name,heading] of [['arena',null],['home','Dnešní zápasy'],['lineups','Sestavy NHL'],['goalies','Brankáři NHL'],['news','NHL Novinky']]){
+          await select(name);
+          await page.waitForFunction(()=>!document.querySelector('#panel .loading')&&document.querySelector('#panel')?.textContent.trim().length>0);
+          assert.equal(await page.getByRole('heading',{name:'Data nejsou dostupná',exact:true}).count(),0,'section '+name+' rendered without fatal data error');
+          if(heading)await page.locator('#panel').getByRole('heading',{name:heading,exact:false}).first().waitFor();
+          await page.screenshot({path:'unified-nav-screenshots/'+name+'-'+width+'.png'});
+          console.log('Unified section PASS',name,width);
+        }
         await select('games');
+        await page.locator('#panel').getByRole('heading',{name:'Kalendář zápasů',exact:false}).waitFor();
         await select('stats');
         await page.goBack();
         await page.waitForFunction(()=>location.hash==='#games'&&document.querySelector('#nav button[data-tab="games"]')?.getAttribute('aria-current')==='page');
