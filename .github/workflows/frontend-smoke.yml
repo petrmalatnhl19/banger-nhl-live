@@ -205,6 +205,24 @@ jobs:
         run: python -B -m unittest -v scripts.test_official_shift_probe scripts.test_observed_special_teams
       - name: Probe official completed-game shift records
         run: python -B -m scripts.probe_official_shift_data --combinations --output "$RUNNER_TEMP/official-shift-preview.json"
+      - name: Install browser for historical lineup rendering
+        run: |
+          npm install --no-save --no-package-lock playwright@1.58.2
+          npx playwright install chromium
+      - name: Render actual isolated historical data in fan interface
+        run: |
+          cp "$RUNNER_TEMP/official-shift-preview.json" data/historical-special-teams.json
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/historical-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          node .github/scripts/browser-historical-special-teams.cjs
+      - name: Retain historical lineup screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: historical-lineup-screenshots
+          path: historical-lineup-screenshots/
+          retention-days: 3
       - name: Retain historical source availability report
         uses: actions/upload-artifact@v4
         if: always()
