@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {REPO,JOBS,IMPORTS,ACTIVE,decide,age} from './policy.mjs';
-import worker,{API,shadowTick,observe,createReader} from './worker.mjs';
+import worker,{API,shadowTick,observe,createReader,publishedSnapshots,metadataPath} from './worker.mjs';
+import {metadataFixture} from './metadata-fixture.mjs';
 import {dispatchRequest,pilotDispatch} from './dispatch-pilot.mjs';
 
 const NOW=Date.parse('2026-12-09T15:00:00Z'),MIN=60000,MAIN='a'.repeat(40),HEAD='b'.repeat(40);
@@ -30,6 +31,7 @@ test('stale candidate or review cooldown blocks',()=>{assert.equal(decide({...re
 test('dispatcher only permits four named workflows and main',()=>{for(const [key,job] of Object.entries(JOBS)){const d=dispatchRequest(key);assert.equal(d.url,API+'/actions/workflows/'+job.file+'/dispatches');assert.deepEqual(d.body,{ref:'main',inputs:{[job.input]:true}})}assert.throws(()=>dispatchRequest('core43-starter-feed.yml'));assert.throws(()=>dispatchRequest('constructor'))});
 function mockGitHub({failPath=null,changeMain=false,activeStatus=null,activeKey=null,incompleteProbe=false}={}){
   const calls=[];let mainReads=0;
+  const fixture=metadataFixture(obs().snapshots);
   const fetcher=async(url,init)=>{
     assert.equal(init.method,'GET');assert.equal(init.redirect,'manual');assert.ok(url.startsWith(API+'/'));
     calls.push(url);const path=url.slice(API.length);
@@ -45,7 +47,8 @@ function mockGitHub({failPath=null,changeMain=false,activeStatus=null,activeKey=
       const active=activeKey&&path.includes(JOBS[activeKey].file+'/runs?')&&activeStatus&&path.endsWith('status='+activeStatus);
       data=active?{total_count:1,workflow_runs:[{id:99}]}:{total_count:0,workflow_runs:[]};
     }
-    else if(path.startsWith('/contents/')){const k=IMPORTS.find(k=>path.includes(JOBS[k].path));assert.ok(k);assert.ok(path.endsWith(MAIN));data={[JOBS[k].field]:obs().snapshots[k]}}
+    else if(path==='/contents/data?ref='+MAIN)data=fixture.directory;
+    else if(path.startsWith('/contents/')){assert.ok(path.endsWith(MAIN));const name=path.slice('/contents/'.length).split('?')[0];data=fixture.payloads[name];assert.ok(data)}
     else if(path.startsWith('/pulls?'))data=[];
     else throw new Error('unexpected path '+path);
     return {ok:true,status:200,json:async()=>data};
@@ -57,7 +60,7 @@ test('shadow uses only GET and checks active states for every workflow',async()=
   assert.equal(result.action,'basic');assert.equal(logs[0].dispatched,false);
   for(const status of ACTIVE)assert.ok(calls.some(x=>x.includes('/actions/runs?')&&x.endsWith('status='+status)));
   assert.equal(calls.filter(x=>x.includes('/actions/workflows/')&&x.includes('&status=')).length,0);
-  assert.equal(calls.length,15);assert.equal(worker.fetch().status,404);
+  assert.equal(calls.length,16);assert.equal(calls.filter(x=>IMPORTS.some(k=>x.includes('/contents/'+JOBS[k].path+'?'))).length,0);assert.deepEqual(logs[0].metadataSources,{basic:'metadata',season:'metadata',historical:'metadata'});assert.equal(worker.fetch().status,404);
 });
 test('missing token, unsupported mode and delayed tick reject',async()=>{
   await assert.rejects(shadowTick({MODE:'shadow'},NOW,{now:NOW}),/missing_read_token/);
@@ -97,7 +100,7 @@ test('unrelated repository activity does not block public data after exact empty
   const f=mockGitHub({activeStatus:'in_progress'});
   const o=await observe(createReader('test-only',f.fetcher));
   assert.equal(decide(o,NOW).action,'basic');
-  assert.equal(f.calls.length,19);
+  assert.equal(f.calls.length,20);
 });
 test('incomplete repository-wide probe fails closed',async()=>{
   const f=mockGitHub({incompleteProbe:true});
@@ -113,4 +116,33 @@ test('pinned public check endpoint alone omits fine-grained PAT; errors fail clo
   assert.equal(calls[1].headers.Authorization,'Bearer test-only');
   const denied=createReader('test-only',async()=>({ok:false,status:403}));
   await assert.rejects(denied('/commits/'+HEAD+'/check-runs?per_page=100'),/github_http_403/);
+});
+
+test('published metadata is accepted only for matching pinned file identity',async()=>{
+  for(const variant of ['missing','mismatch','invalid_date','wrong_path','oversize','duplicate','truncated']){
+    const f=metadataFixture(obs().snapshots), calls=[];
+    const src=JOBS.basic.path,meta=metadataPath(src);
+    const entry=f.directory.find(x=>x.path===meta);
+    if(variant==='missing')f.directory=f.directory.filter(x=>x.path!==meta);
+    if(variant==='mismatch')f.payloads[meta].blobSha='f'.repeat(40);
+    if(variant==='invalid_date')f.payloads[meta].timestamp='2026-12-09';
+    if(variant==='wrong_path')f.payloads[meta].path=JOBS.season.path;
+    if(variant==='oversize')entry.size=513;
+    if(variant==='duplicate')f.directory.push({...entry});
+    if(variant==='truncated')while(f.directory.length<1000)f.directory.push({path:'other/'+f.directory.length});
+    const result=await publishedSnapshots(async path=>{
+      calls.push(path);assert.ok(path.endsWith(MAIN));
+      return path==='/contents/data?ref='+MAIN?f.directory:f.payloads[path.slice('/contents/'.length).split('?')[0]];
+    },MAIN);
+    assert.equal(result.sources.basic,'full',variant);
+    assert.deepEqual(result.snapshots,obs().snapshots,variant);
+    assert.ok(calls.includes('/contents/'+src+'?ref='+MAIN),variant);
+  }
+});
+test('metadata API failure does not silently bypass permission or rate-limit failure',async()=>{
+  const f=metadataFixture(obs().snapshots);
+  await assert.rejects(publishedSnapshots(async path=>{
+    if(path==='/contents/data?ref='+MAIN)return f.directory;
+    throw Error('github_http_429');
+  },MAIN),/github_http_429/);
 });
