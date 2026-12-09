@@ -8,7 +8,7 @@ from pathlib import Path
 
 source=Path("scripts/update_lineups.py").read_text(encoding="utf-8")
 tree=ast.parse(source)
-nodes=[n for n in tree.body if isinstance(n,(ast.FunctionDef,ast.ClassDef)) and n.name in {"normalize","split_projection_row","projection_aliases","TableParser","strip_player","parse_secondary"}]
+nodes=[n for n in tree.body if isinstance(n,(ast.FunctionDef,ast.ClassDef)) and n.name in {"normalize","split_projection_row","projection_aliases","TableParser","strip_player","parse_secondary","validate_special_units"}]
 module=ast.Module(body=nodes,type_ignores=[])
 namespace={"re":re,"unicodedata":unicodedata,"HTMLParser":HTMLParser}
 exec(compile(ast.fix_missing_locations(module),"<normalize>","exec"),namespace)
@@ -81,5 +81,29 @@ class SpecialTeamsTests(unittest.TestCase):
   row=self.row("PK1",["A","B","C","D"])
   raw="<h2>Penalty Kill</h2><table>"+row+row+row+"</table>"
   self.assertEqual(namespace["parse_secondary"](raw)[3],{1:None})
+
+
+class SpecialUnitIdentityTests(unittest.TestCase):
+ def roster(self):
+  return {"forwards":[{"id":i,"firstName":{"default":"Player"},"lastName":{"default":str(i)}} for i in range(1,11)],"goalies":[{"id":99,"firstName":"Goalie","lastName":"Test"}]}
+ def units(self):
+  return [["Player "+str(i) for i in range(1,6)],["Player "+str(i) for i in range(6,11)]]
+ def test_verified_ids(self):
+  team={"powerplay":self.units()}
+  namespace["validate_special_units"](team,self.roster())
+  self.assertEqual(team["powerplayPlayerIds"],[list(range(1,6)),list(range(6,11))])
+ def test_unknown_or_goalie_rejected(self):
+  for name in ("Other Club","Goalie Test"):
+   team={"powerplay":self.units(),"forwards":[["unchanged"]]}
+   team["powerplay"][0][0]=name
+   namespace["validate_special_units"](team,self.roster())
+   self.assertNotIn("powerplay",team)
+   self.assertEqual(team["forwards"],[["unchanged"]])
+ def test_ambiguous_identity_rejected(self):
+  roster=self.roster()
+  roster["forwards"].append(dict(roster["forwards"][0],id=100))
+  team={"powerplay":self.units()}
+  namespace["validate_special_units"](team,roster)
+  self.assertNotIn("powerplay",team)
 
 if __name__=="__main__":unittest.main()
