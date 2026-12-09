@@ -17,6 +17,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Public NHL season statistics regression
+        run: node --test tests/player-stats.test.mjs
+      - name: Public NHL collector syntax checks
+        run: |
+          node --check scripts/refresh-nhl.mjs
+          node --check scripts/game-details.mjs
+          node --check scripts/refresh-player-stats.mjs
       - name: RW-01C publication reliability regression
         run: python -m unittest -v scripts.test_auto_merge_lineup_data
       - name: Independent goalie display refresh guards
