@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Public NHL merge policy regression
+        run: python3 -m unittest scripts.test_public_nhl_merge_policy
       - name: Public NHL season statistics regression
         run: node --test tests/player-stats.test.mjs tests/nhl-snapshot.test.mjs
       - name: Public NHL collector syntax checks
