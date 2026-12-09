@@ -11,9 +11,12 @@ import re
 import subprocess
 
 from scripts.public_nhl_merge_policy import valid_public_file
+from scripts.historical_special_publication import PATH as HISTORICAL_PATH
+
+REQUIRED_PATHS = {"basic": "data/nhl.json", "season": "data/player-stats.json", "historical": HISTORICAL_PATH}
 
 def allowed_path(mode, path):
-    return path == ("data/player-stats.json" if mode == "season" else "data/nhl.json") or (
+    return path == REQUIRED_PATHS.get(mode) or (
         mode == "basic" and re.fullmatch(r"data/games/[0-9]{10}\.json", path) is not None
     )
 
@@ -32,14 +35,14 @@ def parse_changes(raw):
     return changes
 
 def validate_changes(mode, changes, read_candidate, read_baseline, now):
-    if mode not in ("basic", "season"):
+    if mode not in REQUIRED_PATHS:
         raise ValueError("Unknown publication mode")
-    required = "data/nhl.json" if mode == "basic" else "data/player-stats.json"
+    required = REQUIRED_PATHS[mode]
     if required not in changes:
         raise ValueError("Missing updated snapshot: " + required)
     if any(not allowed_path(mode, path) for path in changes):
         raise ValueError("Unexpected output paths")
-    if changes[required]:
+    if changes[required] and mode != "historical":
         raise ValueError("Missing committed snapshot baseline")
     age = 1800 if mode == "basic" else 7200
     for path, added in sorted(changes.items()):
@@ -51,7 +54,7 @@ def validate_changes(mode, changes, read_candidate, read_baseline, now):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("basic", "season"))
+    parser.add_argument("mode", choices=tuple(REQUIRED_PATHS))
     args = parser.parse_args()
     root = Path(subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip())
     head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
@@ -66,7 +69,10 @@ def main():
         result = subprocess.run(["git", "show", head + ":" + path], cwd=root, capture_output=True)
         if result.returncode:
             if added:
-                return None
+                # Verify absence in the pinned tree independently of git show failure.
+                entries = subprocess.check_output(["git", "ls-tree", "-z", head, "--", path], cwd=root)
+                if not entries:
+                    return None
             raise ValueError("Could not read committed baseline: " + path)
         return json.loads(result.stdout)
     count = validate_changes(args.mode, changes, candidate, baseline, dt.datetime.now(dt.timezone.utc))
