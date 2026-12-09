@@ -1,7 +1,7 @@
 // Test-only diagnostic entrypoint. Never selected by wrangler.toml.
 // Only Miniflare fixture credentials and intercepted network are allowed here.
-import worker,{integratedTick,PublicNHLCoordinator,API} from './integrated-worker.mjs';
-import {createReader} from './worker.mjs';
+import worker,{integratedTick,PublicNHLCoordinator} from './integrated-worker.mjs';
+import {API,createReader} from './worker.mjs';
 export {PublicNHLCoordinator};
 export default {
   async fetch(request,env){
