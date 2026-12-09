@@ -55,7 +55,7 @@ export class DispatchLedger {
       const created=Date.parse(run?.created_at),updated=Date.parse(run?.updated_at);
       if(run?.id!==c.runId||run.repository?.full_name!==REPO||run.head_repository?.full_name!==REPO||
          run.event!=='workflow_dispatch'||run.head_branch!=='main'||run.head_sha!==c.main||
-         run.path!=='.github/workflows/'+JOBS[c.action].file||run.actor?.id!==actorId||
+         !['','@main','@refs/heads/main'].some(suffix=>run.path==='.github/workflows/'+JOBS[c.action].file+suffix)||run.actor?.id!==actorId||
          run.triggering_actor?.id!==actorId||run.run_attempt!==1||
          !Number.isFinite(created)||created<c.requestedAt-2*MINUTE||created>now+2*MINUTE||
          !Number.isFinite(updated)||updated<created||updated>now+2*MINUTE)
