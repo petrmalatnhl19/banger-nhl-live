@@ -1,0 +1,131 @@
+/* vol2-shell v1: Analytika ve vzhledu VOL2 (jen vzhled, CORE beze změny) */
+body.vol2-shell .masthead{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;min-height:84px;gap:7px;padding:12px 15px;border:1px solid #2d647b;border-bottom:2px solid #9ed8d2;border-radius:20px;overflow:hidden;background:linear-gradient(115deg,#112a3c,#092b32);box-shadow:0 12px 22px #0005}
+body.vol2-shell .masthead.hero{min-height:126px;background:linear-gradient(90deg,#061321b5,#06132155,#06132195),url('./arena.svg') center 38%/cover}
+body.vol2-shell .wordmark{display:flex;flex-direction:column;justify-self:start;color:#fff;text-shadow:0 2px 6px #000;line-height:.9;white-space:nowrap;transform:skew(-7deg);font-weight:950}
+body.vol2-shell .wordmark strong{font-size:clamp(24px,6vw,43px);letter-spacing:-1.6px}
+body.vol2-shell .wordmark span{font-size:clamp(12px,2.4vw,16px);letter-spacing:3px;margin-top:8px}
+body.vol2-shell .wordmark i{color:#ff6983;font-style:normal}
+body.vol2-shell .club-badge,body.vol2-shell .flag{justify-self:center;display:grid;place-items:center;width:57px;height:57px;border-radius:50%;border:1px solid #72bfd3;background:radial-gradient(circle,#244a5eaa,#0b2138dd);box-shadow:inset 0 0 10px #69d7f235}
+body.vol2-shell .club-badge img{width:37px;height:37px}
+body.vol2-shell .flag{justify-self:end;font-size:32px}
+body.vol2-shell .source-strip{display:flex;align-items:center;gap:7px;margin:9px 0 12px;padding:7px 10px;border:1px solid #2e546b;border-radius:12px;background:#102d40;color:#a6e2ef;font-weight:800;font-size:11px;letter-spacing:.35px}
+body.vol2-shell .signal{width:8px;height:8px;border-radius:100%;background:#79edc0;box-shadow:0 0 8px #79edc0}
+body.vol2-shell .source-strip button{margin-left:auto;border:0;padding:0 4px;background:none;color:var(--cyan);font-size:20px}
+body.vol2-shell #nav{position:fixed;z-index:10;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;max-width:970px;margin:auto;padding:6px 5px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#112b3dec,#081320f7);border-top:1px solid #4b899e;box-shadow:0 -4px 22px #0009;backdrop-filter:blur(15px)}
+body.vol2-shell #nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;padding:6px 0;font-size:10px;font-weight:800;background:none;color:#b5cddd;border:1px solid transparent;border-radius:16px;box-shadow:none}
+body.vol2-shell #nav button span{font-size:25px;line-height:1.15;color:#a5cddd}
+body.vol2-shell #nav button.active{border-color:#9cdddd;background:linear-gradient(130deg,#245b58,#0a2837);box-shadow:inset 0 2px #a5e0dc;color:white}
+body.vol2-shell #nav button.active span{color:white}
+@media(min-width:700px){body.vol2-shell .masthead.hero{min-height:175px}body.vol2-shell #nav{border-radius:20px 20px 0 0}}
+body.vol2-shell #nav button{line-height:1.15}
+@media(max-width:699px){body.vol2-shell .masthead{min-height:68px;border-radius:17px;padding:8px 13px;border-bottom-width:2px}body.vol2-shell .masthead.hero{min-height:110px}body.vol2-shell .wordmark strong{font-size:27px;font-weight:950;letter-spacing:-1.3px}body.vol2-shell .wordmark span{font-size:12px;letter-spacing:2.5px;margin-top:5px}body.vol2-shell .club-badge,body.vol2-shell .flag{width:49px;height:49px}body.vol2-shell .club-badge img{width:30px;height:30px}body.vol2-shell .flag{font-size:29px}body.vol2-shell .source-strip{min-height:32px;margin:6px 0 8px;padding:5px 10px;border-radius:12px;font-size:11.5px}body.vol2-shell #nav{min-height:66px;padding:3px 5px calc(6px + env(safe-area-inset-bottom));gap:1px}body.vol2-shell #nav button{min-height:58px;font-size:10px;gap:3px;border-radius:16px;line-height:1.15}body.vol2-shell #nav button span{font-size:22px;line-height:1.1}}
+@media(max-width:699px){body.vol2-shell .source-strip{height:33px;min-height:33px;padding:3px 10px;margin:6px 0 7px}body.vol2-shell .source-strip button{line-height:1;font-size:18px}}
+body.vol2-shell .masthead.hero{background:linear-gradient(90deg,#06132185,#06132130,#06132170),url('rink-banner.svg') center center/cover}
+body.vol2-shell .masthead.hero,body.vol2-shell .source-strip,body.vol2-shell #nav{border-color:#69c5df;box-shadow:inset 0 1px 2px #c6f7ff9c,inset 0 0 12px #58c9ec25,0 0 13px #28b2e31c,0 6px 18px #0005}
+body.vol2-shell .masthead.hero{position:relative;isolation:isolate}
+body.vol2-shell .masthead.hero::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 32% 5px at 28% 0%,#d1faffb0,transparent),radial-gradient(ellipse 28% 4px at 78% 100%,#60dbff80,transparent);box-shadow:inset 0 1px 5px #8ee6ff20}
+body.vol2-shell .wordmark strong{color:#eafaff;background:linear-gradient(180deg,#fff 10%,#d1eafa 42%,#8db7ce 52%,#e9faff 90%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 2px 2px #00111f)}
+body.vol2-shell .club-badge,body.vol2-shell .flag{border-color:#83d8ea;box-shadow:inset 0 0 12px #60e7ff32,0 0 12px #38c8e54a}
+body.vol2-shell .source-strip{background:linear-gradient(115deg,#11374a,#0a2133 67%,#123b4e)}
+body.vol2-shell #nav{background:linear-gradient(160deg,#163d51,#081a2b 65%);border-top-color:#8ce5f7}
+body.vol2-shell #nav button.active{border-color:#a6f5f8;background:linear-gradient(145deg,#22646b,#0a2837);box-shadow:inset 0 0 10px #66faff50,0 0 12px #48dbe63a}
+body.vol2-shell #nav button.active{background:radial-gradient(ellipse 70% 8px at 50% 0%,#b6ffff80,transparent),linear-gradient(145deg,#22646b,#0a2837);box-shadow:inset 0 0 8px #66faff50,0 0 10px #48dbe63a}
+body.vol2-shell .masthead.hero{background:radial-gradient(ellipse 32% 75% at 50% 100%,#4ccfff3b,transparent),linear-gradient(90deg,#06132180,#06132118,#06132166),url('rink-banner.svg') center center/cover;box-shadow:inset 0 1px 3px #d5faffb0,inset 0 -2px 6px #4bdcff70,0 0 13px #28b2e329}
+body.vol2-shell .masthead.hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:conic-gradient(from 147deg at 24% 0%,transparent 0deg,#8de8ff32 17deg,#45bfff10 33deg,transparent 45deg),conic-gradient(from 147deg at 76% 0%,transparent 0deg,#8de8ff30 17deg,#45bfff0d 33deg,transparent 45deg),radial-gradient(ellipse 5% 7% at 24% 2%,#e0fdffdc,transparent),radial-gradient(ellipse 5% 7% at 76% 2%,#e0fdffdc,transparent),radial-gradient(ellipse 55% 4px at 50% 98%,#84efff9c,transparent)}
+body.vol2-shell .masthead.hero::after{background:radial-gradient(ellipse 25% 4px at 30% 0%,#d1faffde,transparent),radial-gradient(ellipse 30% 4px at 72% 100%,#91edffb0,transparent),linear-gradient(135deg,#9eeaff20,transparent 17% 83%,#7edaff20);box-shadow:inset 0 0 5px #8ee6ff40}
+body.vol2-shell .masthead .club-badge,body.vol2-shell .masthead .flag{position:relative;background:radial-gradient(circle at 50% 18%,#346479,#0a2338 60%,#071b2b);border-color:#9beaff;box-shadow:inset 0 1px 3px #e1fbffbb,inset 0 0 9px #67dfff50,0 0 10px #43cbff60;isolation:isolate}
+body.vol2-shell .masthead .club-badge{padding:3px}
+body.vol2-shell .masthead .club-badge img{width:78%;height:78%;filter:drop-shadow(0 2px 3px #000b)}
+body.vol2-shell .masthead .wordmark strong{background:linear-gradient(180deg,#fff 8%,#edfaff 37%,#a1c6dc 51%,#e7f8ff 68%,#9cc8df 98%);filter:drop-shadow(0 2px 2px #00111f) drop-shadow(0 0 5px #63bde638)}
+body.vol2-shell .masthead .wordmark i{text-shadow:0 0 7px #fc527d55}
+body.vol2-shell .masthead .club-badge img{max-width:42px;max-height:42px}
+body.vol2-shell #nav button.active{position:relative}
+body.vol2-shell #nav button.active::after{content:"";position:absolute;pointer-events:none;background:radial-gradient(ellipse 52% 3px at 50% 0%,#e0ffff,transparent),radial-gradient(ellipse 55% 3px at 50% 100%,#7df8ff,transparent)}
+@media(prefers-reduced-motion:no-preference){body.vol2-shell #nav button.active::after{animation:art-energy-breathe 5s ease-in-out 2}}
+@media(prefers-reduced-motion:reduce){body.vol2-shell #nav button.active::after{animation:none}}
+body.vol2-shell .masthead.hero{border-color:#83c9df;box-shadow:inset 0 1px 1px #e1fbff99,inset 0 -1px 2px #79e7ff66,0 0 10px #36c7ed25,0 6px 18px #0006}
+body.vol2-shell .masthead.hero::after{background:radial-gradient(ellipse 20% 1.5px at 28% 0%,#eaffff,transparent),radial-gradient(ellipse 9% 4px at 28% 0%,#79eaff90,transparent),radial-gradient(ellipse 19% 1.5px at 75% 100%,#b4faff,transparent),radial-gradient(ellipse 8% 4px at 75% 100%,#55cfff80,transparent);box-shadow:none}
+body.vol2-shell #nav{box-shadow:inset 0 1px 1px #c6f7ff80,0 -4px 14px #0008}
+body.vol2-shell .masthead.hero::after{
+  background:var(--ice-photo) var(--ice-photo-position)/var(--ice-photo-size) no-repeat;
+  mask-image:linear-gradient(180deg,transparent 35%,#000 85%);
+  opacity:.25;mix-blend-mode:screen;
+}
+body.vol2-shell .source-strip,body.vol2-shell #nav{
+  background:linear-gradient(150deg,#071a2cd9,#030d1bf0 74%),
+    var(--ice-photo) var(--ice-photo-position)/var(--ice-photo-size) no-repeat,#0b263c;
+  border-color:#6fabc6;
+}
+@media(forced-colors:active){body.vol2-shell .masthead.hero::after{display:none}}
+body.vol2-shell .masthead{
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  gap:8px;isolation:isolate;position:relative;
+  border-color:#6198b1;
+  background:linear-gradient(110deg,#0b2031,#071523 65%,#102839);
+  box-shadow:inset 0 1px 1px #e2f8ff65,0 3px 12px #0007;
+}
+body.vol2-shell .masthead.hero{
+  background:
+    linear-gradient(90deg,#030d1ab0 0%,#06132132 42%,#04101e29 65%,#04101e8a 100%),
+    url('rink-banner.svg') center center/cover;
+  box-shadow:inset 0 1px 2px #e3faff98,inset 0 -2px 3px #72c9e655,0 4px 14px #0009;
+}
+body.vol2-shell .masthead.hero::before{
+  background:
+    conic-gradient(from 147deg at 24% 0%,transparent 0deg,#b3eaff32 18deg,#75caff0e 35deg,transparent 46deg),
+    conic-gradient(from 147deg at 76% 0%,transparent 0deg,#b3eaff32 18deg,#75caff0e 35deg,transparent 46deg),
+    radial-gradient(ellipse 4% 5% at 24% 1%,#f0fcff,transparent),
+    radial-gradient(ellipse 4% 5% at 76% 1%,#f0fcff,transparent),
+    radial-gradient(ellipse 45% 3px at 50% 99%,#b0e8ff83,transparent);
+}
+body.vol2-shell .masthead .wordmark{position:relative;z-index:1;min-width:0;transform:skew(-6deg)}
+body.vol2-shell .masthead .wordmark strong{
+  font-size:clamp(22px,6.7vw,46px);letter-spacing:-.055em;line-height:1;
+  background:linear-gradient(180deg,#fff 3%,#e8f4fc 39%,#8facbf 50%,#dcebf5 59%,#9fbdd0 100%);
+  background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 0 #1c344b) drop-shadow(0 2px 0 #03101d) drop-shadow(0 3px 3px #000b);
+}
+body.vol2-shell .masthead .wordmark span{font-size:clamp(10px,2.7vw,16px);letter-spacing:.21em;margin-top:5px;text-shadow:0 2px 2px #000b}
+body.vol2-shell .masthead .wordmark i{color:#ff7189;text-shadow:0 1px 2px #270a16}
+body.vol2-shell .masthead .club-badge,body.vol2-shell .masthead .flag{
+  width:clamp(44px,13vw,64px);height:clamp(44px,13vw,64px);
+  border:1px solid #85b9d1;border-radius:50%;
+  background:radial-gradient(ellipse at 42% 14%,#35546b,#0d2539 55%,#050e1a);
+  box-shadow:inset 0 1px 2px #d8f6ff8c,inset 0 -2px 2px #020913,0 2px 5px #0009;
+}
+body.vol2-shell .masthead .club-badge{padding:5px}
+body.vol2-shell .masthead .club-badge img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;filter:drop-shadow(0 2px 2px #000b)}
+body.vol2-shell .masthead .flag{font-size:clamp(23px,7vw,34px)}
+body.vol2-shell #nav{
+  gap:2px;
+  background:linear-gradient(180deg,#0e273be8,#050e1cf5 85%),var(--ice-photo) center/cover;
+  border-top:1px solid #80b4c8;box-shadow:inset 0 1px 0 #c0e8ff45,0 -4px 16px #0009;
+}
+body.vol2-shell #nav button{position:relative;border-radius:12px;gap:4px;color:#a6c1d2;font-weight:750}
+body.vol2-shell #nav button span{display:grid;place-items:center;line-height:1;color:inherit}
+body.vol2-shell #nav button span svg{width:24px;height:24px;stroke-width:1.9}
+body.vol2-shell #nav button.active{
+  color:#f2fcff;border-color:#82c3d6;
+  background:linear-gradient(150deg,#214b5f,#0b2335 72%);
+  box-shadow:inset 0 1px 1px #c5f8ff55,inset 0 -1px 1px #55a9c24a,0 2px 4px #0006;
+}
+body.vol2-shell #nav button.active span{color:#eafaff}
+body.vol2-shell #nav button.active::after{
+  inset:0;border-radius:inherit;animation:none;
+  background:radial-gradient(ellipse 42% 2px at 50% 0%,#d8fbffb0,transparent),radial-gradient(ellipse 35% 2px at 50% 100%,#6ac9dd70,transparent);
+}
+@media(min-width:700px){body.vol2-shell #nav button span svg{width:26px;height:26px}}
+@media(max-width:350px){body.vol2-shell .masthead{gap:5px;padding-inline:9px}body.vol2-shell .masthead .wordmark strong{font-size:22px}body.vol2-shell .masthead .wordmark span{font-size:10px}body.vol2-shell #nav button span svg{width:22px;height:22px}body.vol2-shell #nav button{font-size:9px;gap:3px}}
+@media(forced-colors:active){body.vol2-shell .masthead .wordmark strong{background:none;-webkit-text-fill-color:CanvasText;color:CanvasText;filter:none}body.vol2-shell .masthead .wordmark i{color:CanvasText}body.vol2-shell #nav button.active{border:2px solid Highlight;color:Highlight;box-shadow:none}body.vol2-shell #nav button.active::after,body.vol2-shell .masthead.hero::before{display:none}}
+@media (max-width:699px), (pointer:coarse){@media (forced-colors:none){body.vol2-shell #nav{
+      -webkit-backdrop-filter:none;backdrop-filter:none;
+      background:linear-gradient(180deg,#0e273b,#050e1c 85%);
+    }}}
+
+body.vol2-shell{--cyan:#83e5fa;--ice-photo:url("stadium-ice.webp?v=19");--ice-photo-position:50% 50%;--ice-photo-size:cover;padding-bottom:96px}
+body.vol2-shell header.top,body.vol2-shell #lineupHealth,body.vol2-shell nav.toolbar,body.vol2-shell #uxMobileNav{display:none!important}
+body.vol2-shell .vol2-shell-top{margin:0 0 10px}
+body.vol2-shell .masthead .wordmark{text-decoration:none}
+body.vol2-shell #nav{grid-template-columns:repeat(7,1fr)!important}
+body.vol2-shell #nav button{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border:0;background:none;padding:6px 2px;color:#a6c1d2;font:750 9px system-ui,sans-serif;cursor:pointer}
+body.vol2-shell #nav button.active{color:#eaffff;background:linear-gradient(160deg,#1c5a72,#0b2b40);border:1px solid #75eaff;box-shadow:inset 0 0 9px #36d9f555}
