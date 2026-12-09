@@ -99,3 +99,17 @@ test('historical groups display shared time, not projected depth chart',()=>{con
 test('historical groups reject duplicate identities and invalid time',()=>{const d=historyFixture();const pp=d.teams.DAL.powerplay;pp.combinations[0].playerIds=[1,1,3,4,5];assert.doesNotMatch(historyContext.historicalSpecialTeamsView(d,'DAL'),/1:15/);pp.combinations[0].playerIds=[1,2,3,4,5];pp.combinations[0].seconds=101;assert.doesNotMatch(historyContext.historicalSpecialTeamsView(d,'DAL'),/data-player="1"/);});
 test('historical report cannot be read as a different club or future game',()=>{const d=historyFixture();assert.match(historyContext.historicalSpecialTeamsView(d,'BOS'),/nejsou k dispozici/);d.teams.DAL.startTimeUTC='2999-01-01T00:00:00Z';assert.match(historyContext.historicalSpecialTeamsView(d,'DAL'),/nejsou k dispozici/);});
 test('historical missing or wrong mode is explicitly unavailable',()=>{assert.match(historyContext.historicalSpecialTeamsView(null,'DAL'),/nejsou k dispozici/);const d=historyFixture();d.mode='projection';assert.match(historyContext.historicalSpecialTeamsView(d,'DAL'),/nejsou k dispozici/);});
+
+
+const goalieSource=fanSource.slice(fanSource.indexOf('function verifiedGoalieRows('),fanSource.indexOf('function goalieCatalogView('));
+const goalieContext=vm.createContext({colors:{DAL:'#13624d',BOS:'#74601d'}});
+vm.runInContext(goalieSource,goalieContext);
+function directoryFixture(){
+ const catalog={goalies:[{playerId:1,name:'First Goalie',team:'DAL'},{playerId:2,name:'Second Goalie',team:'BOS'}]};
+ const roster={teams:{stars:{abbrev:'DAL',goalies:['First Goalie'],playerIds:{'First Goalie':1}},bruins:{abbrev:'BOS',goalies:['Second Goalie'],playerIds:{'Second Goalie':2}}}};
+ return [catalog,roster];
+}
+test('goalie directory matches both club and official player identity',()=>{const [d,r]=directoryFixture();assert.equal(goalieContext.verifiedGoalieRows(d,r).length,2);d.goalies[0].team='BOS';assert.equal(goalieContext.verifiedGoalieRows(d,r).length,1);});
+test('goalie directory rejects wrong and duplicate IDs',()=>{const [d,r]=directoryFixture();d.goalies[0].playerId=2;assert.equal(goalieContext.verifiedGoalieRows(d,r).length,0);d.goalies[0].playerId=99;assert.equal(goalieContext.verifiedGoalieRows(d,r).length,1);});
+test('goalie directory rejects a player absent from goalie roster and unknown club',()=>{const [d,r]=directoryFixture();r.teams.stars.goalies=[];d.goalies[1].team='XXX';assert.equal(goalieContext.verifiedGoalieRows(d,r).length,0);});
+test('actual committed goalie catalog matches roster for all 32 clubs',()=>{const d=JSON.parse(fs.readFileSync('nhl_goalies.json','utf8')),r=JSON.parse(fs.readFileSync('nhl_rosters.json','utf8'));const codes=Object.fromEntries(Object.values(r.teams).map(t=>[t.abbrev,'#123']));const ctx=vm.createContext({colors:codes});vm.runInContext(goalieSource,ctx);const rows=ctx.verifiedGoalieRows(d,r);assert.equal(rows.length,d.goalies.length);assert.equal(new Set(rows.map(p=>p.team)).size,32);});
