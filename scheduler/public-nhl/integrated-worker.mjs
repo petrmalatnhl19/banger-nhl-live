@@ -33,7 +33,7 @@ export function createSender(token,fetcher=(...args)=>globalThis.fetch(...args))
     const exact=dispatchRequest(action);
     if(request.method!==exact.method||request.apiVersion!==exact.apiVersion||
        JSON.stringify(request.body)!==JSON.stringify(exact.body))throw new Error('unapproved_dispatch');
-    return fetcher(exact.url,{method:'POST',redirect:'error',signal:AbortSignal.timeout(10_000),
+    return fetcher(exact.url,{method:'POST',redirect:'manual',signal:AbortSignal.timeout(10_000),
       headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json',
         'Content-Type':'application/json','X-GitHub-Api-Version':exact.apiVersion,
         'User-Agent':'banger-public-nhl-scheduler'},body:JSON.stringify(exact.body)});
