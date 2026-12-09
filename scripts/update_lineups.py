@@ -352,28 +352,36 @@ def verified_recent_game_player(team, abbr, player_name, diagnostic_file):
  except (OSError,KeyError,ValueError,TypeError):return False
 
 def validate_special_units(team,roster):
- # Special units must resolve uniquely to current NHL skater IDs.
+ # Resolve uniquely to current NHL skaters; publish official roster spelling.
  skater_ids={}
+ canonical={}
  for group in ("forwards","defensemen"):
   for player in roster.get(group,[]):
    first=player.get("firstName",{})
    last=player.get("lastName",{})
-   label=normalize(str(first.get("default","") if isinstance(first,dict) else first)+" "+str(last.get("default","") if isinstance(last,dict) else last))
+   display=(str(first.get("default","") if isinstance(first,dict) else first)+" "+str(last.get("default","") if isinstance(last,dict) else last)).strip()
+   label=normalize(display)
    pid=player.get("id")
-   if type(pid) is int and pid>0:skater_ids.setdefault(label,set()).add(pid)
+   if type(pid) is int and pid>0 and label:
+    skater_ids.setdefault(label,set()).add(pid)
+    canonical.setdefault(pid,set()).add(display)
  for field,size in (("powerplay",5),("penaltykill",4)):
   units=team.pop(field,[])
   metadata=team.pop(field+"Source",None)
   team.pop(field+"PlayerIds",None)
   verified=[]
+  official=[]
+  if not isinstance(units,list) or len(units)!=2:continue
   for unit in units:
-   if len(unit)!=size:continue
+   if not isinstance(unit,list) or len(unit)!=size or any(not isinstance(p,str) or not p.strip() for p in unit):continue
    ids=[skater_ids.get(normalize(p),set()) for p in unit]
    if all(len(matches)==1 for matches in ids):
     resolved=[next(iter(matches)) for matches in ids]
-    if len(set(resolved))==size:verified.append(resolved)
-  if len(units)==2 and len(verified)==2:
-   team[field]=units
+    if len(set(resolved))==size and all(len(canonical[pid])==1 for pid in resolved):
+     verified.append(resolved)
+     official.append([next(iter(canonical[pid])) for pid in resolved])
+  if len(verified)==2:
+   team[field]=official
    team[field+"PlayerIds"]=verified
    if metadata:team[field+"Source"]=metadata
 
