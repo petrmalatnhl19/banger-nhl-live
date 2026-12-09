@@ -1,0 +1,75 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {REPO,JOBS,IMPORTS,ACTIVE,decide,age} from './policy.mjs';
+import worker,{API,shadowTick,observe,createReader} from './worker.mjs';
+import {dispatchRequest,pilotDispatch} from './dispatch-pilot.mjs';
+
+const NOW=Date.parse('2026-12-09T15:00:00Z'),MIN=60000,MAIN='a'.repeat(40),HEAD='b'.repeat(40);
+const stamp=m=>new Date(NOW-m*MIN).toISOString();
+const obs=()=>({main:MAIN,complete:true,active:Object.fromEntries(Object.keys(JOBS).map(k=>[k,false])),
+  latest:Object.fromEntries(Object.keys(JOBS).map(k=>[k,null])),
+  snapshots:{basic:stamp(35),season:stamp(10),historical:stamp(20)},prs:[]});
+const pr=()=>({number:540,state:'open',draft:false,mergeable:true,title:JOBS.basic.title,
+  head:{ref:JOBS.basic.branch,sha:HEAD,repo:{full_name:REPO}},base:{ref:'main',sha:MAIN}});
+const ready=()=>({...obs(),prs:[pr()],comparison:{status:'ahead',behind_by:0},
+  checks:['frontend-smoke','browser-smoke'].map(name=>({name,status:'completed',conclusion:'success',app:{slug:'github-actions'}})),
+  candidateTimestamp:stamp(5)});
+const run=m=>({id:42,status:'completed',conclusion:'success',created_at:stamp(m)});
+test('due basic snapshot',()=>assert.equal(decide(obs(),NOW).action,'basic'));
+test('current data no dispatch',()=>assert.equal(decide({...obs(),snapshots:{basic:stamp(2),season:stamp(2),historical:stamp(2)}},NOW).action,null));
+test('prioritize normalized overdue age',()=>{const o=obs();o.snapshots.historical=stamp(1200);assert.equal(decide(o,NOW).action,'historical')});
+test('recent execution cools down even with old data',()=>{const o=obs();o.latest.basic=run(4);assert.equal(decide(o,NOW).action,null)});
+test('active job blocks all public data dispatches',()=>{const o=obs();o.active.season=true;assert.equal(decide(o,NOW).reason,'workflow_active')});
+test('unknown activity and incomplete observation block',()=>{let o=obs();delete o.active.review;assert.equal(decide(o,NOW).action,null);assert.equal(decide({...obs(),complete:false},NOW).action,null)});
+test('bad timestamps block',()=>{const o=obs();o.snapshots.historical='not a date';assert.equal(decide(o,NOW).action,null);assert.equal(age(stamp(-10),NOW),null)});
+test('only one current, CI green data PR can trigger review',()=>assert.equal(decide(ready(),NOW).action,'review'));
+test('multiple public PRs block',()=>{const o=ready();o.prs.push(pr());assert.equal(decide(o,NOW).reason,'multiple_public_data_prs')});
+test('foreign repo and stale ancestry block',()=>{const o=ready();o.prs[0].head.repo.full_name='other/repo';assert.equal(decide(o,NOW).action,null);assert.equal(decide({...ready(),comparison:{status:'diverged',behind_by:1}},NOW).action,null)});
+test('missing, failed or pending checks block',()=>{for(const status of ['in_progress','completed']){const o=ready();o.checks[0].status=status;o.checks[0].conclusion='failure';assert.equal(decide(o,NOW).action,null)}const o=ready();o.checks.pop();assert.equal(decide(o,NOW).action,null)});
+test('stale candidate or review cooldown blocks',()=>{assert.equal(decide({...ready(),candidateTimestamp:stamp(31)},NOW).action,null);const o=ready();o.latest.review=run(3);assert.equal(decide(o,NOW).action,null)});
+test('dispatcher only permits four named workflows and main',()=>{for(const [key,job] of Object.entries(JOBS)){const d=dispatchRequest(key);assert.equal(d.url,API+'/actions/workflows/'+job.file+'/dispatches');assert.deepEqual(d.body,{ref:'main',inputs:{[job.input]:true}})}assert.throws(()=>dispatchRequest('core43-starter-feed.yml'));assert.throws(()=>dispatchRequest('constructor'))});
+function mockGitHub({failPath=null,changeMain=false}={}){
+  const calls=[];let mainReads=0;
+  const fetcher=async(url,init)=>{
+    assert.equal(init.method,'GET');assert.equal(init.redirect,'error');assert.ok(url.startsWith(API+'/'));
+    calls.push(url);const path=url.slice(API.length);
+    let data;
+    if(path===failPath)return {ok:false,status:429};
+    if(path==='/branches/main')data={commit:{sha:changeMain&&++mainReads>1?HEAD:MAIN}};
+    else if(path.startsWith('/actions/workflows/'))data={total_count:0,workflow_runs:[]};
+    else if(path.startsWith('/contents/')){const k=IMPORTS.find(k=>path.includes(JOBS[k].path));assert.ok(k);assert.ok(path.endsWith(MAIN));data={[JOBS[k].field]:obs().snapshots[k]}}
+    else if(path.startsWith('/pulls?'))data=[];
+    else throw new Error('unexpected path '+path);
+    return {ok:true,status:200,json:async()=>data};
+  };return {fetcher,calls};
+}
+test('shadow uses only GET and checks active states for every workflow',async()=>{
+  const {fetcher,calls}=mockGitHub();const logs=[];
+  const result=await shadowTick({MODE:'shadow',GITHUB_READ_TOKEN:'test-only'},NOW,{fetcher,now:NOW,log:x=>logs.push(JSON.parse(x))});
+  assert.equal(result.action,'basic');assert.equal(logs[0].dispatched,false);
+  for(const job of Object.values(JOBS))for(const status of ACTIVE)
+    assert.ok(calls.some(x=>x.includes(job.file+'/runs')&&x.endsWith('status='+status)));
+  assert.ok(calls.length<50);assert.equal(worker.fetch().status,404);
+});
+test('missing token, unsupported mode and delayed tick reject',async()=>{
+  await assert.rejects(shadowTick({MODE:'shadow'},NOW,{now:NOW}),/missing_read_token/);
+  await assert.rejects(shadowTick({MODE:'controlled'},NOW,{now:NOW}),/unsupported_mode/);
+  await assert.rejects(shadowTick({MODE:'shadow'},NOW-11*MIN,{now:NOW}),/invalid_or_delayed_tick/);
+});
+test('disabled mode has zero network calls',async()=>assert.equal((await shadowTick({MODE:'disabled'},NOW,{fetcher:()=>{throw Error('network')},now:NOW})).reason,'disabled'));
+test('API failure or changed main prevents a decision',async()=>{
+  await assert.rejects(observe(createReader('test-only',mockGitHub({failPath:'/branches/main'}).fetcher)),/github_http_429/);
+  await assert.rejects(observe(createReader('test-only',mockGitHub({changeMain:true}).fetcher)),/invalid_github_response/);
+});
+function pilot(overrides={}){
+  const calls=[],records=[];let reserved=false;
+  const args={plan:{action:'basic'},main:MAIN,observedAt:NOW,now:NOW,
+    authorization:{mode:'controlled',enabled:true,nativeSchedulesDisabled:true,approved:true},
+    reserve:async()=>{if(reserved)return false;reserved=true;calls.push('reserved');return true;},
+    send:async(req)=>{calls.push(req);return {status:200,json:async()=>({workflow_run_id:123})}},
+    record:async(row)=>records.push(row),...overrides};return {args,calls,records};
+}
+test('pilot disabled cannot reserve or dispatch',async()=>{const p=pilot({authorization:{mode:'shadow'}});assert.equal((await pilotDispatch(p.args)).status,'blocked');assert.deepEqual(p.calls,[])});
+test('pilot persists reservation before POST; duplicate reservation blocks',async()=>{const p=pilot();assert.deepEqual(await pilotDispatch(p.args),{status:'acknowledged',runId:123});assert.equal(p.calls[0],'reserved');assert.equal(p.records[0].runId,123);assert.equal((await pilotDispatch(p.args)).reason,'unresolved_reservation');assert.equal(p.calls.length,2)});
+test('ambiguous receipt and transport error never trigger retry',async()=>{for(const send of [async()=>({status:204}),async()=>{throw Error('timeout')}]){const p=pilot({send});assert.equal((await pilotDispatch(p.args)).status,'uncertain');assert.equal((await pilotDispatch(p.args)).reason,'unresolved_reservation');assert.equal(p.records.length,0)}});
+test('stale pilot plan cannot dispatch',async()=>{const p=pilot({observedAt:NOW-2*MIN});assert.equal((await pilotDispatch(p.args)).status,'blocked');assert.equal(p.calls.length,0)});
