@@ -11,7 +11,7 @@ export function createReader(token,fetcher=(...args)=>globalThis.fetch(...args))
     if(typeof path!=='string'||!path.startsWith('/')||path.startsWith('//')||path.includes('..')&&!path.startsWith('/compare/'))
       throw new Error('invalid_api_path');
     const response=await fetcher(API+path,{
-      method:'GET', redirect:'error', signal:AbortSignal.timeout(10_000),
+      method:'GET', redirect:'manual', signal:AbortSignal.timeout(10_000),
       headers:{'Authorization':'Bearer '+token,'Accept':raw?'application/vnd.github.raw+json':'application/vnd.github+json',
         'X-GitHub-Api-Version':'2022-11-28','User-Agent':'banger-public-nhl-scheduler'}
     });
