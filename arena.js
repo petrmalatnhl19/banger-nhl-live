@@ -41,10 +41,10 @@ async function rosterData(){
   rosterPending=(async()=>{const d=await request('nhl_rosters.json','default');if(!d?.teams||typeof d.teams!=='object')throw Error('Neplatné soupisky');return rosters=d})();
   try{return await rosterPending}finally{rosterPending=null}
 }
-async function lineupData(){
-  if(lineups)return lineups;
+async function lineupData(force=false){
+  if(lineups&&!force)return lineups;
   if(lineupPending)return lineupPending;
-  lineupPending=(async()=>{const d=await request('lineups.json','default');if(!d?.teams||typeof d.teams!=='object')throw Error('Neplatné sestavy');return lineups=d})();
+  lineupPending=(async()=>{const d=await request('lineups.json','no-store');if(!d?.teams||typeof d.teams!=='object')throw Error('Neplatné sestavy');return lineups=d})();
   try{return await lineupPending}finally{lineupPending=null}
 }
 async function newsData(force=false){
@@ -414,8 +414,8 @@ function lineupArena(archive,club,code){
 function lineupRoster(club,code){
  return [['Útočníci',club?.forwards],['Obránci',club?.defense],['Brankáři',club?.goalies]].map(([label,list])=>'<h3 class="group-title">'+label+'</h3><div class="lineup-roster-grid">'+((Array.isArray(list)?list:[]).filter(n=>typeof n==='string'&&n.trim()).map(name=>lineupPlayer(name,club,code)).join('')||'<p class="lineup-missing">Údaje nejsou dostupné.</p>')+'</div>').join('');
 }
-async function rosterPage(d){
- const [r,archive]=await Promise.all([rosterData().catch(()=>({teams:{}})),lineupData().catch(()=>({teams:{}}))]);
+async function rosterPage(d,force=false){
+ const [r,archive]=await Promise.all([rosterData().catch(()=>({teams:{}})),lineupData(force).catch(()=>({teams:{}}))]);
  const club=Object.entries(r.teams||{}).find(([,t])=>t.abbrev===selected);
  const team=d.standings.find(t=>t.teamAbbrev===selected);
  const key=club?.[0]||standingsShortNames[selected]?.toLowerCase();
@@ -458,6 +458,7 @@ async function show(force=false,quiet=false){
     else if(view==='news')html=await news(force);
     else if(view==='stats'){d=await data(force);const [full,r]=await Promise.all([seasonData(force),rosterData().catch(()=>null)]);html=stats(d,full,r)}
     else if(view==='arena'){d=await data(force);html=await arena(d,force)}
+    else if(view==='lineups'){d=await data(force);html=await rosterPage(d,force)}
     else{d=await data(force);html=await ({home,games,stats,arena,lineups:rosterPage}[view]||home)(d)}
     if(id===seq){
       if(quiet&&refreshBlocked())return;
