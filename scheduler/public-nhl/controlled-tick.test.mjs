@@ -78,7 +78,7 @@ test('outer controlled tick forwards only internal projected observation, no POS
     }}}}};
   const fetcher=async(url,init)=>{assert.equal(init.method,'GET');calls.push(url);let data;
     if(url.endsWith('/branches/main'))data={commit:{sha:MAIN}};
-    else if(url.includes('/actions/workflows/'))data={total_count:0,workflow_runs:[]};
+    else if(url.includes('/actions/workflows/')||url.includes('/actions/runs?'))data={total_count:0,workflow_runs:[]};
     else if(url.includes('/contents/')){const k=Object.keys(obs().snapshots).find(key=>url.includes(JOBS[key].path));data={[JOBS[k].field]:obs().snapshots[k]}}
     else if(url.includes('/pulls?'))data=[];else throw Error('unexpected url');
     return {ok:true,status:200,json:async()=>data};};
