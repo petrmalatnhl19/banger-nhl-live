@@ -141,3 +141,49 @@ class PublicationGateTests(SnapshotTests):
                 result=subprocess.run(["bash","-e","-c",command+"\n"+("true" if valid else "false")+"\ntouch published"],cwd=tmp,env=env,capture_output=True)
                 self.assertEqual(marker.exists(),expected)
                 self.assertEqual(result.returncode==0,expected)
+
+
+class SpecialPublicationGateTests(unittest.TestCase):
+    def setUp(self):
+        from copy import deepcopy
+        self.snapshot=json.loads((Path(__file__).parent/"fixtures/lineups_reliability_snapshot.json").read_text())
+        self.now=datetime.fromisoformat("2026-11-28T18:16:00+00:00")
+        self.team="jets"
+        stamp=(self.now-timedelta(hours=73)).isoformat()
+        self.snapshot["lineups"]["teams"][self.team]["publishedAt"]=stamp
+        self.snapshot["report"]["teams"][self.team]["freshness"]="historical_over_72h"
+        self.baseline=deepcopy(self.snapshot["lineups"]["teams"])
+        names=["Skater "+chr(65+i) for i in range(10)]
+        self.rosters={self.team:{"forwards":names[:6],"defense":names[6:],"goalies":["Goalie Test"],"playerIds":{**dict(zip(names,range(1,11))),"Goalie Test":99}}}
+        self.record=self.snapshot["lineups"]["teams"][self.team]
+        self.record.update(powerplay=[names[:5],names[5:]],powerplayPlayerIds=[list(range(1,6)),list(range(6,11))],
+            powerplaySource={"status":"undated_projection","url":"https://www.fsroundup.com/nhl/line-combinations/winnipeg-jets","publishedAt":None,"retrievedAt":self.now.isoformat()})
+    def run_gate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for filename,key in [("lineups.json","lineups"),("lineup_core_report.json","report"),("starting_goalies.json","goalies"),("rotowire_goalies.json","rotowire")]:
+                (root/filename).write_text(json.dumps(self.snapshot[key]))
+            (root/"nhl_rosters.json").write_text(json.dumps({"teams":self.rosters}))
+            return validate(root,self.now,set(self.baseline),self.baseline)
+    def test_independent_special_update_on_historical_projection(self):
+        self.assertEqual(self.run_gate(),30)
+    def test_ordinary_change_still_rejected(self):
+        self.record["source"]="https://example.invalid"
+        with self.assertRaisesRegex(ValueError,"stale source"):
+            self.run_gate()
+    def test_wrong_identity_rejected(self):
+        self.record["powerplayPlayerIds"][0][0]=999
+        with self.assertRaisesRegex(ValueError,"same-club"):
+            self.run_gate()
+    def test_missing_evidence_rejected(self):
+        del self.record["powerplaySource"]
+        with self.assertRaisesRegex(ValueError,"partial special-unit"):
+            self.run_gate()
+    def test_stale_retrieval_rejected(self):
+        self.record["powerplaySource"]["retrievedAt"]=(self.now-timedelta(minutes=31)).isoformat()
+        with self.assertRaisesRegex(ValueError,"stale or future"):
+            self.run_gate()
+    def test_unexpected_source_rejected(self):
+        self.record["powerplaySource"]["url"]="https://example.invalid"
+        with self.assertRaisesRegex(ValueError,"unexpected special"):
+            self.run_gate()
