@@ -22,7 +22,8 @@ const APP = BASE + "classic.html";
     await clean.goto(BASE + ".github/fixtures/stab-bfcache-away.html", { waitUntil: "load" });
     console.log("STAB-05.13: control returning via history");
     await clean.goBack({ waitUntil: "commit", timeout: 8000 });
-    await clean.waitForLoadState("domcontentloaded", { timeout: 8000 });
+    // A cached document does not necessarily fire DOMContentLoaded again.
+    await clean.waitForFunction(() => location.pathname.endsWith("/stab-bfcache-probe.html") && window.__bfcacheProbe?.shows?.length > 0, null, { timeout: 8000 });
     const probe = await clean.evaluate(() => ({
       shows: window.__bfcacheProbe?.shows || [],
       identity: window.__bfcacheProbe?.identity,
