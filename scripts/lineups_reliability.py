@@ -3,6 +3,10 @@ import argparse
 import json
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
+if __package__:
+    from .check_special_lineups_preview import ordinary_projection, validate_special, SPECIAL_SIZES, SPECIAL_FIELDS
+else:
+    from check_special_lineups_preview import ordinary_projection, validate_special, SPECIAL_SIZES, SPECIAL_FIELDS
 
 ALLOWED = frozenset("""nhl_news.json lineups.json lineups_archive.json nhl_rosters.json lineups_coverage.json starting_goalies.json nhl_goalies.json rotowire_goalies.json rotowire_goalies_diagnostic.json lineups_changes.json lineups_source_diagnostics.json lineups_discovery_diagnostics.json lineup_free_sources_probe.json lineup_source_usage_report.json lineup_core_report.json lineup_rejections_report.json lineup_recovery_plan.json ottawa_game_roster_diagnostic.json dallas_game_roster_diagnostic.json utah_game_roster_diagnostic.json detroit_game_roster_diagnostic.json lineup_identity_audit.json tampa_source_excerpt.json""".split())
 
@@ -28,7 +32,11 @@ def validate(root, now, expected_teams, baseline=None):
     if any(age(v, now) >= 30 for v in (lineup["fetchedAt"], report["generatedAt"])):
         raise ValueError("stale export")
     complete = 0
+    # PP/PK have separate evidence and cannot authorize a change to dated 5v5.
+    rosters = load("nhl_rosters.json")["teams"] if any(SPECIAL_FIELDS.intersection(t) for t in teams.values()) else {}
     for key, team in teams.items():
+        for field in SPECIAL_SIZES:
+            validate_special(team, rosters.get(key), field, now)
         d = diagnostics[key]
         players = []
         for group, size in (("forwards",3), ("defense",2)):
@@ -58,7 +66,7 @@ def validate(root, now, expected_teams, baseline=None):
         if age(team["publishedAt"],now) > 72*60:
             # Permit unchanged historical projections only; never accept newly
             # introduced stale data or silently upgrade their freshness.
-            if baseline is None or team != baseline.get(key) or d.get("freshness") != "historical_over_72h":
+            if baseline is None or ordinary_projection(team) != ordinary_projection(baseline.get(key, {})) or d.get("freshness") != "historical_over_72h":
                 raise ValueError("new or mislabelled stale source")
         complete += d["complete"] is True
     if baseline is not None:
