@@ -31,7 +31,7 @@ test('dispatcher only permits four named workflows and main',()=>{for(const [key
 function mockGitHub({failPath=null,changeMain=false}={}){
   const calls=[];let mainReads=0;
   const fetcher=async(url,init)=>{
-    assert.equal(init.method,'GET');assert.equal(init.redirect,'error');assert.ok(url.startsWith(API+'/'));
+    assert.equal(init.method,'GET');assert.equal(init.redirect,'manual');assert.ok(url.startsWith(API+'/'));
     calls.push(url);const path=url.slice(API.length);
     let data;
     if(path===failPath)return {ok:false,status:429};
