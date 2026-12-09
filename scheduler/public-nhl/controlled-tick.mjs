@@ -1,5 +1,5 @@
 // Integrated controlled-tick contract. No production binding or authorization is supplied here.
-import {decide,validSHA,JOBS} from './policy.mjs';
+import {decide,validSHA} from './policy.mjs';
 import {pilotDispatch} from './dispatch-pilot.mjs';
 const blocked=reason=>({status:'blocked',reason});
 function permitted(auth){
@@ -9,7 +9,7 @@ function permitted(auth){
 function samePlan(a,b){
   return a.action===b.action&&a.pr===b.pr&&a.head===b.head;
 }
-export async function controlledTick({authorization,ledger,observe,readRun,send,clock=Date.now}){
+export async function controlledTick({authorization,ledger,observe,firstObservation,firstObservedAt,readRun,send,clock=Date.now}){
   if(!permitted(authorization))return blocked('authorization_required');
   const current=ledger.getState().current;
   if(current!==null){
@@ -18,8 +18,10 @@ export async function controlledTick({authorization,ledger,observe,readRun,send,
     const run=await readRun(current.runId);
     return ledger.reconcile(run,authorization.actorId,clock());
   }
-  const first=await observe();
-  const firstAt=clock(),plan=decide(first,firstAt);
+  const first=firstObservation;
+  const firstAt=firstObservedAt;
+  if(!Number.isFinite(firstAt)||clock()-firstAt<0||clock()-firstAt>60_000)return blocked('first_observation_stale');
+  const plan=decide(first,firstAt);
   if(!plan.action)return blocked(plan.reason);
   // Fresh, independent re-observation. Never dispatch a changed decision.
   const second=await observe();
