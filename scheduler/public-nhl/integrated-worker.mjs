@@ -24,7 +24,7 @@ function authorized(env){
 function tickValid(time,now){
   return Number.isFinite(time)&&Number.isFinite(now)&&time<=now+120_000&&now-time<=600_000;
 }
-export function createSender(token,fetcher=fetch){
+export function createSender(token,fetcher=(...args)=>globalThis.fetch(...args)){
   if(typeof token!=='string'||!token.trim())throw new Error('missing_dispatch_token');
   return async request=>{
     // Rebuild and compare the entire allowlisted request; no arbitrary URLs or inputs.
@@ -49,7 +49,7 @@ function project(o){
     checks:o.checks?.map(c=>({name:c.name,status:c.status,conclusion:c.conclusion,app:{slug:c.app?.slug}})),
     candidateTimestamp:o.candidateTimestamp};
 }
-export async function integratedTick(env,scheduledTime,{fetcher=fetch,clock=Date.now,log=console.log}={}){
+export async function integratedTick(env,scheduledTime,{fetcher=(...args)=>globalThis.fetch(...args),clock=Date.now,log=console.log}={}){
   if(env.MODE==='disabled'||env.MODE==='shadow')
     return shadowTick(env,scheduledTime,{fetcher,now:clock(),log});
   if(!authorized(env))return unavailable('authorization_required');
@@ -91,9 +91,16 @@ export class PublicNHLCoordinator {
     }finally{this.busy=false;}
   }
 }
+function safeRuntimeReason(error){
+  const message=error?.message;
+  if(typeof message==='string'&&/^(github_http_\d{3}|missing_read_token|invalid_github_response|invalid_or_delayed_tick|unsupported_mode|coordinator_failed)$/.test(message))return message;
+  if(typeof message==='string'&&/illegal invocation/i.test(message))return 'runtime_illegal_invocation';
+  if(typeof message==='string'&&/AbortSignal\.timeout/.test(message))return 'runtime_timeout_api';
+  return 'runtime_unclassified';
+}
 export default {fetch:shadow.fetch,scheduled(event,env,ctx){
-  ctx.waitUntil(integratedTick(env,event.scheduledTime).catch(()=>{
-    console.error(JSON.stringify({kind:'PUBLIC_NHL_TICK_ERROR'}));
+  ctx.waitUntil(integratedTick(env,event.scheduledTime).catch(error=>{
+    console.error(JSON.stringify({kind:'PUBLIC_NHL_TICK_ERROR',reason:safeRuntimeReason(error)}));
     throw new Error('public_nhl_tick_failed');
   }));
 }};
