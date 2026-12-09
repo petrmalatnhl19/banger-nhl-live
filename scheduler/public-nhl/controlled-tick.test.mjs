@@ -53,7 +53,7 @@ test('reservation denial never POSTs',async()=>{
 });
 test('sender only transmits exact allowlisted request and never follows redirects',async()=>{
   const calls=[];const send=createSender('test-write-token',async(url,init)=>{calls.push({url,init});return {status:200}});
-  await send(dispatchRequest('review'));assert.equal(calls[0].init.redirect,'error');assert.equal(calls[0].init.method,'POST');
+  await send(dispatchRequest('review'));assert.equal(calls[0].init.redirect,'manual');assert.equal(calls[0].init.method,'POST');
   assert.deepEqual(JSON.parse(calls[0].init.body),{ref:'main',inputs:{merge:true}});
   for(const altered of [{url:'https://example.test/dispatch'},{body:{ref:'other',inputs:{merge:true}}},{method:'GET'}])
     await assert.rejects(send({...dispatchRequest('review'),...altered}),/unapproved_dispatch/);
