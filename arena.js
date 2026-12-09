@@ -571,6 +571,14 @@ async function refreshVisible(){
 setInterval(refreshVisible,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshVisible()});
 
+// Carry only the explicit local preview flag across the shared shell.
+function openUnifiedClassic(){
+ const url=new URL('classic.html',location.href);
+ url.searchParams.set('tab','analyst');
+ url.searchParams.set('shell','unified');
+ if(localDataOnly)url.searchParams.set('data','local');
+ location.assign(url.href);
+}
 const fanRoutes=new Set(['arena','home','games','stats','standings','lineups','goalies','news']);
 function nav(t,recordHistory=true){if(!fanRoutes.has(t))return;const route=t;if(recordHistory&&location.hash!=='#'+route)history.pushState(null,'','#'+route);if(t==='standings'){stat='standings';t='stats'}else if(t==='stats')stat='players';tab=t;document.querySelectorAll('#nav button').forEach(b=>{const active=b.dataset.tab===tab;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo(0,0);show()}
 
@@ -624,4 +632,7 @@ document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement&&e
 document.addEventListener('error',e=>{if(!(e.target instanceof HTMLImageElement))return;const img=e.target;if(img.classList.contains('arena-champion-photo'))img.closest('.arena-champion-art')?.remove();else if(img.classList.contains('arena-art-overlay')){img.parentElement?.classList.remove('art-ready');img.remove()}else if(img.classList.contains('arena-cup-photo')||img.classList.contains('arena-legacy-face'))img.remove()},true);
 document.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement&&e.target.classList.contains('arena-art-overlay'))e.target.parentElement?.classList.add('art-ready')},true);
 document.addEventListener('error',e=>{const img=e.target;if(!(img instanceof HTMLImageElement)||!img.classList.contains('lineup-face'))return;const code=img.dataset.lineupTeam;if(!code)return;delete img.dataset.lineupTeam;if(Object.hasOwn(colors,code)){img.classList.add('lineup-fallback');img.parentElement?.querySelector('.lineup-watermark')?.remove();img.src='https://assets.nhle.com/logos/nhl/svg/'+code+'_dark.svg'}},true);
-document.addEventListener('keydown',e=>{if(e.target.id==='search'&&e.key==='Enter'){term=e.target.value;statsLimit=30;show()}});show();
+document.addEventListener('keydown',e=>{if(e.target.id==='search'&&e.key==='Enter'){term=e.target.value;statsLimit=30;show()}});
+const initialRoute=location.hash.slice(1);
+if(fanRoutes.has(initialRoute))nav(initialRoute,false);
+else show();
