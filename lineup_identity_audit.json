@@ -62,24 +62,26 @@
         }
       ]
     },
-    "jets": {
+    "islanders": {
       "players": [
         {
-          "sourceName": "Tyrel Bauer",
+          "sourceName": "Cal Ritchie",
           "expectedRole": "forwards",
-          "sameSurnameInRoster": [
-            {
-              "name": "Tyrel Bauer",
-              "role": "defense"
-            }
-          ],
-          "classification": "possible_name_variant_needs_review",
+          "sameSurnameInRoster": [],
+          "classification": "not_on_current_roster",
           "automaticApproval": false
         }
       ]
     },
     "lightning": {
       "players": [
+        {
+          "sourceName": "Tristan Allard",
+          "expectedRole": "forwards",
+          "sameSurnameInRoster": [],
+          "classification": "not_on_current_roster",
+          "automaticApproval": false
+        },
         {
           "sourceName": "Jacob Pelletier",
           "expectedRole": "forwards",
@@ -114,30 +116,6 @@
           "sameSurnameInRoster": [
             {
               "name": "Frederick Gaudreau",
-              "role": "forwards"
-            }
-          ],
-          "classification": "possible_name_variant_needs_review",
-          "automaticApproval": false
-        },
-        {
-          "sourceName": "Jacob Melanson",
-          "expectedRole": "defense",
-          "sameSurnameInRoster": [
-            {
-              "name": "Jacob Melanson",
-              "role": "forwards"
-            }
-          ],
-          "classification": "possible_name_variant_needs_review",
-          "automaticApproval": false
-        },
-        {
-          "sourceName": "Ben Meyers",
-          "expectedRole": "defense",
-          "sameSurnameInRoster": [
-            {
-              "name": "Ben Meyers",
               "role": "forwards"
             }
           ],

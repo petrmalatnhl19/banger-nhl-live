@@ -3,7 +3,7 @@
   "teams": {
     "avalanche": {
       "team": "COL",
-      "rosterUpdatedAt": "2026-12-08T13:39:32.380452+00:00",
+      "rosterUpdatedAt": "2026-12-09T00:23:01.863033+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -31,7 +31,7 @@
     },
     "canucks": {
       "team": "VAN",
-      "rosterUpdatedAt": "2026-12-08T13:39:34.997556+00:00",
+      "rosterUpdatedAt": "2026-12-09T00:23:04.117591+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -75,7 +75,7 @@
     },
     "flames": {
       "team": "CGY",
-      "rosterUpdatedAt": "2026-12-08T13:39:32.230338+00:00",
+      "rosterUpdatedAt": "2026-12-09T00:23:01.713071+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -84,11 +84,11 @@
       "rejected": [
         {
           "group": "forwards",
-          "sourceLineNumber": 3,
+          "sourceLineNumber": 2,
           "sourceLine": [
-            "Yegor Sharangovich",
-            "Morgan Frost",
-            "Rory Kerins"
+            "Rory Kerins",
+            "Mikael Backlund",
+            "Yegor Sharangovich"
           ],
           "unverifiedPlayers": [
             {
@@ -101,9 +101,9 @@
         }
       ]
     },
-    "jets": {
-      "team": "WPG",
-      "rosterUpdatedAt": "2026-12-08T13:39:35.133136+00:00",
+    "islanders": {
+      "team": "NYI",
+      "rosterUpdatedAt": "2026-12-09T00:23:03.089067+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -112,17 +112,17 @@
       "rejected": [
         {
           "group": "forwards",
-          "sourceLineNumber": 4,
+          "sourceLineNumber": 3,
           "sourceLine": [
-            "Cole Koepke",
-            "Brayden Yager",
-            "Tyrel Bauer"
+            "Brayden Schenn",
+            "Jean-Gabriel Pageau",
+            "Cal Ritchie"
           ],
           "unverifiedPlayers": [
             {
-              "name": "Tyrel Bauer",
-              "reason": "other_position_group",
-              "inLocalCurrentRoster": true,
+              "name": "Cal Ritchie",
+              "reason": "not_in_current_roster",
+              "inLocalCurrentRoster": false,
               "requiresIndependentGameEvidence": true
             }
           ]
@@ -131,18 +131,18 @@
     },
     "kraken": {
       "team": "SEA",
-      "rosterUpdatedAt": "2026-12-08T13:39:34.043378+00:00",
+      "rosterUpdatedAt": "2026-12-09T00:23:03.513976+00:00",
       "rosterSnapshotPresent": true,
-      "candidateForwardLines": 3,
-      "candidateDefensePairs": 4,
-      "validatedForwardLines": 2,
+      "candidateForwardLines": 4,
+      "candidateDefensePairs": 3,
+      "validatedForwardLines": 3,
       "validatedDefensePairs": 3,
       "rejected": [
         {
           "group": "forwards",
           "sourceLineNumber": 2,
           "sourceLine": [
-            "Chandler Stephenson",
+            "Bobby McMann",
             "Freddy Gaudreau",
             "Jordan Eberle"
           ],
@@ -154,40 +154,35 @@
               "requiresIndependentGameEvidence": true
             }
           ]
-        },
-        {
-          "group": "defense",
-          "sourceLineNumber": 1,
-          "sourceLine": [
-            "Jacob Melanson",
-            "Ben Meyers"
-          ],
-          "unverifiedPlayers": [
-            {
-              "name": "Jacob Melanson",
-              "reason": "other_position_group",
-              "inLocalCurrentRoster": true,
-              "requiresIndependentGameEvidence": true
-            },
-            {
-              "name": "Ben Meyers",
-              "reason": "other_position_group",
-              "inLocalCurrentRoster": true,
-              "requiresIndependentGameEvidence": true
-            }
-          ]
         }
       ]
     },
     "lightning": {
       "team": "TBL",
-      "rosterUpdatedAt": "2026-12-08T13:39:34.445274+00:00",
+      "rosterUpdatedAt": "2026-12-09T00:23:03.819344+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
-      "validatedForwardLines": 2,
+      "validatedForwardLines": 1,
       "validatedDefensePairs": 3,
       "rejected": [
+        {
+          "group": "forwards",
+          "sourceLineNumber": 2,
+          "sourceLine": [
+            "Ilya Mikheyev",
+            "Zemgus Girgensons",
+            "Tristan Allard"
+          ],
+          "unverifiedPlayers": [
+            {
+              "name": "Tristan Allard",
+              "reason": "not_in_current_roster",
+              "inLocalCurrentRoster": false,
+              "requiresIndependentGameEvidence": true
+            }
+          ]
+        },
         {
           "group": "forwards",
           "sourceLineNumber": 3,
@@ -226,7 +221,7 @@
     },
     "red wings": {
       "team": "DET",
-      "rosterUpdatedAt": "2026-12-08T13:39:32.738128+00:00",
+      "rosterUpdatedAt": "2026-12-09T00:23:02.128845+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 3,
       "candidateDefensePairs": 4,
@@ -275,7 +270,7 @@
     },
     "wild": {
       "team": "MIN",
-      "rosterUpdatedAt": "2026-12-08T13:39:33.192727+00:00",
+      "rosterUpdatedAt": "2026-12-09T00:23:02.643832+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -286,7 +281,7 @@
           "group": "forwards",
           "sourceLineNumber": 3,
           "sourceLine": [
-            "Yakov Trenin",
+            "Marcus Foligno",
             "Michael McCarrron",
             "Bobby Brink"
           ],

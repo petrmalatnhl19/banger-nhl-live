@@ -20,20 +20,30 @@
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
     },
     "penguins": {
-      "updatedAt": "2026-12-06T21:28:48.833993+00:00",
-      "previousPublishedAt": "2026-12-06T00:21:06.607000+00:00",
-      "publishedAt": "2026-12-06T18:48:00+00:00",
+      "updatedAt": "2026-12-09T00:23:23.072917+00:00",
+      "previousPublishedAt": "2026-12-06T18:48:00+00:00",
+      "publishedAt": "2026-12-08T19:58:00+00:00",
       "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
       "events": [
         {
           "type": "added",
-          "player": "Avery Hayes",
+          "player": "Hendrix Lapierre",
           "to": "Útok 3"
         },
         {
+          "type": "added",
+          "player": "Declan Carlile",
+          "to": "Obrana 3"
+        },
+        {
           "type": "removed",
-          "player": "Hendrix Lapierre",
+          "player": "Avery Hayes",
           "from": "Útok 3"
+        },
+        {
+          "type": "removed",
+          "player": "Spencer Stastney",
+          "from": "Obrana 3"
         }
       ],
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
@@ -94,19 +104,19 @@
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
     },
     "blues": {
-      "updatedAt": "2026-12-06T04:06:33.620352+00:00",
-      "previousPublishedAt": "2026-12-04T21:38:00+00:00",
-      "publishedAt": "2026-12-05T23:16:00+00:00",
+      "updatedAt": "2026-12-09T00:23:23.071513+00:00",
+      "previousPublishedAt": "2026-12-06T18:48:00+00:00",
+      "publishedAt": "2026-12-08T19:58:00+00:00",
       "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
       "events": [
         {
           "type": "added",
-          "player": "Connor McMichael",
+          "player": "Pavel Buchnevich",
           "to": "Útok 3"
         },
         {
           "type": "removed",
-          "player": "Pavel Buchnevich",
+          "player": "Connor McMichael",
           "from": "Útok 3"
         }
       ],
@@ -192,79 +202,19 @@
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
     },
     "flyers": {
-      "updatedAt": "2026-12-06T04:06:33.620769+00:00",
-      "previousPublishedAt": "2026-12-03T18:06:00+00:00",
-      "publishedAt": "2026-12-05T23:17:00+00:00",
-      "source": "https://www.nhl.com/news/philadelphia-flyers-minnesota-wild-game-preview-december-5-2026",
+      "updatedAt": "2026-12-09T00:23:23.072121+00:00",
+      "previousPublishedAt": "2026-12-05T23:17:00+00:00",
+      "publishedAt": "2026-12-08T19:58:00+00:00",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
       "events": [
         {
-          "type": "moved",
-          "player": "Tyson Foerster",
-          "from": "Útok 3",
-          "to": "Útok 1"
-        },
-        {
-          "type": "moved",
-          "player": "Christian Dvorak",
-          "from": "Útok 3",
-          "to": "Útok 1"
-        },
-        {
-          "type": "moved",
-          "player": "Porter Martone",
-          "from": "Útok 4",
-          "to": "Útok 1"
-        },
-        {
-          "type": "moved",
-          "player": "Travis Konecny",
-          "from": "Útok 1",
-          "to": "Útok 2"
-        },
-        {
-          "type": "moved",
-          "player": "Noah Cates",
-          "from": "Útok 1",
-          "to": "Útok 2"
-        },
-        {
-          "type": "moved",
-          "player": "Matvei Michkov",
-          "from": "Útok 1",
-          "to": "Útok 2"
-        },
-        {
-          "type": "moved",
-          "player": "Trevor Zegras",
-          "from": "Útok 2",
-          "to": "Útok 3"
-        },
-        {
-          "type": "moved",
-          "player": "Denver Barkey",
-          "from": "Útok 2",
-          "to": "Útok 3"
-        },
-        {
-          "type": "moved",
-          "player": "Owen Tippett",
-          "from": "Útok 2",
-          "to": "Útok 3"
-        },
-        {
-          "type": "moved",
-          "player": "Michael Bunting",
-          "from": "Útok 3",
-          "to": "Útok 4"
-        },
-        {
           "type": "added",
-          "player": "Cole Knuble",
+          "player": "Noel Acciari",
           "to": "Útok 4"
         },
         {
           "type": "removed",
-          "player": "Noel Acciari",
+          "player": "Cole Knuble",
           "from": "Útok 4"
         }
       ],
@@ -290,56 +240,36 @@
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
     },
     "canadiens": {
-      "updatedAt": "2026-12-05T00:09:03.050207+00:00",
-      "previousPublishedAt": "2026-12-02T18:03:00+00:00",
-      "publishedAt": "2026-12-04T21:45:00+00:00",
-      "source": "https://www.nhl.com/news/florida-panthers-montreal-canadiens-game-preview-december-5-2026",
+      "updatedAt": "2026-12-09T00:23:23.071818+00:00",
+      "previousPublishedAt": "2026-12-06T18:48:00+00:00",
+      "publishedAt": "2026-12-08T19:58:00+00:00",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
       "events": [
         {
           "type": "moved",
-          "player": "Cole Caufield",
-          "from": "Útok 2",
-          "to": "Útok 1"
-        },
-        {
-          "type": "moved",
-          "player": "Juraj Slafkovsky",
-          "from": "Útok 2",
-          "to": "Útok 1"
-        },
-        {
-          "type": "moved",
-          "player": "Alex Newhook",
-          "from": "Útok 1",
-          "to": "Útok 2"
-        },
-        {
-          "type": "moved",
-          "player": "Ivan Demidov",
-          "from": "Útok 1",
-          "to": "Útok 2"
-        },
-        {
-          "type": "moved",
-          "player": "Josh Anderson",
-          "from": "Útok 4",
-          "to": "Útok 3"
-        },
-        {
-          "type": "moved",
           "player": "Alexandre Texier",
-          "from": "Útok 3",
+          "from": "Útok 4",
+          "to": "Útok 2"
+        },
+        {
+          "type": "added",
+          "player": "Florian Xhekaj",
           "to": "Útok 4"
         },
         {
           "type": "added",
-          "player": "Owen Beck",
-          "to": "Útok 4"
+          "player": "Kaiden Guhle",
+          "to": "Obrana 2"
         },
         {
           "type": "removed",
-          "player": "Florian Xhekaj",
-          "from": "Útok 4"
+          "player": "Ivan Demidov",
+          "from": "Útok 2"
+        },
+        {
+          "type": "removed",
+          "player": "Adam Engstrom",
+          "from": "Obrana 2"
         }
       ],
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
@@ -463,169 +393,155 @@
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
     },
     "panthers": {
-      "updatedAt": "2026-12-05T00:09:03.050814+00:00",
-      "previousPublishedAt": "2026-12-03T17:41:00+00:00",
-      "publishedAt": "2026-12-04T21:45:00+00:00",
-      "source": "https://www.nhl.com/news/florida-panthers-montreal-canadiens-game-preview-december-5-2026",
+      "updatedAt": "2026-12-09T00:23:23.072762+00:00",
+      "previousPublishedAt": "2026-12-05T23:16:00+00:00",
+      "publishedAt": "2026-12-08T19:58:00+00:00",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
       "events": [
         {
-          "type": "moved",
-          "player": "Brady Tkachuk",
-          "from": "Útok 2",
-          "to": "Útok 1"
+          "type": "added",
+          "player": "Uvis Balinskis",
+          "to": "Obrana 3"
         },
         {
-          "type": "moved",
-          "player": "Carter Verhaeghe",
-          "from": "Útok 1",
-          "to": "Útok 2"
+          "type": "removed",
+          "player": "Radko Gudas",
+          "from": "Obrana 3"
         }
       ],
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
     },
     "golden knights": {
-      "updatedAt": "2026-12-04T17:23:59.003502+00:00",
-      "previousPublishedAt": "2026-11-28T01:33:15.392000+00:00",
-      "publishedAt": "2026-12-03T20:00:00+00:00",
-      "source": "https://www.nhl.com/news/utah-mammoth-vegas-golden-knights-game-preview-december-3-2026",
+      "updatedAt": "2026-12-09T00:23:23.072292+00:00",
+      "previousPublishedAt": "2026-12-05T23:16:00+00:00",
+      "publishedAt": "2026-12-08T19:58:00+00:00",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
       "events": [
         {
-          "type": "moved",
-          "player": "Braeden Bowman",
-          "from": "Útok 4",
+          "type": "added",
+          "player": "Mark Stone",
           "to": "Útok 1"
         },
         {
           "type": "added",
-          "player": "Raphael Lavoie",
-          "to": "Útok 4"
-        },
-        {
-          "type": "moved",
-          "player": "Parker Wotherspoon",
-          "from": "Obrana 3",
-          "to": "Obrana 2"
-        },
-        {
-          "type": "moved",
-          "player": "Jeremy Lauzon",
-          "from": "Obrana 2",
+          "player": "Noah Hanifin",
           "to": "Obrana 3"
         },
         {
           "type": "removed",
-          "player": "Mark Stone",
+          "player": "Braeden Bowman",
           "from": "Útok 1"
+        },
+        {
+          "type": "removed",
+          "player": "Dylan Coghlan",
+          "from": "Obrana 3"
         }
       ],
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
     },
     "sharks": {
-      "updatedAt": "2026-12-06T04:06:33.621761+00:00",
-      "previousPublishedAt": "2026-12-04T21:38:00+00:00",
-      "publishedAt": "2026-12-06T00:21:06.607000+00:00",
-      "source": "https://www.nhl.com/news/san-jose-sharks-pittsburgh-penguins-game-preview-december-6-2026",
+      "updatedAt": "2026-12-09T00:23:23.073569+00:00",
+      "previousPublishedAt": "2026-12-06T18:48:00+00:00",
+      "publishedAt": "2026-12-08T20:02:08.241000+00:00",
+      "source": "https://www.nhl.com/news/seattle-kraken-san-jose-sharks-game-preview-december-8-2026",
       "events": [
         {
           "type": "moved",
-          "player": "Kiefer Sherwood",
+          "player": "Cam Lund",
           "from": "Útok 4",
           "to": "Útok 3"
         },
         {
-          "type": "moved",
-          "player": "Ty Dellandrea",
-          "from": "Útok 3",
+          "type": "added",
+          "player": "Zack Ostapchuk",
           "to": "Útok 4"
+        },
+        {
+          "type": "added",
+          "player": "Adam Gaudette",
+          "to": "Útok 4"
+        },
+        {
+          "type": "removed",
+          "player": "Mason Marchment",
+          "from": "Útok 3"
+        },
+        {
+          "type": "removed",
+          "player": "Ty Dellandrea",
+          "from": "Útok 4"
         }
       ],
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
     },
     "rangers": {
-      "updatedAt": "2026-12-08T02:33:07.827956+00:00",
-      "previousPublishedAt": "2026-12-05T23:16:00+00:00",
-      "publishedAt": "2026-12-07T21:30:00+00:00",
+      "updatedAt": "2026-12-09T00:23:23.073229+00:00",
+      "previousPublishedAt": "2026-12-07T21:30:00+00:00",
+      "publishedAt": "2026-12-08T19:58:00+00:00",
       "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
       "events": [
         {
           "type": "moved",
-          "player": "Will Cuylle",
-          "from": "Útok 3",
-          "to": "Útok 1"
-        },
-        {
-          "type": "moved",
-          "player": "Mika Zibanejad",
+          "player": "Tye Kartye",
           "from": "Útok 2",
           "to": "Útok 1"
-        },
-        {
-          "type": "added",
-          "player": "Vladimir Tarasenko",
-          "to": "Útok 1"
-        },
-        {
-          "type": "moved",
-          "player": "Tye Kartye",
-          "from": "Útok 1",
-          "to": "Útok 2"
         },
         {
           "type": "moved",
           "player": "J.T. Miller",
-          "from": "Útok 1",
-          "to": "Útok 2"
+          "from": "Útok 2",
+          "to": "Útok 1"
         },
         {
           "type": "moved",
           "player": "Alexis Lafreniere",
+          "from": "Útok 2",
+          "to": "Útok 1"
+        },
+        {
+          "type": "moved",
+          "player": "Will Cuylle",
           "from": "Útok 1",
           "to": "Útok 2"
         },
         {
           "type": "moved",
-          "player": "Eeli Tolvanen",
-          "from": "Útok 2",
-          "to": "Útok 3"
+          "player": "Noah Laba",
+          "from": "Útok 3",
+          "to": "Útok 2"
         },
         {
           "type": "moved",
-          "player": "Jaroslav Chmelar",
-          "from": "Útok 2",
+          "player": "Vladimir Tarasenko",
+          "from": "Útok 1",
+          "to": "Útok 2"
+        },
+        {
+          "type": "added",
+          "player": "Anton Blidh",
           "to": "Útok 3"
         },
         {
           "type": "moved",
           "player": "Max Sasson",
-          "from": "Útok 3",
-          "to": "Útok 4"
+          "from": "Útok 4",
+          "to": "Útok 3"
         },
         {
           "type": "added",
-          "player": "Adam Fox",
-          "to": "Obrana 1"
-        },
-        {
-          "type": "moved",
-          "player": "Sean Durzi",
-          "from": "Obrana 1",
-          "to": "Obrana 2"
-        },
-        {
-          "type": "moved",
-          "player": "Braden Schneider",
-          "from": "Obrana 2",
-          "to": "Obrana 3"
-        },
-        {
-          "type": "removed",
           "player": "Glenn Gawdin",
-          "from": "Útok 4"
+          "to": "Útok 4"
         },
         {
           "type": "removed",
-          "player": "Matthew Robertson",
-          "from": "Obrana 3"
+          "player": "Mika Zibanejad",
+          "from": "Útok 1"
+        },
+        {
+          "type": "removed",
+          "player": "Eeli Tolvanen",
+          "from": "Útok 3"
         }
       ],
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
@@ -714,32 +630,32 @@
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
     },
     "hurricanes": {
-      "updatedAt": "2026-12-06T04:06:33.620966+00:00",
-      "previousPublishedAt": "2026-12-03T17:16:00+00:00",
-      "publishedAt": "2026-12-05T23:16:00+00:00",
+      "updatedAt": "2026-12-09T00:23:23.072453+00:00",
+      "previousPublishedAt": "2026-12-05T23:16:00+00:00",
+      "publishedAt": "2026-12-08T19:58:00+00:00",
       "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
       "events": [
         {
-          "type": "moved",
-          "player": "Seth Jarvis",
-          "from": "Útok 3",
+          "type": "added",
+          "player": "Andrei Svechnikov",
           "to": "Útok 1"
         },
         {
           "type": "moved",
-          "player": "Mark Jankowski",
-          "from": "Útok 4",
+          "player": "Seth Jarvis",
+          "from": "Útok 1",
           "to": "Útok 3"
         },
         {
-          "type": "added",
-          "player": "Nicolas Deslauriers",
+          "type": "moved",
+          "player": "Mark Jankowski",
+          "from": "Útok 3",
           "to": "Útok 4"
         },
         {
           "type": "removed",
-          "player": "Andrei Svechnikov",
-          "from": "Útok 1"
+          "player": "Jesperi Kotkaniemi",
+          "from": "Útok 4"
         }
       ],
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
@@ -818,32 +734,22 @@
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
     },
     "blackhawks": {
-      "updatedAt": "2026-12-06T21:28:48.833032+00:00",
-      "previousPublishedAt": "2026-12-04T21:38:00+00:00",
-      "publishedAt": "2026-12-06T18:48:00+00:00",
+      "updatedAt": "2026-12-09T00:23:23.071335+00:00",
+      "previousPublishedAt": "2026-12-06T18:48:00+00:00",
+      "publishedAt": "2026-12-08T19:58:00+00:00",
       "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
       "events": [
         {
-          "type": "added",
-          "player": "Landon Slaggert",
-          "to": "Útok 3"
-        },
-        {
           "type": "moved",
-          "player": "Wyatt Kaiser",
+          "player": "Sam Rinzel",
           "from": "Obrana 2",
           "to": "Obrana 1"
         },
         {
           "type": "moved",
-          "player": "Sam Rinzel",
+          "player": "Wyatt Kaiser",
           "from": "Obrana 1",
           "to": "Obrana 2"
-        },
-        {
-          "type": "removed",
-          "player": "Ryan Greene",
-          "from": "Útok 3"
         }
       ],
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
@@ -868,20 +774,38 @@
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
     },
     "senators": {
-      "updatedAt": "2026-12-06T21:28:48.834448+00:00",
-      "previousPublishedAt": "2026-12-05T23:16:00+00:00",
-      "publishedAt": "2026-12-06T18:48:00+00:00",
+      "updatedAt": "2026-12-09T00:23:23.073400+00:00",
+      "previousPublishedAt": "2026-12-06T18:48:00+00:00",
+      "publishedAt": "2026-12-08T19:58:00+00:00",
       "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
       "events": [
         {
-          "type": "added",
+          "type": "moved",
           "player": "Andre Burakovsky",
+          "from": "Útok 2",
+          "to": "Útok 1"
+        },
+        {
+          "type": "moved",
+          "player": "Fabian Zetterlund",
+          "from": "Útok 1",
           "to": "Útok 2"
         },
         {
+          "type": "moved",
+          "player": "Nikolas Matinpalo",
+          "from": "Obrana 3",
+          "to": "Obrana 1"
+        },
+        {
+          "type": "added",
+          "player": "Carter Yakemchuk",
+          "to": "Obrana 3"
+        },
+        {
           "type": "removed",
-          "player": "Warren Foegele",
-          "from": "Útok 2"
+          "player": "Artem Zub",
+          "from": "Obrana 1"
         }
       ],
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
