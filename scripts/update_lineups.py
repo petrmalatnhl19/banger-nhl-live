@@ -264,15 +264,24 @@ def strip_player(cell):
  return cell
 def parse_secondary(raw):
  parser=TableParser();parser.feed(re.sub(r"<(script|style)\b[^>]*>[\s\S]*?</\1>","",raw,flags=re.I))
- fw=[];df=[];pp=[]
+ fw=[];df=[];pp={};pk={}
  for section,cells in parser.rows:
   names=[strip_player(c) for c in cells]
   if section=="forwards" and len(names)>=4 and len(fw)<4 and re.search(r"line\s*\d",names[0],re.I):
    fw.append(names[1:4])
   elif section=="defense" and len(names)>=3 and len(df)<3 and re.search(r"pair\s*\d",names[0],re.I):
    df.append(names[1:3])
-  elif section=="powerplay" and len(names)>=6 and len(pp)<2 and re.search(r"PP\s*[12]|power\s*play\s*[12]",names[0],re.I):pp.append(names[1:6])
- return fw,df,pp,len(parser.rows)
+  elif section in ("powerplay","penaltykill") and names:
+   pattern=r"(?:PP|power\s*play)\s*([12])" if section=="powerplay" else r"(?:PK|penalty\s*kill)\s*([12])"
+   match=re.fullmatch(pattern,names[0],re.I)
+   size=5 if section=="powerplay" else 4
+   players=names[1:]
+   if match and len(players)==size and all(players) and len({p.casefold() for p in players})==size:
+    units=pp if section=="powerplay" else pk
+    number=int(match.group(1))
+    if number in units:units[number]=None
+    else:units[number]=players
+ return fw,df,pp,pk,len(parser.rows)
 for key,slug in SLUGS.items():
  if key in teams:continue
  url="https://www.fsroundup.com/nhl/line-combinations/"+slug
@@ -281,10 +290,10 @@ for key,slug in SLUGS.items():
   with urllib.request.urlopen(req,timeout=12) as resp:
    raw=resp.read().decode("utf-8","replace")
    print("Secondary HTTP",key,resp.status,"bytes",len(raw))
-  fw,df,pp,row_count=parse_secondary(raw)
+  fw,df,pp,pk,row_count=parse_secondary(raw)
   print("Secondary parsed",key,"rows",row_count,"forwards",len(fw),"defense",len(df))
   if len(fw)>=3 and len(df)>=2:
-   teams[key]={"name":key.title(),"forwards":fw,"defense":df,"goalies":[],"injured":"","scratched":"","powerplay":pp,"source":url,"sourceType":"secondary"}
+   teams[key]={"name":key.title(),"forwards":fw,"defense":df,"goalies":[],"injured":"","scratched":"","powerplay":[pp[n] for n in (1,2)] if all(pp.get(n) for n in (1,2)) else [],"penaltykill":[pk[n] for n in (1,2)] if all(pk.get(n) for n in (1,2)) else [],"source":url,"sourceType":"secondary"}
  except Exception as err:print("Secondary unavailable",key,str(err))
 # Diagnostic: distinguish source discovery failures from roster validation failures.
 source_diagnostics={}
