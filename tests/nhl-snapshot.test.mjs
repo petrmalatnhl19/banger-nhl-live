@@ -22,3 +22,22 @@ for(const [name,mutate] of [
  ['invalid statistic',d=>d.goalies.wins[0].value=null],
  ['invalid timestamp',d=>d.updatedAt='invalid']
 ])test(name+' rejected',()=>{const d=fixture();mutate(d);assert.throws(()=>validateSnapshot(d))});
+
+import {normalize as normalizeGame} from '../scripts/game-details.mjs';
+function gameFixture(){
+ const id=2026020001;
+ const game={id,gameState:'FINAL',awayTeam:{abbrev:'DAL'},homeTeam:{abbrev:'COL'}};
+ const awayTeam={id:25,abbrev:'DAL',score:2},homeTeam={id:21,abbrev:'COL',score:1};
+ const box={id,gameState:'FINAL',awayTeam,homeTeam,playerByGameStats:{awayTeam:{},homeTeam:{}}};
+ const play={id,awayTeam,homeTeam,rosterSpots:[{playerId:1,firstName:'A',lastName:'B'}],plays:[{typeDescKey:'game-end',periodDescriptor:{number:3}}]};
+ return [game,box,play];
+}
+test('complete observed game detail accepted',()=>{const d=normalizeGame(...gameFixture());assert.equal(d.id,2026020001);assert.equal(d.state,'FINAL');assert.equal(d.events.length,1)});
+for(const [name,mutate] of [
+ ['wrong boxscore club',d=>d[1].awayTeam={abbrev:'BOS'}],
+ ['wrong play-by-play club',d=>d[2].homeTeam={abbrev:'BUF'}],
+ ['empty events',d=>d[2].plays=[]],
+ ['missing roster spots',d=>delete d[2].rosterSpots],
+ ['missing boxscore stats',d=>delete d[1].playerByGameStats],
+ ['final state regression',d=>d[1].gameState='LIVE']
+])test('game detail: '+name+' rejected',()=>{const d=gameFixture();mutate(d);assert.throws(()=>normalizeGame(...d))});
