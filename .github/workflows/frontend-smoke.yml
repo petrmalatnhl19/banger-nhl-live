@@ -18,7 +18,9 @@ jobs:
         with:
           node-version: '22'
       - name: Public NHL merge policy regression
-        run: python3 -m unittest scripts.test_public_nhl_merge_policy scripts.test_public_nhl_review
+        run: python3 -m unittest scripts.test_public_nhl_merge_policy scripts.test_public_nhl_review scripts.test_public_nhl_metadata
+      - name: Verify committed public NHL metadata matches exact data blobs
+        run: python3 -B -m scripts.public_nhl_metadata verify all
       - name: Verify published public NHL data from GitHub Pages
         if: github.event_name == 'pull_request' && github.event.pull_request.number == 539
         env:
@@ -215,6 +217,7 @@ jobs:
       - name: Validate historical public output against checkout
         run: |
           cp "$RUNNER_TEMP/official-shift-preview.json" data/historical-special-teams.json
+          python -B -m scripts.public_nhl_metadata write historical
           python -B -m scripts.check_public_nhl_output historical
       - uses: actions/setup-node@v4
         with:
@@ -300,13 +303,16 @@ jobs:
       - name: Collect observed game details locally
         run: node scripts/game-details.mjs
       - name: Validate basic output against checkout
-        run: python3 -B -m scripts.check_public_nhl_output basic
+        run: |
+          python3 -B -m scripts.public_nhl_metadata write basic
+          python3 -B -m scripts.check_public_nhl_output basic
       - name: Retain preview data for review
         uses: actions/upload-artifact@v4
         with:
           name: public-nhl-import-preview
           path: |
             data/nhl.json
+            data/nhl-meta.json
             data/games/*.json
           retention-days: 3
 
@@ -324,12 +330,16 @@ jobs:
       - name: Collect expanded public season statistics locally
         run: node scripts/refresh-player-stats.mjs
       - name: Validate season output against checkout
-        run: python3 -B -m scripts.check_public_nhl_output season
+        run: |
+          python3 -B -m scripts.public_nhl_metadata write season
+          python3 -B -m scripts.check_public_nhl_output season
       - name: Retain freshly collected season statistics
         uses: actions/upload-artifact@v4
         with:
           name: public-nhl-season-preview
-          path: data/player-stats.json
+          path: |
+            data/player-stats.json
+            data/player-stats-meta.json
           retention-days: 3
 
   database-grants:
