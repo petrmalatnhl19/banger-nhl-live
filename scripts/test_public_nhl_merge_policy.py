@@ -1,6 +1,6 @@
 import unittest
 from copy import deepcopy
-from scripts.public_nhl_merge_policy import eligible, POLICIES, REPO, REQUIRED
+from scripts.public_nhl_merge_policy import eligible, valid_public_file, POLICIES, REPO, REQUIRED
 
 class PublicMergePolicyTests(unittest.TestCase):
     def setUp(self):
@@ -14,6 +14,9 @@ class PublicMergePolicyTests(unittest.TestCase):
         self.assertTrue(self.ok())
     def test_game_file(self):
         self.files[0]["filename"]="data/games/2026020001.json"
+        self.assertFalse(self.ok())
+        self.files.append({"filename":"data/nhl.json","status":"modified"})
+        self.pr["changed_files"]=2
         self.assertTrue(self.ok())
     def test_forbidden_paths(self):
         for name in ["index.html","data/games/test.json","data/player-stats.json",".github/workflows/test.yml"]:
@@ -65,3 +68,60 @@ class FreshnessTests(unittest.TestCase):
             with self.subTest(stamp=stamp):
                 self.assertEqual(fresh_snapshot({"updatedAt":stamp},baseline,now,1800),expected)
         self.assertFalse(fresh_snapshot({"updatedAt":"2026-12-09T11:55:00Z"},baseline,now,60))
+
+class PublicPayloadTests(unittest.TestCase):
+    def setUp(self):
+        from datetime import datetime, timezone, timedelta
+        self.now = datetime(2026,12,9,12,tzinfo=timezone.utc)
+        self.old = {"updatedAt":"2026-12-09T11:40:00Z"}
+        self.new = "2026-12-09T11:55:00Z"
+        rows = [{"name":"Example","value":2}]
+        self.basic = {"updatedAt":self.new,
+            "scores":{(self.now.date()+timedelta(days=i)).isoformat():[] for i in range(-3,4)},
+            "standings":[{"teamAbbrev":"A"+chr(65+i//26)+chr(65+i%26)} for i in range(32)],
+            "skaters":{k:rows for k in ("goals","assists","points")},
+            "goalies":{k:rows for k in ("wins","savePctg","goalsAgainstAverage","shutouts")}}
+        skater = {"id":1,"name":"A","team":"DAL","country":"CZE","gamesPlayed":1,
+                  **{k:1 for k in ("points","goals","assists","shots","timeOnIcePerGame","hits","blockedShots")}}
+        goalie = {"id":2,"name":"B","team":"COL","country":"CAN","gamesPlayed":1}
+        self.season = {"season":20262027,"updatedAt":self.new,"countryDefinition":"birthCountry","skaters":[skater],"goalies":[goalie]}
+        groups = {"forwards":[],"defense":[],"goalies":[]}
+        self.game = {"id":2026020001,"updatedAt":self.new,"state":"FINAL",
+                     "away":{"abbrev":"DAL","groups":groups},"home":{"abbrev":"COL","groups":groups},
+                     "events":[{"type":"game-end"}]}
+        self.game_path = "data/games/2026020001.json"
+    def valid(self,path,data,old,**kwargs):
+        return valid_public_file(path,data,old,self.now,1800,**kwargs)
+    def test_valid_basic(self):
+        self.assertTrue(self.valid("data/nhl.json",self.basic,self.old))
+    def test_missing_leaderboard_and_club(self):
+        del self.basic["skaters"]["assists"]
+        self.assertFalse(self.valid("data/nhl.json",self.basic,self.old))
+        self.basic["skaters"]["assists"]=[{"name":"A","value":1}]
+        self.basic["standings"].pop()
+        self.assertFalse(self.valid("data/nhl.json",self.basic,self.old))
+    def test_invalid_schedule(self):
+        self.basic["scores"]["2026-12-01"]=self.basic["scores"].pop("2026-12-06")
+        self.assertFalse(self.valid("data/nhl.json",self.basic,self.old))
+    def test_wrong_season_and_missing_players(self):
+        baseline=deepcopy(self.season)
+        baseline["updatedAt"]=self.old["updatedAt"]
+        self.assertTrue(self.valid("data/player-stats.json",self.season,baseline))
+        baseline["skaters"].append({**baseline["skaters"][0],"id":3})
+        self.assertFalse(self.valid("data/player-stats.json",self.season,baseline))
+        self.season["season"]=20252026
+        self.assertFalse(self.valid("data/player-stats.json",self.season,self.old))
+    def test_game_add_and_stale(self):
+        self.assertTrue(self.valid(self.game_path,self.game,None,added=True))
+        self.assertFalse(self.valid(self.game_path,self.game,self.old,added=True))
+        self.game["updatedAt"]="2026-12-09T10:00:00Z"
+        self.assertFalse(self.valid(self.game_path,self.game,None,added=True))
+    def test_game_identity_and_final_regression(self):
+        baseline={**deepcopy(self.game),**self.old}
+        self.assertTrue(self.valid(self.game_path,self.game,baseline))
+        self.assertFalse(self.valid("data/games/2026020002.json",self.game,baseline))
+        self.game["state"]="LIVE"
+        self.assertFalse(self.valid(self.game_path,self.game,baseline))
+    def test_empty_game_events(self):
+        self.game["events"]=[]
+        self.assertFalse(self.valid(self.game_path,self.game,None,added=True))
