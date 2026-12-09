@@ -69,3 +69,18 @@ test('historical goalie card includes club branding without changing official me
  const unknown=finalContext.finalGoalieTeamCard(game,box,'awayTeam',p=>'Goalie '+p.playerId,x=>x??'—');
  assert.doesNotMatch(unknown,/final-goalie-club-logo/);assert.match(unknown,/&lt;invalid&gt;/);
 });
+
+
+// The fan-facing special-unit cards independently enforce the roster identity contract.
+const fanSource=fs.readFileSync(require('node:path').join(__dirname,'../arena.js'),'utf8');
+const specialHelper=fanSource.slice(fanSource.indexOf('function verifiedSpecialUnits('),fanSource.indexOf('function specialTeamsView('));
+const specialContext=vm.createContext({});
+vm.runInContext(specialHelper,specialContext);
+function specialFixture(){
+ const names=Array.from({length:10},(_,i)=>'Player '+String.fromCharCode(65+i));
+ return [{powerplay:[names.slice(0,5),names.slice(5)],powerplayPlayerIds:[[1,2,3,4,5],[6,7,8,9,10]],powerplaySource:{status:'undated_projection'}},{forwards:names.slice(0,6),defense:names.slice(6),goalies:['Goalie Test'],playerIds:{...Object.fromEntries(names.map((n,i)=>[n,i+1])),'Goalie Test':99}}];
+}
+test('fan PP accepts roster-matched units',()=>{const [l,r]=specialFixture();assert.equal(specialContext.verifiedSpecialUnits(l,r,'powerplay',5),true)});
+test('fan PP rejects swapped player IDs and foreign IDs',()=>{const [l,r]=specialFixture();l.powerplayPlayerIds[0]=[2,1,3,4,5];assert.equal(specialContext.verifiedSpecialUnits(l,r,'powerplay',5),false);l.powerplayPlayerIds[0][0]=999;assert.equal(specialContext.verifiedSpecialUnits(l,r,'powerplay',5),false)});
+test('fan PP rejects goalies and missing roster',()=>{const [l,r]=specialFixture();l.powerplay[0][0]='Goalie Test';l.powerplayPlayerIds[0][0]=99;assert.equal(specialContext.verifiedSpecialUnits(l,r,'powerplay',5),false);assert.equal(specialContext.verifiedSpecialUnits(l,null,'powerplay',5),false)});
+test('fan PP rejects ambiguous names and missing source',()=>{const [l,r]=specialFixture();r.forwards.push('Player-A');r.playerIds['Player-A']=100;assert.equal(specialContext.verifiedSpecialUnits(l,r,'powerplay',5),false);delete l.powerplaySource;assert.equal(specialContext.verifiedSpecialUnits(l,r,'powerplay',5),false)});
