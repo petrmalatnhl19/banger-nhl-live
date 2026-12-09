@@ -1,0 +1,143 @@
+// Real local workerd integration. Existing pinned Miniflare dependency; no production network.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join,dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {REPO,JOBS} from './policy.mjs';
+
+const root=dirname(fileURLToPath(import.meta.url));
+const require=createRequire(new URL('../../failover/core43/package.json',import.meta.url));
+const {Miniflare}=require('miniflare');
+const MAIN='a'.repeat(40),MIN=60_000,RUN=1234,ACTOR=5678;
+const API='https://api.github.com/repos/'+REPO;
+const inputs={MODE:'controlled',PUBLIC_NHL_DISPATCH_ENABLED:'yes',
+  PUBLIC_NHL_NATIVE_SCHEDULES_DISABLED:'yes',PUBLIC_NHL_PILOT_POLICY:'public-nhl-pilot-v1',
+  GITHUB_DISPATCH_ACTOR_ID:String(ACTOR),GITHUB_READ_TOKEN:'read-fixture',GITHUB_DISPATCH_TOKEN:'write-fixture'};
+const when=m=>new Date(Date.now()-m*MIN).toISOString();
+function fixture({dispatchStatus=200,failRead=false,redirectRead=false}={}){
+  const calls=[];let created=null,terminal=false;
+  async function outbound(req){
+    const u=new URL(req.url);
+    calls.push({method:req.method,path:u.pathname,query:u.search});
+    assert.ok(req.url.startsWith(API+'/'),'unexpected outbound URL');
+    if(req.method==='POST'){
+      assert.equal(req.headers.get('authorization'),'Bearer write-fixture');
+      assert.equal(u.pathname,'/repos/'+REPO+'/actions/workflows/'+JOBS.basic.file+'/dispatches');
+      assert.deepEqual(await req.json(),{ref:'main',inputs:{publish:true}});
+      created=new Date().toISOString();
+      return dispatchStatus===200?Response.json({workflow_run_id:RUN}):new Response(null,{status:dispatchStatus,headers:dispatchStatus===302?{Location:'https://example.invalid/never-follow'}:{}});
+    }
+    assert.equal(req.method,'GET');
+    assert.equal(req.headers.get('authorization'),'Bearer read-fixture');
+    if(failRead)return new Response(null,{status:429});
+    if(redirectRead)return new Response(null,{status:302,headers:{Location:'https://example.invalid/never-follow'}});
+    if(u.pathname.endsWith('/branches/main'))return Response.json({commit:{sha:MAIN}});
+    if(u.pathname.endsWith('/actions/runs/'+RUN)){
+      assert.ok(created);
+      return Response.json({id:RUN,repository:{full_name:REPO},head_repository:{full_name:REPO},
+        event:'workflow_dispatch',head_branch:'main',head_sha:MAIN,
+        path:'.github/workflows/'+JOBS.basic.file+'@main',actor:{id:ACTOR},triggering_actor:{id:ACTOR},
+        run_attempt:1,created_at:created,updated_at:new Date().toISOString(),
+        status:terminal?'completed':'in_progress',conclusion:terminal?'success':null});
+    }
+    if(u.pathname.includes('/actions/workflows/'))return Response.json({total_count:0,workflow_runs:[]});
+    if(u.pathname.includes('/contents/')){
+      assert.equal(u.searchParams.get('ref'),MAIN);
+      const key=['basic','season','historical'].find(k=>u.pathname.endsWith('/'+JOBS[k].path));
+      assert.ok(key);return Response.json({[JOBS[key].field]:when(key==='basic'?45:1)});
+    }
+    if(u.pathname.endsWith('/pulls'))return Response.json([]);
+    throw new Error('unexpected fixture route');
+  }
+  return {outbound,calls,finish(){terminal=true},posts(){return calls.filter(c=>c.method==='POST').length}};
+}
+const options=(dir,bindings,outbound)=>({modules:true,modulesRoot:root,scriptPath:join(root,'integrated-worker.mjs'),
+  compatibilityDate:'2025-11-01',cf:false,bindings,durableObjects:{PUBLIC_NHL_COORDINATOR:{className:'PublicNHLCoordinator',useSQLite:true}},
+  durableObjectsPersist:dir,outboundService:outbound});
+async function isolated(t,fixture,bindings,fn,diagnostic=false){
+  const dir=await mkdtemp(join(tmpdir(),'public-nhl-workerd-'));
+  let mf;
+  const start=async (b=bindings)=>{if(mf)await mf.dispose();const opts=options(dir,b,fixture.outbound);if(diagnostic)opts.scriptPath=join(root,'runtime-fixture.mjs');mf=new Miniflare(opts);return mf;};
+  try{await start();await fn({start,mf:()=>mf,tick:async()=> (await mf.getWorker()).scheduled({cron:'*/5 * * * *'})});}
+  finally{if(mf)await mf.dispose();await rm(dir,{recursive:true,force:true});}
+}
+test('real workerd: disabled and unauthorized modes have no outbound traffic or public endpoint',async t=>{
+  const f=fixture();
+  await isolated(t,f,{MODE:'disabled'},async({start,mf,tick})=>{
+    assert.equal((await tick()).outcome,'ok');
+    assert.equal((await mf().dispatchFetch('https://example.test/tick',{method:'POST'})).status,404);
+    await start({...inputs,PUBLIC_NHL_DISPATCH_ENABLED:'no'});
+    assert.equal((await tick()).outcome,'ok');assert.equal(f.calls.length,0);
+  });
+});
+test('real workerd: shadow cron reads only, never calls dispatcher',async t=>{
+  const f=fixture();
+  await isolated(t,f,{MODE:'shadow',GITHUB_READ_TOKEN:'read-fixture'},async({tick})=>{
+    assert.equal((await tick()).outcome,'ok');assert.equal(f.posts(),0);
+    assert.equal(f.calls.length,30);
+  });
+});
+test('real workerd: controlled ticks persist one acknowledged run and reconcile after restart',async t=>{
+  const f=fixture();
+  await isolated(t,f,inputs,async({start,mf,tick})=>{
+    const a=await tick();assert.equal(a.outcome,'ok');assert.equal(f.posts(),1);
+    // Outer worker has 30 GETs, internal coordinator 30 GETs + 1 POST.
+    assert.equal(f.calls.length,61);
+    const results=await Promise.all([tick(),tick()]);
+    assert.ok(results.every(x=>x.outcome==='ok'));assert.equal(f.posts(),1);
+    await start();
+    assert.equal((await tick()).outcome,'ok');assert.equal(f.posts(),1);
+    assert.ok(f.calls.some(c=>c.path.endsWith('/actions/runs/'+RUN)));
+    f.finish();assert.equal((await tick()).outcome,'ok');
+    assert.equal((await tick()).outcome,'ok');assert.equal(f.posts(),1);
+    // No HTTP access to internal coordinator through the public Worker.
+    assert.equal((await mf().dispatchFetch('https://public-nhl-coordinator.invalid/tick',{method:'POST'})).status,404);
+  });
+});
+test('real workerd: unacknowledged dispatch is never retried after restart',async t=>{
+  const f=fixture({dispatchStatus:204});
+  await isolated(t,f,inputs,async({start,tick})=>{
+    assert.equal((await tick()).outcome,'ok');assert.equal(f.posts(),1);
+    await start();assert.equal((await tick()).outcome,'ok');assert.equal(f.posts(),1);
+    assert.ok(!f.calls.some(c=>c.path.endsWith('/actions/runs/'+RUN)));
+  });
+});
+test('real workerd: API 429 prevents any dispatch',async t=>{
+  const f=fixture({failRead:true});
+  await isolated(t,f,inputs,async({tick})=>{
+    const result=await tick();assert.notEqual(result.outcome,'ok');
+    assert.equal(f.posts(),0);assert.equal(f.calls.length,1);
+  });
+});
+
+test('real workerd diagnostic: direct HTTP, authenticated reader and scheduled exception',async t=>{
+  const f=fixture();
+  await isolated(t,f,{MODE:'shadow',GITHUB_READ_TOKEN:'read-fixture'},async({mf,tick})=>{
+    const report=await (await mf().dispatchFetch('https://example.test/test-runtime-probe')).json();
+    console.log('ISOLATED_PUBLIC_NHL_RUNTIME_PROBE',JSON.stringify(report));
+    const result=await tick();
+    console.log('ISOLATED_PUBLIC_NHL_SCHEDULED_PROBE',JSON.stringify({result,calls:f.calls.length}));
+    assert.equal(report.directStatus,200);
+    assert.deepEqual(report.reader,{commit:{sha:MAIN}});
+    assert.equal(result.outcome,'ok');
+  },true);
+});
+
+test('real workerd: read redirect never followed and prevents dispatch',async t=>{
+  const f=fixture({redirectRead:true});
+  await isolated(t,f,inputs,async({tick})=>{
+    assert.notEqual((await tick()).outcome,'ok');
+    assert.equal(f.calls.length,1);assert.equal(f.posts(),0);
+  });
+});
+test('real workerd: dispatch redirect is uncertain and cannot trigger a second POST',async t=>{
+  const f=fixture({dispatchStatus:302});
+  await isolated(t,f,inputs,async({start,tick})=>{
+    assert.equal((await tick()).outcome,'ok');assert.equal(f.posts(),1);
+    await start();assert.equal((await tick()).outcome,'ok');assert.equal(f.posts(),1);
+    assert.ok(f.calls.every(c=>c.path.startsWith('/repos/'+REPO+'/')));
+  });
+});

@@ -1,0 +1,106 @@
+// Separate public data scheduler candidate. Disabled by default; no public endpoint.
+import shadow,{API,createReader,observe,shadowTick} from './worker.mjs';
+import {JOBS,decide} from './policy.mjs';
+import {DispatchLedger} from './dispatch-ledger.mjs';
+import {controlledTick} from './controlled-tick.mjs';
+import {dispatchRequest} from './dispatch-pilot.mjs';
+
+const internalURL='https://public-nhl-coordinator.invalid/tick';
+const unavailable=reason=>({status:'blocked',reason});
+function authorization(env){
+  return {mode:env.MODE,enabled:env.PUBLIC_NHL_DISPATCH_ENABLED==='yes',
+    approved:env.PUBLIC_NHL_PILOT_POLICY==='public-nhl-pilot-v1',
+    nativeSchedulesDisabled:env.PUBLIC_NHL_NATIVE_SCHEDULES_DISABLED==='yes',
+    actorId:/^[1-9]\d*$/.test(env.GITHUB_DISPATCH_ACTOR_ID??'')?Number(env.GITHUB_DISPATCH_ACTOR_ID):null};
+}
+function authorized(env){
+  const a=authorization(env);
+  return a.mode==='controlled'&&a.enabled&&a.approved&&a.nativeSchedulesDisabled&&
+    Number.isSafeInteger(a.actorId)&&a.actorId>0&&
+    typeof env.GITHUB_DISPATCH_TOKEN==='string'&&env.GITHUB_DISPATCH_TOKEN.trim().length>0&&
+    typeof env.GITHUB_READ_TOKEN==='string'&&env.GITHUB_READ_TOKEN.trim().length>0&&
+    env.GITHUB_DISPATCH_TOKEN!==env.GITHUB_READ_TOKEN;
+}
+function tickValid(time,now){
+  return Number.isFinite(time)&&Number.isFinite(now)&&time<=now+120_000&&now-time<=600_000;
+}
+export function createSender(token,fetcher=(...args)=>globalThis.fetch(...args)){
+  if(typeof token!=='string'||!token.trim())throw new Error('missing_dispatch_token');
+  return async request=>{
+    // Rebuild and compare the entire allowlisted request; no arbitrary URLs or inputs.
+    const action=Object.keys(JOBS).find(k=>dispatchRequest(k).url===request?.url);
+    if(!action)throw new Error('unapproved_dispatch');
+    const exact=dispatchRequest(action);
+    if(request.method!==exact.method||request.apiVersion!==exact.apiVersion||
+       JSON.stringify(request.body)!==JSON.stringify(exact.body))throw new Error('unapproved_dispatch');
+    return fetcher(exact.url,{method:'POST',redirect:'manual',signal:AbortSignal.timeout(10_000),
+      headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json',
+        'Content-Type':'application/json','X-GitHub-Api-Version':exact.apiVersion,
+        'User-Agent':'banger-public-nhl-scheduler'},body:JSON.stringify(exact.body)});
+  };
+}
+function project(o){
+  return {complete:o.complete,main:o.main,active:o.active,snapshots:o.snapshots,
+    latest:Object.fromEntries(Object.entries(o.latest).map(([k,v])=>[k,v?{id:v.id,status:v.status,created_at:v.created_at}:null])),
+    prs:o.prs.map(p=>({number:p.number,state:p.state,draft:p.draft,title:p.title,mergeable:p.mergeable,
+      head:{ref:p.head?.ref,sha:p.head?.sha,repo:{full_name:p.head?.repo?.full_name}},
+      base:{ref:p.base?.ref,sha:p.base?.sha}})),
+    comparison:o.comparison?{status:o.comparison.status,behind_by:o.comparison.behind_by}:null,
+    checks:o.checks?.map(c=>({name:c.name,status:c.status,conclusion:c.conclusion,app:{slug:c.app?.slug}})),
+    candidateTimestamp:o.candidateTimestamp};
+}
+export async function integratedTick(env,scheduledTime,{fetcher=(...args)=>globalThis.fetch(...args),clock=Date.now,log=console.log}={}){
+  if(env.MODE==='disabled'||env.MODE==='shadow')
+    return shadowTick(env,scheduledTime,{fetcher,now:clock(),log});
+  if(!authorized(env))return unavailable('authorization_required');
+  if(!tickValid(scheduledTime,clock()))return unavailable('invalid_or_delayed_tick');
+  if(!env.PUBLIC_NHL_COORDINATOR)return unavailable('missing_coordinator');
+  // First observation occurs here, second in a distinct internal DO invocation.
+  // This avoids exceeding the Free plan's 50 external requests per invocation.
+  const read=createReader(env.GITHUB_READ_TOKEN,fetcher);
+  const firstObservation=project(await observe(read)),firstObservedAt=clock();
+  const stub=env.PUBLIC_NHL_COORDINATOR.get(env.PUBLIC_NHL_COORDINATOR.idFromName('public-nhl-v1'));
+  const response=await stub.fetch(internalURL,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({scheduledTime,firstObservation,firstObservedAt})});
+  if(!response.ok)throw new Error('coordinator_failed');
+  const result=await response.json();
+  log(JSON.stringify({kind:'PUBLIC_NHL_CONTROLLED_TICK',checkedAt:new Date(clock()).toISOString(),result}));
+  return result;
+}
+export class PublicNHLCoordinator {
+  constructor(ctx,env){this.env=env;this.ledger=new DispatchLedger(ctx.storage);this.busy=false;}
+  async fetch(request){
+    if(request.url!==internalURL||request.method!=='POST')return new Response('Not found',{status:404});
+    if(!authorized(this.env))return Response.json(unavailable('authorization_required'));
+    if(this.busy)return Response.json(unavailable('coordinator_busy'));
+    this.busy=true;
+    try{
+      const payload=await request.json();
+      if(!tickValid(payload?.scheduledTime,Date.now()))return Response.json(unavailable('invalid_or_delayed_tick'));
+      const read=createReader(this.env.GITHUB_READ_TOKEN);
+      const result=await controlledTick({authorization:authorization(this.env),ledger:this.ledger,
+        firstObservation:payload.firstObservation,firstObservedAt:payload.firstObservedAt,
+        observe:()=>observe(read),
+        readRun:id=>{if(!Number.isSafeInteger(id)||id<=0)throw new Error('invalid_run_id');return read('/actions/runs/'+id);},
+        send:createSender(this.env.GITHUB_DISPATCH_TOKEN)});
+      return Response.json(result);
+    }catch{
+      // Do not leak credentials, remote response bodies or reservation details.
+      console.error(JSON.stringify({kind:'PUBLIC_NHL_COORDINATOR_ERROR'}));
+      return Response.json({status:'uncertain',reason:'coordinator_error'},{status:503});
+    }finally{this.busy=false;}
+  }
+}
+function safeRuntimeReason(error){
+  const message=error?.message;
+  if(typeof message==='string'&&/^(github_http_\d{3}|missing_read_token|invalid_github_response|invalid_or_delayed_tick|unsupported_mode|coordinator_failed)$/.test(message))return message;
+  if(typeof message==='string'&&/illegal invocation/i.test(message))return 'runtime_illegal_invocation';
+  if(typeof message==='string'&&/AbortSignal\.timeout/.test(message))return 'runtime_timeout_api';
+  return 'runtime_unclassified';
+}
+export default {fetch:shadow.fetch,scheduled(event,env,ctx){
+  ctx.waitUntil(integratedTick(env,event.scheduledTime).catch(error=>{
+    console.error(JSON.stringify({kind:'PUBLIC_NHL_TICK_ERROR',reason:safeRuntimeReason(error)}));
+    throw new Error('public_nhl_tick_failed');
+  }));
+}};
