@@ -1,0 +1,33 @@
+name: Public NHL scheduler runtime
+on:
+  pull_request:
+    paths:
+      - 'scheduler/public-nhl/**'
+      - '.github/workflows/public-nhl-scheduler-runtime.yml'
+      - 'failover/core43/package.json'
+      - 'failover/core43/package-lock.json'
+  push:
+    branches: [main]
+    paths:
+      - 'scheduler/public-nhl/**'
+      - '.github/workflows/public-nhl-scheduler-runtime.yml'
+      - 'failover/core43/package.json'
+      - 'failover/core43/package-lock.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-nhl-workerd:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install existing pinned Miniflare runtime test dependency
+        run: npm ci --prefix failover/core43 --ignore-scripts --no-audit --no-fund
+      - name: Run real local workerd scheduler tests with stubbed outbound network
+        run: node --test scheduler/public-nhl/worker.runtime.test.mjs
