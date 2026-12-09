@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile,rename } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
 const BASE = 'https://api-web.nhle.com/v1';
@@ -20,6 +20,7 @@ export async function collect(fetcher = fetch, now = new Date()) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const data = await collect();
   await mkdir('data', {recursive:true});
-  await writeFile('data/nhl.json', JSON.stringify(data));
+  await writeFile('data/nhl.json.tmp', JSON.stringify(data));
+  await rename('data/nhl.json.tmp','data/nhl.json');
   console.log(`NHL snapshot ${data.updatedAt}: ${Object.keys(data.scores).length} days, ${data.standings.length} clubs`);
 }
