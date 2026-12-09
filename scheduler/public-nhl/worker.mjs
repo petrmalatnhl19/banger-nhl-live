@@ -4,7 +4,7 @@ import {REPO,JOBS,IMPORTS,ACTIVE,validSHA,identifyPR,decide} from './policy.mjs'
 export const API='https://api.github.com/repos/'+REPO;
 const paths=Object.values(JOBS).map(j=>j.file);
 const requireShape=(ok)=>{if(!ok)throw new Error('invalid_github_response');};
-export function createReader(token,fetcher=fetch) {
+export function createReader(token,fetcher=(...args)=>globalThis.fetch(...args)) {
   if(typeof token!=='string'||!token.trim()) throw new Error('missing_read_token');
   return async function read(path,raw=false) {
     // All callers construct repository-local paths from fixed filenames and validated IDs.
@@ -77,7 +77,7 @@ export async function observe(read) {
   obs.complete=true;
   return obs;
 }
-export async function shadowTick(env,scheduledTime,{fetcher=fetch,now=Date.now(),log=console.log}={}) {
+export async function shadowTick(env,scheduledTime,{fetcher=(...args)=>globalThis.fetch(...args),now=Date.now(),log=console.log}={}) {
   if(env.MODE==='disabled')return {action:null,reason:'disabled'};
   if(env.MODE!=='shadow')throw new Error('unsupported_mode');
   if(!Number.isFinite(scheduledTime)||!Number.isFinite(now)||scheduledTime>now+120_000||now-scheduledTime>600_000)
