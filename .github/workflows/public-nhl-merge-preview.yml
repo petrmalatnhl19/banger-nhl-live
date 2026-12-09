@@ -1,6 +1,13 @@
 name: Review public NHL data publication
 on:
   workflow_dispatch:
+    inputs:
+      merge:
+        description: 'Merge eligible data-only PRs (requires explicit repository flag)'
+        type: boolean
+        default: false
+  schedule:
+    - cron: '4,14,24,34,44,54 * * * *'
 permissions:
   contents: read
   pull-requests: read
@@ -10,18 +17,28 @@ concurrency:
   cancel-in-progress: false
 jobs:
   preview:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.PUBLIC_NHL_AUTO_MERGE_ENABLED == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Verify merge policy
-        run: python -m unittest scripts.test_public_nhl_merge_policy
+        run: python -B -m unittest scripts.test_public_nhl_merge_policy scripts.test_public_nhl_review
       - name: Review generated data PRs without merging
+        if: github.event_name == 'workflow_dispatch' && inputs.merge == false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python -m scripts.preview_public_nhl_merge
+        run: python -B -m scripts.preview_public_nhl_merge
+      - name: Merge only verified data PR from trusted main
+        if: vars.PUBLIC_NHL_AUTO_MERGE_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.merge == true)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LINEUPS_PR_TOKEN: ${{ secrets.LINEUPS_PR_TOKEN }}
+          PUBLIC_NHL_AUTO_MERGE_ENABLED: ${{ vars.PUBLIC_NHL_AUTO_MERGE_ENABLED }}
+        run: python -B -m scripts.preview_public_nhl_merge --merge
