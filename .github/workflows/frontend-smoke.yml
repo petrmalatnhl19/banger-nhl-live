@@ -205,6 +205,10 @@ jobs:
         run: python -B -m unittest -v scripts.test_official_shift_probe scripts.test_observed_special_teams
       - name: Probe official completed-game shift records
         run: python -B -m scripts.probe_official_shift_data --combinations --output "$RUNNER_TEMP/official-shift-preview.json"
+      - name: Validate historical public output against checkout
+        run: |
+          cp "$RUNNER_TEMP/official-shift-preview.json" data/historical-special-teams.json
+          python -B -m scripts.check_public_nhl_output historical
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
