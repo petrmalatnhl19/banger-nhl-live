@@ -414,6 +414,14 @@ function lineupArena(archive,club,code){
 function lineupRoster(club,code){
  return [['Útočníci',club?.forwards],['Obránci',club?.defense],['Brankáři',club?.goalies]].map(([label,list])=>'<h3 class="group-title">'+label+'</h3><div class="lineup-roster-grid">'+((Array.isArray(list)?list:[]).filter(n=>typeof n==='string'&&n.trim()).map(name=>lineupPlayer(name,club,code)).join('')||'<p class="lineup-missing">Údaje nejsou dostupné.</p>')+'</div>').join('');
 }
+function specialTeamsView(l){
+ const groups=[['powerplay','Přesilovka','PP',5],['penaltykill','Oslabení','PK',4]];
+ return section('Speciální formace',groups.map(([field,label,prefix,size])=>{
+  const units=l?.[field],ids=l?.[field+'PlayerIds'],source=l?.[field+'Source'];
+  const valid=Array.isArray(units)&&units.length===2&&Array.isArray(ids)&&ids.length===2&&source?.status==='undated_projection'&&units.every((u,i)=>Array.isArray(u)&&u.length===size&&u.every(p=>typeof p==='string'&&p.trim())&&Array.isArray(ids[i])&&ids[i].length===size&&ids[i].every(n=>Number.isInteger(n)&&n>0)&&new Set(ids[i]).size===size);
+  return '<div class="lineup-archive-note"><strong>'+label+'</strong>'+ (valid?'<p>Projekce · datum publikace neověřeno · získáno '+esc(lineupDate(source.retrievedAt))+'</p>'+units.map((u,i)=>'<div><strong>'+prefix+(i+1)+'</strong><p>'+u.map(esc).join(' · ')+'</p></div>').join(''):'<p>Ověřené jednotky nejsou dostupné.</p>')+'</div>';
+ }).join(''));
+}
 async function rosterPage(d,force=false){
  const [r,archive]=await Promise.all([rosterData().catch(()=>({teams:{}})),lineupData(force).catch(()=>({teams:{}}))]);
  const club=Object.entries(r.teams||{}).find(([,t])=>t.abbrev===selected);
@@ -423,7 +431,7 @@ async function rosterPage(d,force=false){
  const controls='<div class="lineup-select"><label for="club">Vyber klub</label><select id="club">'+d.standings.slice().sort((a,b)=>a.teamName.localeCompare(b.teamName)).map(t=>'<option value="'+esc(t.teamAbbrev)+'" '+(t.teamAbbrev===selected?'selected':'')+'>'+esc(t.teamName)+'</option>').join('')+'</select></div><div class="lineup-hero" style="--club:'+color(selected)+'">'+logo(selected)+'<div><small>LINEUP ARENA</small><h2>'+esc(team?.teamName||selected)+'</h2><p>Formace a soupisky NHL</p></div></div>';
  const source=l?.source==='https://www.nhl.com/news/nhl-lineup-projections-2026-27-season'?'<a class="lineup-source" href="'+esc(l.source)+'" target="_blank" rel="noopener noreferrer">Zdroj: NHL ↗</a>':'';
  const archiveNote='<div class="lineup-archive-note"><div class="lineup-archive-top"><strong>ARCHIVNÍ PROJEKCE</strong>'+source+'</div><span>'+(l?.publishedAt?'Publikováno: ':'Archiv stažen: ')+esc(lineupDate(l?.publishedAt||archive.fetchedAt))+'</span><p>Není aktuální ani potvrzená pro dnešní zápas.</p></div>';
- const content=lineupView==='roster'?section('Uložená soupiska','<p class="section-sub">Stav k '+esc(lineupDate(roster?.updatedAt||r.fetchedAt))+' · bez přiřazení do formací</p>'+(roster?lineupRoster(roster,selected):empty('Soupiska není dostupná.'))):section('Formace na ledě',l?archiveNote+lineupArena(l,roster,selected)+lineupArchiveStatus(l):empty('Archivní sestava tohoto klubu není dostupná. Soupisku lze zobrazit přepínačem výše; nenahrazuje formace.'));
+ const content=lineupView==='roster'?section('Uložená soupiska','<p class="section-sub">Stav k '+esc(lineupDate(roster?.updatedAt||r.fetchedAt))+' · bez přiřazení do formací</p>'+(roster?lineupRoster(roster,selected):empty('Soupiska není dostupná.'))):section('Formace na ledě',l?archiveNote+lineupArena(l,roster,selected)+lineupArchiveStatus(l)+specialTeamsView(l):empty('Archivní sestava tohoto klubu není dostupná. Soupisku lze zobrazit přepínačem výše; nenahrazuje formace.'));
  return '<div class="lineup-page" style="--club:'+color(selected)+'">'+section('Sestavy NHL',controls+lineupViewControls())+content+'</div>';
 }
 async function news(force=false){const d=await newsData(force);return section('▤ NHL Novinky',`<p class="section-sub">Archivní články z oficiálního webu NHL · ${esc(d.updatedAt||'')}</p><div class="filters">${chip('🇨🇿 Česky','data-lang="cs"',lang==='cs')}${chip('🌐 English','data-lang="en"',lang==='en')}</div>`+ (newsOrder(safeNews(d).filter(a=>a.language===lang)).map(newsCard).join('')||empty()))}
