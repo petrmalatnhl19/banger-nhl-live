@@ -106,4 +106,36 @@ class SpecialUnitIdentityTests(unittest.TestCase):
   namespace["validate_special_units"](team,roster)
   self.assertNotIn("powerplay",team)
 
+class SpecialCoverageTests(unittest.TestCase):
+ def setUp(self):
+  import unicodedata
+  tree=ast.parse(Path("scripts/check_lineups_coverage.py").read_text(encoding="utf-8"))
+  fn=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=="special_verified")
+  env={"re":re,"unicodedata":unicodedata}
+  exec(compile(ast.Module(body=[fn],type_ignores=[]),"<coverage>","exec"),env)
+  self.verify=env["special_verified"]
+  names=["Player "+chr(65+i) for i in range(10)]
+  self.roster={"forwards":names[:6],"defense":names[6:],"goalies":["Goalie Test"],"playerIds":dict(zip(names,range(1,11)),**{"Goalie Test":99})}
+  self.record={"powerplay":[names[:5],names[5:]],"powerplayPlayerIds":[list(range(1,6)),list(range(6,11))],"powerplaySource":{"status":"undated_projection"}}
+ def test_verified_roster_coverage(self):
+  self.assertTrue(self.verify(self.record,self.roster,"powerplay",5))
+ def test_wrong_team_id_or_mismatched_player(self):
+  self.record["powerplayPlayerIds"][0][0]=999
+  self.assertFalse(self.verify(self.record,self.roster,"powerplay",5))
+  self.record["powerplayPlayerIds"][0]=[2,1,3,4,5]
+  self.assertFalse(self.verify(self.record,self.roster,"powerplay",5))
+ def test_goalie_rejected(self):
+  self.record["powerplay"][0][0]="Goalie Test"
+  self.record["powerplayPlayerIds"][0][0]=99
+  self.assertFalse(self.verify(self.record,self.roster,"powerplay",5))
+ def test_missing_roster_and_invalid_record(self):
+  self.assertFalse(self.verify(self.record,{},"powerplay",5))
+  self.assertFalse(self.verify(None,self.roster,"powerplay",5))
+ def test_missing_source_and_duplicate_ids(self):
+  self.record["powerplaySource"]={}
+  self.assertFalse(self.verify(self.record,self.roster,"powerplay",5))
+  self.record["powerplaySource"]={"status":"undated_projection"}
+  self.record["powerplayPlayerIds"][0][0]=2
+  self.assertFalse(self.verify(self.record,self.roster,"powerplay",5))
+
 if __name__=="__main__":unittest.main()
