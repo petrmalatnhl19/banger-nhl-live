@@ -29,3 +29,13 @@ body.banger-unified-classic .banger-shell-nav:has([aria-current="page"]){display
 @media(max-width:479px){body.banger-unified-classic .wrap{padding-bottom:calc(140px + env(safe-area-inset-bottom))!important}}
 @media(min-width:700px){body.banger-unified-classic .wrap{padding:20px 24px 100px!important}}
 @media(forced-colors:active){.banger-shell-header .wordmark strong{background:none;-webkit-text-fill-color:CanvasText;color:CanvasText}.banger-shell-nav [aria-current="page"]{border:2px solid Highlight}}
+
+/* Match the existing fan performance profile, including mobile low-repaint mode. */
+html body.banger-unified-classic{background:linear-gradient(165deg,#031020e8,#020811f7 75%),url('../stadium-ice.webp') center top/cover no-repeat fixed,#030a13!important;background-attachment:fixed!important;font-family:system-ui,sans-serif}
+.banger-shell-source .banger-legacy-link{margin-left:auto;color:#a6e2ef;text-decoration:underline;text-underline-offset:2px;white-space:nowrap;font-size:11px}
+@media (max-width:699px),(pointer:coarse){
+ @media(forced-colors:none){
+  html body.banger-unified-classic{background:linear-gradient(165deg,#031020,#020811 75%)!important;background-attachment:scroll!important}
+  .banger-shell-nav:is(#nav,.unified-fan-nav){-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(180deg,#0e273b,#050e1c 85%)}
+ }
+}
