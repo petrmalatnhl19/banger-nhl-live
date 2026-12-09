@@ -204,6 +204,7 @@ jobs:
       - name: Collect expanded public season statistics locally
         run: node scripts/refresh-player-stats.mjs
       - name: Retain preview data for review
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: public-nhl-import-preview
