@@ -23,6 +23,17 @@ async function checkLocalOnly(browser){
     await page.route('**/data/games/'+game.id+'.json',r=>r.fulfill({json:detail}));
     await page.goto('http://127.0.0.1:8765/index.html?data=local#home',{waitUntil:'load'});
     await page.waitForFunction(()=>document.querySelector('#source-label').textContent.includes('VLASTNÍ'));
+    const catalog=JSON.parse(await fs.readFile('nhl_goalies.json','utf8'));
+    await page.locator('#nav button[data-tab="goalies"]').click();
+    await page.locator('[data-goalie-team="DAL"]').waitFor();
+    assert.equal(await page.locator('[data-goalie-team]').count(),32);
+    assert.equal(await page.locator('[data-goalie-id]').count(),catalog.goalies.length);
+    await page.locator('#goalie-club').selectOption('DAL');
+    await page.waitForFunction(()=>document.querySelectorAll('[data-goalie-team]').length===1&&document.querySelector('[data-goalie-team]')?.dataset.goalieTeam==='DAL');
+    assert.equal(await page.locator('[data-goalie-id]').count(),catalog.goalies.filter(p=>p.team==='DAL').length);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'goalie cards must fit mobile viewport');
+    await page.screenshot({path:'unified-nav-screenshots/goalie-directory-390.png'});
+    console.log('Goalie directory PASS: 32 clubs, '+catalog.goalies.length+' matched identities, DAL filter');
     await page.locator('#nav button[data-tab="stats"]').click();
     await page.waitForFunction(()=>typeof seasonStats!=='undefined'&&seasonStats?.skaters?.length>0);
     assert.equal(await page.evaluate(()=>seasonStats.skaters.length),season.skaters.length);
