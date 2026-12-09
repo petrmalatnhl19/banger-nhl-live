@@ -346,6 +346,29 @@ def verified_recent_game_player(team, abbr, player_name, diagnostic_file):
           any(datetime.date.fromisoformat(g["gameDate"])==date for g in appearances))
  except (OSError,KeyError,ValueError,TypeError):return False
 
+def validate_special_units(team,roster):
+ # Special units must resolve uniquely to current NHL skater IDs.
+ skater_ids={}
+ for group in ("forwards","defensemen"):
+  for player in roster.get(group,[]):
+   first=player.get("firstName",{})
+   last=player.get("lastName",{})
+   label=normalize(str(first.get("default","") if isinstance(first,dict) else first)+" "+str(last.get("default","") if isinstance(last,dict) else last))
+   pid=player.get("id")
+   if type(pid) is int and pid>0:skater_ids.setdefault(label,set()).add(pid)
+ for field,size in (("powerplay",5),("penaltykill",4)):
+  units=team.pop(field,[])
+  verified=[]
+  for unit in units:
+   if len(unit)!=size:continue
+   ids=[skater_ids.get(normalize(p),set()) for p in unit]
+   if all(len(matches)==1 for matches in ids):
+    resolved=[next(iter(matches)) for matches in ids]
+    if len(set(resolved))==size:verified.append(resolved)
+  if len(units)==2 and len(verified)==2:
+   team[field]=units
+   team[field+"PlayerIds"]=verified
+
 validated={}
 for name,team in teams.items():
  abbr=TEAM_ABBREVS.get(name)
@@ -475,27 +498,7 @@ for name,team in teams.items():
    source_diagnostics[name]["validatedForwardLines"]=len(forwards)
    source_diagnostics[name]["validatedDefensePairs"]=len(defense)
    source_diagnostics[name]["rosterValidation"]="passed" if forwards_ok and defense_ok else "insufficient_position_matched_lines"
-  # Special units must resolve uniquely to current NHL skater IDs.
-  skater_ids={}
-  for group in ("forwards","defensemen"):
-   for player in roster.get(group,[]):
-    first=player.get("firstName",{})
-    last=player.get("lastName",{})
-    label=normalize(str(first.get("default","") if isinstance(first,dict) else first)+" "+str(last.get("default","") if isinstance(last,dict) else last))
-    pid=player.get("id")
-    if type(pid) is int and pid>0:skater_ids.setdefault(label,set()).add(pid)
-  for field,size in (("powerplay",5),("penaltykill",4)):
-   units=team.pop(field,[])
-   verified=[]
-   for unit in units:
-    if len(unit)!=size:continue
-    ids=[skater_ids.get(normalize(p),set()) for p in unit]
-    if all(len(matches)==1 for matches in ids):
-     resolved=[next(iter(matches)) for matches in ids]
-     if len(set(resolved))==size:verified.append(resolved)
-   if len(units)==2 and len(verified)==2:
-    team[field]=units
-    team[field+"PlayerIds"]=verified
+  validate_special_units(team,roster)
   if forwards_ok and defense_ok and goalies_ok:
    validated[name]=team
   else:print("Skipped",name,"invalid position assignment (F/D/G)")
