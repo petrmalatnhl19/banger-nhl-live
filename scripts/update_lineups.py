@@ -377,6 +377,7 @@ def validate_special_units(team,roster):
    if metadata:team[field+"Source"]=metadata
 
 validated={}
+verified_special={}
 for name,team in teams.items():
  abbr=TEAM_ABBREVS.get(name)
  if not abbr:continue
@@ -506,6 +507,7 @@ for name,team in teams.items():
    source_diagnostics[name]["validatedDefensePairs"]=len(defense)
    source_diagnostics[name]["rosterValidation"]="passed" if forwards_ok and defense_ok else "insufficient_position_matched_lines"
   validate_special_units(team,roster)
+  verified_special[name]={k:team[k] for field in ("powerplay","penaltykill") for k in (field,field+"PlayerIds",field+"Source") if k in team}
   if forwards_ok and defense_ok and goalies_ok:
    validated[name]=team
   else:print("Skipped",name,"invalid position assignment (F/D/G)")
@@ -518,6 +520,11 @@ with open("lineups.json",encoding="utf-8") as baseline_file:
 if baseline.get("rosterValidated") is not True:
  raise SystemExit("Baseline roster validation missing")
 selected,decisions=select_snapshot(validated,baseline["teams"],TEAM_ABBREVS,datetime.datetime.now(datetime.timezone.utc))
+# Refresh special units independently; never inherit unverified old units.
+for key,record in selected.items():
+ for field in ("powerplay","penaltykill"):
+  for suffix in ("","PlayerIds","Source"):record.pop(field+suffix,None)
+ record.update(verified_special.get(key,{}))
 teams={key:record for key,record in selected.items() if decisions[key]=="accepted"}
 for key in sorted(selected):
  entry=source_diagnostics.setdefault(key,{"team":TEAM_ABBREVS[key],"candidateFound":False,"rosterValidation":"not_attempted"})
