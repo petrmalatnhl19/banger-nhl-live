@@ -2,6 +2,18 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const { chromium } = require('playwright');
 
+// Wait for visible image requests only; never let a remote portrait block CI indefinitely.
+async function capture(page,name){
+ const images=await page.evaluate(async()=>{
+  const visible=Array.from(document.images).filter(img=>{const r=img.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight});
+  for(const img of visible)img.loading='eager';
+  await Promise.race([Promise.allSettled(visible.map(img=>img.decode())),new Promise(resolve=>setTimeout(resolve,3000))]);
+  return {visible:visible.length,loaded:visible.filter(img=>img.complete&&img.naturalWidth>0).length};
+ });
+ await page.screenshot({path:'unified-nav-screenshots/'+name+'.png'});
+ console.log('Screenshot asset coverage',name,images);
+}
+
 async function checkLocalOnly(browser){
   const basic=JSON.parse(await fs.readFile('data/nhl.json','utf8'));
   const season=JSON.parse(await fs.readFile('data/player-stats.json','utf8'));
@@ -32,7 +44,7 @@ async function checkLocalOnly(browser){
     await page.waitForFunction(()=>document.querySelectorAll('[data-goalie-team]').length===1&&document.querySelector('[data-goalie-team]')?.dataset.goalieTeam==='DAL');
     assert.equal(await page.locator('[data-goalie-id]').count(),catalog.goalies.filter(p=>p.team==='DAL').length);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'goalie cards must fit mobile viewport');
-    await page.screenshot({path:'unified-nav-screenshots/goalie-directory-390.png'});
+    await capture(page,'goalie-directory-390');
     console.log('Goalie directory PASS: 32 clubs, '+catalog.goalies.length+' matched identities, DAL filter');
     await page.locator('#nav button[data-tab="stats"]').click();
     await page.waitForFunction(()=>typeof seasonStats!=='undefined'&&seasonStats?.skaters?.length>0);
@@ -92,18 +104,23 @@ async function checkLocalOnly(browser){
           await page.waitForFunction(()=>!document.querySelector('#panel .loading')&&document.querySelector('#panel')?.textContent.trim().length>0);
           assert.equal(await page.getByRole('heading',{name:'Data nejsou dostupná',exact:true}).count(),0,'section '+name+' rendered without fatal data error');
           if(heading)await page.locator('#panel').getByRole('heading',{name:heading,exact:false}).first().waitFor();
-          await page.screenshot({path:'unified-nav-screenshots/'+name+'-'+width+'.png'});
+          assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'section '+name+' must fit viewport');
+          await capture(page,name+'-'+width);
           console.log('Unified section PASS',name,width);
         }
         await select('games');
         await page.locator('#panel').getByRole('heading',{name:'Kalendář zápasů',exact:false}).waitFor();
+        await capture(page,'games-'+width);
         await select('stats');
+        await page.locator('#panel').getByRole('heading',{name:'Statistiky NHL',exact:true}).waitFor();
+        await capture(page,'stats-'+width);
+        console.log('Unified section PASS games and stats',width);
         await page.goBack();
         await page.waitForFunction(()=>location.hash==='#games'&&document.querySelector('#nav button[data-tab="games"]')?.getAttribute('aria-current')==='page');
         await page.reload({waitUntil:'load'});
         await page.locator('#nav button[data-tab="games"][aria-current="page"]').waitFor();
         await select('home');
-        await page.screenshot({path:'unified-nav-screenshots/fan-'+width+'.png'});
+        await capture(page,'fan-'+width);
         console.log('Unified fan navigation PASS',width,layout);
         const fanHeader=await page.locator('.banger-shell-header').evaluate(e=>({height:e.getBoundingClientRect().height,display:getComputedStyle(e).display}));
         await page.route('**/rest/v1/**',r=>r.fulfill({json:[]}));
@@ -123,7 +140,7 @@ async function checkLocalOnly(browser){
         const classicLayout=await unified.evaluate(el=>({columns:getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length,fits:Array.from(el.querySelectorAll('a')).every(a=>{const r=a.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&r.height>=44;})}));
         assert.equal(classicLayout.columns,width<480?4:8);
         assert.ok(classicLayout.fits,'classic navigation fits');
-        await page.screenshot({path:'unified-nav-screenshots/classic-'+width+'.png'});
+        await capture(page,'classic-'+width);
         await unified.getByRole('link',{name:'Domů'}).click();
         await page.waitForURL(/index\.html#home/);
         await page.locator('#nav button[data-tab="home"][aria-current="page"]').waitFor();
