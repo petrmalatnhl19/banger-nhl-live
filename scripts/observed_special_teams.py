@@ -24,6 +24,9 @@ def observed_units(game, box, shifts):
                     label = label.get("default")
                 names[pid] = label if isinstance(label, str) and label.strip() else None
                 roles[pid] = (code, field == "goalies")
+    # If either side lacks regulation evidence, no numerical strength is reliable.
+    if not all(item["available"] for item in evidence.values()):
+        return {code: {"available": False, "reason": "incomplete_game_shift_evidence"} for code in codes}
     result = {code: {"powerplay": Counter(), "penaltykill": Counter(),
                      "excludedSeconds": 0} for code in codes}
     for period in (1, 2, 3):
@@ -68,8 +71,8 @@ def observed_units(game, box, shifts):
                 "combinations": [
                     {"playerIds": list(ids), "names": [names[pid] for pid in ids], "seconds": seconds}
                     for ids, seconds in sorted(counts.items(), key=lambda item: (-item[1], item[0]))
-                    if seconds >= MIN_SECONDS
-                ][:5] if evidence[code]["available"] else []
+                    if seconds >= MIN_SECONDS and all(names[pid] for pid in ids)
+                ][:5]
             }
         output[code] = entry
     return output
