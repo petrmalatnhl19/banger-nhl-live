@@ -494,7 +494,10 @@ async function refreshVisible(){
 setInterval(refreshVisible,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshVisible()});
 
-function nav(t){if(t==='standings'){stat='standings';t='stats'}else if(t==='stats')stat='players';tab=t;document.querySelectorAll('#nav button').forEach(b=>{const active=b.dataset.tab===tab;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo(0,0);show()}
+const fanRoutes=new Set(['arena','home','games','stats','standings','lineups','goalies','news']);
+function nav(t,recordHistory=true){if(!fanRoutes.has(t))return;const route=t;if(recordHistory&&location.hash!=='#'+route)history.pushState(null,'','#'+route);if(t==='standings'){stat='standings';t='stats'}else if(t==='stats')stat='players';tab=t;document.querySelectorAll('#nav button').forEach(b=>{const active=b.dataset.tab===tab;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo(0,0);show()}
+
+window.addEventListener('hashchange',()=>{const route=location.hash.slice(1)||'home';if(fanRoutes.has(route))nav(route,false)});
 
 // ART 35 — SWIPE NAVIGATION. Follow the actual order of the bottom navigation.
 // Do not intercept vertical scrolling, nested horizontal scrollers or native controls.
