@@ -188,6 +188,45 @@ jobs:
           print('Frontend smoke checks passed')
           PY
 
+  public-lineups-import-preview:
+    if: github.event_name == 'pull_request' && github.event.pull_request.number == 534
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Save immutable lineup baseline
+        run: cp lineups.json "$RUNNER_TEMP/lineups-baseline.json"
+      - name: Refresh official NHL rosters locally
+        run: python -B scripts/update_rosters.py
+      - name: Import projected lineups and special units locally
+        id: import_lineups
+        run: python -B scripts/update_lineups.py
+      - name: Measure coverage of independently collected units
+        if: steps.import_lineups.outcome == 'success'
+        run: |
+          python -B scripts/check_lineups_coverage.py
+          python -B -m scripts.check_special_lineups_preview --baseline "$RUNNER_TEMP/lineups-baseline.json"
+      - name: Retain isolated import evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-lineups-import-preview
+          path: |
+            lineups.json
+            lineups_coverage.json
+            lineups_source_diagnostics.json
+            lineups_discovery_diagnostics.json
+            nhl_rosters.json
+            special_lineups_preview.json
+          retention-days: 3
+
   public-nhl-import-preview:
     if: github.event_name == 'pull_request' && github.event.pull_request.number == 534
     runs-on: ubuntu-latest
