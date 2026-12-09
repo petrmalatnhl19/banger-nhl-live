@@ -1,5 +1,6 @@
 """Offline regression checks for NHL player-name normalization."""
 import ast
+from html.parser import HTMLParser
 import re
 import unicodedata
 import unittest
@@ -7,9 +8,9 @@ from pathlib import Path
 
 source=Path("scripts/update_lineups.py").read_text(encoding="utf-8")
 tree=ast.parse(source)
-nodes=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in {"normalize","split_projection_row","projection_aliases"}]
+nodes=[n for n in tree.body if isinstance(n,(ast.FunctionDef,ast.ClassDef)) and n.name in {"normalize","split_projection_row","projection_aliases","TableParser","strip_player","parse_secondary"}]
 module=ast.Module(body=nodes,type_ignores=[])
-namespace={"re":re,"unicodedata":unicodedata}
+namespace={"re":re,"unicodedata":unicodedata,"HTMLParser":HTMLParser}
 exec(compile(ast.fix_missing_locations(module),"<normalize>","exec"),namespace)
 normalize=namespace["normalize"]
 
@@ -61,5 +62,24 @@ class NameNormalizationTests(unittest.TestCase):
   self.assertEqual(normalize("Ivan Stenberg"),normalize("Ivar Stenberg"))
  def test_punctuation(self):
   self.assertEqual(normalize("O’Reilly"),normalize("O'Reilly"))
+
+
+class SpecialTeamsTests(unittest.TestCase):
+ def row(self,label,players):
+  return "<tr>"+"".join("<td>"+p+"</td>" for p in [label]+players)+"</tr>"
+ def test_explicit_units_out_of_order(self):
+  a=["A","B","C","D","E"]
+  b=["F","G","H","I","J"]
+  raw="<h2>Power Play</h2><table>"+self.row("PP2",b)+self.row("PP1",a)+"</table><h2>Penalty Kill</h2><table>"+self.row("PK2",b[:4])+self.row("PK1",a[:4])+"</table>"
+  _,_,pp,pk,_=namespace["parse_secondary"](raw)
+  self.assertEqual(pp,{1:a,2:b})
+  self.assertEqual(pk,{1:a[:4],2:b[:4]})
+ def test_reject_incomplete_and_duplicate_players(self):
+  raw="<h2>Power Play</h2><table>"+self.row("PP1",["A","B","C","D"])+self.row("PP2",["A","a","C","D","E"])+"</table>"
+  self.assertEqual(namespace["parse_secondary"](raw)[2],{})
+ def test_duplicate_unit_label_is_ambiguous(self):
+  row=self.row("PK1",["A","B","C","D"])
+  raw="<h2>Penalty Kill</h2><table>"+row+row+row+"</table>"
+  self.assertEqual(namespace["parse_secondary"](raw)[3],{1:None})
 
 if __name__=="__main__":unittest.main()
