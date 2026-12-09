@@ -1,4 +1,4 @@
-import json,datetime
+import json,datetime,re,unicodedata
 from pathlib import Path
 now=datetime.datetime.now(datetime.timezone.utc)
 def read(path):
@@ -31,7 +31,21 @@ for name in sorted(set(rosters)|set(live)|set(archive)|set(snapshots)):
               "needsFreshProjection":not is_fresh,
               "status":("recent_verified" if is_fresh else "older_verified" if name in live or name in archive else "manual_snapshot" if name in snapshots else "missing")}
 # Special units have independent provenance; identity verification is not freshness.
-def special_verified(record,field,size):
+def special_verified(record,roster,field,size):
+ if not isinstance(record,dict) or not isinstance(roster,dict):return False
+ player_ids=roster.get("playerIds",{})
+ if not isinstance(player_ids,dict):return False
+ def name_key(name):
+  folded=unicodedata.normalize("NFKD",name.casefold())
+  return re.sub(r"[^a-z]","",folded)
+ skaters={}
+ for group in ("forwards","defense"):
+  names=roster.get(group,[])
+  if not isinstance(names,list):return False
+  for name in names:
+   if not isinstance(name,str):continue
+   pid=player_ids.get(name)
+   if type(pid) is int and pid>0:skaters.setdefault(name_key(name),set()).add(pid)
  units=record.get(field,[])
  ids=record.get(field+"PlayerIds",[])
  source=record.get(field+"Source",{})
@@ -40,11 +54,12 @@ def special_verified(record,field,size):
   and all(isinstance(u,list) and isinstance(i,list) and len(u)==len(i)==size
    and all(isinstance(n,str) and n.strip() for n in u)
    and all(type(pid) is int and pid>0 for pid in i) and len(set(i))==size
+   and all(skaters.get(name_key(n),set())=={pid} for n,pid in zip(u,i))
    for u,i in zip(units,ids)))
 for key,entry in teams.items():
  record=live.get(key,{})
- entry["specialTeams"]={"powerplayVerified":special_verified(record,"powerplay",5),
-  "penaltykillVerified":special_verified(record,"penaltykill",4)}
+ entry["specialTeams"]={"powerplayVerified":special_verified(record,rosters.get(key,{}),"powerplay",5),
+  "penaltykillVerified":special_verified(record,rosters.get(key,{}),"penaltykill",4)}
 out={"generatedAt":now.isoformat(),"totalTeams":len(teams),
      "withProjectedLines":sum(t["hasProjectedLines"] for t in teams.values()),
      "currentProjections":sum(t["currentProjection"] for t in teams.values()),
@@ -56,7 +71,7 @@ out={"generatedAt":now.isoformat(),"totalTeams":len(teams),
      "specialTeamsCoverage":{"powerplay":sum(t["specialTeams"]["powerplayVerified"] for t in teams.values()),
       "penaltykill":sum(t["specialTeams"]["penaltykillVerified"] for t in teams.values()),
       "both":sum(all(t["specialTeams"].values()) for t in teams.values()),
-      "definition":"Roster identity verified; source publication date unknown"},
+      "definition":"Name and NHL ID matched to published club skater roster; source publication date unknown"},
      "teams":teams}
 Path("lineups_coverage.json").write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding="utf-8")
 print("SPECIAL TEAMS COVERAGE",json.dumps(out["specialTeamsCoverage"]))
