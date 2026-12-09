@@ -7,6 +7,7 @@ import urllib.request
 import urllib.error
 from scripts.auto_merge_lineup_data import api, REPO
 from scripts.public_nhl_merge_policy import POLICIES, eligible, valid_public_file
+from scripts.public_nhl_metadata import SOURCE_BY_META, META_BY_SOURCE, valid_metadata
 
 def read_json(sha, path, token):
     url = f"https://raw.githubusercontent.com/{REPO}/{sha}/{path}"
@@ -52,10 +53,19 @@ def review_one(fetch, read, number, branch, clock, merge=None):
             previous = None
         candidate = read(sha, path)
         payloads.append((path, candidate, previous, added))
+    by_path = {path: candidate for path, candidate, previous, added in payloads}
+    blobs = {file["filename"]: file.get("sha") for file in files}
     def fresh():
         now = clock()
-        return all(valid_public_file(path, candidate, previous, now, max_age, added=added)
-                   for path, candidate, previous, added in payloads)
+        for path, candidate, previous, added in payloads:
+            if path in SOURCE_BY_META:
+                source = SOURCE_BY_META[path]
+                if (source not in by_path or not valid_metadata(candidate, source, by_path[source], blobs[source])
+                        or (added and previous is not None)):
+                    return False
+            elif not valid_public_file(path, candidate, previous, now, max_age, added=added):
+                return False
+        return True
     if not fresh():
         return "blocked: payload validation"
     current = fetch(f"/pulls/{number}")
