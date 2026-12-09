@@ -125,3 +125,39 @@ class PublicPayloadTests(unittest.TestCase):
     def test_empty_game_events(self):
         self.game["events"]=[]
         self.assertFalse(self.valid(self.game_path,self.game,None,added=True))
+
+class CollectorOutputTests(unittest.TestCase):
+    def setUp(self):
+        from datetime import datetime, timezone
+        from scripts.check_public_nhl_output import validate_changes
+        self.validate = validate_changes
+        self.now = datetime(2026,12,9,12,tzinfo=timezone.utc)
+        fixture = PublicPayloadTests()
+        fixture.setUp()
+        self.basic, self.old, self.game = fixture.basic, fixture.old, fixture.game
+        self.game_path = fixture.game_path
+    def test_working_tree_status_parser(self):
+        from scripts.check_public_nhl_output import parse_changes
+        self.assertEqual(parse_changes(" M data/nhl.json\0?? data/games/2026020001.json\0"),
+                         {"data/nhl.json":False, self.game_path:True})
+        for raw in (" D data/nhl.json\0", "M  data/nhl.json\0", "R  other.json\0old.json\0"):
+            with self.assertRaises(ValueError):
+                parse_changes(raw)
+    def test_valid_collector_output(self):
+        changes={"data/nhl.json":False,self.game_path:True}
+        candidates={"data/nhl.json":self.basic,self.game_path:self.game}
+        self.assertEqual(self.validate("basic",changes,candidates.__getitem__,
+                         lambda path,added: None if added else self.old,self.now),2)
+    def test_missing_baseline_or_required_snapshot(self):
+        for changes in ({}, {self.game_path:True}, {"data/nhl.json":True}):
+            with self.assertRaises(ValueError):
+                self.validate("basic",changes,lambda p:self.basic,lambda p,a:self.old,self.now)
+    def test_reject_unrelated_changes_before_read(self):
+        for path in ("index.html","data/nhl.json.tmp","data/player-stats.json","data/games/../2026020001.json"):
+            with self.assertRaises(ValueError):
+                self.validate("basic",{"data/nhl.json":False,path:True},
+                              lambda p:self.fail("unexpected read"),lambda p,a:self.fail("unexpected read"),self.now)
+    def test_reject_stale_snapshot(self):
+        self.basic["updatedAt"]=self.old["updatedAt"]
+        with self.assertRaises(ValueError):
+            self.validate("basic",{"data/nhl.json":False},lambda p:self.basic,lambda p,a:self.old,self.now)
