@@ -31,6 +31,15 @@ jobs:
         run: node scripts/refresh-player-stats.mjs
       - name: Validate season output against checkout
         run: python3 -B -m scripts.check_public_nhl_output season
+      - name: Retain validated manual preview
+        if: github.event_name == 'workflow_dispatch' && inputs.publish == false
+        uses: actions/upload-artifact@v4
+        with:
+          name: manual-public-nhl-season-preview
+          path: |
+            data/player-stats.json
+          if-no-files-found: error
+          retention-days: 3
       - name: Open or update data-only pull request
         if: github.event_name == 'schedule' || inputs.publish == true
         uses: peter-evans/create-pull-request@v7
