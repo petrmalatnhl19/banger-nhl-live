@@ -161,3 +161,62 @@ class CollectorOutputTests(unittest.TestCase):
         self.basic["updatedAt"]=self.old["updatedAt"]
         with self.assertRaises(ValueError):
             self.validate("basic",{"data/nhl.json":False},lambda p:self.basic,lambda p,a:self.old,self.now)
+
+
+class HistoricalPublicationTests(unittest.TestCase):
+    def setUp(self):
+        from datetime import datetime, timezone
+        from scripts.historical_special_publication import CLUBS, MODE, PATH
+        self.now = datetime(2026,12,9,12,tzinfo=timezone.utc)
+        self.path = PATH
+        self.data = {"mode": MODE, "generatedAt": "2026-12-09T11:55:00Z", "available":32,
+                     "totalTeams":32, "gamesRequested":16, "teams":{}}
+        for i, code in enumerate(sorted(CLUBS)):
+            self.data["teams"][code] = {"available":True, "gameId":2026020001+i//2,
+                "startTimeUTC":"2026-12-08T01:00:00Z","excludedShortIntervalSeconds":2,
+                "powerplay":{"observedSeconds":100,"combinations":[{"playerIds":[1,2,3,4,5],"names":["A","B","C","D","E"],"seconds":75}]},
+                "penaltykill":{"observedSeconds":50,"combinations":[]}}
+        self.old = deepcopy(self.data)
+        self.old["generatedAt"]="2026-12-09T11:40:00Z"
+    def valid(self, baseline=None, added=True):
+        return valid_public_file(self.path,self.data,baseline,self.now,7200,added=added)
+    def test_initial_and_updated_historical_report(self):
+        self.assertTrue(self.valid())
+        self.assertTrue(self.valid(self.old,False))
+        self.assertFalse(self.valid(self.old,True))
+    def test_incomplete_or_unknown_club_rejected(self):
+        team=self.data["teams"].pop("DAL")
+        self.data["teams"]["XXX"]=team
+        self.assertFalse(self.valid())
+    def test_unavailable_team_rejected(self):
+        self.data["teams"]["DAL"]["available"]=False
+        self.assertFalse(self.valid())
+    def test_duplicate_player_and_impossible_seconds(self):
+        unit=self.data["teams"]["DAL"]["powerplay"]["combinations"][0]
+        unit["playerIds"]=[1,1,3,4,5]
+        self.assertFalse(self.valid())
+        unit["playerIds"]=[1,2,3,4,5]
+        unit["seconds"]=101
+        self.assertFalse(self.valid())
+    def test_older_game_rejected(self):
+        self.data["teams"]["DAL"]["startTimeUTC"]="2026-12-07T01:00:00Z"
+        self.assertFalse(self.valid(self.old,False))
+    def test_stale_or_future_report_rejected(self):
+        for stamp in ("2026-12-09T09:00:00Z","2026-12-09T12:05:00Z","2026-12-09T11:55:00"):
+            self.data["generatedAt"]=stamp
+            self.assertFalse(self.valid())
+    def test_historical_only_output_path(self):
+        from scripts.check_public_nhl_output import validate_changes
+        self.assertEqual(validate_changes("historical",{self.path:True},lambda p:self.data,lambda p,a:None,self.now),1)
+        with self.assertRaises(ValueError):
+            validate_changes("historical",{self.path:True,"data/nhl.json":False},lambda p:self.data,lambda p,a:None,self.now)
+    def test_historical_only_pr_scope(self):
+        fixture=PublicMergePolicyTests()
+        fixture.setUp()
+        branch="automation/refresh-public-nhl-historical"
+        fixture.pr["head"]["ref"]=branch
+        fixture.pr["title"]=POLICIES[branch]
+        fixture.files[0]={"filename":self.path,"status":"added"}
+        self.assertTrue(fixture.ok())
+        fixture.files[0]["filename"]="data/player-stats.json"
+        self.assertFalse(fixture.ok())
