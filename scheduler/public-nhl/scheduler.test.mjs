@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {REPO,JOBS,IMPORTS,ACTIVE,decide,age} from './policy.mjs';
-import worker,{API,shadowTick,observe,createReader,publishedSnapshots,metadataPath} from './worker.mjs';
+import worker,{API,shadowTick,observe,createReader,publishedSnapshots,metadataPath,observationReason} from './worker.mjs';
 import {metadataFixture} from './metadata-fixture.mjs';
 import {dispatchRequest,pilotDispatch} from './dispatch-pilot.mjs';
 
@@ -29,7 +29,7 @@ test('foreign repo and stale ancestry block',()=>{const o=ready();o.prs[0].head.
 test('missing, failed or pending checks block',()=>{for(const status of ['in_progress','completed']){const o=ready();o.checks[0].status=status;o.checks[0].conclusion='failure';assert.equal(decide(o,NOW).action,null)}const o=ready();o.checks.pop();assert.equal(decide(o,NOW).action,null)});
 test('stale candidate or review cooldown blocks',()=>{assert.equal(decide({...ready(),candidateTimestamp:stamp(31)},NOW).action,null);const o=ready();o.latest.review=run(3);assert.equal(decide(o,NOW).action,null)});
 test('dispatcher only permits four named workflows and main',()=>{for(const [key,job] of Object.entries(JOBS)){const d=dispatchRequest(key);assert.equal(d.url,API+'/actions/workflows/'+job.file+'/dispatches');assert.deepEqual(d.body,{ref:'main',inputs:{[job.input]:true}})}assert.throws(()=>dispatchRequest('core43-starter-feed.yml'));assert.throws(()=>dispatchRequest('constructor'))});
-function mockGitHub({failPath=null,changeMain=false,activeStatus=null,activeKey=null,incompleteProbe=false}={}){
+function mockGitHub({failPath=null,changeMain=false,activeStatus=null,activeKey=null,incompleteProbe=false,incompleteExact=false}={}){
   const calls=[];let mainReads=0;
   const fixture=metadataFixture(obs().snapshots);
   const fetcher=async(url,init)=>{
@@ -45,7 +45,7 @@ function mockGitHub({failPath=null,changeMain=false,activeStatus=null,activeKey=
     }
     else if(path.startsWith('/actions/workflows/')){
       const active=activeKey&&path.includes(JOBS[activeKey].file+'/runs?')&&activeStatus&&path.endsWith('status='+activeStatus);
-      data=active?{total_count:1,workflow_runs:[{id:99}]}:{total_count:0,workflow_runs:[]};
+      data=incompleteExact&&path.includes('&status=')?{total_count:1,workflow_runs:[]}:active?{total_count:1,workflow_runs:[{id:99}]}:{total_count:0,workflow_runs:[]};
     }
     else if(path==='/contents/data?ref='+MAIN)data=fixture.directory;
     else if(path.startsWith('/contents/')){assert.ok(path.endsWith(MAIN));const name=path.slice('/contents/'.length).split('?')[0];data=fixture.payloads[name];assert.ok(data)}
@@ -102,10 +102,23 @@ test('unrelated repository activity does not block public data after exact empty
   assert.equal(decide(o,NOW).action,'basic');
   assert.equal(f.calls.length,20);
 });
-test('incomplete repository-wide probe fails closed',async()=>{
+test('incomplete repository-wide probe uses all exact workflow queries',async()=>{
   const f=mockGitHub({incompleteProbe:true});
-  await assert.rejects(observe(createReader('test-only',f.fetcher)),/invalid_github_response/);
+  const result=await observe(createReader('test-only',f.fetcher));
+  assert.deepEqual(result.fallbackStatuses,ACTIVE);
+  assert.equal(decide(result,NOW).action,'basic');
+  assert.equal(f.calls.filter(x=>x.includes('/actions/workflows/')&&x.includes('&status=')).length,20);
+  assert.equal(f.calls.length,36);
+});
+test('incomplete aggregate and exact activity evidence fails closed with safe stage',async()=>{
+  const f=mockGitHub({incompleteProbe:true,incompleteExact:true});
+  await assert.rejects(observe(createReader('test-only',f.fetcher)),/invalid_github_response:workflow_activity/);
   assert.equal(f.calls.filter(x=>x.includes('/contents/')).length,0);
+});
+test('stage diagnostics never reproduce arbitrary error content',()=>{
+  assert.equal(observationReason(new Error('invalid_github_response:workflow_activity')),'invalid_github_response:workflow_activity');
+  assert.equal(observationReason(new Error('invalid_github_response:arbitrary private payload')),null);
+  assert.equal(observationReason(new Error('github_http_403')),'github_http_403');
 });
 test('pinned public check endpoint alone omits fine-grained PAT; errors fail closed',async()=>{
   const calls=[];

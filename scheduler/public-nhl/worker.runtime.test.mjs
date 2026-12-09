@@ -18,7 +18,7 @@ const inputs={MODE:'controlled',PUBLIC_NHL_DISPATCH_ENABLED:'yes',
   PUBLIC_NHL_NATIVE_SCHEDULES_DISABLED:'yes',PUBLIC_NHL_PILOT_POLICY:'public-nhl-pilot-v1',
   GITHUB_DISPATCH_ACTOR_ID:String(ACTOR),GITHUB_READ_TOKEN:'read-fixture',GITHUB_DISPATCH_TOKEN:'write-fixture'};
 const when=m=>new Date(Date.now()-m*MIN).toISOString();
-function fixture({dispatchStatus=200,failRead=false,redirectRead=false}={}){
+function fixture({dispatchStatus=200,failRead=false,redirectRead=false,invalidAggregate=false,invalidExact=false}={}){
   const calls=[];let created=null,terminal=false;
   const compact=metadataFixture({basic:when(45),season:when(1),historical:when(1)});
   async function outbound(req){
@@ -45,6 +45,10 @@ function fixture({dispatchStatus=200,failRead=false,redirectRead=false}={}){
         run_attempt:1,created_at:created,updated_at:new Date().toISOString(),
         status:terminal?'completed':'in_progress',conclusion:terminal?'success':null});
     }
+    if(u.pathname.endsWith('/actions/runs')&&invalidAggregate)
+      return Response.json({total_count:1,workflow_runs:[]});
+    if(u.pathname.includes('/actions/workflows/')&&u.searchParams.has('status')&&invalidExact)
+      return Response.json({total_count:1,workflow_runs:[]});
     if(u.pathname.includes('/actions/workflows/')||u.pathname.endsWith('/actions/runs'))return Response.json({total_count:0,workflow_runs:[]});
     if(u.pathname.includes('/contents/')){
       assert.equal(u.searchParams.get('ref'),MAIN);
@@ -141,5 +145,21 @@ test('real workerd: dispatch redirect is uncertain and cannot trigger a second P
     assert.equal((await tick()).outcome,'ok');assert.equal(f.posts(),1);
     await start();assert.equal((await tick()).outcome,'ok');assert.equal(f.posts(),1);
     assert.ok(f.calls.every(c=>c.path.startsWith('/repos/'+REPO+'/')));
+  });
+});
+
+test('real workerd: malformed aggregate uses exact read-only fallback',async t=>{
+  const f=fixture({invalidAggregate:true});
+  await isolated(t,f,{MODE:'shadow',GITHUB_READ_TOKEN:'read-fixture'},async({tick})=>{
+    assert.equal((await tick()).outcome,'ok');
+    assert.equal(f.calls.length,36);assert.equal(f.posts(),0);
+  });
+});
+test('real workerd: malformed exact evidence remains a failed tick',async t=>{
+  const f=fixture({invalidAggregate:true,invalidExact:true});
+  await isolated(t,f,{MODE:'shadow',GITHUB_READ_TOKEN:'read-fixture'},async({tick})=>{
+    assert.notEqual((await tick()).outcome,'ok');
+    assert.equal(f.calls.length,10);assert.equal(f.posts(),0);
+    assert.ok(!f.calls.some(c=>c.path.includes('/contents/')));
   });
 });
