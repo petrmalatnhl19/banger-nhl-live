@@ -17,8 +17,32 @@ export async function collect(fetcher = fetch, now = new Date()) {
   const [standings,skaters,goalies] = await Promise.all([get('/standings/now'),get('/skater-stats-leaders/current?limit=20'),get('/goalie-stats-leaders/current?limit=20')]);
   return { updatedAt: now.toISOString(), scores, standings: array(standings,'standings').map(standingsView), skaters: Object.fromEntries(['goals','assists','points'].map(k=>[k,array(skaters,k).map(leaderView)])), goalies: Object.fromEntries(['wins','savePctg','goalsAgainstAverage','shutouts'].map(k=>[k,array(goalies,k).map(leaderView)])) };
 }
+export function validateSnapshot(data) {
+  const validTeam = t => typeof t === 'string' && /^[A-Z]{3}$/.test(t);
+  if (!Number.isFinite(Date.parse(data.updatedAt))) throw Error('Invalid snapshot timestamp');
+  if (Object.keys(data.scores).length !== 7) throw Error('Incomplete schedule window');
+  for (const [day,games] of Object.entries(data.scores)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !Array.isArray(games)) throw Error('Invalid schedule day');
+    const ids = new Set();
+    for (const g of games) {
+      if (!Number.isSafeInteger(g.id) || g.id <= 0 || ids.has(g.id) ||
+          !Number.isFinite(Date.parse(g.startTimeUTC)) ||
+          !validTeam(g.homeTeam?.abbrev) || !validTeam(g.awayTeam?.abbrev) ||
+          g.homeTeam.abbrev === g.awayTeam.abbrev) throw Error('Invalid game identity');
+      ids.add(g.id);
+    }
+  }
+  if (data.standings.length !== 32 || new Set(data.standings.map(t=>t.teamAbbrev)).size !== 32 ||
+      data.standings.some(t=>!validTeam(t.teamAbbrev))) throw Error('Incomplete NHL standings');
+  for (const group of [data.skaters,data.goalies]) {
+    for (const rows of Object.values(group)) {
+      if (!Array.isArray(rows) || !rows.length || rows.some(p=>!p.name || !Number.isFinite(p.value))) throw Error('Invalid leaderboard');
+    }
+  }
+  return data;
+}
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const data = await collect();
+  const data = validateSnapshot(await collect());
   await mkdir('data', {recursive:true});
   await writeFile('data/nhl.json.tmp', JSON.stringify(data));
   await rename('data/nhl.json.tmp','data/nhl.json');
