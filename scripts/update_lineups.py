@@ -282,6 +282,7 @@ def parse_secondary(raw):
     if number in units:units[number]=None
     else:units[number]=players
  return fw,df,pp,pk,len(parser.rows)
+secondary_special={}
 for key,slug in SLUGS.items():
  url="https://www.fsroundup.com/nhl/line-combinations/"+slug
  try:
@@ -293,11 +294,11 @@ for key,slug in SLUGS.items():
   print("Secondary parsed",key,"rows",row_count,"forwards",len(fw),"defense",len(df))
   if key not in teams and len(fw)>=3 and len(df)>=2:
    teams[key]={"name":key.title(),"forwards":fw,"defense":df,"goalies":[],"injured":"","scratched":"","source":url,"sourceType":"secondary"}
-  if key in teams:
-   for field,units in (("powerplay",pp),("penaltykill",pk)):
-    if all(units.get(n) for n in (1,2)):
-     teams[key][field]=[units[n] for n in (1,2)]
-     teams[key][field+"Source"]={"url":url,"retrievedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"publishedAt":None,"status":"undated_projection"}
+  for field,units in (("powerplay",pp),("penaltykill",pk)):
+   if all(units.get(n) for n in (1,2)):
+    candidate=secondary_special.setdefault(key,{})
+    candidate[field]=[units[n] for n in (1,2)]
+    candidate[field+"Source"]={"url":url,"retrievedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"publishedAt":None,"status":"undated_projection"}
  except Exception as err:print("Secondary unavailable",key,str(err))
 # Diagnostic: distinguish source discovery failures from roster validation failures.
 source_diagnostics={}
@@ -378,12 +379,17 @@ def validate_special_units(team,roster):
 
 validated={}
 verified_special={}
-for name,team in teams.items():
+for name in sorted(set(teams)|set(secondary_special)):
+ team=teams.get(name,{})
  abbr=TEAM_ABBREVS.get(name)
  if not abbr:continue
  try:
   req=urllib.request.Request("https://api-web.nhle.com/v1/roster/"+abbr+"/current",headers={"User-Agent":"BangerNHL/1.0"})
   with urllib.request.urlopen(req,timeout=12) as resp: roster=json.load(resp)
+  special=dict(secondary_special.get(name,{}))
+  validate_special_units(special,roster)
+  verified_special[name]={k:special[k] for field in ("powerplay","penaltykill") for k in (field,field+"PlayerIds",field+"Source") if k in special}
+  if name not in teams:continue
   names=set()
   for group in ("forwards","defensemen","goalies"):
    for player in roster.get(group,[]):
@@ -506,8 +512,6 @@ for name,team in teams.items():
    source_diagnostics[name]["validatedForwardLines"]=len(forwards)
    source_diagnostics[name]["validatedDefensePairs"]=len(defense)
    source_diagnostics[name]["rosterValidation"]="passed" if forwards_ok and defense_ok else "insufficient_position_matched_lines"
-  validate_special_units(team,roster)
-  verified_special[name]={k:team[k] for field in ("powerplay","penaltykill") for k in (field,field+"PlayerIds",field+"Source") if k in team}
   if forwards_ok and defense_ok and goalies_ok:
    validated[name]=team
   else:print("Skipped",name,"invalid position assignment (F/D/G)")
@@ -521,10 +525,8 @@ if baseline.get("rosterValidated") is not True:
  raise SystemExit("Baseline roster validation missing")
 selected,decisions=select_snapshot(validated,baseline["teams"],TEAM_ABBREVS,datetime.datetime.now(datetime.timezone.utc))
 # Refresh special units independently; never inherit unverified old units.
-for key,record in selected.items():
- for field in ("powerplay","penaltykill"):
-  for suffix in ("","PlayerIds","Source"):record.pop(field+suffix,None)
- record.update(verified_special.get(key,{}))
+from lineups_team_selection import apply_special_units
+special_changed=apply_special_units(selected,verified_special,baseline["teams"])
 teams={key:record for key,record in selected.items() if decisions[key]=="accepted"}
 for key in sorted(selected):
  entry=source_diagnostics.setdefault(key,{"team":TEAM_ABBREVS[key],"candidateFound":False,"rosterValidation":"not_attempted"})
@@ -536,7 +538,7 @@ for key in sorted(selected):
 with open("lineups_source_diagnostics.json","w",encoding="utf-8") as diagnostic_file:
  json.dump({"generatedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"teams":source_diagnostics},diagnostic_file,ensure_ascii=False,indent=2)
 print("SOURCE DIAGNOSTICS:",json.dumps(source_diagnostics,ensure_ascii=False))
-if len(teams)<1:raise SystemExit("No new accepted projections; retaining previous data")
+if len(teams)<1 and not special_changed:raise SystemExit("No new accepted projections or verified special-unit changes; retaining previous data")
 # Keep a dated archive of validated projections for teams not featured today.
 # Historical records remain explicitly labelled and are never promoted to today's projection.
 ARCHIVE_FILE="lineups_archive.json"
