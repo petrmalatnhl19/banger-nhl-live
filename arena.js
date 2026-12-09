@@ -53,7 +53,7 @@ async function newsData(force=false){
   newsPending=(async()=>{
     const check=d=>{if(!Array.isArray(d?.articles)||!Number.isFinite(snapshotStamp(d))||snapshotStamp(d)<snapshotStamp(articles))throw Error('Starší nebo neplatné novinky');return d};
     try{
-      let d;try{d=check(await request('https://raw.githubusercontent.com/petrmalatnhl19/banger-nhl-live-vol2/main/nhl_news.json'))}catch{d=check(await request('nhl_news.json'))}
+      const d=check(await request('nhl_news.json'));
       newsLast=Date.now();return articles=d;
     }catch(e){if(articles)return articles;throw e}
   })();
