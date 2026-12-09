@@ -188,6 +188,31 @@ jobs:
           print('Frontend smoke checks passed')
           PY
 
+  official-historical-shifts-preview:
+    if: github.event_name == 'pull_request' && github.event.pull_request.number == 534
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test official historical shift availability checks
+        run: python -B -m unittest -v scripts.test_official_shift_probe
+      - name: Probe official completed-game shift records
+        run: python -B -m scripts.probe_official_shift_data --output "$RUNNER_TEMP/official-shift-preview.json"
+      - name: Retain historical source availability report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: official-historical-shifts-preview
+          path: ${{ runner.temp }}/official-shift-preview.json
+          retention-days: 3
+
   public-lineups-import-preview:
     if: github.event_name == 'pull_request' && github.event.pull_request.number == 534
     runs-on: ubuntu-latest
