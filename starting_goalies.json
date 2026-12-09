@@ -1,6 +1,6 @@
 {
   "date": "2026-12-09",
-  "updatedAt": "2026-12-09T00:23:35.237971+00:00",
+  "updatedAt": "2026-12-09T11:56:47.398901+00:00",
   "teams": {
     "DAL": {
       "name": "Jake Oettinger",
@@ -9,7 +9,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8479979",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-09T00:23:25.491909+00:00",
+      "checkedAt": "2026-12-09T11:56:45.913998+00:00",
       "gameId": 2026020497
     },
     "DET": {
@@ -19,7 +19,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8480193",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-09T00:23:25.491909+00:00",
+      "checkedAt": "2026-12-09T11:56:45.913998+00:00",
       "gameId": 2026020496
     },
     "LAK": {
@@ -29,7 +29,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8475311",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-09T00:23:25.491909+00:00",
+      "checkedAt": "2026-12-09T11:56:45.913998+00:00",
       "gameId": 2026020498
     },
     "NJD": {
@@ -39,18 +39,8 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8476945",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-09T00:23:25.491909+00:00",
+      "checkedAt": "2026-12-09T11:56:45.913998+00:00",
       "gameId": 2026020496
-    },
-    "SJS": {
-      "name": "Alex Nedeljkovic",
-      "status": "projected",
-      "date": "2026-12-09",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8477968",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-09T00:23:25.491909+00:00",
-      "gameId": 2026020498
     },
     "TOR": {
       "name": "Anthony Stolarz",
@@ -59,13 +49,20 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8476932",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-09T00:23:25.491909+00:00",
+      "checkedAt": "2026-12-09T11:56:45.913998+00:00",
       "gameId": 2026020497
     }
   },
-  "conflicts": [],
-  "sourceErrors": [
-    "specialist [missing_current_date]: ValueError: Source does not show today's date"
+  "conflicts": [
+    {
+      "date": "2026-12-09",
+      "team": "SJS",
+      "gameId": 2026020498,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Yaroslav Askarov",
+      "rotowire": "Alex Nedeljkovic"
+    }
   ],
+  "sourceErrors": [],
   "status": "partial"
 }
