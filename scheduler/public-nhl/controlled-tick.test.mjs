@@ -85,3 +85,11 @@ test('outer controlled tick forwards only internal projected observation, no POS
   const result=await integratedTick(env,NOW,{fetcher,clock:()=>NOW,log:()=>{}});
   assert.equal(result.reason,'test_only');assert.ok(calls.length<50);
 });
+
+// Verify test-only entrypoint module linkage before launching the workerd runtime.
+test('diagnostic entrypoint imports without network or production credentials',async()=>{
+  const diagnostic=await import('./runtime-fixture.mjs');
+  assert.equal(typeof diagnostic.default.scheduled,'function');
+  assert.equal(typeof diagnostic.default.fetch,'function');
+  assert.equal(typeof diagnostic.PublicNHLCoordinator,'function');
+});
