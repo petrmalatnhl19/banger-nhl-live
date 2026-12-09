@@ -505,11 +505,31 @@ function refreshBlocked(){
     Boolean(document.activeElement?.closest?.('input,select,textarea,[contenteditable]'))||
     Boolean(window.getSelection?.()?.toString());
 }
+// Roster directory only: no inference of a future starting goalie.
+let goalieClub='all';
+function verifiedGoalieRows(catalog,roster){
+ const teams=Object.values(roster?.teams||{}),counts=new Map();
+ for(const p of catalog?.goalies||[])if(Number.isSafeInteger(p?.playerId))counts.set(p.playerId,(counts.get(p.playerId)||0)+1);
+ return (catalog?.goalies||[]).filter(p=>{
+  if(!p||!Number.isSafeInteger(p.playerId)||p.playerId<=0||counts.get(p.playerId)!==1||typeof p.name!=='string'||!p.name.trim()||!Object.hasOwn(colors,p.team))return false;
+  const matching=teams.filter(t=>t?.abbrev===p.team);
+  return matching.length===1&&Array.isArray(matching[0].goalies)&&matching[0].goalies.includes(p.name)&&matching[0].playerIds?.[p.name]===p.playerId;
+ }).sort((a,b)=>a.team.localeCompare(b.team)||a.name.localeCompare(b.name));
+}
+function goalieCatalogView(catalog,roster,filter='all'){
+ const rows=verifiedGoalieRows(catalog,roster),codes=Object.keys(colors).sort();
+ const controls='<div class="lineup-select"><label for="goalie-club">Vyber klub</label><select id="goalie-club"><option value="all" '+(filter==='all'?'selected':'')+'>Všechny kluby</option>'+codes.map(code=>'<option value="'+esc(code)+'" '+(filter===code?'selected':'')+'>'+esc(code)+'</option>').join('')+'</select></div>';
+ const groups=codes.filter(code=>filter==='all'||filter===code).map(code=>{
+  const players=rows.filter(p=>p.team===code);
+  return '<section class="goalie-club-card" data-goalie-team="'+code+'" style="--club:'+color(code)+'"><div class="lineup-hero">'+logo(code)+'<div><small>KLUBOVÁ SOUPISKA</small><h2>'+esc(code)+'</h2><p>'+players.length+' brankářů</p></div></div><div class="goalie-card-grid">'+(players.map(p=>'<div data-goalie-id="'+p.playerId+'">'+lineupPlayer(p.name,null,code,p.playerId)+'</div>').join('')||empty('Ověřený brankář není dostupný.'))+'</div></section>';
+ }).join('');
+ const note='<p class="section-sub">Klubové soupisky · '+esc(lineupDate(catalog.updatedAt))+' · '+rows.length+' ověřených identit · '+new Set(rows.map(p=>p.team)).size+'/32 klubů. Údaj neoznačuje startujícího brankáře.</p>';
+ return '<div class="lineup-page goalie-directory">'+section('Brankáři NHL',note+controls,'<button data-refresh>Obnovit</button>',true)+'<div class="goalie-directory-grid">'+groups+'</div></div>';
+}
 async function goalieDirectory(){
- const d=await request('nhl_goalies.json');
- if(!Array.isArray(d?.goalies)||!Number.isFinite(Date.parse(d.updatedAt)))throw Error('Neplatný zdroj brankářů');
- const rows=d.goalies.filter(p=>Number.isInteger(p.playerId)&&typeof p.name==='string'&&/^[A-Z]{2,3}$/.test(p.team)).sort((a,b)=>a.team.localeCompare(b.team)||a.name.localeCompare(b.name));
- return section('Brankáři NHL', '<p class="section-sub">Soupisky · aktualizace '+esc(new Date(d.updatedAt).toLocaleString('cs-CZ'))+'</p>'+table(['Hráč','Klub'],rows.map(p=>[p.name,p.team]),rows.map(p=>p.team)), '<button data-refresh>Obnovit</button>',true);
+ const [catalog,roster]=await Promise.all([request('nhl_goalies.json'),request('nhl_rosters.json')]);
+ if(!Array.isArray(catalog?.goalies)||!Number.isFinite(Date.parse(catalog.updatedAt))||Date.parse(catalog.updatedAt)>Date.now()+120000||!roster?.teams)throw Error('Neplatný zdroj brankářů');
+ return goalieCatalogView(catalog,roster,goalieClub);
 }
 async function show(force=false,quiet=false){
   const id=++seq,view=tab;viewBusy=id;
@@ -598,7 +618,7 @@ function installSwipeNavigation(){
 }
 installSwipeNavigation();
 document.addEventListener('click',e=>{const b=e.target.closest('button,a[data-tab]');if(!b)return;const d=b.dataset;if(d.tab){e.preventDefault();if(d.tab==='lineups'&&['formations','roster'].includes(d.lineupTarget))lineupView=d.lineupTarget;nav(d.tab)}else if(d.refresh!==undefined)show(true);else if(tab==='arena'&&arenaViews.some(([k])=>k===d.arenaView)){arenaView=d.arenaView;show()}else if(['formations','roster'].includes(d.lineupView)&&tab==='lineups'){lineupView=d.lineupView;show()}else if(d.gameDay){date=d.gameDay;filter='all';nav('games')}else if(d.date){date=d.date;filter='all';show()}else if(d.step){date=shift(date,Number(d.step));filter='all';show()}else if(d.filter){filter=d.filter;show()}else if(d.stat){stat=d.stat;term='';statPosition='all';rankDirection=null;statsLimit=30;show()}else if(d.statPosition){statPosition=d.statPosition;statsLimit=30;show()}else if(d.teamGroup){teamGroup=d.teamGroup;show()}else if(d.rankSort){const k=d.rankSort;rankDirection=rankBy===k?(sortDirection(k)==='asc'?'desc':'asc'):defaultDirection(k);rankBy=k;statsLimit=30;show()}else if(d.statsMore!==undefined){statsLimit+=30;show()}else if(d.search!==undefined){term=$('#search')?.value||'';statsLimit=30;show()}else if(d.lang){lang=d.lang;show()}});
-document.addEventListener('change',e=>{const t=e.target;if(t.id==='date'){date=t.value;filter='all';show()}else if(t.id==='rank-by'){rankBy=t.value;rankDirection=null;statsLimit=30;show()}else if(t.id==='club'){selected=t.value;try{localStorage.setItem('banger-vol2-team',selected)}catch{}setLogo();show()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='date'){date=t.value;filter='all';show()}else if(t.id==='rank-by'){rankBy=t.value;rankDirection=null;statsLimit=30;show()}else if(t.id==='goalie-club'){goalieClub=t.value;show()}else if(t.id==='club'){selected=t.value;try{localStorage.setItem('banger-vol2-team',selected)}catch{}setLogo();show()}});
 document.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement&&e.target.classList.contains('news-photo')&&e.target.naturalWidth>0)e.target.classList.add('news-photo-ready')},true);
 document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement&&e.target.classList.contains('news-photo'))e.target.remove()},true);
 document.addEventListener('error',e=>{if(!(e.target instanceof HTMLImageElement))return;const img=e.target;if(img.classList.contains('arena-champion-photo'))img.closest('.arena-champion-art')?.remove();else if(img.classList.contains('arena-art-overlay')){img.parentElement?.classList.remove('art-ready');img.remove()}else if(img.classList.contains('arena-cup-photo')||img.classList.contains('arena-legacy-face'))img.remove()},true);
