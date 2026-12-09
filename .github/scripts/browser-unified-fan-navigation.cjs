@@ -2,6 +2,45 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const { chromium } = require('playwright');
 
+async function checkLocalOnly(browser){
+  const basic=JSON.parse(await fs.readFile('data/nhl.json','utf8'));
+  const season=JSON.parse(await fs.readFile('data/player-stats.json','utf8'));
+  const game=Object.values(basic.scores).flat().find(g=>['OFF','FINAL'].includes(g.gameState));
+  assert.ok(game,'committed schedule contains a completed game');
+  const page=await browser.newPage({viewport:{width:390,height:800}});
+  const remote=[],local=[];
+  let failBasic=false;
+  try{
+    await page.clock.setFixedTime(new Date(Math.max(Date.parse(basic.updatedAt),Date.parse(season.updatedAt))+60000));
+    page.on('request',req=>{const url=req.url();if(url.includes('banger-nhl-live-vol2'))remote.push(url);if(url.includes('/data/'))local.push(url)});
+    await page.route('https://raw.githubusercontent.com/**',r=>r.abort());
+    await page.route('**/data/nhl.json',r=>failBasic?r.fulfill({status:503,json:{}}):r.continue());
+    const detail={id:game.id,updatedAt:basic.updatedAt,state:'FINAL',period:3,
+      away:{...game.awayTeam,groups:{forwards:[],defense:[],goalies:[]}},
+      home:{...game.homeTeam,groups:{forwards:[],defense:[],goalies:[]}},
+      events:[{type:'game-end',period:3,time:'20:00',assists:[]}]};
+    // Detail is a controlled fixture: the real independent collector is tested in import-preview.
+    await page.route('**/data/games/'+game.id+'.json',r=>r.fulfill({json:detail}));
+    await page.goto('http://127.0.0.1:8765/index.html?data=local#home',{waitUntil:'load'});
+    await page.waitForFunction(()=>document.querySelector('#source-label').textContent.includes('VLASTNÍ'));
+    await page.locator('#nav button[data-tab="stats"]').click();
+    await page.waitForFunction(()=>typeof seasonStats!=='undefined'&&seasonStats?.skaters?.length>0);
+    assert.equal(await page.evaluate(()=>seasonStats.skaters.length),season.skaters.length);
+    await page.evaluate(id=>openMatch(id),game.id);
+    await page.locator('.match-center[open] .mc-heading').first().waitFor();
+    assert.equal(await page.evaluate(()=>mcData?.id),game.id);
+    await page.locator('[data-mc-close]').click();
+    failBasic=true;
+    const retained=await page.evaluate(async()=>{const before=snapshot.updatedAt;await data(true);return {same:snapshot.updatedAt===before,failed:dataFailed}});
+    assert.deepEqual(retained,{same:true,failed:true});
+    assert.ok(local.some(url=>url.endsWith('/data/nhl.json')));
+    assert.ok(local.some(url=>url.endsWith('/data/player-stats.json')));
+    assert.ok(local.some(url=>url.endsWith('/data/games/'+game.id+'.json')));
+    assert.deepEqual(remote,[],'local-only mode must never contact VOL2, including failures');
+    console.log('Local-only public data PASS: schedule, season, game fixture, outage retention; VOL2 requests=0');
+  }finally{await page.close()}
+}
+
 (async () => {
   const browser = await chromium.launch({headless:true});
   await fs.mkdir('unified-nav-screenshots',{recursive:true});
@@ -61,5 +100,6 @@ const { chromium } = require('playwright');
         console.log('Unified classic shell PASS',width,classicLayout);
       } finally { await page.close(); }
     }
+    await checkLocalOnly(browser);
   } finally { await browser.close(); }
 })().catch(err=>{console.error(err);process.exitCode=1;});
