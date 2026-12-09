@@ -186,6 +186,33 @@ jobs:
           print('Frontend smoke checks passed')
           PY
 
+  public-nhl-import-preview:
+    if: github.event_name == 'pull_request' && github.event.pull_request.number == 534
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Collect and validate public NHL snapshot locally
+        run: node scripts/refresh-nhl.mjs
+      - name: Collect observed game details locally
+        run: node scripts/game-details.mjs
+      - name: Collect expanded public season statistics locally
+        run: node scripts/refresh-player-stats.mjs
+      - name: Retain preview data for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-nhl-import-preview
+          path: |
+            data/nhl.json
+            data/player-stats.json
+            data/games/*.json
+          retention-days: 3
+
   database-grants:
     runs-on: ubuntu-24.04
     services:
