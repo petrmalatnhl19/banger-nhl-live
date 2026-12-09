@@ -3,10 +3,12 @@ import re
 import math
 from datetime import datetime, timedelta
 from scripts.auto_merge_lineup_data import REPO, REQUIRED
+from scripts.historical_special_publication import PATH as HISTORICAL_PATH, valid_historical_report
 
 POLICIES = {
     "automation/refresh-public-nhl-basic": "Automated public NHL basic data refresh",
     "automation/refresh-public-nhl-season": "Automated public NHL season statistics refresh",
+    "automation/refresh-public-nhl-historical": "Automated public NHL historical special teams refresh",
 }
 
 def eligible(pr, files, checks):
@@ -23,7 +25,10 @@ def eligible(pr, files, checks):
         return False
     if any(f.get("status") not in ("added", "modified") for f in files):
         return False
-    if branch.endswith("-season"):
+    if branch.endswith("-historical"):
+        if names != [HISTORICAL_PATH]:
+            return False
+    elif branch.endswith("-season"):
         if names != ["data/player-stats.json"]:
             return False
     elif "data/nhl.json" not in names or any(n != "data/nhl.json" and not re.fullmatch(r"data/games/[0-9]{10}\.json", n) for n in names):
@@ -52,6 +57,8 @@ def fresh_snapshot(candidate, baseline, now, max_age_seconds):
 
 def valid_public_file(path, candidate, baseline, now, max_age_seconds, *, added=False):
     """Validate published payload, not just its filename and JSON object type."""
+    if path == HISTORICAL_PATH:
+        return valid_historical_report(candidate, baseline, now, max_age_seconds, added=added)
     def number(x):
         return type(x) in (int, float) and math.isfinite(x)
     def stamp(record):
