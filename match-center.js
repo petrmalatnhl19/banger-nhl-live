@@ -52,8 +52,8 @@ async function mcRefresh(token=mcSeq,updateGame=true){
     if(!current())return;
     if(['LIVE','CRIT','OFF','FINAL'].includes(mcGame.gameState)||Date.parse(mcGame.startTimeUTC)<=Date.now()){
       let d=null;
-      try{d=await request('https://raw.githubusercontent.com/petrmalatnhl19/banger-nhl-live-vol2/main/data/games/'+id+'.json');if(!mcValidDetail(d,id)||mcDetailStamp(d)<mcDetailStamp(mcData))throw Error('Stale detail')}
-      catch{try{d=await request('data/games/'+id+'.json')}catch{d=null}}
+      try{const result=await readPublishedData('data/games/'+id+'.json',candidate=>mcValidDetail(candidate,id)&&(!mcData||!['OFF','FINAL'].includes(mcData.state)||['OFF','FINAL'].includes(candidate.state)),mcData);d=result.data}
+      catch{d=null}
       if(!current())return;
       mcFailed=!mcValidDetail(d,id)||mcDetailStamp(d)<mcDetailStamp(mcData);
       if(mcAcceptDetail(mcData,d,id)){mcData=d;changed=true}
