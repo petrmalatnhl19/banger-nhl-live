@@ -28,7 +28,7 @@ test('foreign repo and stale ancestry block',()=>{const o=ready();o.prs[0].head.
 test('missing, failed or pending checks block',()=>{for(const status of ['in_progress','completed']){const o=ready();o.checks[0].status=status;o.checks[0].conclusion='failure';assert.equal(decide(o,NOW).action,null)}const o=ready();o.checks.pop();assert.equal(decide(o,NOW).action,null)});
 test('stale candidate or review cooldown blocks',()=>{assert.equal(decide({...ready(),candidateTimestamp:stamp(31)},NOW).action,null);const o=ready();o.latest.review=run(3);assert.equal(decide(o,NOW).action,null)});
 test('dispatcher only permits four named workflows and main',()=>{for(const [key,job] of Object.entries(JOBS)){const d=dispatchRequest(key);assert.equal(d.url,API+'/actions/workflows/'+job.file+'/dispatches');assert.deepEqual(d.body,{ref:'main',inputs:{[job.input]:true}})}assert.throws(()=>dispatchRequest('core43-starter-feed.yml'));assert.throws(()=>dispatchRequest('constructor'))});
-function mockGitHub({failPath=null,changeMain=false}={}){
+function mockGitHub({failPath=null,changeMain=false,activeStatus=null,activeKey=null,incompleteProbe=false}={}){
   const calls=[];let mainReads=0;
   const fetcher=async(url,init)=>{
     assert.equal(init.method,'GET');assert.equal(init.redirect,'manual');assert.ok(url.startsWith(API+'/'));
@@ -36,7 +36,15 @@ function mockGitHub({failPath=null,changeMain=false}={}){
     let data;
     if(path===failPath)return {ok:false,status:429};
     if(path==='/branches/main')data={commit:{sha:changeMain&&++mainReads>1?HEAD:MAIN}};
-    else if(path.startsWith('/actions/workflows/'))data={total_count:0,workflow_runs:[]};
+    else if(path.startsWith('/actions/runs?')){
+      const status=new URL(url).searchParams.get('status');
+      data=incompleteProbe?{total_count:1,workflow_runs:[]}:
+        status===activeStatus?{total_count:1,workflow_runs:[{id:99}]}:{total_count:0,workflow_runs:[]};
+    }
+    else if(path.startsWith('/actions/workflows/')){
+      const active=activeKey&&path.includes(JOBS[activeKey].file+'/runs?')&&activeStatus&&path.endsWith('status='+activeStatus);
+      data=active?{total_count:1,workflow_runs:[{id:99}]}:{total_count:0,workflow_runs:[]};
+    }
     else if(path.startsWith('/contents/')){const k=IMPORTS.find(k=>path.includes(JOBS[k].path));assert.ok(k);assert.ok(path.endsWith(MAIN));data={[JOBS[k].field]:obs().snapshots[k]}}
     else if(path.startsWith('/pulls?'))data=[];
     else throw new Error('unexpected path '+path);
@@ -47,9 +55,9 @@ test('shadow uses only GET and checks active states for every workflow',async()=
   const {fetcher,calls}=mockGitHub();const logs=[];
   const result=await shadowTick({MODE:'shadow',GITHUB_READ_TOKEN:'test-only'},NOW,{fetcher,now:NOW,log:x=>logs.push(JSON.parse(x))});
   assert.equal(result.action,'basic');assert.equal(logs[0].dispatched,false);
-  for(const job of Object.values(JOBS))for(const status of ACTIVE)
-    assert.ok(calls.some(x=>x.includes(job.file+'/runs')&&x.endsWith('status='+status)));
-  assert.ok(calls.length<50);assert.equal(worker.fetch().status,404);
+  for(const status of ACTIVE)assert.ok(calls.some(x=>x.includes('/actions/runs?')&&x.endsWith('status='+status)));
+  assert.equal(calls.filter(x=>x.includes('/actions/workflows/')&&x.includes('&status=')).length,0);
+  assert.equal(calls.length,15);assert.equal(worker.fetch().status,404);
 });
 test('missing token, unsupported mode and delayed tick reject',async()=>{
   await assert.rejects(shadowTick({MODE:'shadow'},NOW,{now:NOW}),/missing_read_token/);
@@ -73,3 +81,36 @@ test('pilot disabled cannot reserve or dispatch',async()=>{const p=pilot({author
 test('pilot persists reservation before POST; duplicate reservation blocks',async()=>{const p=pilot();assert.deepEqual(await pilotDispatch(p.args),{status:'acknowledged',runId:123});assert.equal(p.calls[0],'reserved');assert.equal(p.records[0].runId,123);assert.equal((await pilotDispatch(p.args)).reason,'unresolved_reservation');assert.equal(p.calls.length,2)});
 test('ambiguous receipt and transport error never trigger retry',async()=>{for(const send of [async()=>({status:204}),async()=>{throw Error('timeout')}]){const p=pilot({send});assert.equal((await pilotDispatch(p.args)).status,'uncertain');assert.equal((await pilotDispatch(p.args)).reason,'unresolved_reservation');assert.equal(p.records.length,0)}});
 test('stale pilot plan cannot dispatch',async()=>{const p=pilot({observedAt:NOW-2*MIN});assert.equal((await pilotDispatch(p.args)).status,'blocked');assert.equal(p.calls.length,0)});
+
+test('nonzero repository activity uses exact target checks and avoids large data reads when active',async()=>{
+  for(const status of ACTIVE){
+    const f=mockGitHub({activeStatus:status,activeKey:'historical'});
+    const o=await observe(createReader('test-only',f.fetcher));
+    assert.equal(decide(o,NOW).reason,'workflow_active');
+    assert.equal(o.active.historical,true);
+    for(const job of Object.values(JOBS))assert.ok(f.calls.some(x=>x.includes(job.file+'/runs')&&x.endsWith('status='+status)));
+    assert.equal(f.calls.filter(x=>x.includes('/contents/')).length,0);
+    assert.equal(f.calls.length,11);
+  }
+});
+test('unrelated repository activity does not block public data after exact empty target checks',async()=>{
+  const f=mockGitHub({activeStatus:'in_progress'});
+  const o=await observe(createReader('test-only',f.fetcher));
+  assert.equal(decide(o,NOW).action,'basic');
+  assert.equal(f.calls.length,19);
+});
+test('incomplete repository-wide probe fails closed',async()=>{
+  const f=mockGitHub({incompleteProbe:true});
+  await assert.rejects(observe(createReader('test-only',f.fetcher)),/invalid_github_response/);
+  assert.equal(f.calls.filter(x=>x.includes('/contents/')).length,0);
+});
+test('pinned public check endpoint alone omits fine-grained PAT; errors fail closed',async()=>{
+  const calls=[];
+  const read=createReader('test-only',async(url,init)=>{calls.push({url,headers:init.headers});return {ok:true,json:async()=>({})}});
+  await read('/commits/'+HEAD+'/check-runs?per_page=100');
+  await read('/branches/main');
+  assert.equal(calls[0].headers.Authorization,undefined);
+  assert.equal(calls[1].headers.Authorization,'Bearer test-only');
+  const denied=createReader('test-only',async()=>({ok:false,status:403}));
+  await assert.rejects(denied('/commits/'+HEAD+'/check-runs?per_page=100'),/github_http_403/);
+});
