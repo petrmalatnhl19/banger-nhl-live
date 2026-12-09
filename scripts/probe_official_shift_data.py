@@ -95,7 +95,7 @@ def inspect(game, box, shifts):
         item["available"] = item["skaterShifts"] > 0 and item["goalieShifts"] > 0 and item["periods"] == [1, 2, 3]
     return result
 
-def run(snapshot, now):
+def run(snapshot, now, include_combinations=False):
     teams = {t["teamAbbrev"] for t in snapshot["standings"]}
     if len(teams) != 32:
         raise ValueError("expected 32 clubs")
@@ -109,6 +109,9 @@ def run(snapshot, now):
             try:
                 box = get(BOX_ROOT + str(game["id"]) + "/boxscore")
                 shifts = get(SHIFT_ROOT + "?" + urllib.parse.urlencode({"cayenneExp": "gameId=" + str(game["id"])}))
+                if include_combinations:
+                    from scripts.observed_special_teams import observed_units
+                    return observed_units(game, box, shifts), None
                 return inspect(game, box, shifts), None
             except (OSError, ValueError, KeyError, TypeError) as error:
                 return {}, str(error)[:200]
@@ -122,18 +125,21 @@ def run(snapshot, now):
         evidence, error = checked[game["id"]]
         report[team] = {"gameId": game["id"], "startTimeUTC": game["startTimeUTC"],
                         **evidence.get(team, {"available": False, "reason": error or "missing_shift_data"})}
-    return {"generatedAt": now.isoformat(), "mode": "historical_availability_only",
+    return {"generatedAt": now.isoformat(), "mode": "historical_regulation_5v4_shift_overlap" if include_combinations else "historical_availability_only",
             "available": sum(t["available"] for t in report.values()), "totalTeams": len(teams),
             "gamesRequested": len(games), "teams": report}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--combinations", action="store_true", help="Include historical regulation 5v4 overlap groups")
     args = parser.parse_args()
     snapshot = json.loads(Path("data/nhl.json").read_text(encoding="utf-8"))
-    report = run(snapshot, dt.datetime.now(dt.timezone.utc))
+    report = run(snapshot, dt.datetime.now(dt.timezone.utc), args.combinations)
     args.output.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print("OFFICIAL HISTORICAL SHIFT PROBE", json.dumps({k:v for k,v in report.items() if k != "teams"}))
+    if args.combinations:
+        print("OBSERVED 5V4 COVERAGE", json.dumps({field: sum(bool(t.get(field, {}).get("combinations")) for t in report["teams"].values()) for field in ("powerplay", "penaltykill")}))
     for team, item in report["teams"].items():
         if not item["available"]:
             print("SHIFT UNAVAILABLE", team, item.get("reason", "incomplete regulation evidence"))
