@@ -5,13 +5,14 @@ const { chromium } = require('playwright');
 async function checkLocalOnly(browser){
   const basic=JSON.parse(await fs.readFile('data/nhl.json','utf8'));
   const season=JSON.parse(await fs.readFile('data/player-stats.json','utf8'));
+  const catalog=JSON.parse(await fs.readFile('nhl_goalies.json','utf8'));
   const game=Object.values(basic.scores).flat().find(g=>['OFF','FINAL'].includes(g.gameState));
   assert.ok(game,'committed schedule contains a completed game');
   const page=await browser.newPage({viewport:{width:390,height:800}});
   const remote=[],local=[];
   let failBasic=false;
   try{
-    await page.clock.setFixedTime(new Date(Math.max(Date.parse(basic.updatedAt),Date.parse(season.updatedAt))+60000));
+    await page.clock.setFixedTime(new Date(Math.max(Date.parse(basic.updatedAt),Date.parse(season.updatedAt),Date.parse(catalog.updatedAt))+60000));
     page.on('request',req=>{const url=req.url();if(url.includes('banger-nhl-live-vol2'))remote.push(url);if(url.includes('/data/'))local.push(url)});
     await page.route('https://raw.githubusercontent.com/**',r=>r.abort());
     await page.route('**/data/nhl.json',r=>failBasic?r.fulfill({status:503,json:{}}):r.continue());
@@ -23,7 +24,6 @@ async function checkLocalOnly(browser){
     await page.route('**/data/games/'+game.id+'.json',r=>r.fulfill({json:detail}));
     await page.goto('http://127.0.0.1:8765/index.html?data=local#home',{waitUntil:'load'});
     await page.waitForFunction(()=>document.querySelector('#source-label').textContent.includes('VLASTNÍ'));
-    const catalog=JSON.parse(await fs.readFile('nhl_goalies.json','utf8'));
     await page.locator('#nav button[data-tab="goalies"]').click();
     await page.locator('[data-goalie-team="DAL"]').waitFor();
     assert.equal(await page.locator('[data-goalie-team]').count(),32);
@@ -61,7 +61,7 @@ async function checkLocalOnly(browser){
     console.log('Local preview survives shared-shell round trip PASS');
     assert.deepEqual(remote,[],'local-only mode must never contact VOL2, including failures');
     console.log('Local-only public data PASS: schedule, season, game fixture, outage retention; VOL2 requests=0');
-  }finally{await page.close()}
+  }catch(error){console.error('Local preview failure:',await page.locator('#panel').innerText().catch(()=>''));throw error}finally{await page.close()}
 }
 
 (async () => {
