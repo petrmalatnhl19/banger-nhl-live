@@ -190,7 +190,7 @@ jobs:
 
   official-historical-shifts-preview:
     if: github.event_name == 'pull_request' && github.event.pull_request.number == 534
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     permissions:
       contents: read
@@ -205,6 +205,9 @@ jobs:
         run: python -B -m unittest -v scripts.test_official_shift_probe scripts.test_observed_special_teams
       - name: Probe official completed-game shift records
         run: python -B -m scripts.probe_official_shift_data --combinations --output "$RUNNER_TEMP/official-shift-preview.json"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Install browser for historical lineup rendering
         run: |
           npm install --no-save --no-package-lock playwright@1.58.2
