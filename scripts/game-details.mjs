@@ -1,4 +1,4 @@
-import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import {readFile,mkdir,writeFile,rename} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 const API='https://api-web.nhle.com/v1/gamecenter/';
 const name=v=>typeof v==='string'?v:v?.default||'';
@@ -19,6 +19,6 @@ export function normalize(game,box,play,now=new Date()){
 export async function collectDetails(snapshot,fetcher=fetch){
  const games=Object.values(snapshot.scores).flat().filter(g=>actual.has(g.gameState));let written=0,failed=0;await mkdir('data/games',{recursive:true});
  const get=async (id,path)=>{const r=await fetcher(API+id+'/'+path,{signal:AbortSignal.timeout(20000),headers:{Accept:'application/json'}});if(!r.ok)throw Error('HTTP '+r.status);return r.json()};
- for(let i=0;i<games.length;i+=4)await Promise.all(games.slice(i,i+4).map(async g=>{const path='data/games/'+g.id+'.json';try{let previous=null;try{previous=JSON.parse(await readFile(path,'utf8'))}catch{}if(previous&&['OFF','FINAL'].includes(previous.state)&&['OFF','FINAL'].includes(g.gameState))return;const [box,play]=await Promise.all([get(g.id,'boxscore'),get(g.id,'play-by-play')]);const detail=normalize(g,box,play);await writeFile(path,JSON.stringify(detail));written++}catch(e){failed++;console.warn('Game '+g.id+': '+e.message)}}));return {written,failed};
+ for(let i=0;i<games.length;i+=4)await Promise.all(games.slice(i,i+4).map(async g=>{const path='data/games/'+g.id+'.json';try{let previous=null;try{previous=JSON.parse(await readFile(path,'utf8'))}catch{}if(previous&&['OFF','FINAL'].includes(previous.state)&&['OFF','FINAL'].includes(g.gameState))return;const [box,play]=await Promise.all([get(g.id,'boxscore'),get(g.id,'play-by-play')]);const detail=normalize(g,box,play);await writeFile(path+'.tmp',JSON.stringify(detail));await rename(path+'.tmp',path);written++}catch(e){failed++;console.warn('Game '+g.id+': '+e.message)}}));return {written,failed};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){const d=JSON.parse(await readFile('data/nhl.json','utf8'));const result=await collectDetails(d);console.log('Game details:',result);if(result.failed)process.exitCode=1}
