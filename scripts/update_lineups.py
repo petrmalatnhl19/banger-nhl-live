@@ -283,7 +283,6 @@ def parse_secondary(raw):
     else:units[number]=players
  return fw,df,pp,pk,len(parser.rows)
 for key,slug in SLUGS.items():
- if key in teams:continue
  url="https://www.fsroundup.com/nhl/line-combinations/"+slug
  try:
   req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 (compatible; BangerNHL/1.0)","Accept":"text/html"})
@@ -292,8 +291,13 @@ for key,slug in SLUGS.items():
    print("Secondary HTTP",key,resp.status,"bytes",len(raw))
   fw,df,pp,pk,row_count=parse_secondary(raw)
   print("Secondary parsed",key,"rows",row_count,"forwards",len(fw),"defense",len(df))
-  if len(fw)>=3 and len(df)>=2:
-   teams[key]={"name":key.title(),"forwards":fw,"defense":df,"goalies":[],"injured":"","scratched":"","powerplay":[pp[n] for n in (1,2)] if all(pp.get(n) for n in (1,2)) else [],"penaltykill":[pk[n] for n in (1,2)] if all(pk.get(n) for n in (1,2)) else [],"source":url,"sourceType":"secondary"}
+  if key not in teams and len(fw)>=3 and len(df)>=2:
+   teams[key]={"name":key.title(),"forwards":fw,"defense":df,"goalies":[],"injured":"","scratched":"","source":url,"sourceType":"secondary"}
+  if key in teams:
+   for field,units in (("powerplay",pp),("penaltykill",pk)):
+    if all(units.get(n) for n in (1,2)):
+     teams[key][field]=[units[n] for n in (1,2)]
+     teams[key][field+"Source"]={"url":url,"retrievedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"publishedAt":None,"status":"undated_projection"}
  except Exception as err:print("Secondary unavailable",key,str(err))
 # Diagnostic: distinguish source discovery failures from roster validation failures.
 source_diagnostics={}
@@ -358,6 +362,8 @@ def validate_special_units(team,roster):
    if type(pid) is int and pid>0:skater_ids.setdefault(label,set()).add(pid)
  for field,size in (("powerplay",5),("penaltykill",4)):
   units=team.pop(field,[])
+  metadata=team.pop(field+"Source",None)
+  team.pop(field+"PlayerIds",None)
   verified=[]
   for unit in units:
    if len(unit)!=size:continue
@@ -368,6 +374,7 @@ def validate_special_units(team,roster):
   if len(units)==2 and len(verified)==2:
    team[field]=units
    team[field+"PlayerIds"]=verified
+   if metadata:team[field+"Source"]=metadata
 
 validated={}
 for name,team in teams.items():
