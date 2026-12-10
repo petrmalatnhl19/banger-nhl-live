@@ -1,4 +1,8 @@
 # BANGER SCHEDULER 01 — public NHL data
+
+## Production activation settings
+
+Manage `MODE`, `PUBLIC_NHL_DISPATCH_ENABLED`, `PUBLIC_NHL_NATIVE_SCHEDULES_DISABLED`, and `PUBLIC_NHL_PILOT_POLICY` in the production Worker dashboard. Wrangler uses `keep_vars = true` so automatic deployments, including builds triggered by data-only commits, retain those values. Set `MODE=shadow` and both dispatch/schedule flags to `no` when bootstrapping a new environment. The pilot policy starts empty. Before enabling controlled mode, confirm that the three native GitHub schedule gates are off and no competing import or review is active. Set `MODE=shadow` or `PUBLIC_NHL_DISPATCH_ENABLED=no` to stop dispatch, then reconcile any run before restoring native schedules.
 Separate Cloudflare Worker using the existing account; no CORE, Supabase or existing Worker changes. This is a staged implementation, not a deployed service.
 
 ## Shadow behavior
