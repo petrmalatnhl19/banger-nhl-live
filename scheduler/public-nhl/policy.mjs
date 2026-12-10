@@ -51,20 +51,56 @@ export function decide(obs, now) {
     recent[key]=a<JOBS[key].interval;
   }
   if(!Array.isArray(obs.prs)) return stop('unknown_pull_requests');
-  if(obs.prs.length>1) return stop('multiple_public_data_prs');
-  if(obs.prs.length===1) {
-    const pr=obs.prs[0], key=identifyPR(pr);
-    if(!key) return stop('unexpected_pull_request');
-    if(pr.mergeable!==true || pr.base?.sha!==obs.main ||
-       obs.comparison?.status!=='ahead'||obs.comparison?.behind_by!==0) return stop('pr_requires_rebase_or_refresh');
-    if(!readyChecks(obs.checks)) return stop('ci_not_ready');
-    const maxAge=key==='basic'?30*minute:120*minute;
-    const candidateAge=age(obs.candidateTimestamp,now);
-    const publishedAge=age(obs.snapshots?.[key],now);
-    if(candidateAge===null||publishedAge===null||candidateAge>maxAge||candidateAge>=publishedAge)
-      return stop('candidate_stale_or_not_newer');
-    return recent.review ? stop('review_cooldown') :
-      {action:'review',reason:'validated_pr_ready',pr:pr.number,head:pr.head.sha};
+  if(obs.prs.length){
+    // All candidates must be independently identified and observed. A duplicate,
+    // foreign or incomplete candidate never authorizes a refresh or review.
+    const keys=obs.prs.map(identifyPR);
+    if(keys.some(k=>!k)||new Set(keys).size!==keys.length||
+       new Set(obs.prs.map(p=>p.number)).size!==keys.length) return stop('unexpected_pull_request');
+    if(!Array.isArray(obs.candidates)||obs.candidates.length!==keys.length)
+      return stop('incomplete_pr_evidence');
+    const reviewable=[],refreshable=[];
+    let waitReason='ci_not_ready';
+    for(let i=0;i<keys.length;i++){
+      const pr=obs.prs[i],key=keys[i];
+      const ev=obs.candidates.find(e=>e?.number===pr.number&&e?.head===pr.head.sha);
+      if(!ev||!sha(pr.base?.sha)||!Array.isArray(ev.checks))return stop('incomplete_pr_evidence');
+      const c=ev.comparison;
+      const current=c?.status==='ahead'&&c.behind_by===0&&pr.base.sha===obs.main;
+      const behind=['diverged','behind'].includes(c?.status)&&Number.isSafeInteger(c.behind_by)&&c.behind_by>0;
+      if(!current&&!behind)return stop('uncertain_pr_ancestry');
+      const candidateAge=age(ev.timestamp,now),publishedAge=age(obs.snapshots?.[key],now);
+      if(candidateAge===null||publishedAge===null)return stop('invalid_candidate_timestamp');
+      const stale=candidateAge>(key==='basic'?30*minute:120*minute)||candidateAge>=publishedAge;
+      if(current&&!stale&&pr.mergeable===true&&readyChecks(ev.checks)){
+        reviewable.push({action:'review',reason:'validated_pr_ready',pr:pr.number,head:pr.head.sha,key});
+        continue;
+      }
+      // Never replace a branch while required checks are pending or absent.
+      // Completed failures can justify regeneration of stale data, never merge.
+      const terminal=ev.checks.length>0&&ev.checks.every(c=>c.status==='completed'&&typeof c.conclusion==='string')&&
+        REQUIRED_CHECKS.every(name=>ev.checks.some(c=>c.name===name&&c.app?.slug==='github-actions'));
+      if((behind||stale)&&terminal&&typeof pr.mergeable==='boolean'){
+        waitReason='candidate_refresh_cooldown';
+        if(!recent[key]&&publishedAge>=JOBS[key].interval)
+          refreshable.push({action:key,reason:behind?'candidate_behind_main':'candidate_stale_or_not_newer',
+            pr:pr.number,head:pr.head.sha,overdue:publishedAge/JOBS[key].interval});
+      }
+    }
+    // A verified, current candidate is more valuable than a new collection.
+    // Python merge gate still independently reviews all payloads and refs.
+    if(reviewable.length){
+      if(recent.review)return stop('review_cooldown');
+      reviewable.sort((a,b)=>IMPORTS.indexOf(a.key)-IMPORTS.indexOf(b.key));
+      const {key,...plan}=reviewable[0];return plan;
+    }
+    // Do not refresh any candidate while another has unresolved CI.
+    if(obs.candidates.some(e=>!e.checks.length||e.checks.some(c=>c.status!=='completed')))return stop('ci_not_ready');
+    if(refreshable.length){
+      refreshable.sort((a,b)=>b.overdue-a.overdue||IMPORTS.indexOf(a.action)-IMPORTS.indexOf(b.action));
+      const {overdue,...plan}=refreshable[0];return plan;
+    }
+    return stop(waitReason);
   }
   if(!obs.snapshots) return stop('unknown_snapshots');
   const due=[];

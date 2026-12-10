@@ -18,9 +18,12 @@ const inputs={MODE:'controlled',PUBLIC_NHL_DISPATCH_ENABLED:'yes',
   PUBLIC_NHL_NATIVE_SCHEDULES_DISABLED:'yes',PUBLIC_NHL_PILOT_POLICY:'public-nhl-pilot-v1',
   GITHUB_DISPATCH_ACTOR_ID:String(ACTOR),GITHUB_READ_TOKEN:'read-fixture',GITHUB_DISPATCH_TOKEN:'write-fixture'};
 const when=m=>new Date(Date.now()-m*MIN).toISOString();
-function fixture({dispatchStatus=200,failRead=false,redirectRead=false,invalidAggregate=false,invalidExact=false}={}){
+function fixture({dispatchStatus=200,failRead=false,redirectRead=false,invalidAggregate=false,invalidExact=false,stalePRs=false}={}){
   const calls=[];let created=null,terminal=false;
-  const compact=metadataFixture({basic:when(45),season:when(1),historical:when(1)});
+  const compact=metadataFixture({basic:when(45),season:when(stalePRs?600:1),historical:when(1)});
+  const candidates=['basic','season'].map((key,i)=>({number:545+i,state:'open',draft:false,mergeable:true,title:JOBS[key].title,
+    head:{ref:JOBS[key].branch,sha:(i+2).toString(16).repeat(40),repo:{full_name:REPO}},
+    base:{ref:'main',sha:'d'.repeat(40)}}));
   async function outbound(req){
     const u=new URL(req.url);
     calls.push({method:req.method,path:u.pathname,query:u.search});
@@ -33,7 +36,7 @@ function fixture({dispatchStatus=200,failRead=false,redirectRead=false,invalidAg
       return dispatchStatus===200?Response.json({workflow_run_id:RUN}):new Response(null,{status:dispatchStatus,headers:dispatchStatus===302?{Location:'https://example.invalid/never-follow'}:{}});
     }
     assert.equal(req.method,'GET');
-    assert.equal(req.headers.get('authorization'),'Bearer read-fixture');
+    assert.equal(req.headers.get('authorization'),u.pathname.endsWith('/check-runs')?null:'Bearer read-fixture');
     if(failRead)return new Response(null,{status:429});
     if(redirectRead)return new Response(null,{status:302,headers:{Location:'https://example.invalid/never-follow'}});
     if(u.pathname.endsWith('/branches/main'))return Response.json({commit:{sha:MAIN}});
@@ -50,12 +53,20 @@ function fixture({dispatchStatus=200,failRead=false,redirectRead=false,invalidAg
     if(u.pathname.includes('/actions/workflows/')&&u.searchParams.has('status')&&invalidExact)
       return Response.json({total_count:1,workflow_runs:[]});
     if(u.pathname.includes('/actions/workflows/')||u.pathname.endsWith('/actions/runs'))return Response.json({total_count:0,workflow_runs:[]});
+    if(stalePRs&&u.pathname.includes('/pulls/'))return Response.json(candidates.find(p=>p.number===Number(u.pathname.split('/').pop())));
+    if(stalePRs&&u.pathname.includes('/compare/'))return Response.json({status:'diverged',behind_by:1});
+    if(stalePRs&&u.pathname.endsWith('/check-runs'))return Response.json({total_count:2,check_runs:['frontend-smoke','browser-smoke'].map(name=>({name,status:'completed',conclusion:'success',app:{slug:'github-actions'}}))});
+    if(stalePRs&&u.pathname.includes('/contents/')&&u.searchParams.get('ref')!==MAIN){
+      const p=candidates.find(p=>p.head.sha===u.searchParams.get('ref'));
+      const key=['basic','season'].find(k=>JOBS[k].branch===p?.head.ref);
+      assert.ok(key);return Response.json({[JOBS[key].field]:when(40)});
+    }
     if(u.pathname.includes('/contents/')){
       assert.equal(u.searchParams.get('ref'),MAIN);
       if(u.pathname.endsWith('/contents/data'))return Response.json(compact.directory);
       const name=u.pathname.split('/contents/')[1];assert.ok(compact.payloads[name]);return Response.json(compact.payloads[name]);
     }
-    if(u.pathname.endsWith('/pulls'))return Response.json([]);
+    if(u.pathname.endsWith('/pulls'))return Response.json(stalePRs?candidates:[]);
     throw new Error('unexpected fixture route');
   }
   return {outbound,calls,finish(){terminal=true},posts(){return calls.filter(c=>c.method==='POST').length}};
@@ -161,5 +172,14 @@ test('real workerd: malformed exact evidence remains a failed tick',async t=>{
     assert.notEqual((await tick()).outcome,'ok');
     assert.equal(f.calls.length,10);assert.equal(f.posts(),0);
     assert.ok(!f.calls.some(c=>c.path.includes('/contents/')));
+  });
+});
+
+test('real workerd: two stale PRs are observed in shadow with no write and bounded requests',async t=>{
+  const f=fixture({stalePRs:true});
+  await isolated(t,f,{MODE:'shadow',GITHUB_READ_TOKEN:'read-fixture'},async({tick})=>{
+    assert.equal((await tick()).outcome,'ok');assert.equal(f.posts(),0);
+    assert.equal(f.calls.length,24);
+    assert.equal(f.calls.filter(c=>c.path.endsWith('/check-runs')).length,2);
   });
 });

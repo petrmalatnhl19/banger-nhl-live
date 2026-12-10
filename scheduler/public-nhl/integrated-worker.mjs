@@ -45,9 +45,9 @@ function project(o){
     prs:o.prs.map(p=>({number:p.number,state:p.state,draft:p.draft,title:p.title,mergeable:p.mergeable,
       head:{ref:p.head?.ref,sha:p.head?.sha,repo:{full_name:p.head?.repo?.full_name}},
       base:{ref:p.base?.ref,sha:p.base?.sha}})),
-    comparison:o.comparison?{status:o.comparison.status,behind_by:o.comparison.behind_by}:null,
-    checks:o.checks?.map(c=>({name:c.name,status:c.status,conclusion:c.conclusion,app:{slug:c.app?.slug}})),
-    candidateTimestamp:o.candidateTimestamp};
+    candidates:o.candidates?.map(e=>({number:e.number,head:e.head,timestamp:e.timestamp,
+      comparison:e.comparison?{status:e.comparison.status,behind_by:e.comparison.behind_by}:null,
+      checks:e.checks?.map(c=>({name:c.name,status:c.status,conclusion:c.conclusion,app:{slug:c.app?.slug}}))}))};
 }
 export async function integratedTick(env,scheduledTime,{fetcher=(...args)=>globalThis.fetch(...args),clock=Date.now,log=console.log}={}){
   if(env.MODE==='disabled'||env.MODE==='shadow')
