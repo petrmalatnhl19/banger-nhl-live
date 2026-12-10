@@ -19,7 +19,9 @@ function authorized(env){
     Number.isSafeInteger(a.actorId)&&a.actorId>0&&
     typeof env.GITHUB_DISPATCH_TOKEN==='string'&&env.GITHUB_DISPATCH_TOKEN.trim().length>0&&
     typeof env.GITHUB_READ_TOKEN==='string'&&env.GITHUB_READ_TOKEN.trim().length>0&&
-    env.GITHUB_DISPATCH_TOKEN!==env.GITHUB_READ_TOKEN;
+    env.GITHUB_DISPATCH_TOKEN!==env.GITHUB_READ_TOKEN&&
+    typeof env.GITHUB_PUBLIC_CHECKS_TOKEN==='string'&&env.GITHUB_PUBLIC_CHECKS_TOKEN.trim().length>0&&
+    env.GITHUB_PUBLIC_CHECKS_TOKEN!==env.GITHUB_DISPATCH_TOKEN&&env.GITHUB_PUBLIC_CHECKS_TOKEN!==env.GITHUB_READ_TOKEN;
 }
 function tickValid(time,now){
   return Number.isFinite(time)&&Number.isFinite(now)&&time<=now+120_000&&now-time<=600_000;
@@ -57,7 +59,7 @@ export async function integratedTick(env,scheduledTime,{fetcher=(...args)=>globa
   if(!env.PUBLIC_NHL_COORDINATOR)return unavailable('missing_coordinator');
   // First observation occurs here, second in a distinct internal DO invocation.
   // This avoids exceeding the Free plan's 50 external requests per invocation.
-  const read=createReader(env.GITHUB_READ_TOKEN,fetcher);
+  const read=createReader(env.GITHUB_READ_TOKEN,fetcher,env.GITHUB_PUBLIC_CHECKS_TOKEN);
   const firstObservation=project(await observe(read)),firstObservedAt=clock();
   const stub=env.PUBLIC_NHL_COORDINATOR.get(env.PUBLIC_NHL_COORDINATOR.idFromName('public-nhl-v1'));
   const response=await stub.fetch(internalURL,{method:'POST',headers:{'Content-Type':'application/json'},
@@ -77,7 +79,7 @@ export class PublicNHLCoordinator {
     try{
       const payload=await request.json();
       if(!tickValid(payload?.scheduledTime,Date.now()))return Response.json(unavailable('invalid_or_delayed_tick'));
-      const read=createReader(this.env.GITHUB_READ_TOKEN);
+      const read=createReader(this.env.GITHUB_READ_TOKEN,undefined,this.env.GITHUB_PUBLIC_CHECKS_TOKEN);
       const result=await controlledTick({authorization:authorization(this.env),ledger:this.ledger,
         firstObservation:payload.firstObservation,firstObservedAt:payload.firstObservedAt,
         observe:()=>observe(read),

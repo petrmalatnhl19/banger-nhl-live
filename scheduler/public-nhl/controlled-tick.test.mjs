@@ -64,14 +64,14 @@ test('default disabled, controlled flags missing, and identical secrets all bloc
   const noNetwork=()=>{throw Error('unexpected network')};
   assert.equal((await integratedTick({MODE:'disabled'},NOW,{clock:()=>NOW,fetcher:noNetwork})).reason,'disabled');
   const env={MODE:'controlled',PUBLIC_NHL_DISPATCH_ENABLED:'yes',PUBLIC_NHL_PILOT_POLICY:'public-nhl-pilot-v1',
-    PUBLIC_NHL_NATIVE_SCHEDULES_DISABLED:'yes',GITHUB_DISPATCH_ACTOR_ID:'1234',GITHUB_READ_TOKEN:'same',GITHUB_DISPATCH_TOKEN:'same'};
+    PUBLIC_NHL_NATIVE_SCHEDULES_DISABLED:'yes',GITHUB_DISPATCH_ACTOR_ID:'1234',GITHUB_READ_TOKEN:'same',GITHUB_DISPATCH_TOKEN:'same',GITHUB_PUBLIC_CHECKS_TOKEN:'checks'};
   assert.equal((await integratedTick(env,NOW,{clock:()=>NOW,fetcher:noNetwork})).reason,'authorization_required');
   assert.equal((await integratedTick({...env,GITHUB_DISPATCH_TOKEN:'different'},NOW,{clock:()=>NOW,fetcher:noNetwork})).reason,'missing_coordinator');
   assert.equal(integrated.fetch().status,404);
 });
 test('outer controlled tick forwards only internal projected observation, no POST to GitHub',async()=>{
   const calls=[];const env={MODE:'controlled',PUBLIC_NHL_DISPATCH_ENABLED:'yes',PUBLIC_NHL_PILOT_POLICY:'public-nhl-pilot-v1',
-    PUBLIC_NHL_NATIVE_SCHEDULES_DISABLED:'yes',GITHUB_DISPATCH_ACTOR_ID:'1234',GITHUB_READ_TOKEN:'read',GITHUB_DISPATCH_TOKEN:'write',
+    PUBLIC_NHL_NATIVE_SCHEDULES_DISABLED:'yes',GITHUB_DISPATCH_ACTOR_ID:'1234',GITHUB_READ_TOKEN:'read',GITHUB_DISPATCH_TOKEN:'write',GITHUB_PUBLIC_CHECKS_TOKEN:'checks',
     PUBLIC_NHL_COORDINATOR:{idFromName(name){assert.equal(name,'public-nhl-v1');return name},get(){return {fetch:async(url,init)=>{
       assert.equal(url,'https://public-nhl-coordinator.invalid/tick');const body=JSON.parse(init.body);
       assert.equal(body.firstObservation.main,MAIN);assert.equal(body.firstObservedAt,NOW);

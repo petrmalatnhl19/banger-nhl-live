@@ -16,7 +16,7 @@ const MAIN='a'.repeat(40),MIN=60_000,RUN=1234,ACTOR=5678;
 const API='https://api.github.com/repos/'+REPO;
 const inputs={MODE:'controlled',PUBLIC_NHL_DISPATCH_ENABLED:'yes',
   PUBLIC_NHL_NATIVE_SCHEDULES_DISABLED:'yes',PUBLIC_NHL_PILOT_POLICY:'public-nhl-pilot-v1',
-  GITHUB_DISPATCH_ACTOR_ID:String(ACTOR),GITHUB_READ_TOKEN:'read-fixture',GITHUB_DISPATCH_TOKEN:'write-fixture'};
+  GITHUB_DISPATCH_ACTOR_ID:String(ACTOR),GITHUB_READ_TOKEN:'read-fixture',GITHUB_DISPATCH_TOKEN:'write-fixture',GITHUB_PUBLIC_CHECKS_TOKEN:'checks-fixture'};
 const when=m=>new Date(Date.now()-m*MIN).toISOString();
 function fixture({dispatchStatus=200,failRead=false,redirectRead=false,invalidAggregate=false,invalidExact=false,stalePRs=false}={}){
   const calls=[];let created=null,terminal=false;
@@ -36,7 +36,7 @@ function fixture({dispatchStatus=200,failRead=false,redirectRead=false,invalidAg
       return dispatchStatus===200?Response.json({workflow_run_id:RUN}):new Response(null,{status:dispatchStatus,headers:dispatchStatus===302?{Location:'https://example.invalid/never-follow'}:{}});
     }
     assert.equal(req.method,'GET');
-    assert.equal(req.headers.get('authorization'),u.pathname.endsWith('/check-runs')?null:'Bearer read-fixture');
+    assert.equal(req.headers.get('authorization'),u.pathname.endsWith('/check-runs')?'Bearer checks-fixture':'Bearer read-fixture');
     if(failRead)return new Response(null,{status:429});
     if(redirectRead)return new Response(null,{status:302,headers:{Location:'https://example.invalid/never-follow'}});
     if(u.pathname.endsWith('/branches/main'))return Response.json({commit:{sha:MAIN}});
@@ -177,7 +177,7 @@ test('real workerd: malformed exact evidence remains a failed tick',async t=>{
 
 test('real workerd: two stale PRs are observed in shadow with no write and bounded requests',async t=>{
   const f=fixture({stalePRs:true});
-  await isolated(t,f,{MODE:'shadow',GITHUB_READ_TOKEN:'read-fixture'},async({tick})=>{
+  await isolated(t,f,{MODE:'shadow',GITHUB_READ_TOKEN:'read-fixture',GITHUB_PUBLIC_CHECKS_TOKEN:'checks-fixture'},async({tick})=>{
     assert.equal((await tick()).outcome,'ok');assert.equal(f.posts(),0);
     assert.equal(f.calls.length,24);
     assert.equal(f.calls.filter(c=>c.path.endsWith('/check-runs')).length,2);
