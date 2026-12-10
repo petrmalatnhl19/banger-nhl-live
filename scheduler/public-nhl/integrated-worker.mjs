@@ -1,11 +1,12 @@
 // Separate public data scheduler candidate. Disabled by default; no public endpoint.
 import shadow,{API,createReader,observe,shadowTick,observationReason} from './worker.mjs';
-import {JOBS,decide} from './policy.mjs';
+import {JOBS} from './policy.mjs';
 import {DispatchLedger} from './dispatch-ledger.mjs';
 import {controlledTick} from './controlled-tick.mjs';
 import {dispatchRequest} from './dispatch-pilot.mjs';
 
 const internalURL='https://public-nhl-coordinator.invalid/tick';
+const observationURL='https://public-nhl-coordinator.invalid/observe';
 const unavailable=reason=>({status:'blocked',reason});
 function authorization(env){
   return {mode:env.MODE,enabled:env.PUBLIC_NHL_DISPATCH_ENABLED==='yes',
@@ -51,27 +52,36 @@ function project(o){
       comparison:e.comparison?{status:e.comparison.status,behind_by:e.comparison.behind_by}:null,
       checks:e.checks?.map(c=>({name:c.name,status:c.status,conclusion:c.conclusion,app:{slug:c.app?.slug}}))}))};
 }
-export async function integratedTick(env,scheduledTime,{fetcher=(...args)=>globalThis.fetch(...args),clock=Date.now,log=console.log}={}){
-  if(env.MODE==='disabled'||env.MODE==='shadow')
-    return shadowTick(env,scheduledTime,{fetcher,now:clock(),log});
-  if(!authorized(env))return unavailable('authorization_required');
-  if(!tickValid(scheduledTime,clock()))return unavailable('invalid_or_delayed_tick');
+export async function integratedTick(env,scheduledTime,{clock=Date.now,log=console.log}={}){
+  if(env.MODE==='disabled')return {action:null,reason:'disabled'};
+  const shadowMode=env.MODE==='shadow';
+  if(!shadowMode&&!authorized(env))return unavailable('authorization_required');
+  if(!tickValid(scheduledTime,clock())){
+    if(shadowMode)throw new Error('invalid_or_delayed_tick');
+    return unavailable('invalid_or_delayed_tick');
+  }
   if(!env.PUBLIC_NHL_COORDINATOR)return unavailable('missing_coordinator');
-  // First observation occurs here, second in a distinct internal DO invocation.
-  // This avoids exceeding the Free plan's 50 external requests per invocation.
-  const read=createReader(env.GITHUB_READ_TOKEN,fetcher,env.GITHUB_PUBLIC_CHECKS_TOKEN);
-  const firstObservation=project(await observe(read,{dispatchHistoryOnly:true})),firstObservedAt=clock();
   const stub=env.PUBLIC_NHL_COORDINATOR.get(env.PUBLIC_NHL_COORDINATOR.idFromName('public-nhl-v1'));
-  const response=await stub.fetch(internalURL,{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({scheduledTime,firstObservation,firstObservedAt})});
+  const headers={'Content-Type':'application/json'};
+  const observation=await stub.fetch(observationURL,{method:'POST',headers,body:JSON.stringify({scheduledTime})});
+  if(!observation.ok)throw new Error(safeRuntimeReason(new Error((await observation.json()).reason)));
+  if(shadowMode){
+    const {plan,record}=await observation.json();
+    log(record);
+    return plan;
+  }
+  // Two fresh GitHub reads remain in separate invocations. Forward only
+  // the projected evidence so the cron does not parse GitHub responses.
+  const response=await stub.fetch(internalURL,{method:'POST',headers,body:await observation.text()});
   if(!response.ok)throw new Error('coordinator_failed');
   const result=await response.json();
   log(JSON.stringify({kind:'PUBLIC_NHL_CONTROLLED_TICK',checkedAt:new Date(clock()).toISOString(),result}));
   return result;
 }
 export class PublicNHLCoordinator {
-  constructor(ctx,env){this.env=env;this.ledger=new DispatchLedger(ctx.storage);this.busy=false;}
+  constructor(ctx,env){this.env=env;this.storage=ctx.storage;this.busy=false;}
   async fetch(request){
+    if(request.url===observationURL&&request.method==='POST')return this.readObservation(request);
     if(request.url!==internalURL||request.method!=='POST')return new Response('Not found',{status:404});
     if(!authorized(this.env))return Response.json(unavailable('authorization_required'));
     if(this.busy)return Response.json(unavailable('coordinator_busy'));
@@ -80,6 +90,7 @@ export class PublicNHLCoordinator {
       const payload=await request.json();
       if(!tickValid(payload?.scheduledTime,Date.now()))return Response.json(unavailable('invalid_or_delayed_tick'));
       const read=createReader(this.env.GITHUB_READ_TOKEN,undefined,this.env.GITHUB_PUBLIC_CHECKS_TOKEN);
+      this.ledger??=new DispatchLedger(this.storage);
       const result=await controlledTick({authorization:authorization(this.env),ledger:this.ledger,
         firstObservation:payload.firstObservation,firstObservedAt:payload.firstObservedAt,
         observe:()=>observe(read,{dispatchHistoryOnly:true}),
@@ -92,11 +103,30 @@ export class PublicNHLCoordinator {
       return Response.json({status:'uncertain',reason:'coordinator_error'},{status:503});
     }finally{this.busy=false;}
   }
+  async readObservation(request){
+    const shadowMode=this.env.MODE==='shadow';
+    if(!shadowMode&&!authorized(this.env))
+      return Response.json(unavailable('authorization_required'),{status:403});
+    try{
+      const {scheduledTime}=await request.json();
+      if(!tickValid(scheduledTime,Date.now()))throw new Error('invalid_or_delayed_tick');
+      if(shadowMode){
+        let record;
+        const plan=await shadowTick(this.env,scheduledTime,{log:line=>{record=line;}});
+        return Response.json({plan,record});
+      }
+      const read=createReader(this.env.GITHUB_READ_TOKEN,undefined,this.env.GITHUB_PUBLIC_CHECKS_TOKEN);
+      const firstObservation=project(await observe(read,{dispatchHistoryOnly:true}));
+      return Response.json({scheduledTime,firstObservation,firstObservedAt:Date.now()});
+    }catch(error){
+      return Response.json({reason:safeRuntimeReason(error)},{status:503});
+    }
+  }
 }
 function safeRuntimeReason(error){
   const reason=observationReason(error);if(reason)return reason;
   const message=error?.message;
-  if(typeof message==='string'&&/^(github_http_\d{3}|missing_read_token|invalid_github_response|invalid_or_delayed_tick|unsupported_mode|coordinator_failed)$/.test(message))return message;
+  if(typeof message==='string'&&/^(github_http_\d{3}|missing_read_token|invalid_github_response|invalid_or_delayed_tick|unsupported_mode|coordinator_failed|authorization_required|runtime_unclassified|runtime_illegal_invocation|runtime_timeout_api)$/.test(message))return message;
   if(typeof message==='string'&&/illegal invocation/i.test(message))return 'runtime_illegal_invocation';
   if(typeof message==='string'&&/AbortSignal\.timeout/.test(message))return 'runtime_timeout_api';
   return 'runtime_unclassified';

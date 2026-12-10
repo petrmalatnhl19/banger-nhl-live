@@ -4,7 +4,6 @@ import {JOBS,REPO} from './policy.mjs';
 import {controlledTick} from './controlled-tick.mjs';
 import integrated,{integratedTick,createSender,PublicNHLCoordinator} from './integrated-worker.mjs';
 import {dispatchRequest} from './dispatch-pilot.mjs';
-import {metadataFixture} from './metadata-fixture.mjs';
 
 const NOW=Date.parse('2026-12-09T15:00:00Z'),MIN=60000,MAIN='a'.repeat(40);
 const stamp=m=>new Date(NOW-m*MIN).toISOString();
@@ -61,32 +60,37 @@ test('sender only transmits exact allowlisted request and never follows redirect
   assert.equal(calls.length,1);
 });
 test('default disabled, controlled flags missing, and identical secrets all block',async()=>{
-  const noNetwork=()=>{throw Error('unexpected network')};
-  assert.equal((await integratedTick({MODE:'disabled'},NOW,{clock:()=>NOW,fetcher:noNetwork})).reason,'disabled');
+  assert.equal((await integratedTick({MODE:'disabled'},NOW,{clock:()=>NOW})).reason,'disabled');
   const env={MODE:'controlled',PUBLIC_NHL_DISPATCH_ENABLED:'yes',PUBLIC_NHL_PILOT_POLICY:'public-nhl-pilot-v1',
     PUBLIC_NHL_NATIVE_SCHEDULES_DISABLED:'yes',GITHUB_DISPATCH_ACTOR_ID:'1234',GITHUB_READ_TOKEN:'same',GITHUB_DISPATCH_TOKEN:'same',GITHUB_PUBLIC_CHECKS_TOKEN:'checks'};
-  assert.equal((await integratedTick(env,NOW,{clock:()=>NOW,fetcher:noNetwork})).reason,'authorization_required');
-  assert.equal((await integratedTick({...env,GITHUB_DISPATCH_TOKEN:'different'},NOW,{clock:()=>NOW,fetcher:noNetwork})).reason,'missing_coordinator');
+  assert.equal((await integratedTick(env,NOW,{clock:()=>NOW})).reason,'authorization_required');
+  assert.equal((await integratedTick({...env,GITHUB_DISPATCH_TOKEN:'different'},NOW,{clock:()=>NOW})).reason,'missing_coordinator');
   assert.equal(integrated.fetch().status,404);
 });
 test('outer controlled tick forwards only internal projected observation, no POST to GitHub',async()=>{
-  const calls=[];const env={MODE:'controlled',PUBLIC_NHL_DISPATCH_ENABLED:'yes',PUBLIC_NHL_PILOT_POLICY:'public-nhl-pilot-v1',
+  const calls=[];
+  const evidence={scheduledTime:NOW,firstObservation:obs(),firstObservedAt:NOW};
+  const env={MODE:'controlled',PUBLIC_NHL_DISPATCH_ENABLED:'yes',PUBLIC_NHL_PILOT_POLICY:'public-nhl-pilot-v1',
     PUBLIC_NHL_NATIVE_SCHEDULES_DISABLED:'yes',GITHUB_DISPATCH_ACTOR_ID:'1234',GITHUB_READ_TOKEN:'read',GITHUB_DISPATCH_TOKEN:'write',GITHUB_PUBLIC_CHECKS_TOKEN:'checks',
     PUBLIC_NHL_COORDINATOR:{idFromName(name){assert.equal(name,'public-nhl-v1');return name},get(){return {fetch:async(url,init)=>{
-      assert.equal(url,'https://public-nhl-coordinator.invalid/tick');const body=JSON.parse(init.body);
-      assert.equal(body.firstObservation.main,MAIN);assert.equal(body.firstObservedAt,NOW);
-      assert.ok(!init.body.includes('test-secret'));return Response.json({status:'blocked',reason:'test_only'});
+      calls.push(url);assert.equal(init.method,'POST');
+      if(url==='https://public-nhl-coordinator.invalid/observe'){
+        assert.deepEqual(JSON.parse(init.body),{scheduledTime:NOW});
+        return Response.json(evidence);
+      }
+      assert.equal(url,'https://public-nhl-coordinator.invalid/tick');
+      assert.deepEqual(JSON.parse(init.body),evidence);
+      return Response.json({status:'blocked',reason:'test_only'});
     }}}}};
-  const compact=metadataFixture(obs().snapshots);
-  const fetcher=async(url,init)=>{assert.equal(init.method,'GET');calls.push(url);let data;
-    if(url.endsWith('/branches/main'))data={commit:{sha:MAIN}};
-    else if(url.includes('/actions/workflows/')||url.includes('/actions/runs?'))data={total_count:0,workflow_runs:[]};
-    else if(url.includes('/contents/data?'))data=compact.directory;
-    else if(url.includes('/contents/')){data=compact.payloads[url.split('/contents/')[1].split('?')[0]];assert.ok(data)}
-    else if(url.includes('/pulls?'))data=[];else throw Error('unexpected url');
-    return {ok:true,status:200,json:async()=>data};};
-  const result=await integratedTick(env,NOW,{fetcher,clock:()=>NOW,log:()=>{}});
-  assert.equal(result.reason,'test_only');assert.ok(calls.length<50);
+  const result=await integratedTick(env,NOW,{clock:()=>NOW,log:()=>{}});
+  assert.equal(result.reason,'test_only');assert.equal(calls.length,2);
+});
+test('shadow coordinator rejects dispatch without opening the ledger',async()=>{
+  const storage={get sql(){throw Error('shadow must not open the ledger');}};
+  const coordinator=new PublicNHLCoordinator({storage},{MODE:'shadow'});
+  const url='https://public-nhl-coordinator.invalid/tick';
+  const response=await coordinator.fetch(new Request(url,{method:'POST'}));
+  assert.deepEqual(await response.json(),{status:'blocked',reason:'authorization_required'});
 });
 
 // Verify test-only entrypoint module linkage before launching the workerd runtime.
