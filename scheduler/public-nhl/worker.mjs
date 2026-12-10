@@ -73,6 +73,39 @@ function exactFile(entries,path){
   const found=entries.filter(item=>item?.path===path);
   return found.length===1&&found[0].type==='file'&&validSHA(found[0].sha)?found[0]:null;
 }
+function metadataTimestamp(record,path,blobSha){
+  if(record&&typeof record==='object'&&Object.keys(record).length===4&&
+     record.version===1&&record.path===path&&record.blobSha===blobSha&&
+     typeof record.timestamp==='string'&&/(Z|[+-]\d\d:\d\d)$/.test(record.timestamp)&&
+     Number.isFinite(Date.parse(record.timestamp)))return record.timestamp;
+  return null;
+}
+async function candidateMetadataTimestamp(comparison,path){
+  const files=comparison?.files;
+  if(!Array.isArray(files)||files.length>=300)return null;
+  const findChanged=filename=>{
+    const matches=files.filter(file=>file?.filename===filename);
+    if(matches.length!==1)return null;
+    const file=matches[0];
+    return ['added','modified'].includes(file.status)&&validSHA(file.sha)?file:null;
+  };
+  const source=findChanged(path),metadata=findChanged(metadataPath(path));
+  const patch=metadata?.patch;
+  if(!source||typeof patch!=='string'||patch.length>1200)return null;
+  // The collector emits one JSON line with a final newline. Verify the
+  // reconstructed Git blob so a partial patch cannot establish freshness.
+  const added=patch.split('\n').slice(1).filter(line=>line.startsWith('+'));
+  if(added.length!==1)return null;
+  const content=added[0].slice(1)+'\n';
+  const encoder=new TextEncoder(),size=encoder.encode(content).length;
+  if(size>512)return null;
+  const data=encoder.encode('blob '+size+'\0'+content);
+  const digest=new Uint8Array(await crypto.subtle.digest('SHA-1',data));
+  const sha=Array.from(digest,byte=>byte.toString(16).padStart(2,'0')).join('');
+  if(sha!==metadata.sha)return null;
+  try{return metadataTimestamp(JSON.parse(content),path,source.sha);}
+  catch{return null;}
+}
 export async function publishedSnapshots(read,sha){
   requireShape(validSHA(sha),'snapshot_identity');
   // GitHub directory entries give the actual immutable blob identities without
@@ -88,10 +121,7 @@ export async function publishedSnapshots(read,sha){
     let value=null;
     if(source&&meta&&Number.isSafeInteger(meta.size)&&meta.size>0&&meta.size<=512){
       const record=await read('/contents/'+metaPath+'?ref='+sha,true);
-      if(record&&typeof record==='object'&&Object.keys(record).length===4&&
-         record.version===1&&record.path===job.path&&record.blobSha===source.sha&&
-         typeof record.timestamp==='string'&&/(Z|[+-]\d\d:\d\d)$/.test(record.timestamp)&&
-         Number.isFinite(Date.parse(record.timestamp)))value=record.timestamp;
+      value=metadataTimestamp(record,job.path,source.sha);
     }
     // A missing, oversized or mismatched sidecar never establishes freshness.
     // Read the original pinned payload in those cases. API failures still abort.
@@ -100,7 +130,7 @@ export async function publishedSnapshots(read,sha){
   }
   return {snapshots,sources};
 }
-export async function observe(read) {
+export async function observe(read,{dispatchHistoryOnly=false}={}) {
   const main=await mainSHA(read);
   const active={},latest={};let snapshots={};
   // Probe all five active statuses repository-wide, with no age cutoff.
@@ -127,9 +157,16 @@ export async function observe(read) {
     return {main,active,latest,snapshots,prs:[],complete:true,fallbackStatuses};
   }
   for(const key of Object.keys(JOBS)){
-    const history=runList(await read(runsPath(JOBS[key].file)),'workflow_history');
+    // A schedule can still create an Actions run after its job is disabled.
+    // Keep every event in the activity probes, but exclude these runs from
+    // cooldown once the controlled-mode authorization has been checked.
+    const path=runsPath(JOBS[key].file)+(dispatchHistoryOnly?'&event=workflow_dispatch':'');
+    const history=runList(await read(path),'workflow_history');
     latest[key]=history[0]??null;
-    if(latest[key])requireShape(latest[key].head_branch==='main','history_branch');
+    if(latest[key]){
+      requireShape(latest[key].head_branch==='main','history_branch');
+      requireShape(!dispatchHistoryOnly||latest[key].event==='workflow_dispatch','workflow_history');
+    }
   }
   const published=await publishedSnapshots(read,main);
   snapshots=published.snapshots;
@@ -151,8 +188,10 @@ export async function observe(read) {
       const comparison=await read('/compare/'+main+'...'+pr.head.sha);
       const checks=await read('/commits/'+pr.head.sha+'/check-runs?per_page=100');
       requireShape(Array.isArray(checks?.check_runs)&&checks.total_count===checks.check_runs.length,'check_list');
-      const timestamp=await snapshot(read,key,pr.head.sha);
-      obs.candidates.push({number:pr.number,head:pr.head.sha,comparison,checks:checks.check_runs,timestamp});
+      const metadata=await candidateMetadataTimestamp(comparison,JOBS[key].path);
+      const timestamp=metadata??await snapshot(read,key,pr.head.sha);
+      obs.candidates.push({number:pr.number,head:pr.head.sha,comparison,checks:checks.check_runs,
+        timestamp,timestampSource:metadata===null?'full':'metadata'});
     }
   }
   requireShape(await mainSHA(read)===main,'main_changed');
@@ -169,7 +208,9 @@ export async function shadowTick(env,scheduledTime,{fetcher=(...args)=>globalThi
   log(JSON.stringify({kind:'PUBLIC_NHL_SCHEDULER_SHADOW',checkedAt:new Date(now).toISOString(),
     scheduledAt:new Date(scheduledTime).toISOString(),main:obs.main,active:obs.active,
     snapshots:obs.snapshots,metadataSources:obs.metadataSources??{},fallbackStatuses:obs.fallbackStatuses??[],latest:Object.fromEntries(Object.entries(obs.latest).map(([k,v])=>[k,v?{id:v.id,status:v.status,conclusion:v.conclusion,createdAt:v.created_at}:null])),
-    openPRs:obs.prs.map(p=>p.number),plan,dispatched:false}));
+    openPRs:obs.prs.map(p=>p.number),
+    candidateTimestampSources:Object.fromEntries((obs.candidates??[]).map(c=>[c.number,c.timestampSource])),
+    plan,dispatched:false}));
   return plan;
 }
 export default {
