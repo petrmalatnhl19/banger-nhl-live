@@ -1,27 +1,9 @@
 {
-  "generatedAt": "2026-12-09T11:56:37.769318+00:00",
+  "generatedAt": "2026-12-10T02:54:31.992603+00:00",
   "checked": 24,
   "articlesFound": 0,
   "errors": [],
   "fixtures": [
-    {
-      "date": "2026-12-09",
-      "away": "DET",
-      "home": "NJD",
-      "priority": true
-    },
-    {
-      "date": "2026-12-09",
-      "away": "SJS",
-      "home": "LAK",
-      "priority": true
-    },
-    {
-      "date": "2026-12-09",
-      "away": "TOR",
-      "home": "DAL",
-      "priority": true
-    },
     {
       "date": "2026-12-10",
       "away": "BOS",
@@ -111,39 +93,87 @@
       "away": "NYR",
       "home": "DET",
       "priority": true
+    },
+    {
+      "date": "2026-12-12",
+      "away": "EDM",
+      "home": "OTT",
+      "priority": true
+    },
+    {
+      "date": "2026-12-12",
+      "away": "FLA",
+      "home": "DET",
+      "priority": true
+    },
+    {
+      "date": "2026-12-12",
+      "away": "NJD",
+      "home": "BOS",
+      "priority": true
+    },
+    {
+      "date": "2026-12-12",
+      "away": "NSH",
+      "home": "SEA",
+      "priority": true
+    },
+    {
+      "date": "2026-12-12",
+      "away": "PIT",
+      "home": "TBL",
+      "priority": true
+    },
+    {
+      "date": "2026-12-12",
+      "away": "UTA",
+      "home": "CHI",
+      "priority": true
+    },
+    {
+      "date": "2026-12-12",
+      "away": "VAN",
+      "home": "LAK",
+      "priority": true
+    },
+    {
+      "date": "2026-12-12",
+      "away": "VGK",
+      "home": "TOR",
+      "priority": true
+    },
+    {
+      "date": "2026-12-12",
+      "away": "WPG",
+      "home": "MIN",
+      "priority": true
+    },
+    {
+      "date": "2026-12-12",
+      "away": "WSH",
+      "home": "COL",
+      "priority": true
+    },
+    {
+      "date": "2026-12-12",
+      "away": "ANA",
+      "home": "BUF",
+      "priority": false
+    },
+    {
+      "date": "2026-12-12",
+      "away": "MTL",
+      "home": "CBJ",
+      "priority": false
+    },
+    {
+      "date": "2026-12-12",
+      "away": "STL",
+      "home": "DAL",
+      "priority": false
     }
   ],
   "attempts": [
-    {
-      "url": "https://www.nhl.com/news/detroit-red-wings-new-jersey-devils-game-preview-december-9-2026",
-      "result": "no_complete_projection",
-      "teams": []
-    },
-    {
-      "url": "https://www.nhl.com/news/new-jersey-devils-detroit-red-wings-game-preview-december-9-2026",
-      "result": "no_complete_projection",
-      "teams": []
-    },
-    {
-      "url": "https://www.nhl.com/news/san-jose-sharks-los-angeles-kings-game-preview-december-9-2026",
-      "result": "no_complete_projection",
-      "teams": []
-    },
-    {
-      "url": "https://www.nhl.com/news/los-angeles-kings-san-jose-sharks-game-preview-december-9-2026",
-      "result": "no_complete_projection",
-      "teams": []
-    },
-    {
-      "url": "https://www.nhl.com/news/toronto-maple-leafs-dallas-stars-game-preview-december-9-2026",
-      "result": "no_complete_projection",
-      "teams": []
-    },
-    {
-      "url": "https://www.nhl.com/news/dallas-stars-toronto-maple-leafs-game-preview-december-9-2026",
-      "result": "no_complete_projection",
-      "teams": []
-    },
     {
       "url": "https://www.nhl.com/news/boston-bruins-tampa-bay-lightning-game-preview-december-10-2026",
       "result": "no_complete_projection",
@@ -195,6 +225,26 @@
       "teams": []
     },
     {
+      "url": "https://www.nhl.com/news/vegas-golden-knights-ottawa-senators-game-preview-december-10-2026",
+      "result": "no_complete_projection",
+      "teams": []
+    },
+    {
+      "url": "https://www.nhl.com/news/ottawa-senators-vegas-golden-knights-game-preview-december-10-2026",
+      "result": "no_complete_projection",
+      "teams": []
+    },
+    {
+      "url": "https://www.nhl.com/news/washington-capitals-seattle-kraken-game-preview-december-10-2026",
+      "result": "no_complete_projection",
+      "teams": []
+    },
+    {
+      "url": "https://www.nhl.com/news/seattle-kraken-washington-capitals-game-preview-december-10-2026",
+      "result": "no_complete_projection",
+      "teams": []
+    },
+    {
       "url": "https://www.nhl.com/news/anaheim-ducks-montreal-canadiens-game-preview-december-10-2026",
       "result": "no_complete_projection",
       "teams": []
@@ -205,62 +255,57 @@
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/chicago-blackhawks-winnipeg-jets-game-preview-december-10-2026",
+      "url": "https://www.nhl.com/news/utah-mammoth-chicago-blackhawks-game-preview-december-12-2026",
       "result": "no_complete_projection",
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/winnipeg-jets-chicago-blackhawks-game-preview-december-10-2026",
+      "url": "https://www.nhl.com/news/chicago-blackhawks-utah-mammoth-game-preview-december-12-2026",
       "result": "no_complete_projection",
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/edmonton-oilers-buffalo-sabres-game-preview-december-10-2026",
+      "url": "https://www.nhl.com/news/vancouver-canucks-los-angeles-kings-game-preview-december-12-2026",
       "result": "no_complete_projection",
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/buffalo-sabres-edmonton-oilers-game-preview-december-10-2026",
+      "url": "https://www.nhl.com/news/los-angeles-kings-vancouver-canucks-game-preview-december-12-2026",
       "result": "no_complete_projection",
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/pittsburgh-penguins-florida-panthers-game-preview-december-10-2026",
+      "url": "https://www.nhl.com/news/vegas-golden-knights-toronto-maple-leafs-game-preview-december-12-2026",
       "result": "no_complete_projection",
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/florida-panthers-pittsburgh-penguins-game-preview-december-10-2026",
+      "url": "https://www.nhl.com/news/toronto-maple-leafs-vegas-golden-knights-game-preview-december-12-2026",
+      "result": "no_complete_projection",
+      "teams": []
+    },
+    {
+      "url": "https://www.nhl.com/news/winnipeg-jets-minnesota-wild-game-preview-december-12-2026",
+      "result": "no_complete_projection",
+      "teams": []
+    },
+    {
+      "url": "https://www.nhl.com/news/minnesota-wild-winnipeg-jets-game-preview-december-12-2026",
       "result": "no_complete_projection",
       "teams": []
     }
   ],
   "note": "Upcoming games today through two days ahead; prioritize older sources and nearest games. A fixture is not proof a preview article exists.",
   "fixturesSelected": 12,
-  "fixturesDeferred": 6,
+  "fixturesDeferred": 16,
   "rotation": {
-    "window": 1996463,
+    "window": 1996523,
     "fixed": 8,
     "rotating": 4,
-    "remainingPool": 10,
-    "rotationStart": 2
+    "remainingPool": 20,
+    "rotationStart": 12
   },
   "selectedFixtures": [
-    {
-      "date": "2026-12-09",
-      "away": "DET",
-      "home": "NJD"
-    },
-    {
-      "date": "2026-12-09",
-      "away": "SJS",
-      "home": "LAK"
-    },
-    {
-      "date": "2026-12-09",
-      "away": "TOR",
-      "home": "DAL"
-    },
     {
       "date": "2026-12-10",
       "away": "BOS",
@@ -288,23 +333,38 @@
     },
     {
       "date": "2026-12-10",
+      "away": "VGK",
+      "home": "OTT"
+    },
+    {
+      "date": "2026-12-10",
+      "away": "WSH",
+      "home": "SEA"
+    },
+    {
+      "date": "2026-12-10",
       "away": "ANA",
       "home": "MTL"
     },
     {
-      "date": "2026-12-10",
-      "away": "CHI",
-      "home": "WPG"
+      "date": "2026-12-12",
+      "away": "UTA",
+      "home": "CHI"
     },
     {
-      "date": "2026-12-10",
-      "away": "EDM",
-      "home": "BUF"
+      "date": "2026-12-12",
+      "away": "VAN",
+      "home": "LAK"
     },
     {
-      "date": "2026-12-10",
-      "away": "PIT",
-      "home": "FLA"
+      "date": "2026-12-12",
+      "away": "VGK",
+      "home": "TOR"
+    },
+    {
+      "date": "2026-12-12",
+      "away": "WPG",
+      "home": "MIN"
     }
   ]
 }

@@ -1,40 +1,5 @@
 {
   "teams": {
-    "red wings": {
-      "players": [
-        {
-          "sourceName": "Carter Mazur",
-          "expectedRole": "defense",
-          "sameSurnameInRoster": [
-            {
-              "name": "Carter Mazur",
-              "role": "forwards"
-            }
-          ],
-          "classification": "possible_name_variant_needs_review",
-          "automaticApproval": false
-        },
-        {
-          "sourceName": "Keegan Kolesar",
-          "expectedRole": "defense",
-          "sameSurnameInRoster": [
-            {
-              "name": "Keegan Kolesar",
-              "role": "forwards"
-            }
-          ],
-          "classification": "possible_name_variant_needs_review",
-          "automaticApproval": false
-        },
-        {
-          "sourceName": "Andreas Englund",
-          "expectedRole": "defense",
-          "sameSurnameInRoster": [],
-          "classification": "not_on_current_roster",
-          "automaticApproval": false
-        }
-      ]
-    },
     "avalanche": {
       "players": [
         {
@@ -44,6 +9,25 @@
             {
               "name": "Nicolas Roy",
               "role": "forwards"
+            }
+          ],
+          "classification": "possible_name_variant_needs_review",
+          "automaticApproval": false
+        },
+        {
+          "sourceName": "Adam Beckman",
+          "expectedRole": "forwards",
+          "sameSurnameInRoster": [],
+          "classification": "not_on_current_roster",
+          "automaticApproval": false
+        },
+        {
+          "sourceName": "Taylor Makar",
+          "expectedRole": "forwards",
+          "sameSurnameInRoster": [
+            {
+              "name": "Cale Makar",
+              "role": "defense"
             }
           ],
           "classification": "possible_name_variant_needs_review",
@@ -128,6 +112,13 @@
       "players": [
         {
           "sourceName": "Michael McCarrron",
+          "expectedRole": "forwards",
+          "sameSurnameInRoster": [],
+          "classification": "not_on_current_roster",
+          "automaticApproval": false
+        },
+        {
+          "sourceName": "Tyler Pitlick",
           "expectedRole": "forwards",
           "sameSurnameInRoster": [],
           "classification": "not_on_current_roster",
