@@ -100,7 +100,7 @@ export async function publishedSnapshots(read,sha){
   }
   return {snapshots,sources};
 }
-export async function observe(read) {
+export async function observe(read,{dispatchHistoryOnly=false}={}) {
   const main=await mainSHA(read);
   const active={},latest={};let snapshots={};
   // Probe all five active statuses repository-wide, with no age cutoff.
@@ -127,9 +127,16 @@ export async function observe(read) {
     return {main,active,latest,snapshots,prs:[],complete:true,fallbackStatuses};
   }
   for(const key of Object.keys(JOBS)){
-    const history=runList(await read(runsPath(JOBS[key].file)),'workflow_history');
+    // A schedule can still create an Actions run after its job is disabled.
+    // Keep every event in the activity probes, but exclude these runs from
+    // cooldown once the controlled-mode authorization has been checked.
+    const path=runsPath(JOBS[key].file)+(dispatchHistoryOnly?'&event=workflow_dispatch':'');
+    const history=runList(await read(path),'workflow_history');
     latest[key]=history[0]??null;
-    if(latest[key])requireShape(latest[key].head_branch==='main','history_branch');
+    if(latest[key]){
+      requireShape(latest[key].head_branch==='main','history_branch');
+      requireShape(!dispatchHistoryOnly||latest[key].event==='workflow_dispatch','workflow_history');
+    }
   }
   const published=await publishedSnapshots(read,main);
   snapshots=published.snapshots;

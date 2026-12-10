@@ -68,6 +68,27 @@ test('missing token, unsupported mode and delayed tick reject',async()=>{
   await assert.rejects(shadowTick({MODE:'shadow'},NOW-11*MIN,{now:NOW}),/invalid_or_delayed_tick/);
 });
 test('disabled mode has zero network calls',async()=>assert.equal((await shadowTick({MODE:'disabled'},NOW,{fetcher:()=>{throw Error('network')},now:NOW})).reason,'disabled'));
+test('controlled cooldown ignores scheduled run records but respects dispatch history',async()=>{
+  const {fetcher}=mockGitHub();
+  const observation=({recentDispatch=false,wrongEvent=false}={})=>observe(createReader('test-only',async(url,init)=>{
+    const request=new URL(url);
+    if(request.pathname.endsWith('/'+JOBS.basic.file+'/runs')&&!request.searchParams.has('status')){
+      const filtered=request.searchParams.get('event')==='workflow_dispatch';
+      const runs=filtered&&!recentDispatch&&!wrongEvent?[]:[{
+        ...run(3),head_branch:'main',event:filtered&&!wrongEvent?'workflow_dispatch':'schedule',
+        conclusion:filtered&&!wrongEvent?'success':'skipped',
+      }];
+      return Response.json({total_count:runs.length,workflow_runs:runs});
+    }
+    return fetcher(url,init);
+  }),{dispatchHistoryOnly:true});
+  assert.equal(decide(await observation(),NOW).action,'basic');
+  assert.equal(decide(await observation({recentDispatch:true}),NOW).reason,'current_or_cooldown');
+  await assert.rejects(observation({wrongEvent:true}),/invalid_github_response:workflow_history/);
+  const active=mockGitHub({activeStatus:'in_progress',activeKey:'basic'});
+  const observed=await observe(createReader('test-only',active.fetcher),{dispatchHistoryOnly:true});
+  assert.equal(decide(observed,NOW).reason,'workflow_active');
+});
 test('API failure or changed main prevents a decision',async()=>{
   await assert.rejects(observe(createReader('test-only',mockGitHub({failPath:'/branches/main'}).fetcher)),/github_http_429/);
   await assert.rejects(observe(createReader('test-only',mockGitHub({changeMain:true}).fetcher)),/invalid_github_response/);

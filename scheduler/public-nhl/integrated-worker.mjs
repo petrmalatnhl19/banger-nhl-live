@@ -60,7 +60,7 @@ export async function integratedTick(env,scheduledTime,{fetcher=(...args)=>globa
   // First observation occurs here, second in a distinct internal DO invocation.
   // This avoids exceeding the Free plan's 50 external requests per invocation.
   const read=createReader(env.GITHUB_READ_TOKEN,fetcher,env.GITHUB_PUBLIC_CHECKS_TOKEN);
-  const firstObservation=project(await observe(read)),firstObservedAt=clock();
+  const firstObservation=project(await observe(read,{dispatchHistoryOnly:true})),firstObservedAt=clock();
   const stub=env.PUBLIC_NHL_COORDINATOR.get(env.PUBLIC_NHL_COORDINATOR.idFromName('public-nhl-v1'));
   const response=await stub.fetch(internalURL,{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({scheduledTime,firstObservation,firstObservedAt})});
@@ -82,7 +82,7 @@ export class PublicNHLCoordinator {
       const read=createReader(this.env.GITHUB_READ_TOKEN,undefined,this.env.GITHUB_PUBLIC_CHECKS_TOKEN);
       const result=await controlledTick({authorization:authorization(this.env),ledger:this.ledger,
         firstObservation:payload.firstObservation,firstObservedAt:payload.firstObservedAt,
-        observe:()=>observe(read),
+        observe:()=>observe(read,{dispatchHistoryOnly:true}),
         readRun:id=>{if(!Number.isSafeInteger(id)||id<=0)throw new Error('invalid_run_id');return read('/actions/runs/'+id);},
         send:createSender(this.env.GITHUB_DISPATCH_TOKEN)});
       return Response.json(result);

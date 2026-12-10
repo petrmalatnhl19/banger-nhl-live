@@ -94,6 +94,7 @@ test('real workerd: shadow cron reads only, never calls dispatcher',async t=>{
   const f=fixture();
   await isolated(t,f,{MODE:'shadow',GITHUB_READ_TOKEN:'read-fixture'},async({tick})=>{
     assert.equal((await tick()).outcome,'ok');assert.equal(f.posts(),0);
+    assert.ok(f.calls.every(call=>!new URLSearchParams(call.query).has('event')));
     assert.equal(f.calls.length,16);assert.equal(f.calls.filter(c=>['basic','season','historical'].some(k=>c.path.endsWith('/contents/'+JOBS[k].path))).length,0);
   });
 });
@@ -103,6 +104,11 @@ test('real workerd: controlled ticks persist one acknowledged run and reconcile 
     const a=await tick();assert.equal(a.outcome,'ok');assert.equal(f.posts(),1);
     // Outer worker has 16 GETs, internal coordinator 16 GETs + 1 POST.
     assert.equal(f.calls.length,33);
+    for(const job of Object.values(JOBS)){
+      const history=f.calls.filter(call=>call.path.endsWith('/'+job.file+'/runs'));
+      assert.equal(history.length,2);
+      assert.ok(history.every(call=>new URLSearchParams(call.query).get('event')==='workflow_dispatch'));
+    }
     const results=await Promise.all([tick(),tick()]);
     assert.ok(results.every(x=>x.outcome==='ok'));assert.equal(f.posts(),1);
     await start();
