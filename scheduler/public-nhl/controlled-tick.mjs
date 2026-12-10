@@ -7,7 +7,7 @@ function permitted(auth){
     auth.nativeSchedulesDisabled===true&&Number.isSafeInteger(auth.actorId)&&auth.actorId>0;
 }
 function samePlan(a,b){
-  return a.action===b.action&&a.pr===b.pr&&a.head===b.head;
+  return a.action===b.action&&a.reason===b.reason&&a.pr===b.pr&&a.head===b.head;
 }
 export async function controlledTick({authorization,ledger,observe,firstObservation,firstObservedAt,readRun,send,clock=Date.now}){
   if(!permitted(authorization))return blocked('authorization_required');
