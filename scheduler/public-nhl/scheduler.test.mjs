@@ -234,3 +234,15 @@ test('HTTP diagnostics distinguish public check limits from authenticated denial
   }
   assert.equal(observationReason(new Error('github_http_403:public_checks:secret-test-token')),null);
 });
+
+test('dedicated CI credential is sent only to exact pinned checks; denial is never retried anonymously',async()=>{
+  const calls=[];
+  const read=createReader('normal-read',async(url,init)=>{
+    calls.push({url,auth:init.headers.Authorization,method:init.method,redirect:init.redirect});
+    return url.includes('/check-runs')?{ok:false,status:403,headers:new Headers({'x-ratelimit-remaining':'0'})}:{ok:true,json:async()=>({})};
+  },'public-checks-only');
+  await read('/branches/main');
+  await assert.rejects(read('/commits/'+HEAD+'/check-runs?per_page=100'),/github_http_403:public_checks:primary_rate_limit/);
+  assert.deepEqual(calls.map(c=>c.auth),['Bearer normal-read','Bearer public-checks-only']);
+  assert.ok(calls.every(c=>c.method==='GET'&&c.redirect==='manual'));
+});
