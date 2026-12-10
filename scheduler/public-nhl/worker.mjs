@@ -6,9 +6,26 @@ const paths=Object.values(JOBS).map(j=>j.file);
 const requireShape=(ok,stage)=>{if(!ok)throw new Error('invalid_github_response:'+stage);};
 const validRunList=result=>Number.isSafeInteger(result?.total_count)&&result.total_count>=0&&Array.isArray(result.workflow_runs)
     && result.workflow_runs.length===Math.min(1,result.total_count);
+// Only fixed endpoint classes and a bounded interpretation of rate-limit headers
+// are retained. Never log the request URL, response body or arbitrary headers.
+function httpReason(path,response,publicChecks){
+  const endpoint=publicChecks?'public_checks':
+    path.startsWith('/branches/')?'branch':
+    path.startsWith('/actions/')?'actions':
+    path.startsWith('/contents/')?'contents':
+    path.startsWith('/pulls')?'pulls':
+    path.startsWith('/compare/')?'compare':'other';
+  const get=name=>response.headers?.get?.(name)??null;
+  const limited=response.status===403||response.status===429;
+  const category=limited&&get('x-ratelimit-remaining')==='0'?'primary_rate_limit':
+    limited&&/^[0-9]{1,10}$/.test(get('retry-after')??'')?'retry_after':
+    response.status===429?'rate_limit_unspecified':
+    response.status===403?'forbidden_unspecified':'http_error';
+  return 'github_http_'+response.status+':'+endpoint+':'+category;
+}
 export function observationReason(error){
   const message=error?.message;
-  return typeof message==='string'&&/^(invalid_github_response:(main_sha|main_changed|workflow_activity|workflow_history|history_branch|snapshot_identity|snapshot_payload|directory_shape|pull_list|pull_identity|check_list|json_decode)|github_http_\d{3}|missing_read_token|invalid_or_delayed_tick|unsupported_mode)$/.test(message)?message:null;
+  return typeof message==='string'&&/^(invalid_github_response:(main_sha|main_changed|workflow_activity|workflow_history|history_branch|snapshot_identity|snapshot_payload|directory_shape|pull_list|pull_identity|check_list|json_decode)|github_http_\d{3}(?::(?:public_checks|branch|actions|contents|pulls|compare|other):(?:primary_rate_limit|retry_after|rate_limit_unspecified|forbidden_unspecified|http_error))?|missing_read_token|invalid_or_delayed_tick|unsupported_mode)$/.test(message)?message:null;
 }
 export function createReader(token,fetcher=(...args)=>globalThis.fetch(...args)) {
   if(typeof token!=='string'||!token.trim()) throw new Error('missing_read_token');
@@ -24,7 +41,7 @@ export function createReader(token,fetcher=(...args)=>globalThis.fetch(...args))
       headers:{...(publicChecks?{}:{'Authorization':'Bearer '+token}),'Accept':raw?'application/vnd.github.raw+json':'application/vnd.github+json',
         'X-GitHub-Api-Version':'2022-11-28','User-Agent':'banger-public-nhl-scheduler'}
     });
-    if(!response.ok)throw new Error('github_http_'+response.status);
+    if(!response.ok)throw new Error(httpReason(path,response,publicChecks));
     try{return await response.json();}catch{throw new Error('invalid_github_response:json_decode');}
   };
 }
