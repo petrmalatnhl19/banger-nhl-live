@@ -10,11 +10,11 @@ const stamp=m=>new Date(NOW-m*MIN).toISOString();
 const obs=()=>({main:MAIN,complete:true,active:Object.fromEntries(Object.keys(JOBS).map(k=>[k,false])),
   latest:Object.fromEntries(Object.keys(JOBS).map(k=>[k,null])),
   snapshots:{basic:stamp(35),season:stamp(10),historical:stamp(20)},prs:[]});
-const pr=()=>({number:540,state:'open',draft:false,mergeable:true,title:JOBS.basic.title,
-  head:{ref:JOBS.basic.branch,sha:HEAD,repo:{full_name:REPO}},base:{ref:'main',sha:MAIN}});
-const ready=()=>({...obs(),prs:[pr()],comparison:{status:'ahead',behind_by:0},
-  checks:['frontend-smoke','browser-smoke'].map(name=>({name,status:'completed',conclusion:'success',app:{slug:'github-actions'}})),
-  candidateTimestamp:stamp(5)});
+const pr=(key='basic',number=540,head=HEAD,base=MAIN)=>({number,state:'open',draft:false,mergeable:true,title:JOBS[key].title,
+  head:{ref:JOBS[key].branch,sha:head,repo:{full_name:REPO}},base:{ref:'main',sha:base}});
+const evidence=(p,timestamp=stamp(5),comparison={status:'ahead',behind_by:0})=>({number:p.number,head:p.head.sha,comparison,timestamp,
+  checks:['frontend-smoke','browser-smoke'].map(name=>({name,status:'completed',conclusion:'success',app:{slug:'github-actions'}}))});
+const ready=()=>{const p=pr();return {...obs(),prs:[p],candidates:[evidence(p)]}};
 const run=m=>({id:42,status:'completed',conclusion:'success',created_at:stamp(m)});
 test('due basic snapshot',()=>assert.equal(decide(obs(),NOW).action,'basic'));
 test('current data no dispatch',()=>assert.equal(decide({...obs(),snapshots:{basic:stamp(2),season:stamp(2),historical:stamp(2)}},NOW).action,null));
@@ -24,10 +24,10 @@ test('active job blocks all public data dispatches',()=>{const o=obs();o.active.
 test('unknown activity and incomplete observation block',()=>{let o=obs();delete o.active.review;assert.equal(decide(o,NOW).action,null);assert.equal(decide({...obs(),complete:false},NOW).action,null)});
 test('bad timestamps block',()=>{const o=obs();o.snapshots.historical='not a date';assert.equal(decide(o,NOW).action,null);assert.equal(age(stamp(-10),NOW),null)});
 test('only one current, CI green data PR can trigger review',()=>assert.equal(decide(ready(),NOW).action,'review'));
-test('multiple public PRs block',()=>{const o=ready();o.prs.push(pr());assert.equal(decide(o,NOW).reason,'multiple_public_data_prs')});
-test('foreign repo and stale ancestry block',()=>{const o=ready();o.prs[0].head.repo.full_name='other/repo';assert.equal(decide(o,NOW).action,null);assert.equal(decide({...ready(),comparison:{status:'diverged',behind_by:1}},NOW).action,null)});
-test('missing, failed or pending checks block',()=>{for(const status of ['in_progress','completed']){const o=ready();o.checks[0].status=status;o.checks[0].conclusion='failure';assert.equal(decide(o,NOW).action,null)}const o=ready();o.checks.pop();assert.equal(decide(o,NOW).action,null)});
-test('stale candidate or review cooldown blocks',()=>{assert.equal(decide({...ready(),candidateTimestamp:stamp(31)},NOW).action,null);const o=ready();o.latest.review=run(3);assert.equal(decide(o,NOW).action,null)});
+test('duplicate public PR identity blocks',()=>{const o=ready();o.prs.push(pr());assert.equal(decide(o,NOW).reason,'unexpected_pull_request')});
+test('foreign repo blocks and verified stale ancestry permits only regeneration',()=>{const o=ready();o.prs[0].head.repo.full_name='other/repo';assert.equal(decide(o,NOW).action,null);const p=ready();p.candidates[0].comparison={status:'diverged',behind_by:1};assert.equal(decide(p,NOW).action,'basic')});
+test('missing, failed or pending checks block',()=>{for(const status of ['in_progress','completed']){const o=ready();o.candidates[0].checks[0].status=status;o.candidates[0].checks[0].conclusion='failure';assert.equal(decide(o,NOW).action,null)}const o=ready();o.candidates[0].checks.pop();assert.equal(decide(o,NOW).action,null)});
+test('stale candidate regenerates only after cooldown; review cooldown remains',()=>{const p=ready();p.candidates[0].timestamp=stamp(31);assert.equal(decide(p,NOW).action,'basic');p.latest.basic=run(3);assert.equal(decide(p,NOW).action,null);const o=ready();o.latest.review=run(3);assert.equal(decide(o,NOW).action,null)});
 test('dispatcher only permits four named workflows and main',()=>{for(const [key,job] of Object.entries(JOBS)){const d=dispatchRequest(key);assert.equal(d.url,API+'/actions/workflows/'+job.file+'/dispatches');assert.deepEqual(d.body,{ref:'main',inputs:{[job.input]:true}})}assert.throws(()=>dispatchRequest('core43-starter-feed.yml'));assert.throws(()=>dispatchRequest('constructor'))});
 function mockGitHub({failPath=null,changeMain=false,activeStatus=null,activeKey=null,incompleteProbe=false,incompleteExact=false}={}){
   const calls=[];let mainReads=0;
@@ -158,4 +158,60 @@ test('metadata API failure does not silently bypass permission or rate-limit fai
     if(path==='/contents/data?ref='+MAIN)return f.directory;
     throw Error('github_http_429');
   },MAIN),/github_http_429/);
+});
+
+test('two stale branches like overnight incident choose one refresh, never merge',()=>{
+  const o=ready(),p=pr('season',541,'c'.repeat(40),'d'.repeat(40));
+  o.prs[0].base.sha='d'.repeat(40);
+  o.prs.push(p);o.candidates[0].comparison={status:'diverged',behind_by:1};
+  o.candidates.push(evidence(p,stamp(180),{status:'diverged',behind_by:1}));
+  o.snapshots={basic:stamp(960),season:stamp(1080),historical:stamp(1080)};
+  assert.deepEqual(decide(o,NOW),{action:'basic',reason:'candidate_behind_main',pr:540,head:HEAD});
+  o.latest.basic=run(4);
+  assert.equal(decide(o,NOW).action,'season');
+  o.latest.season=run(4);assert.equal(decide(o,NOW).action,null);
+});
+test('a current green candidate can be reviewed despite another stale branch',()=>{
+  const o=ready(),p=pr('season',541,'c'.repeat(40),'d'.repeat(40));
+  o.prs.push(p);o.candidates.push(evidence(p,stamp(180),{status:'diverged',behind_by:1}));
+  o.snapshots.season=stamp(1080);
+  assert.equal(decide(o,NOW).action,'review');assert.equal(decide(o,NOW).pr,540);
+});
+test('unknown ancestry, missing evidence, foreign identity and pending checks prevent regeneration',()=>{
+  for(const variant of ['unknown','missing','foreign','pending','missing-required','changed-head']){
+    const o=ready(),p=pr('season',541,'c'.repeat(40),'d'.repeat(40));
+    o.prs.push(p);o.candidates[0].comparison={status:'diverged',behind_by:1};
+    o.candidates.push(evidence(p,stamp(180),{status:'diverged',behind_by:1}));
+    o.snapshots.season=stamp(1080);
+    if(variant==='unknown')o.candidates[1].comparison=null;
+    if(variant==='missing')o.candidates.pop();
+    if(variant==='foreign')p.head.repo.full_name='foreign/repo';
+    if(variant==='pending')o.candidates[1].checks[0].status='in_progress';
+    if(variant==='missing-required'){o.candidates[0].checks.pop();o.candidates[1].checks.pop();}
+    if(variant==='changed-head')o.candidates[1].head='e'.repeat(40);
+    assert.equal(decide(o,NOW).action,null,variant);
+  }
+});
+test('bounded observer reads every exact candidate and remains within worst-case request budget',async()=>{
+  const f=mockGitHub({incompleteProbe:true});
+  const prs=IMPORTS.map((key,i)=>pr(key,540+i,(i+2).toString(16).repeat(40)));
+  const calls=[];
+  const fetcher=async(url,init)=>{
+    calls.push(url);assert.equal(init.method,'GET');
+    const path=url.slice(API.length);
+    let data;
+    if(path.startsWith('/pulls?'))data=prs;
+    else if(/^\/pulls\/\d+$/.test(path))data=prs.find(p=>p.number===Number(path.split('/').pop()));
+    else if(path.startsWith('/compare/'))data={status:'ahead',behind_by:0};
+    else if(path.includes('/check-runs?'))data={total_count:2,check_runs:evidence(prs[0]).checks};
+    else if(path.startsWith('/contents/')&&!path.endsWith(MAIN)){
+      const p=prs.find(p=>path.endsWith(p.head.sha));
+      const key=IMPORTS.find(k=>JOBS[k].branch===p?.head.ref);
+      assert.ok(key);data={[JOBS[key].field]:stamp(5)};
+    }else return f.fetcher(url,init);
+    return {ok:true,status:200,json:async()=>structuredClone(data)};
+  };
+  const o=await observe(createReader('test-only',fetcher));
+  assert.equal(o.candidates.length,3);assert.equal(calls.length,48);
+  assert.equal(decide(o,NOW).action,'review');assert.equal(decide(o,NOW).pr,540);
 });
