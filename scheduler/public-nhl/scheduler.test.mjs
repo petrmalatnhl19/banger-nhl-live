@@ -215,3 +215,22 @@ test('bounded observer reads every exact candidate and remains within worst-case
   assert.equal(o.candidates.length,3);assert.equal(calls.length,48);
   assert.equal(decide(o,NOW).action,'review');assert.equal(decide(o,NOW).pr,540);
 });
+
+test('HTTP diagnostics distinguish public check limits from authenticated denial without leaking headers',async()=>{
+  for(const [path,status,headers,expected] of [
+    ['/commits/'+HEAD+'/check-runs?per_page=100',403,{'x-ratelimit-remaining':'0'},'github_http_403:public_checks:primary_rate_limit'],
+    ['/branches/main',403,{'x-ratelimit-remaining':'42'},'github_http_403:branch:forbidden_unspecified'],
+    ['/actions/runs?branch=main',403,{'retry-after':'60'},'github_http_403:actions:retry_after'],
+    ['/contents/data?ref='+MAIN,429,{},'github_http_429:contents:rate_limit_unspecified'],
+    ['/pulls/540',403,{'retry-after':'private payload'},'github_http_403:pulls:forbidden_unspecified']
+  ]){
+    let calls=0;
+    const read=createReader('secret-test-token',async()=>{
+      calls++;
+      return {ok:false,status,headers:new Headers(headers),json:async()=>{throw Error('must not inspect response body')}};
+    });
+    await assert.rejects(read(path),err=>err.message===expected&&observationReason(err)===expected);
+    assert.equal(calls,1);
+  }
+  assert.equal(observationReason(new Error('github_http_403:public_checks:secret-test-token')),null);
+});
