@@ -117,18 +117,22 @@ export async function observe(read) {
   requireShape(Array.isArray(open)&&open.length<100,'pull_list');
   const prs=open.filter(p=>IMPORTS.some(k=>p?.head?.ref===JOBS[k].branch));
   const obs={main,active,latest,snapshots,metadataSources:published.sources,fallbackStatuses,prs,complete:false};
-  if(prs.length===1) {
-    const key=identifyPR(prs[0]);
-    if(key) {
-      const pr=await read('/pulls/'+prs[0].number);
-      requireShape(identifyPR(pr)===key&&pr.head.sha===prs[0].head.sha,'pull_identity');
-      obs.prs=[pr];
-      // The workflow is the authoritative full payload and branch protection gate.
-      obs.comparison=await read('/compare/'+main+'...'+pr.head.sha);
+  // At most one trusted PR per collector. Four bounded reads per candidate;
+  // worst-case observation is 48 GETs including exact activity fallback.
+  const keys=prs.map(identifyPR);
+  obs.candidates=[];
+  if(keys.every(Boolean)&&new Set(keys).size===keys.length&&
+     new Set(prs.map(p=>p.number)).size===keys.length){
+    for(let i=0;i<prs.length;i++){
+      const listed=prs[i],key=keys[i];
+      const pr=await read('/pulls/'+listed.number);
+      requireShape(identifyPR(pr)===key&&pr.number===listed.number&&pr.head.sha===listed.head.sha,'pull_identity');
+      obs.prs[i]=pr;
+      const comparison=await read('/compare/'+main+'...'+pr.head.sha);
       const checks=await read('/commits/'+pr.head.sha+'/check-runs?per_page=100');
       requireShape(Array.isArray(checks?.check_runs)&&checks.total_count===checks.check_runs.length,'check_list');
-      obs.checks=checks.check_runs;
-      obs.candidateTimestamp=await snapshot(read,key,pr.head.sha);
+      const timestamp=await snapshot(read,key,pr.head.sha);
+      obs.candidates.push({number:pr.number,head:pr.head.sha,comparison,checks:checks.check_runs,timestamp});
     }
   }
   requireShape(await mainSHA(read)===main,'main_changed');
