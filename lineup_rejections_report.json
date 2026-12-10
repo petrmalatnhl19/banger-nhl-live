@@ -1,9 +1,9 @@
 {
-  "teamsWithRejectedLines": 7,
+  "teamsWithRejectedLines": 8,
   "teams": {
     "avalanche": {
       "team": "COL",
-      "rosterUpdatedAt": "2026-12-10T02:54:11.317475+00:00",
+      "rosterUpdatedAt": "2026-12-10T17:58:34.988202+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -54,7 +54,7 @@
     },
     "canucks": {
       "team": "VAN",
-      "rosterUpdatedAt": "2026-12-10T02:54:13.802257+00:00",
+      "rosterUpdatedAt": "2026-12-10T17:58:36.551392+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -98,7 +98,7 @@
     },
     "flames": {
       "team": "CGY",
-      "rosterUpdatedAt": "2026-12-10T02:54:11.096476+00:00",
+      "rosterUpdatedAt": "2026-12-10T17:58:34.854446+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -124,9 +124,9 @@
         }
       ]
     },
-    "islanders": {
-      "team": "NYI",
-      "rosterUpdatedAt": "2026-12-10T02:54:12.448252+00:00",
+    "jets": {
+      "team": "WPG",
+      "rosterUpdatedAt": "2026-12-10T17:58:36.639000+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -135,17 +135,17 @@
       "rejected": [
         {
           "group": "forwards",
-          "sourceLineNumber": 3,
+          "sourceLineNumber": 4,
           "sourceLine": [
-            "Brayden Schenn",
-            "Jean-Gabriel Pageau",
-            "Cal Ritchie"
+            "Cole Koepke",
+            "Vladislav Namestnikov",
+            "Tyrel Bauer"
           ],
           "unverifiedPlayers": [
             {
-              "name": "Cal Ritchie",
-              "reason": "not_in_current_roster",
-              "inLocalCurrentRoster": false,
+              "name": "Tyrel Bauer",
+              "reason": "other_position_group",
+              "inLocalCurrentRoster": true,
               "requiresIndependentGameEvidence": true
             }
           ]
@@ -154,7 +154,7 @@
     },
     "kraken": {
       "team": "SEA",
-      "rosterUpdatedAt": "2026-12-10T02:54:13.064558+00:00",
+      "rosterUpdatedAt": "2026-12-10T17:58:36.066851+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -182,7 +182,7 @@
     },
     "lightning": {
       "team": "TBL",
-      "rosterUpdatedAt": "2026-12-10T02:54:13.450487+00:00",
+      "rosterUpdatedAt": "2026-12-10T17:58:36.396452+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -242,45 +242,61 @@
         }
       ]
     },
-    "wild": {
-      "team": "MIN",
-      "rosterUpdatedAt": "2026-12-10T02:54:11.962942+00:00",
+    "mammoth": {
+      "team": "UTA",
+      "rosterUpdatedAt": "2026-12-10T17:58:36.510162+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
-      "validatedForwardLines": 2,
+      "validatedForwardLines": 3,
       "validatedDefensePairs": 3,
       "rejected": [
         {
           "group": "forwards",
           "sourceLineNumber": 3,
           "sourceLine": [
-            "Marcus Foligno",
-            "Michael McCarrron",
-            "Bobby Brink"
+            "Yegor Borikov",
+            "Barrett Hayton",
+            "Daniil But"
           ],
           "unverifiedPlayers": [
             {
-              "name": "Michael McCarrron",
+              "name": "Daniil But",
               "reason": "not_in_current_roster",
               "inLocalCurrentRoster": false,
               "requiresIndependentGameEvidence": true
             }
           ]
-        },
+        }
+      ]
+    },
+    "panthers": {
+      "team": "FLA",
+      "rosterUpdatedAt": "2026-12-10T17:58:35.278763+00:00",
+      "rosterSnapshotPresent": true,
+      "candidateForwardLines": 3,
+      "candidateDefensePairs": 4,
+      "validatedForwardLines": 3,
+      "validatedDefensePairs": 3,
+      "rejected": [
         {
-          "group": "forwards",
-          "sourceLineNumber": 4,
+          "group": "defense",
+          "sourceLineNumber": 1,
           "sourceLine": [
-            "Nick Foligno",
-            "Nico Sturm",
-            "Tyler Pitlick"
+            "Bokondji Imama",
+            "Sandis Vilmanis"
           ],
           "unverifiedPlayers": [
             {
-              "name": "Tyler Pitlick",
-              "reason": "not_in_current_roster",
-              "inLocalCurrentRoster": false,
+              "name": "Bokondji Imama",
+              "reason": "other_position_group",
+              "inLocalCurrentRoster": true,
+              "requiresIndependentGameEvidence": true
+            },
+            {
+              "name": "Sandis Vilmanis",
+              "reason": "other_position_group",
+              "inLocalCurrentRoster": true,
               "requiresIndependentGameEvidence": true
             }
           ]

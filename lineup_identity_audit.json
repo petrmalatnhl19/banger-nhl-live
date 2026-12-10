@@ -1,5 +1,33 @@
 {
   "teams": {
+    "panthers": {
+      "players": [
+        {
+          "sourceName": "Bokondji Imama",
+          "expectedRole": "defense",
+          "sameSurnameInRoster": [
+            {
+              "name": "Bokondji Imama",
+              "role": "forwards"
+            }
+          ],
+          "classification": "possible_name_variant_needs_review",
+          "automaticApproval": false
+        },
+        {
+          "sourceName": "Sandis Vilmanis",
+          "expectedRole": "defense",
+          "sameSurnameInRoster": [
+            {
+              "name": "Sandis Vilmanis",
+              "role": "forwards"
+            }
+          ],
+          "classification": "possible_name_variant_needs_review",
+          "automaticApproval": false
+        }
+      ]
+    },
     "avalanche": {
       "players": [
         {
@@ -46,13 +74,29 @@
         }
       ]
     },
-    "islanders": {
+    "mammoth": {
       "players": [
         {
-          "sourceName": "Cal Ritchie",
+          "sourceName": "Daniil But",
           "expectedRole": "forwards",
           "sameSurnameInRoster": [],
           "classification": "not_on_current_roster",
+          "automaticApproval": false
+        }
+      ]
+    },
+    "jets": {
+      "players": [
+        {
+          "sourceName": "Tyrel Bauer",
+          "expectedRole": "forwards",
+          "sameSurnameInRoster": [
+            {
+              "name": "Tyrel Bauer",
+              "role": "defense"
+            }
+          ],
+          "classification": "possible_name_variant_needs_review",
           "automaticApproval": false
         }
       ]
@@ -104,24 +148,6 @@
             }
           ],
           "classification": "possible_name_variant_needs_review",
-          "automaticApproval": false
-        }
-      ]
-    },
-    "wild": {
-      "players": [
-        {
-          "sourceName": "Michael McCarrron",
-          "expectedRole": "forwards",
-          "sameSurnameInRoster": [],
-          "classification": "not_on_current_roster",
-          "automaticApproval": false
-        },
-        {
-          "sourceName": "Tyler Pitlick",
-          "expectedRole": "forwards",
-          "sameSurnameInRoster": [],
-          "classification": "not_on_current_roster",
           "automaticApproval": false
         }
       ]

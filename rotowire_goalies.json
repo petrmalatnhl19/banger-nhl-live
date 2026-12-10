@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-10T02:54:45.792097+00:00",
+  "updatedAt": "2026-12-10T17:58:57.168830+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-  "goalieCount": 96,
+  "goalieCount": 104,
   "games": [
     {
       "team": "ANA",
@@ -17,7 +17,7 @@
     },
     {
       "team": "BOS",
-      "goalie": "Jeremy Swayman",
+      "goalie": "Michael DiPietro",
       "opponent": "TBL",
       "venue": "away",
       "status": "projected",
@@ -25,11 +25,11 @@
       "gameId": 2026020502,
       "startTimeUTC": "2026-12-11T00:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8480280"
+      "goalieId": "8480022"
     },
     {
       "team": "BUF",
-      "goalie": "Ukko-Pekka Luukkonen",
+      "goalie": "Colten Ellis",
       "opponent": "EDM",
       "venue": "home",
       "status": "projected",
@@ -37,35 +37,41 @@
       "gameId": 2026020499,
       "startTimeUTC": "2026-12-11T00:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8480045"
+      "goalieId": "8481551"
     },
     {
       "team": "CBJ",
-      "goalie": "Cam Talbot",
+      "goalie": "Jet Greaves",
       "opponent": "MIN",
       "venue": "home",
-      "status": "projected",
+      "status": "confirmed",
       "date": "2026-12-10",
       "gameId": 2026020505,
       "startTimeUTC": "2026-12-11T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8475660"
+      "source": "https://www.rotowire.com/hockey/headlines/jet-greaves-news-battling-wild-on-thursday-603052",
+      "confirmationBasis": "explicit_pregame_report",
+      "confirmationEvidence": "Greaves will defend the home net in Thursday's clash against the Wild, per Mark Scheig of The Hockey Writers.",
+      "sourcePublishedAt": "2026-12-10T16:10:24Z",
+      "goalieId": "8482982"
     },
     {
       "team": "CGY",
-      "goalie": "Devin Cooley",
+      "goalie": "Dustin Wolf",
       "opponent": "NYI",
       "venue": "away",
-      "status": "projected",
+      "status": "confirmed",
       "date": "2026-12-10",
       "gameId": 2026020504,
       "startTimeUTC": "2026-12-11T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8482445"
+      "source": "https://www.rotowire.com/hockey/headlines/dustin-wolf-news-drawing-start-thursday-603059",
+      "confirmationBasis": "explicit_pregame_report",
+      "confirmationEvidence": "Wolf will start Thursday's road game against the Islanders, Derek Wills of QR Calgary 770 AM reports.",
+      "sourcePublishedAt": "2026-12-10T16:41:50Z",
+      "goalieId": "8481692"
     },
     {
       "team": "CHI",
-      "goalie": "Spencer Knight",
+      "goalie": "Drew Commesso",
       "opponent": "WPG",
       "venue": "away",
       "status": "projected",
@@ -73,11 +79,11 @@
       "gameId": 2026020506,
       "startTimeUTC": "2026-12-11T00:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8481519"
+      "goalieId": "8482123"
     },
     {
       "team": "EDM",
-      "goalie": "Devon Levi",
+      "goalie": "Tristan Jarry",
       "opponent": "BUF",
       "venue": "away",
       "status": "projected",
@@ -85,7 +91,7 @@
       "gameId": 2026020499,
       "startTimeUTC": "2026-12-11T00:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8482221"
+      "goalieId": "8477465"
     },
     {
       "team": "FLA",
@@ -101,15 +107,18 @@
     },
     {
       "team": "MIN",
-      "goalie": "Jesper Wallstedt",
+      "goalie": "Filip Gustavsson",
       "opponent": "CBJ",
       "venue": "away",
-      "status": "projected",
+      "status": "confirmed",
       "date": "2026-12-10",
       "gameId": 2026020505,
       "startTimeUTC": "2026-12-11T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8482661"
+      "source": "https://www.rotowire.com/hockey/headlines/filip-gustavsson-news-dueling-blue-jackets-603062",
+      "confirmationBasis": "explicit_pregame_report",
+      "confirmationEvidence": "Gustavsson will guard the road net in Thursday's clash against the Blue Jackets, per Michael Russo of The Athletic.",
+      "sourcePublishedAt": "2026-12-10T16:46:42Z",
+      "goalieId": "8479406"
     },
     {
       "team": "MTL",
@@ -167,11 +176,14 @@
       "goalie": "Arturs Silovs",
       "opponent": "FLA",
       "venue": "away",
-      "status": "projected",
+      "status": "confirmed",
       "date": "2026-12-10",
       "gameId": 2026020503,
       "startTimeUTC": "2026-12-11T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "source": "https://www.rotowire.com/hockey/headlines/arturs-silovs-news-tending-twine-thursday-603074",
+      "confirmationBasis": "explicit_pregame_report",
+      "confirmationEvidence": "Silovs will defend the road net in Thursday's clash against the Panthers, per Michelle Crechiolo of the Penguins' official site.",
+      "sourcePublishedAt": "2026-12-10T17:42:46Z",
       "goalieId": "8481668"
     },
     {
@@ -248,7 +260,7 @@
     },
     {
       "team": "WPG",
-      "goalie": "Stuart Skinner",
+      "goalie": "Nico Daws",
       "opponent": "CHI",
       "venue": "home",
       "status": "projected",
@@ -256,7 +268,7 @@
       "gameId": 2026020506,
       "startTimeUTC": "2026-12-11T00:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8479973"
+      "goalieId": "8482076"
     },
     {
       "team": "WSH",
@@ -284,7 +296,7 @@
     },
     {
       "team": "CGY",
-      "goalie": "Dustin Wolf",
+      "goalie": "Devin Cooley",
       "opponent": "PHI",
       "venue": "away",
       "status": "projected",
@@ -292,7 +304,7 @@
       "gameId": 2026020511,
       "startTimeUTC": "2026-12-12T00:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8481692"
+      "goalieId": "8482445"
     },
     {
       "team": "DET",
@@ -500,7 +512,7 @@
     },
     {
       "team": "MIN",
-      "goalie": "Filip Gustavsson",
+      "goalie": "Jesper Wallstedt",
       "opponent": "WPG",
       "venue": "home",
       "status": "projected",
@@ -508,7 +520,7 @@
       "gameId": 2026020517,
       "startTimeUTC": "2026-12-12T20:30:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8479406"
+      "goalieId": "8482661"
     },
     {
       "team": "MTL",
@@ -1157,6 +1169,102 @@
       "startTimeUTC": "2026-12-16T02:30:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8480313"
+    },
+    {
+      "team": "ANA",
+      "goalie": "Lukas Dostal",
+      "opponent": "VAN",
+      "venue": "home",
+      "status": "projected",
+      "date": "2026-12-16",
+      "gameId": 2026020549,
+      "startTimeUTC": "2026-12-17T02:00:00Z",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8480843"
+    },
+    {
+      "team": "COL",
+      "goalie": "Scott Wedgewood",
+      "opponent": "NYI",
+      "venue": "home",
+      "status": "projected",
+      "date": "2026-12-16",
+      "gameId": 2026020548,
+      "startTimeUTC": "2026-12-17T02:00:00Z",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8475809"
+    },
+    {
+      "team": "NYI",
+      "goalie": "Semyon Varlamov",
+      "opponent": "COL",
+      "venue": "away",
+      "status": "projected",
+      "date": "2026-12-16",
+      "gameId": 2026020548,
+      "startTimeUTC": "2026-12-17T02:00:00Z",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8473575"
+    },
+    {
+      "team": "NYR",
+      "goalie": "Dylan Garand",
+      "opponent": "PHI",
+      "venue": "away",
+      "status": "projected",
+      "date": "2026-12-16",
+      "gameId": 2026020547,
+      "startTimeUTC": "2026-12-17T00:30:00Z",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8482193"
+    },
+    {
+      "team": "PHI",
+      "goalie": "Joseph Woll",
+      "opponent": "NYR",
+      "venue": "home",
+      "status": "projected",
+      "date": "2026-12-16",
+      "gameId": 2026020547,
+      "startTimeUTC": "2026-12-17T00:30:00Z",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8479361"
+    },
+    {
+      "team": "SJS",
+      "goalie": "Yaroslav Askarov",
+      "opponent": "VGK",
+      "venue": "away",
+      "status": "projected",
+      "date": "2026-12-16",
+      "gameId": 2026020550,
+      "startTimeUTC": "2026-12-17T03:00:00Z",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8482137"
+    },
+    {
+      "team": "VAN",
+      "goalie": "Leevi Meriläinen",
+      "opponent": "ANA",
+      "venue": "away",
+      "status": "projected",
+      "date": "2026-12-16",
+      "gameId": 2026020549,
+      "startTimeUTC": "2026-12-17T02:00:00Z",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8482447"
+    },
+    {
+      "team": "VGK",
+      "goalie": "Carter Hart",
+      "opponent": "SJS",
+      "venue": "home",
+      "status": "projected",
+      "date": "2026-12-16",
+      "gameId": 2026020550,
+      "startTimeUTC": "2026-12-17T03:00:00Z",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8479394"
     }
   ],
   "conflicts": []
