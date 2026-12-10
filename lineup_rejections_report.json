@@ -1,13 +1,13 @@
 {
-  "teamsWithRejectedLines": 8,
+  "teamsWithRejectedLines": 7,
   "teams": {
     "avalanche": {
       "team": "COL",
-      "rosterUpdatedAt": "2026-12-09T11:56:11.110359+00:00",
+      "rosterUpdatedAt": "2026-12-10T02:54:11.317475+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
-      "validatedForwardLines": 3,
+      "validatedForwardLines": 2,
       "validatedDefensePairs": 3,
       "rejected": [
         {
@@ -24,6 +24,29 @@
               "reason": "not_in_current_roster",
               "inLocalCurrentRoster": false,
               "requiresIndependentGameEvidence": true
+            },
+            {
+              "name": "Adam Beckman",
+              "reason": "not_in_current_roster",
+              "inLocalCurrentRoster": false,
+              "requiresIndependentGameEvidence": true
+            }
+          ]
+        },
+        {
+          "group": "forwards",
+          "sourceLineNumber": 4,
+          "sourceLine": [
+            "Taylor Makar",
+            "Parker Kelly",
+            "Logan O'Connor"
+          ],
+          "unverifiedPlayers": [
+            {
+              "name": "Taylor Makar",
+              "reason": "not_in_current_roster",
+              "inLocalCurrentRoster": false,
+              "requiresIndependentGameEvidence": true
             }
           ]
         }
@@ -31,7 +54,7 @@
     },
     "canucks": {
       "team": "VAN",
-      "rosterUpdatedAt": "2026-12-09T11:56:12.795116+00:00",
+      "rosterUpdatedAt": "2026-12-10T02:54:13.802257+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -75,7 +98,7 @@
     },
     "flames": {
       "team": "CGY",
-      "rosterUpdatedAt": "2026-12-09T11:56:10.925819+00:00",
+      "rosterUpdatedAt": "2026-12-10T02:54:11.096476+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -103,7 +126,7 @@
     },
     "islanders": {
       "team": "NYI",
-      "rosterUpdatedAt": "2026-12-09T11:56:11.877185+00:00",
+      "rosterUpdatedAt": "2026-12-10T02:54:12.448252+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -131,7 +154,7 @@
     },
     "kraken": {
       "team": "SEA",
-      "rosterUpdatedAt": "2026-12-09T11:56:12.302778+00:00",
+      "rosterUpdatedAt": "2026-12-10T02:54:13.064558+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -159,7 +182,7 @@
     },
     "lightning": {
       "team": "TBL",
-      "rosterUpdatedAt": "2026-12-09T11:56:12.520974+00:00",
+      "rosterUpdatedAt": "2026-12-10T02:54:13.450487+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -219,62 +242,13 @@
         }
       ]
     },
-    "red wings": {
-      "team": "DET",
-      "rosterUpdatedAt": "2026-12-09T11:56:11.242571+00:00",
-      "rosterSnapshotPresent": true,
-      "candidateForwardLines": 3,
-      "candidateDefensePairs": 4,
-      "validatedForwardLines": 3,
-      "validatedDefensePairs": 2,
-      "rejected": [
-        {
-          "group": "defense",
-          "sourceLineNumber": 1,
-          "sourceLine": [
-            "Carter Mazur",
-            "Keegan Kolesar"
-          ],
-          "unverifiedPlayers": [
-            {
-              "name": "Carter Mazur",
-              "reason": "other_position_group",
-              "inLocalCurrentRoster": true,
-              "requiresIndependentGameEvidence": true
-            },
-            {
-              "name": "Keegan Kolesar",
-              "reason": "other_position_group",
-              "inLocalCurrentRoster": true,
-              "requiresIndependentGameEvidence": true
-            }
-          ]
-        },
-        {
-          "group": "defense",
-          "sourceLineNumber": 3,
-          "sourceLine": [
-            "Justin Faulk",
-            "Andreas Englund"
-          ],
-          "unverifiedPlayers": [
-            {
-              "name": "Andreas Englund",
-              "reason": "not_in_current_roster",
-              "inLocalCurrentRoster": false,
-              "requiresIndependentGameEvidence": true
-            }
-          ]
-        }
-      ]
-    },
     "wild": {
       "team": "MIN",
-      "rosterUpdatedAt": "2026-12-09T11:56:11.548681+00:00",
+      "rosterUpdatedAt": "2026-12-10T02:54:11.962942+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
-      "validatedForwardLines": 3,
+      "validatedForwardLines": 2,
       "validatedDefensePairs": 3,
       "rejected": [
         {
@@ -288,6 +262,23 @@
           "unverifiedPlayers": [
             {
               "name": "Michael McCarrron",
+              "reason": "not_in_current_roster",
+              "inLocalCurrentRoster": false,
+              "requiresIndependentGameEvidence": true
+            }
+          ]
+        },
+        {
+          "group": "forwards",
+          "sourceLineNumber": 4,
+          "sourceLine": [
+            "Nick Foligno",
+            "Nico Sturm",
+            "Tyler Pitlick"
+          ],
+          "unverifiedPlayers": [
+            {
+              "name": "Tyler Pitlick",
               "reason": "not_in_current_roster",
               "inLocalCurrentRoster": false,
               "requiresIndependentGameEvidence": true
