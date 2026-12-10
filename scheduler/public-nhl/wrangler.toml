@@ -3,13 +3,12 @@ main = "integrated-worker.mjs"
 compatibility_date = "2025-11-01"
 workers_dev = false
 preview_urls = false
+keep_vars = true
 
+# The activation switches are managed on the production Worker.
+# Keeping them out of this file makes data-only deployments preserve them.
 [vars]
-MODE = "shadow"
 GITHUB_DISPATCH_ACTOR_ID = "347700654"
-PUBLIC_NHL_DISPATCH_ENABLED = "no"
-PUBLIC_NHL_NATIVE_SCHEDULES_DISABLED = "no"
-PUBLIC_NHL_PILOT_POLICY = ""
 
 [triggers]
 crons = ["*/5 * * * *"]
