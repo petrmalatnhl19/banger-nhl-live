@@ -27,7 +27,7 @@ export function observationReason(error){
   const message=error?.message;
   return typeof message==='string'&&/^(invalid_github_response:(main_sha|main_changed|workflow_activity|workflow_history|history_branch|snapshot_identity|snapshot_payload|directory_shape|pull_list|pull_identity|check_list|json_decode)|github_http_\d{3}(?::(?:public_checks|branch|actions|contents|pulls|compare|other):(?:primary_rate_limit|retry_after|rate_limit_unspecified|forbidden_unspecified|http_error))?|missing_read_token|invalid_or_delayed_tick|unsupported_mode)$/.test(message)?message:null;
 }
-export function createReader(token,fetcher=(...args)=>globalThis.fetch(...args)) {
+export function createReader(token,fetcher=(...args)=>globalThis.fetch(...args),checksToken) {
   if(typeof token!=='string'||!token.trim()) throw new Error('missing_read_token');
   return async function read(path,raw=false) {
     // All callers construct repository-local paths from fixed filenames and validated IDs.
@@ -35,10 +35,13 @@ export function createReader(token,fetcher=(...args)=>globalThis.fetch(...args))
       throw new Error('invalid_api_path');
     const publicChecks=/^\/commits\/[a-f0-9]{40}\/check-runs\?per_page=100$/.test(path);
     // Fine-grained personal tokens do not support Checks. This repository is public.
-    // Only the exact pinned public check-runs endpoint is read without a credential.
+    // Use a separate public-read-only credential only for exact pinned CI checks.
+    // During shadow migration, an absent credential preserves the old read path.
+    // Never retry anonymously when an authenticated request fails.
+    const credential=publicChecks?checksToken:token;
     const response=await fetcher(API+path,{
       method:'GET', redirect:'manual', signal:AbortSignal.timeout(10_000),
-      headers:{...(publicChecks?{}:{'Authorization':'Bearer '+token}),'Accept':raw?'application/vnd.github.raw+json':'application/vnd.github+json',
+      headers:{...(typeof credential==='string'&&credential.trim()?{'Authorization':'Bearer '+credential}:{}),'Accept':raw?'application/vnd.github.raw+json':'application/vnd.github+json',
         'X-GitHub-Api-Version':'2022-11-28','User-Agent':'banger-public-nhl-scheduler'}
     });
     if(!response.ok)throw new Error(httpReason(path,response,publicChecks));
@@ -161,7 +164,7 @@ export async function shadowTick(env,scheduledTime,{fetcher=(...args)=>globalThi
   if(env.MODE!=='shadow')throw new Error('unsupported_mode');
   if(!Number.isFinite(scheduledTime)||!Number.isFinite(now)||scheduledTime>now+120_000||now-scheduledTime>600_000)
     throw new Error('invalid_or_delayed_tick');
-  const obs=await observe(createReader(env.GITHUB_READ_TOKEN,fetcher));
+  const obs=await observe(createReader(env.GITHUB_READ_TOKEN,fetcher,env.GITHUB_PUBLIC_CHECKS_TOKEN));
   const plan=decide(obs,now);
   log(JSON.stringify({kind:'PUBLIC_NHL_SCHEDULER_SHADOW',checkedAt:new Date(now).toISOString(),
     scheduledAt:new Date(scheduledTime).toISOString(),main:obs.main,active:obs.active,
