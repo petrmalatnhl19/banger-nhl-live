@@ -107,17 +107,18 @@ test('real workerd: disabled and unauthorized modes have no outbound traffic or 
 });
 test('real workerd: shadow cron reads only, never calls dispatcher',async t=>{
   const f=fixture();
-  await isolated(t,f,{MODE:'shadow',GITHUB_READ_TOKEN:'read-fixture'},async({tick})=>{
+  await isolated(t,f,{MODE:'shadow',GITHUB_READ_TOKEN:'read-fixture'},async({tick,mf})=>{
     assert.equal((await tick()).outcome,'ok');assert.equal(f.posts(),0);
     assert.ok(f.calls.every(call=>!new URLSearchParams(call.query).has('event')));
     assert.equal(f.calls.length,16);assert.equal(f.calls.filter(c=>['basic','season','historical'].some(k=>c.path.endsWith('/contents/'+JOBS[k].path))).length,0);
+    assert.equal((await mf().dispatchFetch('https://public-nhl-coordinator.invalid/observe',{method:'POST'})).status,404);
   });
 });
 test('real workerd: controlled ticks persist one acknowledged run and reconcile after restart',async t=>{
   const f=fixture();
   await isolated(t,f,inputs,async({start,mf,tick})=>{
     const a=await tick();assert.equal(a.outcome,'ok');assert.equal(f.posts(),1);
-    // Outer worker has 16 GETs, internal coordinator 16 GETs + 1 POST.
+    // Separate internal invocations perform 16 GETs and 16 GETs + 1 POST.
     assert.equal(f.calls.length,33);
     for(const job of Object.values(JOBS)){
       const history=f.calls.filter(call=>call.path.endsWith('/'+job.file+'/runs'));
