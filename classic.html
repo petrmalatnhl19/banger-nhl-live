@@ -2955,6 +2955,7 @@ activate(bangerInitialTab);$('tabDashboard').onclick=()=>activate('dashboard');$
  setTimeout(finish,2600);
 })();
 </script>
+<script src="./analyst-list-view.js?v=1"></script>
 <script>
 /* Experimental pre-game team-strength report using available official standings. */
 let analystPageRequest=0;
@@ -2969,12 +2970,12 @@ async function analystPage(){
  };
  const showError=()=>{
   if(!isCurrent())return;
-  render('<div class="empty" role="status">Zápasy pro analýzu se nepodařilo načíst. <button type="button" class="btn" id="analyst-list-retry">Zkusit znovu</button></div>');
+  render(BangerAnalystListView.error());
   $('analyst-list-retry').onclick=analystPage;
  };
  S.tab='analyst';$('calendarBar').classList.add('hidden');$('search').classList.add('hidden');$('sort').classList.add('hidden');
  $('status').textContent='BANGER ANALYST · Výběr zápasu';
- const loading='<div id="analyst-list-loading"><div class="dash-heading"><div><div class="tag">◈ BANGER ANALYST</div><h2>Analýza zápasů NHL</h2><p>Vyber zápas a otevři jeho statistický rozbor.</p></div></div><div class="empty">Načítám zápasy…</div></div>';
+ const loading=BangerAnalystListView.loading();
  const previous=content.querySelector('#analyst-list-retry')?.closest('.empty');
  if(previous)previous.outerHTML=loading;
  else content.innerHTML=loading;
@@ -2984,8 +2985,8 @@ async function analystPage(){
  if(!isCurrent())return;
  if(results.every(result=>result.status==='rejected')){showError();return}
  const items=results.flatMap((x,i)=>x.status==='fulfilled'?(x.value.games||[]).map(g=>({...g,analysisDate:dates[i]})):[]);
- if(!items.length){render('<div class="empty">Pro dnešek a zítřek nejsou dostupné zápasy. Zkus to později.</div>');return}
- render('<div class="analyst-list">'+items.map(g=>'<article class="analyst-list-card"><div class="analyst-teams"><img src="'+safe(g.awayTeam?.logo||teamLogo(g.awayTeam?.abbrev||''))+'" alt=""><strong>'+safe(g.awayTeam?.abbrev||'—')+' vs '+safe(g.homeTeam?.abbrev||'—')+'</strong><img src="'+safe(g.homeTeam?.logo||teamLogo(g.homeTeam?.abbrev||''))+'" alt=""></div><p>'+safe(g.analysisDate)+' · '+safe(g.gameState==='FUT'||g.gameState==='PRE'?'Před zápasem':'Zápas probíhá nebo skončil')+'</p><button class="btn" data-analyze="'+safe(g.id)+'">◈ PROFESIONÁLNÍ ANALÝZA</button><button class="btn" data-game="'+safe(g.id)+'">DETAIL ZÁPASU</button></article>').join('')+'</div>');
+ if(!items.length){render(BangerAnalystListView.empty());return}
+ render(BangerAnalystListView.matches(items,safe,teamLogo));
  $('content').querySelectorAll('[data-analyze]').forEach(b=>b.onclick=()=>analyzeGame(b.dataset.analyze));
  $('content').querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>detail(b.dataset.game,b));
  }catch(e){showError()}
