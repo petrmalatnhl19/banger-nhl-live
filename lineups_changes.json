@@ -528,35 +528,25 @@
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
     },
     "sharks": {
-      "updatedAt": "2026-12-09T00:23:23.073569+00:00",
-      "previousPublishedAt": "2026-12-06T18:48:00+00:00",
-      "publishedAt": "2026-12-08T20:02:08.241000+00:00",
-      "source": "https://www.nhl.com/news/seattle-kraken-san-jose-sharks-game-preview-december-8-2026",
+      "updatedAt": "2026-12-11T20:46:55.820464+00:00",
+      "previousPublishedAt": "2026-12-09T19:34:21.983000+00:00",
+      "publishedAt": "2026-12-11T20:22:00+00:00",
+      "source": "https://www.nhl.com/news/los-angeles-kings-san-jose-sharks-game-preview-december-11-2026",
       "events": [
         {
-          "type": "moved",
-          "player": "Cam Lund",
-          "from": "Útok 4",
+          "type": "added",
+          "player": "Mason Marchment",
           "to": "Útok 3"
         },
         {
-          "type": "added",
-          "player": "Zack Ostapchuk",
+          "type": "moved",
+          "player": "Cam Lund",
+          "from": "Útok 3",
           "to": "Útok 4"
         },
         {
-          "type": "added",
+          "type": "removed",
           "player": "Adam Gaudette",
-          "to": "Útok 4"
-        },
-        {
-          "type": "removed",
-          "player": "Mason Marchment",
-          "from": "Útok 3"
-        },
-        {
-          "type": "removed",
-          "player": "Ty Dellandrea",
           "from": "Útok 4"
         }
       ],
@@ -676,78 +666,50 @@
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
     },
     "wild": {
-      "updatedAt": "2026-12-10T17:58:52.445362+00:00",
-      "previousPublishedAt": "2026-12-03T19:37:18.887000+00:00",
-      "publishedAt": "2026-12-10T17:48:00+00:00",
-      "source": "https://www.nhl.com/news/minnesota-wild-columbus-blue-jackets-game-preview-december-10-2026",
+      "updatedAt": "2026-12-11T20:46:55.820569+00:00",
+      "previousPublishedAt": "2026-12-10T20:07:00+00:00",
+      "publishedAt": "2026-12-11T16:37:00+00:00",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
       "events": [
         {
           "type": "moved",
-          "player": "Ryan Hartman",
+          "player": "Bobby Brink",
           "from": "Útok 3",
           "to": "Útok 2"
         },
         {
           "type": "moved",
           "player": "Maxim Shabanov",
-          "from": "Útok 3",
-          "to": "Útok 2"
+          "from": "Útok 2",
+          "to": "Útok 3"
+        },
+        {
+          "type": "added",
+          "player": "Danila Yurov",
+          "to": "Útok 3"
         },
         {
           "type": "moved",
-          "player": "Marcus Foligno",
+          "player": "Nico Sturm",
           "from": "Útok 4",
           "to": "Útok 3"
         },
         {
           "type": "moved",
-          "player": "Michael McCarron",
-          "from": "Útok 2",
-          "to": "Útok 3"
-        },
-        {
-          "type": "moved",
-          "player": "Bobby Brink",
-          "from": "Útok 2",
-          "to": "Útok 3"
-        },
-        {
-          "type": "moved",
-          "player": "Nick Foligno",
+          "player": "Marcus Foligno",
           "from": "Útok 3",
           "to": "Útok 4"
         },
         {
-          "type": "added",
-          "player": "Dylan Gambrell",
+          "type": "moved",
+          "player": "Michael McCarron",
+          "from": "Útok 3",
           "to": "Útok 4"
         },
         {
-          "type": "moved",
-          "player": "Quinn Hughes",
-          "from": "Obrana 2",
-          "to": "Obrana 1"
-        },
-        {
-          "type": "moved",
-          "player": "Matt Kiersted",
-          "from": "Obrana 3",
-          "to": "Obrana 2"
-        },
-        {
-          "type": "added",
-          "player": "David Spacek",
-          "to": "Obrana 3"
-        },
-        {
           "type": "removed",
-          "player": "Yakov Trenin",
+          "player": "Nick Foligno",
           "from": "Útok 4"
-        },
-        {
-          "type": "removed",
-          "player": "Jonas Brodin",
-          "from": "Obrana 1"
         }
       ],
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
