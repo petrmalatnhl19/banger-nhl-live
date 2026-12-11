@@ -131,9 +131,18 @@ async function mcRefresh(token=mcSeq,updateGame=true){
 function mcFreshness(){
   return 'Zdroj: NHL · '+(mcData?'Aktualizováno '+new Date(mcData.updatedAt).toLocaleString('cs-CZ',{timeZone:'Europe/Prague'})+(Date.now()-mcDetailStamp(mcData)>3600000&&!['OFF','FINAL'].includes(mcData.state)?' · STARŠÍ DATA':''):'Detail dosud není dostupný.')+(mcFailed?' · BEZ AKTUALIZACE':'');
 }
-async function openMatch(id){
+async function openMatch(id,source){
   if(window.BangerNativeOriginalDetail){
-    try{return await window.BangerNativeOriginalDetail.open(id)}catch(error){console.error('Original match detail preview failed',error);return}
+    document.getElementById('native-match-open-error')?.remove();
+    try{return await window.BangerNativeOriginalDetail.open(id)}catch(error){
+      console.error('Original match detail preview failed',error);
+      if(source?.isConnected){
+        const notice=document.createElement('p');notice.id='native-match-open-error';notice.setAttribute('role','alert');
+        notice.textContent='Detail zápasu se nepodařilo načíst. Zkuste zápas otevřít znovu.';
+        source.insertAdjacentElement('afterend',notice);
+      }
+      return;
+    }
   }
   const game=mcFindGame(snapshot?.scores,id);
   if(!game)return;
@@ -145,5 +154,5 @@ async function openMatch(id){
 setInterval(()=>{if(mcDialog.open&&!document.hidden)mcRefresh()},60000);
 document.addEventListener('visibilitychange',()=>{if(mcDialog.open&&!document.hidden)mcRefresh()});
 
-document.addEventListener('click',e=>{const b=e.target.closest('[data-match-id]');if(b){e.preventDefault();openMatch(b.dataset.matchId)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-match-id]');if(b){e.preventDefault();openMatch(b.dataset.matchId,b)}});
 mcDialog.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-mc-close')){mcSeq++;mcDialog.close()}else if(b.dataset.mcTab){mcTab=b.dataset.mcTab;mcRender();mcDialog.querySelector('.mc-scroll').scrollTop=0}else if(b.dataset.mcSide!==undefined){mcSide=Number(b.dataset.mcSide);mcRender()}else if(b.dataset.mcFilter){mcFilter=b.dataset.mcFilter;mcRender()}});
