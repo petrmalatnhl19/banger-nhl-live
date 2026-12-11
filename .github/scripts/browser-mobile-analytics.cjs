@@ -49,6 +49,8 @@ async function check(browser, width) {
     await page.locator("#dashRefresh").waitFor({ state: "attached" });
     assert.equal(await page.evaluate(()=>typeof window.BangerAnalystListView?.matches),"function");
     assert.equal(await page.evaluate(()=>typeof window.BangerAnalystDialogView?.open),"function");
+    assert.equal(await page.evaluate(()=>typeof window.analyzeGame),"function");
+    assert.equal(await page.locator('script[src="./analyst-report.js?v=1"]').count(),1);
     const mobileNav = page.locator("#uxMobileNav");
     const analyst = mobileNav.getByRole("button", { name: "Analytika" });
     const trigger = page.locator(".analyst-list [data-analyze]").first();
