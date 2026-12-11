@@ -19,7 +19,7 @@ const base='http://127.0.0.1:8765';
   await fs.mkdir('original-game-center-screenshots',{recursive:true});
   for(const width of [360,390,430,768,1280]){
    const page=await browser.newPage({viewport:{width,height:844}});
-   const errors=[],documents=[],requests=[];
+   const errors=[],documents=[],requests=[],stateFixtures=new Map();
    page.on('pageerror',error=>errors.push(error.message));
    page.on('request',req=>{if(req.isNavigationRequest()&&req.resourceType()==='document')documents.push(req.url())});
    try{
@@ -28,7 +28,8 @@ const base='http://127.0.0.1:8765';
      const u=new URL(r.request().url());
      if(u.pathname.endsWith('/functions/v1/nhl-feed')){
       const kind=u.searchParams.get('kind');requests.push(kind);
-      const data=kind==='game'?fixture:kind==='boxscore'?box:kind==='playbyplay'?pbp:kind==='score'?{games:[fixture]}:{data:[],games:[],standings:[]};
+      const scenario=stateFixtures.get(Number(u.searchParams.get('id')));
+      const data=kind==='game'?(scenario?.landing||fixture):kind==='boxscore'?(scenario?.box||box):kind==='playbyplay'?(scenario?.pbp||pbp):kind==='score'?{games:[fixture]}:{data:[],games:[],standings:[]};
       return r.fulfill({json:data});
      }
      return r.abort();
@@ -107,6 +108,52 @@ const base='http://127.0.0.1:8765';
     await modal.waitFor({state:'hidden'});
     await page.waitForFunction(()=>!history.state?.bangerModal);
     assert.equal(new URL(page.url()).hash,'#games');
+    if(width===390){
+     // Distinct IDs avoid reusing cached responses from a different game state.
+     const cases=[
+      ['FUT','REG','PLÁNOVÁNO'],['PRE','REG','PŘED ZÁPASEM'],
+      ['LIVE','REG','ŽIVĚ'],['CRIT','OT','ŽIVĚ'],
+      ['FINAL','OT','KONEC PO PRODLOUŽENÍ'],['OFF','SO','KONEC PO NÁJEZDECH']
+     ];
+     for(const [index,[gameState,periodType,expected]] of cases.entries()){
+      const matchId=id+index+1;
+      const periodDescriptor={number:periodType==='REG'?2:periodType==='OT'?4:5,periodType};
+      const pre=['FUT','PRE'].includes(gameState);
+      const currentAway={...away,score:pre?undefined:2};
+      const currentHome={...home,score:pre?undefined:1};
+      const landing={...fixture,id:matchId,gameState,periodDescriptor,clock:{timeRemaining:'12:00'},awayTeam:currentAway,homeTeam:currentHome,summary:pre?{}:fixture.summary};
+      const scenario={landing,box:{...box,...landing,playerByGameStats:pre?{}:box.playerByGameStats},pbp:{...pbp,id:matchId,gameState,periodDescriptor,clock:{timeRemaining:'12:00'},awayTeam:currentAway,homeTeam:currentHome,plays:pre?[]:pbp.plays}};
+      stateFixtures.set(matchId,scenario);
+      await page.evaluate(id=>window.BangerNativeOriginalDetail.open(id),matchId);
+      await modal.locator('.match-broadcast-score').waitFor();
+      assert.ok((await modal.locator('.arena-state').innerText()).includes(expected),gameState+' status');
+      assert.equal(await modal.locator('.match-pregame-center').count(),pre?1:0);
+      if(pre){
+       assert.match(await modal.locator('.match-pregame-center').innerText(),/Projekce nejsou potvrzené soupisky/);
+       await modal.locator('#matchPregameProjection').click();
+       assert.equal(await modal.locator('[data-match-tab="lineups"]').getAttribute('aria-selected'),'true');
+      }else{
+       assert.equal(await modal.locator('.arenanum').innerText(),'2 : 1');
+      }
+      if(gameState==='LIVE'){
+       // A changed official play-by-play response must update the visible score
+       // on the existing automatic poll, with no second modal or reload.
+       scenario.pbp={...scenario.pbp,awayTeam:{...currentAway,score:3,sog:25},clock:{timeRemaining:'11:00'}};
+       await page.waitForFunction(()=>document.querySelector('#liveArena .arenanum')?.textContent==='3 : 1',null,{timeout:15000});
+       assert.match(await modal.locator('.arena-clock').innerText(),/11:00/);
+       assert.equal(await modal.locator('.ux-match-fact').nth(1).locator('strong').innerText(),'25 : 20');
+       scenario.pbp={...scenario.pbp,gameState:'FINAL',periodDescriptor:{number:4,periodType:'OT'}};
+       await page.waitForFunction(()=>document.querySelector('#liveArena .arena-state')?.textContent==='KONEC PO PRODLOUŽENÍ',null,{timeout:15000});
+       assert.equal(await modal.locator('.arena-state-live').count(),0);
+       assert.equal(await modal.locator('.arenanum').innerText(),'3 : 1');
+      }
+      await page.screenshot({path:'original-game-center-screenshots/state-'+gameState+'-'+periodType+'.png'});
+      await modal.locator('#closeArena').click();
+      await modal.waitFor({state:'hidden'});
+      await page.waitForFunction(()=>!history.state?.bangerModal);
+     }
+     console.log('Original native game state scenarios PASS: FUT, PRE, LIVE updates, CRIT, FINAL OT, OFF SO');
+    }
     assert.deepEqual(errors,[]);
     console.log('Original native game center PASS',width,'px: cards, tabs, players, stats, video, same-document navigation and Back');
    }finally{await page.close()}
