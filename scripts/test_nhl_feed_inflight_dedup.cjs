@@ -3,14 +3,15 @@ const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const vm=require("node:vm");
 const html=fs.readFileSync("classic.html","utf8");
-const start=html.indexOf("const bangerNhlFeedInflight=new Map();");
-const end=html.indexOf("function state(v)",start);
+const shared=fs.readFileSync("analyst-shared.js","utf8");
+const start=shared.indexOf("const bangerNhlFeedInflight=new Map();");
+const end=shared.indexOf("function normalizeGoalieSavePct(",start);
 assert(start>=0&&end>start,"NHL feed wrapper must exist");
 let requests=0,release;
 const wait=new Promise(resolve=>{release=resolve});
 const sandbox={Map,encodeURIComponent,fetch:async()=>{requests++;await wait;return {ok:true,json:async()=>({games:[1]})}}};
 vm.createContext(sandbox);
-vm.runInContext(html.slice(start,end)+"\nthis.testGet=get;",sandbox);
+vm.runInContext(shared.slice(start,end)+"\nthis.testGet=get;",sandbox);
 (async()=>{
  const a=sandbox.testGet("https://api-web.nhle.com/v1/score/2026-11-11");
  const b=sandbox.testGet("https://api-web.nhle.com/v1/score/2026-11-11");
