@@ -50,10 +50,14 @@ module.exports = async function testGameLineups(page, assert) {
   // Render the actual projection function with isolated, fresh fixtures.
   const projections = await page.evaluate(async () => {
     const oldFetch = window.fetch;
+    const arena = document.getElementById('liveArena');
+    if(!arena) throw Error('Original match modal is missing');
+    const wasHidden = arena.classList.contains('hidden');
     const root = document.createElement('div');
     root.id = 'lineupProjection';
     root.style.width = '100%';
     document.body.append(root);
+    arena.classList.remove('hidden');
     const f = [['A One','B Two','C Three'],['D Four','E Five','F Six'],['G Seven','H Eight','I Nine']];
     const d = [['J Ten','K Eleven'],['L Twelve','M Thirteen'],['N Fourteen','O Fifteen']];
     const base = {publishedAt:new Date().toISOString(),forwards:f,defense:d,goalies:[]};
@@ -79,7 +83,7 @@ module.exports = async function testGameLineups(page, assert) {
       await bangerOriginalMatchDetail.loadLineupProjection({gameState:'FUT',awayTeam:{abbrev:'CHI'},homeTeam:{abbrev:'WPG'}});
       results.push({text:root.innerText,overflow:root.scrollWidth>root.clientWidth+2});
       return results;
-    } finally {window.fetch=oldFetch;root.remove();}
+    } finally {window.fetch=oldFetch;root.remove();arena.classList.toggle('hidden',wasHidden);}
   });
   assert.match(projections[0].text,/Projekce 11\+7/);
   assert.match(projections[0].text,/Tyrel Bauer/);
