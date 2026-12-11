@@ -52,6 +52,9 @@ async function check(browser, width) {
     assert.equal(await page.evaluate(()=>typeof window.analyzeGame),"function");
     assert.equal(await page.locator('script[src="./analyst-report.js?v=2"]').count(),1);
     assert.equal(await page.evaluate(()=>typeof window.BangerAnalystReport?.open),"function");
+    assert.equal(await page.locator('script[src="./analyst-shared.js?v=1"]').count(),1);
+    const helpers=await page.evaluate(()=>({teams:NHL_TEAMS.length,save:normalizeGoalieSavePct({savePctg:92}),csv:mpParseCSV('team,xGoalsFor\\nDAL,2.5'),value:mpValue({xGoalsFor:"2.5"},"xGoalsFor",["xGoalsFor"]),get:typeof get,teamApi:typeof teamApi}));
+    assert.deepEqual(helpers,{teams:32,save:.92,csv:[{team:"DAL",xGoalsFor:"2.5"}],value:2.5,get:"function",teamApi:"function"});
     const mobileNav = page.locator("#uxMobileNav");
     const analyst = mobileNav.getByRole("button", { name: "Analytika" });
     const trigger = page.locator(".analyst-list [data-analyze]").first();
