@@ -1105,3 +1105,18 @@ body{
 .goalie-card-grid .lineup-player{height:100%;--portrait-height:96px;font-size:13px}
 @media(min-width:700px){.goalie-directory-grid{grid-template-columns:repeat(auto-fit,minmax(295px,1fr))}}
 @media(forced-colors:active){.goalie-club-card{background:Canvas;border-color:CanvasText}}
+
+/* Unified ice surface for News and native Analyst.
+   Use the existing local ice asset directly: no extra blended pseudo-layer,
+   fixed background or animation on mobile cards. Keep inner controls readable. */
+@media (forced-colors:none){
+  .fan-native .news-card,
+  .fan-native .news-card.news-featured,
+  .fan-native .fan-analyst-view .analyst-list-card,
+  .fan-native #fan-core-performance #corePerformancePanel,
+  .fan-native .analysis-card{
+    background:linear-gradient(110deg,#071a2c9c,#041221bc 55%,#0922378f),
+      var(--ice-photo) center/cover no-repeat,#061423;
+  }
+  .fan-native .news-card::before{display:none}
+}
