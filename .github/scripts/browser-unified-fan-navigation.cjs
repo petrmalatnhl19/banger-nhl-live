@@ -129,11 +129,13 @@ async function checkNativeAnalyst(browser){
   const list=page.locator('.fan-analyst-view .analyst-list-card');
   await list.waitFor();
   assert.equal(await list.count(),1);
+  assert.ok(await list.evaluate(el=>getComputedStyle(el).backgroundImage.includes('stadium-ice.webp')),'analyst card shares stadium ice');
   assert.equal(await list.locator('[data-analyze]').getAttribute('data-analyze'),String(game.id));
   assert.equal(await page.evaluate(()=>window.__nativeMarker),true);
   assert.equal(new URL(page.url()).hash,'#analyst');
   const core=page.locator('#fan-core-performance #corePerformancePanel');
   await core.locator('[data-core-body] tbody tr').waitFor();
+  assert.ok(await core.evaluate(el=>getComputedStyle(el).backgroundImage.includes('stadium-ice.webp')),'CORE panel shares stadium ice');
   await core.locator('[data-core-verified] table').first().waitFor();
   assert.equal(await core.locator('[data-core-body] tbody tr td').nth(1).textContent(),'4');
   await core.locator('[data-core-mode="all"]').click();
@@ -302,6 +304,11 @@ async function checkPreferences(browser){
           assert.equal(await page.getByRole('heading',{name:'Data nejsou dostupná',exact:true}).count(),0,'section '+name+' rendered without fatal data error');
           if(heading)await page.locator('#panel').getByRole('heading',{name:heading,exact:false}).first().waitFor();
           assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'section '+name+' must fit viewport');
+          if(name==='news'||name==='analyst'){
+            const selector=name==='news'?'.news-card':'.fan-analyst-view .analyst-list-card';
+            const cards=page.locator('#panel '+selector);
+            if(await cards.count())assert.ok(await cards.evaluateAll(els=>els.every(el=>getComputedStyle(el).backgroundImage.includes('stadium-ice.webp'))),'shared ice background '+name);
+          }
           await capture(page,name+'-'+width);
           console.log('Unified section PASS',name,width);
         }
