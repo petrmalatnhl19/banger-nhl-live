@@ -1,0 +1,85 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs/promises');
+const {chromium}=require('playwright');
+const {game,play}=require('../../scripts/commentary_fixture.cjs');
+const base='http://127.0.0.1:8765';
+(async()=>{
+ const browser=await chromium.launch({headless:true});
+ try {
+  const basic=JSON.parse(await fs.readFile('data/nhl.json','utf8'));
+  const fixed=new Date(Date.parse(basic.updatedAt)+60000);
+  const day=fixed.toLocaleDateString('sv-SE',{timeZone:'Europe/Prague'});
+  const id=2026020999;
+  const away={id:1,abbrev:'DAL',score:2,sog:24};
+  const home={id:2,abbrev:'BOS',score:1,sog:20};
+  const fixture={id,season:20262027,gameType:2,gameState:'FINAL',gameDate:day,startTimeUTC:fixed.toISOString(),awayTeam:away,homeTeam:home,periodDescriptor:{number:3,periodType:'REG'},summary:{scoring:[{periodDescriptor:{number:1,periodType:'REG'},goals:[{eventId:208,name:{default:'Jason Robertson'},teamAbbrev:'DAL',timeInPeriod:'02:10',highlightClip:111,highlightClipSharingUrl:'https://www.nhl.com/video/native-preview-test'}]}]}};
+  const pbp=game([play(208,'goal','02:10',{eventOwnerTeamId:1,scoringPlayerId:10,awayScore:1,homeScore:0})],{gameState:'FINAL',awayTeam:away,homeTeam:home});
+  const box={...fixture,playerByGameStats:{awayTeam:{forwards:[{playerId:10,name:{default:'Jason Robertson'},position:'L',goals:1,points:1,sog:4,toi:'18:20'}],defense:[],goalies:[]},homeTeam:{forwards:[{playerId:20,name:{default:'Pavel Zacha'},position:'C',goals:1,points:1,sog:2,toi:'17:10'}],defense:[],goalies:[{playerId:30,name:{default:'Jeremy Swayman'},position:'G',starter:true,saves:22,shotsAgainst:24,goalsAgainst:2,toi:'60:00'}]}}};
+  await fs.mkdir('original-game-center-screenshots',{recursive:true});
+  for(const width of [390,1280]){
+   const page=await browser.newPage({viewport:{width,height:844}});
+   const errors=[],documents=[],requests=[];
+   page.on('pageerror',error=>errors.push(error.message));
+   page.on('request',req=>{if(req.isNavigationRequest()&&req.resourceType()==='document')documents.push(req.url())});
+   try{
+    await page.clock.setFixedTime(fixed);
+    await page.route('https://**/*',r=>{
+     const u=new URL(r.request().url());
+     if(u.pathname.endsWith('/functions/v1/nhl-feed')){
+      const kind=u.searchParams.get('kind');requests.push(kind);
+      const data=kind==='game'?fixture:kind==='boxscore'?box:kind==='playbyplay'?pbp:kind==='score'?{games:[fixture]}:{data:[],games:[],standings:[]};
+      return r.fulfill({json:data});
+     }
+     return r.abort();
+    });
+    await page.route('**/data/nhl.json',r=>r.fulfill({json:{...basic,scores:{[day]:[fixture]}}}));
+    await page.goto(base+'/index.html?gameCenter=original#games');
+    const card=page.locator('[data-match-id="'+id+'"]').first();
+    await card.waitFor({timeout:15000});
+    const label=await card.innerText();
+    await card.click();
+    const modal=page.locator('#liveArena');
+    await modal.locator('.match-broadcast-score').waitFor({timeout:15000});
+    assert.equal(await modal.count(),1);
+    assert.equal(await page.locator('.match-center[open]').count(),0,'preview must not open the duplicate modal');
+    assert.match(await modal.locator('.arenascore').innerText(),/DAL[\s\S]*2\s*:\s*1[\s\S]*BOS/);
+    assert.equal(await card.innerText(),label,'legacy detail may not rewrite native card label');
+    assert.equal(await page.evaluate(()=>history.state?.bangerModal),true);
+    assert.equal(documents.length,1,'original detail must not navigate to classic.html');
+    for(const name of ['overview','timeline','goals','actual-lineups','lineups','players','penalties','commentary']){
+     const tab=modal.locator('[data-match-tab="'+name+'"]');
+     if(!await tab.isVisible())await modal.locator('#matchMoreToggle').click();
+     await tab.click();
+     assert.equal(await tab.getAttribute('aria-selected'),'true');
+     await modal.locator('[data-match-pane="'+name+'"]').waitFor({state:'visible'});
+    }
+    await modal.locator('#matchMoreToggle').click();
+    await modal.locator('[data-match-tab="players"]').click();
+    await modal.locator('#boxscoreContent').getByText('Jason Robertson',{exact:true}).first().waitFor();
+    await modal.locator('[data-box-team="1"]').click();
+    await modal.locator('[data-box-team-panel="1"]').getByText('Pavel Zacha',{exact:true}).first().waitFor();
+    await modal.locator('[data-box-team-panel="1"] [data-stat-tab="physical"]').first().click();
+    assert.equal(await modal.locator('[data-box-team-panel="1"] [data-stat-tab="physical"]').first().getAttribute('aria-pressed'),'true');
+    await modal.locator('[data-match-tab="goals"]').click();
+    const link=modal.locator('[data-match-pane="goals"] .goal-video-link a');
+    assert.equal(await link.count(),1);
+    assert.equal(await link.getAttribute('href'),'https://www.nhl.com/video/native-preview-test');
+    assert.equal(await modal.locator('#arenaBody').evaluate(el=>el.scrollWidth<=el.clientWidth+2),true,'detail must fit its viewport');
+    assert.ok(requests.includes('game')&&requests.includes('boxscore')&&requests.includes('playbyplay'),'all original data paths must be exercised');
+    await page.screenshot({path:'original-game-center-screenshots/detail-'+width+'.png'});
+    await modal.locator('#closeArena').click();
+    await modal.waitFor({state:'hidden'});
+    await page.waitForFunction(()=>!history.state?.bangerModal);
+    await card.click();
+    await modal.locator('.match-broadcast-score').waitFor();
+    await page.goBack();
+    await modal.waitFor({state:'hidden'});
+    assert.equal(new URL(page.url()).hash,'#games');
+    assert.equal(await page.evaluate(()=>document.body.classList.contains('ux-arena-open')),false);
+    assert.deepEqual(errors,[]);
+    console.log('Original native game center PASS',width,'px: cards, tabs, players, stats, video, same-document navigation and Back');
+   }finally{await page.close()}
+  }
+ }finally{await browser.close()}
+})().catch(error=>{console.error(error);process.exitCode=1});

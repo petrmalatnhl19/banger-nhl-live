@@ -400,6 +400,15 @@ jobs:
         run: node .github/scripts/browser-video-15-navigation.cjs
       - name: VIDEO-17 actual match modal official goal links
         run: node .github/scripts/browser-video-17-real-match.cjs
+      - name: GAME CENTER native original-detail preview regression
+        run: node .github/scripts/browser-original-game-center.cjs
+      - name: Retain native original-detail screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: original-game-center-screenshots
+          path: original-game-center-screenshots/
+          if-no-files-found: warn
       - name: BANGER TV browser historical stats rendering regression
         run: node .github/scripts/browser-banger-tv-history.cjs
       - name: Check TV panel with available, restricted and failed data sources

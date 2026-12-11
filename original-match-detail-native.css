@@ -21,3 +21,7 @@ body.fan-native #arenaBody{position:relative;width:min(100%,960px);max-height:94
 #liveArena .periodscoreline{display:grid;grid-template-columns:minmax(80px,1.5fr) repeat(var(--periods,3),minmax(0,1fr)) minmax(46px,1fr);gap:8px;text-align:center}
 #liveArena .match-more-menu{position:absolute;right:0;z-index:8;background:#071a31;border:1px solid #3489a6;border-radius:10px;padding:5px}
 @media(max-width:760px){body.fan-native #liveArena{padding:6px}body.fan-native #arenaBody{padding:12px;max-height:95dvh}}
+
+/* Six direct navigation controls must not create an implicit overflow column. */
+body.fan-native #arenaBody .match-tabs{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+@media(max-width:520px){body.fan-native #arenaBody .match-tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}body.fan-native #arenaBody .match-tabs>.match-tab,body.fan-native #arenaBody .match-tabs>.match-more-wrap{grid-row:auto!important}}
