@@ -17,13 +17,18 @@ function loadAsset(path,css=false){
 async function initialize(){
  if(instance)return instance;
  if(!pending)pending=(async()=>{
-  // Wait for every stylesheet to settle before a retry can append missing assets.
-  const results=await Promise.allSettled(styles.map(path=>loadAsset(path,true)));
-  const failed=results.find(result=>result.status==='rejected');
-  if(failed)throw failed.reason;
+  // Create the hidden host before loading assets; a failed load remains retryable.
   if(!modal){modal=document.createElement('div');modal.id='liveArena';modal.className='arena hidden';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','Detail zápasu');
   const panel=document.createElement('div');panel.id='arenaBody';panel.className='arenacard';modal.append(panel);document.body.append(modal);}
-  for(const path of scripts)await loadAsset(path);
+  // These modules register independent factories, helpers or listeners. None calls
+  // another module during evaluation; the detail factory runs only after all settle.
+  // Wait for every request even on failure so a retry never duplicates a pending asset.
+  const results=await Promise.allSettled([
+   ...styles.map(path=>loadAsset(path,true)),
+   ...scripts.map(path=>loadAsset(path))
+  ]);
+  const failed=results.find(result=>result.status==='rejected');
+  if(failed)throw failed.reason;
   const navigation=createBangerDetailNavigation({history,location,getTab:()=>location.hash.slice(1)||'home',isRestoring:()=>false,isHidden:()=>modal.classList.contains('hidden')});
   instance=createBangerOriginalMatchDetail({$:id=>document.getElementById(id),...createBangerDetailPresentationHelpers(),teamLogo,get:getOriginalDetailData,bangerDetailNavigation:navigation,document,window,location});
   window.addEventListener('popstate',()=>{if(!modal.classList.contains('hidden')&&!history.state?.bangerModal)instance.closeArena(true)});
