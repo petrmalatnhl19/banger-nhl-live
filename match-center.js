@@ -1,13 +1,76 @@
 /* Observed NHL match data only. */
 const mcDialog=document.createElement('dialog');mcDialog.className='match-center';mcDialog.setAttribute('aria-label','Detail zápasu');document.body.append(mcDialog);
 let mcGame=null,mcData=null,mcTab='overview',mcFilter='all',mcSeq=0,mcSide=0;
+let mcGoalieSnapshot=null;
+const mcFindGame=(scores,id)=>{
+  for(const [gameDate,games] of Object.entries(scores||{})){
+    const game=games.find(entry=>String(entry.id)===String(id));
+    if(game)return {...game,gameDate:game.gameDate||gameDate};
+  }
+  return null;
+};
+function mcGoalieView(){
+  const game={...mcGame,gameState:mcData?.state||mcGame.gameState};
+  const isFinal=settled(game);
+  if(!isFinal&&!['FUT','PRE'].includes(game.gameState))return '';
+  const evidence=mcGoalieSnapshot;
+  const cards=[game.awayTeam.abbrev,game.homeTeam.abbrev].map(team=>{
+    const roster=Object.values(evidence?.rosters?.teams||{}).filter(row=>row?.abbrev===team);
+    const observation=isFinal?officialFanGoalie(game,team,evidence?.audit):
+      fanGoalieSource(game,team,evidence?.diagnostic,evidence?.published,roster.length===1?roster[0]:null,evidence?.starters);
+    const label=isFinal?(observation?'Skutečný start · NHL':'Start ve výpisu NHL nedostupný'):fanGoalieText(observation);
+    const identity=observation?lineupPlayer(observation.name,null,team,observation.playerId):'';
+    const source=observation?'<a href="'+esc(observation.source)+'" target="_blank" rel="noopener noreferrer">'+(isFinal?'NHL':'RotoWire')+' ↗</a>':'';
+    return '<section class="mc-roster mc-selected" data-mc-goalie-team="'+esc(team)+'"><h3>'+esc(team)+'</h3>'+identity+'<p class="mc-note">'+esc(label)+'</p>'+source+'</section>';
+  }).join('');
+  return mcTitle('Startující brankáři')+'<div class="goalie-card-grid">'+cards+'</div>';
+}
+async function mcRefreshGoalies(token){
+  const final=settled(mcGame)||['OFF','FINAL'].includes(mcData?.state);
+  const current=()=>token===mcSeq&&mcDialog.open;
+  if(!final&&!['FUT','PRE'].includes(mcGame.gameState))return;
+  try{
+    if(final){
+      const audit=await request('diagnostics/official-final-goalies.json');
+      if(!current())return;
+      if(audit?.source==='official_nhl_final_boxscore'&&Array.isArray(audit.games)&&
+          Number.isFinite(Date.parse(audit.generatedAt))&&Date.parse(audit.generatedAt)<=Date.now()&&
+          (!mcGoalieSnapshot?.audit||Date.parse(audit.generatedAt)>Date.parse(mcGoalieSnapshot.audit.generatedAt))){
+        mcGoalieSnapshot={audit};
+      }
+    }else{
+      const [diagnostic,published,rosters,starters]=await Promise.all([
+        'rotowire_goalies_diagnostic.json','rotowire_goalies.json','nhl_rosters.json','starting_goalies.json'
+      ].map(path=>request(path+'?t='+Math.floor(Date.now()/60000))));
+      if(!current())return;
+      const updated=Date.parse(published?.updatedAt), checked=Date.parse(diagnostic?.checkedAt);
+      if(Array.isArray(diagnostic?.matches)&&Array.isArray(published?.games)&&
+          Array.isArray(published.conflicts)&&Array.isArray(starters?.conflicts)&&rosters?.teams&&
+          Number.isFinite(checked)&&checked<=updated&&updated<=Date.now()&&updated-checked<=1800000&&
+          (!mcGoalieSnapshot?.published||updated>Date.parse(mcGoalieSnapshot.published.updatedAt))){
+        mcGoalieSnapshot={diagnostic,published,rosters,starters};
+      }
+    }
+  }catch{/* Keep the previously accepted evidence for this match. */}
+  if(current())mcDrawGoalies();
+}
+function mcDrawGoalies(){
+  const panel=mcDialog.querySelector('#mc-goalies');
+  if(panel){
+    const html=mcGoalieView();
+    if(panel.dataset.rendered!==html){
+      panel.innerHTML=html;
+      panel.dataset.rendered=html;
+    }
+  }
+}
 const mcStatus=t=>['LIVE','CRIT'].includes(t)?'ŽIVĚ':['OFF','FINAL'].includes(t)?'KONEC':'NAPLÁNOVÁNO';
 const mcTabs=[['overview','Přehled','▥'],['events','Události','⚡'],['goals','Góly','🏒'],['roster','Sestavy','☷']];
 const mcPeriod=e=>e.periodType==='SO'?'Nájezdy':e.periodType==='OT'?'Prodloužení':`${e.period}. třetina`;
 const mcDate=g=>new Date(g.startTimeUTC).toLocaleString('cs-CZ',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Prague'});
 const mcPair=()=>mcData?[mcData.away,mcData.home]:[mcGame.awayTeam,mcGame.homeTeam];
 const mcEmpty=t=>`<div class="mc-empty">${esc(t)}</div>`;
-function mcShell(){const g=mcGame,[a,b]=mcPair(),s=mcData?.state||g.gameState;return `<div class="mc-top"><div><small>BANGER NHL</small><strong>LIVE GAME CENTER</strong></div><button data-mc-close aria-label="Zavřít detail">✕</button></div><div class="mc-scroll"><a class="mc-core-link" href="classic.html?game=${encodeURIComponent(g.id)}&amp;shell=unified">📊 Tip CORE pro tento zápas ↗</a><div class="mc-status"><span class="${s==='LIVE'||s==='CRIT'?'mc-live':''}">${mcStatus(s)}</span>${mcData?.period?`<span>${esc(mcData.period)}. třetina</span>`:''}${mcData?.clock&&!mcData.events.some(e=>e.period===mcData.period&&e.type==='period-end')?`<span>◷ ${esc(mcData.clock)}</span>`:mcData?.events.some(e=>e.period===mcData.period&&e.type==='period-end')&&['LIVE','CRIT'].includes(s)?'<span>Přestávka / konec třetiny</span>':''}</div><div class="mc-score" ${gameStyle(g)}><div>${logo(a.abbrev)}<b>${esc(a.abbrev)}</b></div><strong>${a.score!=null&&b.score!=null?esc(a.score+' : '+b.score):'VS'}</strong><div>${logo(b.abbrev)}<b>${esc(b.abbrev)}</b></div></div><div class="mc-summary"><div><small>ZAČÁTEK · ČR</small><b>${esc(mcDate(g))}</b></div><div><small>STŘELY NA BRANKU</small><b>${esc(a.sog??'–')} : ${esc(b.sog??'–')}</b></div></div><nav class="mc-tabs" aria-label="Detail zápasu">${mcTabs.map(([k,t,i])=>`<button data-mc-tab="${k}" class="${mcTab===k?'active':''}"><span aria-hidden="true">${i}</span>${t}</button>`).join('')}</nav><div id="mc-content"></div><footer>${esc(mcFreshness())}</footer></div>`}
+function mcShell(){const g=mcGame,[a,b]=mcPair(),s=mcData?.state||g.gameState;return `<div class="mc-top"><div><small>BANGER NHL</small><strong>LIVE GAME CENTER</strong></div><button data-mc-close aria-label="Zavřít detail">✕</button></div><div class="mc-scroll"><a class="mc-core-link" href="classic.html?game=${encodeURIComponent(g.id)}&amp;shell=unified">📊 Tip CORE pro tento zápas ↗</a><div class="mc-status"><span class="${s==='LIVE'||s==='CRIT'?'mc-live':''}">${mcStatus(s)}</span>${mcData?.period?`<span>${esc(mcData.period)}. třetina</span>`:''}${mcData?.clock&&!mcData.events.some(e=>e.period===mcData.period&&e.type==='period-end')?`<span>◷ ${esc(mcData.clock)}</span>`:mcData?.events.some(e=>e.period===mcData.period&&e.type==='period-end')&&['LIVE','CRIT'].includes(s)?'<span>Přestávka / konec třetiny</span>':''}</div><div class="mc-score" ${gameStyle(g)}><div>${logo(a.abbrev)}<b>${esc(a.abbrev)}</b></div><strong>${a.score!=null&&b.score!=null?esc(a.score+' : '+b.score):'VS'}</strong><div>${logo(b.abbrev)}<b>${esc(b.abbrev)}</b></div></div><div class="mc-summary"><div><small>ZAČÁTEK · ČR</small><b>${esc(mcDate(g))}</b></div><div><small>STŘELY NA BRANKU</small><b>${esc(a.sog??'–')} : ${esc(b.sog??'–')}</b></div></div><nav class="mc-tabs" aria-label="Detail zápasu">${mcTabs.map(([k,t,i])=>`<button data-mc-tab="${k}" class="${mcTab===k?'active':''}"><span aria-hidden="true">${i}</span>${t}</button>`).join('')}</nav><div id="mc-goalies"></div><div id="mc-content"></div><footer>${esc(mcFreshness())}</footer></div>`}
 const mcTitle=t=>`<h2 class="mc-heading">${esc(t)}</h2>`;
 function mcOverview(){const [a,b]=mcPair(),goals=mcData.events.filter(e=>e.type==='goal'),periods=[...new Set(mcData.events.map(e=>e.period).filter(Boolean))].sort((a,b)=>a-b);const rows=periods.length?`<div class="mc-table"><table><thead><tr><th>Třetina</th>${periods.map(p=>`<th>${p<=3?p+'. tř.':p===4?'OT':'SO'}</th>`).join('')}</tr></thead><tbody>${[a,b].map(t=>`<tr><th>${esc(t.abbrev)}</th>${periods.map(p=>`<td>${goals.filter(e=>e.period===p&&e.team===t.abbrev).length}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:mcEmpty('Rozpis gólů podle třetin zatím není k dispozici.');const metrics=[['sog','Střely na branku'],['hits','Hity'],['blocks','Bloky'],['pim','Trestné minuty'],['takeaways','Zisky puku'],['giveaways','Ztráty puku']];return mcTitle('Výsledky třetin')+rows+mcTitle('Statistiky zápasu')+`<div class="mc-compare"><div class="mc-compare-head"><b>${esc(a.abbrev)}</b><small>POROVNÁNÍ TÝMŮ</small><b>${esc(b.abbrev)}</b></div>${metrics.map(([k,l])=>{if(a[k]==null||b[k]==null)return '';let total=a[k]+b[k],left=total?100*a[k]/total:50;return `<div class="mc-metric"><div><b>${a[k]}</b><span>${esc(l)}</span><b>${b[k]}</b></div><div class="mc-bars"><i style="width:${left}%"></i><i style="width:${100-left}%"></i></div></div>`}).join('')}</div>`}
 const mcPenalty=k=>({'holding':'držení','hooking':'hákování','tripping':'podražení','slashing':'sekání','interference':'nedovolené bránění','roughing':'hrubost','high-sticking':'vysoká hůl','high-sticking-double-minor':'vysoká hůl (dvojitý menší trest)','too-many-men-on-the-ice':'příliš mnoho hráčů na ledě','delay-of-game':'zdržování hry','cross-checking':'krosček','boarding':'hrazení','charging':'napadení','fighting':'bitka'}[k]||k||'');
@@ -34,23 +97,22 @@ function mcDrawPreservingView(){
   const focused=document.activeElement,keys=['data-mc-tab','data-mc-filter','data-mc-side','data-mc-close'];
   const key=focused&&mcDialog.contains(focused)?keys.find(k=>focused.hasAttribute(k)):null;
   const value=key?focused.getAttribute(key):null;
-  mcDialog.innerHTML=mcShell();mcRender();
+  mcDialog.innerHTML=mcShell();mcRender();mcDrawGoalies();
   if(key){const target=Array.from(mcDialog.querySelectorAll('['+key+']')).find(b=>b.getAttribute(key)===value);target?.focus({preventScroll:true})}
   const area=mcDialog.querySelector('.mc-scroll');if(area)area.scrollTop=scroll;
 }
 async function mcRefresh(token=mcSeq,updateGame=true){
   if(token!==mcSeq||!mcDialog.open||!mcGame||mcBusy===token||document.hidden)return;
-  if(mcData&&['OFF','FINAL'].includes(mcData.state))return;
-  mcBusy=token;const id=mcGame.id;
+    mcBusy=token;const id=mcGame.id;
   const current=()=>token===mcSeq&&mcDialog.open&&String(mcGame?.id)===String(id);
   const oldGame=JSON.stringify(mcGame),oldFailed=mcFailed;
   let changed=!updateGame;
   try{
     if(updateGame){
-      try{const d=await data(true);if(!current())return;const latest=Object.values(d.scores).flat().find(g=>String(g.id)===String(id));if(latest)mcGame=latest}catch{}
+      try{const d=await data(true);if(!current())return;const latest=mcFindGame(d.scores,id);if(latest)mcGame=latest}catch{}
     }
     if(!current())return;
-    if(['LIVE','CRIT','OFF','FINAL'].includes(mcGame.gameState)||Date.parse(mcGame.startTimeUTC)<=Date.now()){
+    if(!['OFF','FINAL'].includes(mcData?.state)&&(['LIVE','CRIT','OFF','FINAL'].includes(mcGame.gameState)||Date.parse(mcGame.startTimeUTC)<=Date.now())){
       let d=null;
       try{const result=await readPublishedData('data/games/'+id+'.json',candidate=>mcValidDetail(candidate,id)&&(!mcData||!['OFF','FINAL'].includes(mcData.state)||['OFF','FINAL'].includes(candidate.state)),mcData);d=result.data}
       catch{d=null}
@@ -63,15 +125,16 @@ async function mcRefresh(token=mcSeq,updateGame=true){
       const footer=mcDialog.querySelector('.mc-scroll footer');
       if(footer)footer.textContent=mcFreshness();
     }
+    if(current())await mcRefreshGoalies(token);
   }finally{if(mcBusy===token)mcBusy=0}
 }
 function mcFreshness(){
   return 'Zdroj: NHL · '+(mcData?'Aktualizováno '+new Date(mcData.updatedAt).toLocaleString('cs-CZ',{timeZone:'Europe/Prague'})+(Date.now()-mcDetailStamp(mcData)>3600000&&!['OFF','FINAL'].includes(mcData.state)?' · STARŠÍ DATA':''):'Detail dosud není dostupný.')+(mcFailed?' · BEZ AKTUALIZACE':'');
 }
 async function openMatch(id){
-  const game=Object.values(snapshot?.scores||{}).flat().find(g=>String(g.id)===String(id));
+  const game=mcFindGame(snapshot?.scores,id);
   if(!game)return;
-  const token=++mcSeq;mcGame=game;mcData=null;mcFailed=false;mcTab='overview';mcFilter='all';mcSide=0;
+  const token=++mcSeq;mcGame=game;mcData=null;mcGoalieSnapshot=null;mcFailed=false;mcTab='overview';mcFilter='all';mcSide=0;
   mcDialog.innerHTML=mcShell();if(!mcDialog.open)mcDialog.showModal();
   mcDialog.querySelector('#mc-content').innerHTML=mcEmpty('Načítám zápas…');
   await mcRefresh(token,false);

@@ -6,7 +6,7 @@ on:
   workflow_run:
     workflows: ['Frontend smoke checks']
     types: [completed]
-    branches: ['automation/refresh-nhl-lineups']
+    branches: ['automation/refresh-nhl-lineups', 'automation/official-final-goalie-audit']
 permissions:
   contents: read
   pull-requests: read
@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   merge:
-    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository)
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.head_branch == 'automation/refresh-nhl-lineups' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -33,3 +33,21 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           LINEUPS_PR_TOKEN: ${{ secrets.LINEUPS_PR_TOKEN }}
         run: python scripts/auto_merge_lineup_data.py
+  official-final-goalies:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.head_branch == 'automation/official-final-goalie-audit' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test official goalie publication guards
+        run: python -m unittest scripts.test_official_final_goalies
+      - name: Merge only verified final NHL goalie data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LINEUPS_PR_TOKEN: ${{ secrets.LINEUPS_PR_TOKEN }}
+        run: python scripts/auto_merge_lineup_data.py --official-final
