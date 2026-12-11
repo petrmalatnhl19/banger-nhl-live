@@ -26,5 +26,9 @@ const required = ['loadGameTimeline(', 'loadBoxscore(', 'startCzechCommentary(',
 const detailSource = fs.readFileSync('original-match-detail.js', 'utf8');
 for (const term of required) assert(detailSource.includes(term), 'Missing app feature: ' + term);
 assert(html.includes('src="./original-match-detail.js?'), 'Original detail script must be connected to classic host');
+const compactDetailCSS = fs.readFileSync('original-match-detail-compact.css', 'utf8');
+assert.equal(html.split('href="./original-match-detail-compact.css?').length - 1, 1, 'Compact detail styles must be connected exactly once');
+assert(html.indexOf('id="banger-dashboard-compact-leaders"') < html.indexOf('href="./original-match-detail-compact.css?') && html.indexOf('href="./original-match-detail-compact.css?') < html.indexOf('id="banger-compact-home-games-20261107"'), 'Compact detail cascade order must stay unchanged');
+for (const selector of ['.arenacard', '.match-tabs', '.banger-commentary-head', '.banger-shotmap', '.banger-period-stats', '.bv-panel', '#arenaBody .match-tab.active']) assert(compactDetailCSS.includes(selector), 'Missing compact detail style: ' + selector);
 assert(/<\/html\s*>/i.test(html), 'Missing closing HTML tag');
 console.log('PASS: ' + inlineCount + ' inline and ' + externalCount + ' local external scripts parse; essential NHL app features present.');
