@@ -41,6 +41,7 @@ async function measure(page, phase, viewport, repeat) {
         supported:window.__perf.supported};
     });
     item.initialRequests=requests.slice();
+    assert(!item.initialRequests.some(r=>r.path==='/expanded-stats.js'),'optional stats script must not load on home');
     const routes=[['games','#panel .game-list'],['stats','#panel .stats-modes'],['arena','#panel .club-hero'],['home','#panel .home-grid']];
     item.navigation=[];
     for(const [tab,selector] of routes){
