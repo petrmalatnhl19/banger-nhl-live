@@ -58,3 +58,7 @@ PR #599: 8/8 CI před merge; merge `afb475c26bcf435366cb06aa8abf7eb571473770`; 4
 ## Další úklid
 
 Inventář PR je v CONSOLIDATION_PR_INVENTORY.md. Před mazáním kódu ověřit dynamické odkazy, oba HTML vstupy, testy a skutečné chování. Neprovádět optimalizaci před laboratorním měřením s cold/warm cache. LCP, CLS, měřitelný INP, přenosy a dlouhé úlohy vykazovat odděleně od reálných uživatelských dat. Žádné nové služby ani experimentální aktivace nejsou součástí tohoto dokumentačního PR.
+
+## 13C — omezená konsolidace CSS
+
+Audit všech šesti externích CSS souborů našel pět skupin shodných pravidel ve stejných media podmínkách v art.css. Odstraněno šest dřívějších výskytů; poslední výskyty zůstávají na původních místech. Bez změny selektorů, hodnot nebo pořadí ostatních pravidel. Velikost art.css 115 110 → 114 797 bajtů (313 B úspora, nikoli změřený výkon). Změna vyžaduje nové CI na společném head; bez prohlížečové kontroly nejde o potvrzenou vizuální ekvivalenci. Rozsáhlejší úklid JS/CSS až podle měření a mapy závislostí.
