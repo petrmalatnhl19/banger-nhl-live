@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T05:41:13.131025+00:00",
+  "generatedAt": "2026-12-11T12:36:18.167765+00:00",
   "mode": "historical_regulation_5v4_shift_overlap",
   "available": 32,
   "totalTeams": 32,
@@ -2876,13 +2876,48 @@
       "gameId": 2026020509,
       "startTimeUTC": "2026-12-11T02:30:00Z",
       "available": true,
-      "excludedShortIntervalSeconds": 5,
+      "excludedShortIntervalSeconds": 7,
       "powerplay": {
-        "observedSeconds": 0,
-        "combinations": []
+        "observedSeconds": 86,
+        "combinations": [
+          {
+            "playerIds": [
+              8477919,
+              8477986,
+              8481554,
+              8482665,
+              8483442
+            ],
+            "names": [
+              "F. Gaudreau",
+              "B. Montour",
+              "K. Kakko",
+              "M. Beniers",
+              "J. Firkus"
+            ],
+            "seconds": 49
+          },
+          {
+            "playerIds": [
+              8477986,
+              8481554,
+              8482665,
+              8483442,
+              8484241
+            ],
+            "names": [
+              "B. Montour",
+              "K. Kakko",
+              "M. Beniers",
+              "J. Firkus",
+              "M. Wood"
+            ],
+            "seconds": 37
+          }
+        ]
       },
       "penaltykill": {
-        "observedSeconds": 235,
+        "observedSeconds": 353,
         "combinations": [
           {
             "playerIds": [
@@ -2917,6 +2952,21 @@
           {
             "playerIds": [
               8476457,
+              8479324,
+              8482259,
+              8482874
+            ],
+            "names": [
+              "A. Larsson",
+              "R. Lindgren",
+              "B. McMann",
+              "J. Melanson"
+            ],
+            "seconds": 51
+          },
+          {
+            "playerIds": [
+              8476457,
               8476905,
               8479324,
               8482751
@@ -2933,31 +2983,16 @@
             "playerIds": [
               8476905,
               8477986,
-              8482751,
-              8482858
+              8479372,
+              8482751
             ],
             "names": [
               "C. Stephenson",
               "B. Montour",
-              "R. Winterton",
-              "R. Evans"
+              "J. Mahura",
+              "R. Winterton"
             ],
-            "seconds": 30
-          },
-          {
-            "playerIds": [
-              8476905,
-              8477986,
-              8482665,
-              8482858
-            ],
-            "names": [
-              "C. Stephenson",
-              "B. Montour",
-              "M. Beniers",
-              "R. Evans"
-            ],
-            "seconds": 14
+            "seconds": 41
           }
         ]
       }
@@ -4061,9 +4096,9 @@
       "gameId": 2026020509,
       "startTimeUTC": "2026-12-11T02:30:00Z",
       "available": true,
-      "excludedShortIntervalSeconds": 5,
+      "excludedShortIntervalSeconds": 7,
       "powerplay": {
-        "observedSeconds": 235,
+        "observedSeconds": 353,
         "combinations": [
           {
             "playerIds": [
@@ -4080,7 +4115,7 @@
               "C. Hutson",
               "I. Protas"
             ],
-            "seconds": 123
+            "seconds": 172
           },
           {
             "playerIds": [
@@ -4097,7 +4132,24 @@
               "R. Sandin",
               "J. Sourdif"
             ],
-            "seconds": 98
+            "seconds": 147
+          },
+          {
+            "playerIds": [
+              8476880,
+              8477949,
+              8484186,
+              8484873,
+              8484999
+            ],
+            "names": [
+              "T. Wilson",
+              "A. Tuch",
+              "R. Leonard",
+              "C. Hutson",
+              "I. Protas"
+            ],
+            "seconds": 18
           },
           {
             "playerIds": [
@@ -4119,8 +4171,54 @@
         ]
       },
       "penaltykill": {
-        "observedSeconds": 0,
-        "combinations": []
+        "observedSeconds": 86,
+        "combinations": [
+          {
+            "playerIds": [
+              8479576,
+              8480873,
+              8481656,
+              8482088
+            ],
+            "names": [
+              "V. Desharnais",
+              "R. Sandin",
+              "A. Protas",
+              "J. Sourdif"
+            ],
+            "seconds": 37
+          },
+          {
+            "playerIds": [
+              8477949,
+              8478911,
+              8480796,
+              8481656
+            ],
+            "names": [
+              "A. Tuch",
+              "M. Roy",
+              "M. Feh\u00e9rv\u00e1ry",
+              "A. Protas"
+            ],
+            "seconds": 27
+          },
+          {
+            "playerIds": [
+              8476432,
+              8477949,
+              8478911,
+              8480796
+            ],
+            "names": [
+              "B. Jenner",
+              "A. Tuch",
+              "M. Roy",
+              "M. Feh\u00e9rv\u00e1ry"
+            ],
+            "seconds": 20
+          }
+        ]
       }
     }
   }
