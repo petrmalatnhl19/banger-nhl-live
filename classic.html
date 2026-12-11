@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="cs"><head>
 <script src="./favorite-team.js?v=home21" defer></script>
+<script src="./analyst-shared.js?v=1"></script>
 <meta name="banger-build" content="2026-11-09-news-polish-v24"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#030b1b"><title>BANGER NHL LIVE</title>
 
 <style>
@@ -1909,28 +1910,6 @@ const $=id=>document.getElementById(id),S={tab:'games',rows:[],expanded:false,da
 try{const saved=sessionStorage.getItem('bangerSelectedGamesDate');if(/^\d{4}-\d{2}-\d{2}$/.test(saved||'')&&localDate(new Date(saved+'T12:00:00'))===saved)S.date=saved;}catch(e){}
 $('date').value=S.date;
 const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const bangerNhlFeedInflight=new Map();
-const bangerGameDetailCache=new Map();
-function bangerGameDetailCacheTtl(kind,data){
- const phase=String(data?.gameState||data?.game?.gameState||'').toUpperCase();
- return ['LIVE','CRIT'].includes(phase)?8000:['FINAL','OFF'].includes(phase)?120000:kind==='boxscore'?10000:30000;
-}
-function bangerRememberGameDetail(key,kind,data){
- const ttl=bangerGameDetailCacheTtl(kind,data);
- bangerGameDetailCache.delete(key);
- bangerGameDetailCache.set(key,{data,expires:Date.now()+ttl});
- while(bangerGameDetailCache.size>24)bangerGameDetailCache.delete(bangerGameDetailCache.keys().next().value);
-}
-async function get(url,start=0){const base="https://xxwqeiuyislnoxsmjuul.supabase.co/functions/v1/nhl-feed";let kind,extra="";if(url.includes("/gamecenter/")){kind=url.includes("/boxscore")?"boxscore":"game";extra="&id="+encodeURIComponent(url.split("/gamecenter/")[1].split("/")[0])}else if(url.includes("/score/")){kind="score";extra="&date="+encodeURIComponent(url.split("/score/")[1])}else{kind=url.includes("/goalie/")?"goalies":"skaters";extra="&start="+start}
-const requestUrl=base+"?kind="+kind+extra;
-const cacheable=kind==='game'||kind==='boxscore';
-const cached=cacheable?bangerGameDetailCache.get(requestUrl):null;
-if(cached&&cached.expires>Date.now())return cached.data;
-if(bangerNhlFeedInflight.has(requestUrl))return bangerNhlFeedInflight.get(requestUrl);
-const request=(async()=>{const timeoutSignal=typeof AbortSignal!=="undefined"&&typeof AbortSignal.timeout==="function"?AbortSignal.timeout(12000):undefined;try{const r=await fetch(requestUrl,{headers:{"apikey":"sb_publishable_SfeHMIvUkYTuD3jCrWub8w_fPIY0B-G"},...(timeoutSignal?{signal:timeoutSignal}:{})});if(!r.ok)throw Error("Supabase NHL feed HTTP "+r.status);const data=await r.json();if(cacheable)bangerRememberGameDetail(requestUrl,kind,data);return data}catch(e){if(timeoutSignal?.aborted)throw Error("NHL feed timeout (12 s)");throw e}})();
-bangerNhlFeedInflight.set(requestUrl,request);
-try{return await request}catch(e){if(cached&&Date.now()-cached.expires<15000)return cached.data;throw e}finally{if(bangerNhlFeedInflight.get(requestUrl)===request)bangerNhlFeedInflight.delete(requestUrl)}
-}
 function state(v){return ({LIVE:'🔴 ŽIVĚ',CRIT:'🔴 ŽIVĚ',FINAL:'KONEC',OFF:'KONEC',FUT:'PLÁNOVÁNO',PRE:'PŘED ZÁPASEM'})[v]||v||'—'}
 function team(t){const code=String(t?.abbrev||'').toUpperCase();return '<div class="team"'+(/^[A-Z]{3}$/.test(code)?' data-team="'+safe(code)+'" role="button" tabindex="0" title="Otevřít profil týmu"':'')+'>'+(t?.logo?'<img src="'+safe(t.logo)+'" alt="">':'')+safe(code||'NHL')+'</div>'}
 let bangerGamesRequestId=0;
@@ -2420,15 +2399,6 @@ async function stats(type){
   $('retryStats').onclick=()=>stats(type);
  }
 }
-function normalizeGoalieSavePct(row){
- const fields=['savePctg','savePct','savePercentage','savePercentagePctg','savePctPercentage'];
- for(const field of fields){const raw=row[field];if(raw===null||raw===undefined||raw==='')continue;const n=Number(raw);if(Number.isFinite(n)&&n>=0&&n<=100)return n>1?n/100:n;}
- const shots=Number(row.shotsAgainst??row.shotsAgainstTotal??row.shotsAgainstCount);
- const saves=Number(row.saves??row.savesTotal);
- const goals=Number(row.goalsAgainst??row.goalsAgainstTotal);
- if(Number.isFinite(shots)&&shots>0){if(Number.isFinite(saves)&&saves>=0&&saves<=shots)return saves/shots;if(Number.isFinite(goals)&&goals>=0&&goals<=shots)return(shots-goals)/shots;}
- return null;
-}
 const statsTeamAliases={
 ANA:'Anaheim Ducks',BOS:'Boston Bruins',BUF:'Buffalo Sabres',CAR:'Carolina Hurricanes',CBJ:'Columbus Blue Jackets',CGY:'Calgary Flames',CHI:'Chicago Blackhawks',COL:'Colorado Avalanche',DAL:'Dallas Stars',DET:'Detroit Red Wings',EDM:'Edmonton Oilers',FLA:'Florida Panthers',LAK:'Los Angeles Kings',MIN:'Minnesota Wild',MTL:'Montreal Canadiens',NJD:'New Jersey Devils',NSH:'Nashville Predators',NYI:'New York Islanders',NYR:'New York Rangers',OTT:'Ottawa Senators',PHI:'Philadelphia Flyers',PIT:'Pittsburgh Penguins',SEA:'Seattle Kraken',SJS:'San Jose Sharks',STL:'St. Louis Blues',TBL:'Tampa Bay Lightning',TOR:'Toronto Maple Leafs',UTA:'Utah Mammoth',VAN:'Vancouver Canucks',VGK:'Vegas Golden Knights',WPG:'Winnipeg Jets',WSH:'Washington Capitals'};
 const statsSearchNormalize=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('cs').replace(/[^a-z0-9]+/g,' ').trim();
@@ -2502,9 +2472,6 @@ async function enrichPlayerProfile(id,isG){const box=$('playerExtras');if(!box||
 function renderPlayerCompare(){const box=$('playerCompare');if(!box||!compareFirst)return;const first=compareFirst;const pool=S.rows.filter(r=>r.playerId&&r.playerId!==first.row.playerId).sort((a,b)=>(Number(b.points)||0)-(Number(a.points)||0));box.innerHTML='<h3>⚔️ Porovnání hráčů</h3><p>Vyber druhého hráče ze statistik NHL.</p><input id="compareSearch" placeholder="Hledat druhého hráče…" aria-label="Hledat hráče"><select id="compareSelect" style="width:100%;padding:12px;margin:8px 0;background:#102b45;color:white;border:1px solid #3889a5;border-radius:10px"></select><div id="compareResult"></div>';const search=$('compareSearch'),select=$('compareSelect');function update(){const q=search.value.toLocaleLowerCase('cs');const rows=pool.filter(p=>String(p.skaterFullName||p.goalieFullName||'').toLocaleLowerCase('cs').includes(q)).slice(0,100);select.innerHTML=rows.map(p=>'<option value="'+p.playerId+'">'+safe(p.skaterFullName||p.goalieFullName)+'</option>').join('');draw()}function draw(){const p=pool.find(x=>String(x.playerId)===select.value);if(!p)return;const fields=first.isG?[['gamesPlayed','Zápasy'],['wins','Výhry'],['savePctg','Úspěšnost'],['shutouts','Nuly']]:[['gamesPlayed','Zápasy'],['goals','Góly'],['assists','Asistence'],['points','Body'],['shots','Střely']];$('compareResult').innerHTML='<div class="tablewrap"><table><thead><tr><th>Ukazatel</th><th>'+safe(first.row.skaterFullName||first.row.goalieFullName)+'</th><th>'+safe(p.skaterFullName||p.goalieFullName)+'</th></tr></thead><tbody>'+fields.map(([k,label])=>'<tr><td>'+label+'</td><td>'+safe(first.row[k]??'—')+'</td><td>'+safe(p[k]??'—')+'</td></tr>').join('')+'</tbody></table></div>'}search.oninput=update;select.onchange=draw;update()}
 function closeProfile(){$('playerProfile').classList.add('hidden');document.body.style.overflow=''}$('playerProfile').onclick=e=>{if(e.target===$('playerProfile'))closeProfile()};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProfile()});
 
-const NHL_TEAMS=[['ANA','Anaheim Ducks'],['BOS','Boston Bruins'],['BUF','Buffalo Sabres'],['CGY','Calgary Flames'],['CAR','Carolina Hurricanes'],['CHI','Chicago Blackhawks'],['COL','Colorado Avalanche'],['CBJ','Columbus Blue Jackets'],['DAL','Dallas Stars'],['DET','Detroit Red Wings'],['EDM','Edmonton Oilers'],['FLA','Florida Panthers'],['LAK','Los Angeles Kings'],['MIN','Minnesota Wild'],['MTL','Montréal Canadiens'],['NSH','Nashville Predators'],['NJD','New Jersey Devils'],['NYI','New York Islanders'],['NYR','New York Rangers'],['OTT','Ottawa Senators'],['PHI','Philadelphia Flyers'],['PIT','Pittsburgh Penguins'],['SJS','San Jose Sharks'],['SEA','Seattle Kraken'],['STL','St. Louis Blues'],['TBL','Tampa Bay Lightning'],['TOR','Toronto Maple Leafs'],['UTA','Utah Mammoth'],['VAN','Vancouver Canucks'],['VGK','Vegas Golden Knights'],['WSH','Washington Capitals'],['WPG','Winnipeg Jets']];
-const teamLogo=code=>'https://assets.nhle.com/logos/nhl/svg/'+encodeURIComponent(code)+'_light.svg';
-async function teamApi(kind,code){const url='https://xxwqeiuyislnoxsmjuul.supabase.co/functions/v1/nhl-feed?kind='+kind+'&team='+encodeURIComponent(code);const r=await fetch(url,{headers:{apikey:'sb_publishable_SfeHMIvUkYTuD3jCrWub8w_fPIY0B-G'}});if(!r.ok)throw Error('NHL API '+r.status);return r.json()}
 function teamList(){S.tab='teams';$('calendarBar').classList.add('hidden');$('search').classList.add('hidden');$('sort').classList.add('hidden');$('status').textContent='Všech 32 týmů NHL · sezóna 2026/27';$('content').innerHTML='<div class="team-directory">'+NHL_TEAMS.map(([c,n])=>'<button class="club-tile" data-team="'+safe(c)+'"><img loading="lazy" src="'+teamLogo(c)+'" alt=""><span>'+safe(n)+'</span><small>'+safe(c)+'</small></button>').join('')+'</div>'}
 const tn=v=>typeof v==='string'?v:(v?.default||'');
 const teamPlayerName=p=>[tn(p.firstName),tn(p.lastName)].filter(Boolean).join(' ')||tn(p.name)||'Hráč';
@@ -2828,11 +2795,6 @@ function advanced(){S.tab='advanced';$('calendarBar').classList.add('hidden');$(
 
 let mpRows=[],mpMetric='I_F_xGoals',mpEntity='skaters',mpSituation='all',mpSeq=0,mpSearch='',mpSort='I_F_xGoals',mpDesc=true,mpCompareA='',mpCompareB='',mpProfileId='';
 const mpMetrics={skaters:[['I_F_xGoals','xG'],['I_F_goals','Góly'],['onIce_xGoalsPercentage','xG %'],['onIce_corsiPercentage','Corsi %'],['onIce_fenwickPercentage','Fenwick %']],goalies:[['xGoals','xGA'],['goals','Inkasované góly'],['gsax','GSAx']],teams:[['xGoalsFor','xGF'],['xGoalsAgainst','xGA'],['corsiPercentage','Corsi %'],['fenwickPercentage','Fenwick %']]};
-const mpAliases={I_F_xGoals:['I_F_xGoals','xGoals'],I_F_goals:['I_F_goals','goals'],onIce_xGoalsPercentage:['onIce_xGoalsPercentage','onIce_xGoalsPct'],onIce_corsiPercentage:['onIce_corsiPercentage','onIce_corsiPct'],onIce_fenwickPercentage:['onIce_fenwickPercentage','onIce_fenwickPct'],xGoalsFor:['xGoalsFor','xGoals'],xGoalsAgainst:['xGoalsAgainst'],corsiPercentage:['corsiPercentage','corsiForPercentage'],fenwickPercentage:['fenwickPercentage','fenwickForPercentage']};
-function mpParseCSV(csv){const records=[];let row=[],cell='',quoted=false;for(let i=0;i<csv.length;i++){const c=csv[i];if(c==='"'){if(quoted&&csv[i+1]==='"'){cell+='"';i++}else quoted=!quoted}else if(c===','&&!quoted){row.push(cell);cell=''}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&csv[i+1]==='\n')i++;row.push(cell);if(row.length>1)records.push(row);row=[];cell=''}else cell+=c}if(cell||row.length){row.push(cell);records.push(row)}const keys=records.shift()||[];return records.map(r=>Object.fromEntries(keys.map((k,i)=>[k.replace(/^\uFEFF/,'').trim(),r[i]??''])));}
-function mpName(x){return x.name||x.playerName||x.team||x.teamName||'—'}
-function mpKey(metric,cols){if(metric==='gsax')return cols.includes('xGoals')&&cols.includes('goals')?'gsax':null;return (mpAliases[metric]||[metric]).find(k=>cols.includes(k))||null}
-function mpValue(row,metric,cols){const key=mpKey(metric,cols);if(!key)return NaN;const raw=key==='gsax'?Number(row.xGoals)-Number(row.goals):row[key];if(raw===''||raw===null||raw===undefined)return NaN;return Number(raw)}
 function advOpenXg(){const p=$('advPanel');if(!p)return;p.innerHTML='<div class="adv-panel-head"><div><h3>📈 MoneyPuck · xG analytika</h3><p>Skutečná data sezóny 2026/27 · zdroj MoneyPuck.com</p></div></div><div class="adv-filters"><label>Skupina<select id="mpEntity"><option value="skaters">Hráči</option><option value="goalies">Brankáři</option><option value="teams">Týmy</option></select></label><label>Herní situace<select id="mpSituation"><option value="all">Všechny situace</option><option value="5on5">5 na 5</option></select></label><label>Hlavní ukazatel<select id="mpMetric"></select></label><label>Vyhledat<input id="mpSearch" placeholder="Jméno nebo tým…"></label></div><div id="mpResults" class="adv-ranking">Načítám MoneyPuck…</div><p class="adv-explain">xG je očekávaný počet gólů podle kvality šancí. Corsi a Fenwick měří střeleckou převahu. Zdroj: <a href="https://moneypuck.com/data.htm" target="_blank" rel="noopener">MoneyPuck.com</a>. Údaje jsou pro nekomerční použití.</p>';const e=$('mpEntity'),m=$('mpMetric'),sit=$('mpSituation');e.value=mpEntity;sit.value=mpSituation;$('mpSearch').value=mpSearch;function metrics(){m.innerHTML=mpMetrics[mpEntity].map(([k,v])=>'<option value="'+k+'">'+safe(v)+'</option>').join('');if(!mpMetrics[mpEntity].some(x=>x[0]===mpMetric))mpMetric=mpMetrics[mpEntity][0][0];m.value=mpMetric}metrics();e.onchange=()=>{mpEntity=e.value;mpMetric=mpMetrics[mpEntity][0][0];mpSort=mpMetric;mpCompareA='';mpCompareB='';metrics();mpLoad()};sit.onchange=()=>{mpSituation=sit.value;mpRender()};m.onchange=()=>{mpMetric=m.value;mpSort=mpMetric;mpDesc=true;mpRender()};$('mpSearch').oninput=ev=>{mpSearch=ev.target.value;mpRender()};mpLoad()}
 async function mpLoad(){const seq=++mpSeq,root=$('mpResults');root.textContent='Načítám skutečné statistiky…';try{const r=await fetch('https://xxwqeiuyislnoxsmjuul.supabase.co/functions/v1/nhl-feed?kind=moneypuck&entity='+mpEntity,{headers:{apikey:'sb_publishable_SfeHMIvUkYTuD3jCrWub8w_fPIY0B-G'}});if(!r.ok)throw Error('Datový zdroj HTTP '+r.status);const csv=await r.text();if(seq!==mpSeq||advSection!=='xg')return;mpRows=mpParseCSV(csv);mpRender()}catch(e){if(seq===mpSeq)root.innerHTML='<div class="empty">Data MoneyPuck nejsou nyní dostupná: '+safe(e.message)+'</div>'}}
 function advComparisonChart(entries,label,source){const valid=entries.filter(e=>Number.isFinite(e.value));if(!valid.length)return '';const low=Math.min(0,...valid.map(e=>e.value)),high=Math.max(0,...valid.map(e=>e.value)),range=high-low||1,zero=(0-low)/range*100;return '<section class="adv-comparison-chart" aria-label="'+safe(label)+'"><h3>'+safe(label)+'</h3><p class="adv-explain">'+safe(source)+' · porovnání hodnot, nikoli časový vývoj</p>'+valid.map(e=>{const end=(e.value-low)/range*100;return '<div class="adv-chart-row'+(e.favorite?' fan-favorite-advanced-row':'')+'"><div class="adv-chart-label"><span>'+safe(e.name)+'</span><b>'+safe(e.display)+'</b></div><div class="adv-chart-track" aria-hidden="true"><i style="left:'+zero+'%"></i><span class="'+(e.value<0?'negative':'positive')+'" style="left:'+Math.min(zero,end)+'%;width:'+Math.abs(end-zero)+'%"></span></div></div>'}).join('')+'</section>'}
