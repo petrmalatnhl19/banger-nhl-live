@@ -66,5 +66,8 @@ for (const {path: stylesheet, selectors} of additionalDetailStyles) {
 }
 const detailStyleOrder = ['original-match-detail-compact.css', ...additionalDetailStyles.map(item => item.path)].map(file => html.indexOf('href="./' + file + '?'));
 assert(detailStyleOrder.every((position, index) => position >= 0 && (index === 0 || position > detailStyleOrder[index - 1])), 'Original detail stylesheet order changed');
+const originalControls = fs.readFileSync('original-match-detail-controls.js', 'utf8');
+assert.equal(html.split('src="./original-match-detail-controls.js?').length - 1, 1, 'Original detail controls must load exactly once');
+for (const term of ['new MutationObserver(sync)', '[data-stat-tab]', '.banger-sort-head']) assert(originalControls.includes(term), 'Missing original detail control: ' + term);
 assert(/<\/html\s*>/i.test(html), 'Missing closing HTML tag');
 console.log('PASS: ' + inlineCount + ' inline and ' + externalCount + ' local external scripts parse; essential NHL app features present.');
