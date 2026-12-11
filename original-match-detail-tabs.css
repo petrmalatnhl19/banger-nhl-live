@@ -1,0 +1,48 @@
+
+#boxscoreContent .banger-team-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 18px}
+#boxscoreContent .banger-team-switch button{min-height:43px;border-radius:12px;border:1px solid #376987;background:linear-gradient(160deg,#173e59,#0a2039);color:#c8dce9;font:700 15px system-ui;cursor:pointer}
+#boxscoreContent .banger-team-switch button.is-active{border-color:#58e9ff;background:linear-gradient(135deg,#19718b,#11415e);color:#fff;box-shadow:0 0 13px #30dfff33}
+#boxscoreContent [data-box-team-panel][hidden]{display:none!important}
+#boxscoreContent .boxtable thead th{cursor:pointer;user-select:none}
+#boxscoreContent .boxtable thead th[data-sort-direction="asc"]::after{content:" ▲";font-size:9px;color:#5eeaff}
+#boxscoreContent .boxtable thead th[data-sort-direction="desc"]::after{content:" ▼";font-size:9px;color:#5eeaff}
+
+
+#boxscoreContent .boxsection{margin-top:10px}
+#boxscoreContent .boxsection>h3{margin:10px 0}
+#boxscoreContent .boxsection>h4{margin:14px 0 8px}
+.banger-top-players,.banger-goalie-card{border:1px solid #2c607b;border-radius:14px;background:linear-gradient(135deg,#123c58,#081d35);padding:11px 12px;margin:9px 0}
+.banger-mini-title{font-weight:800;color:#7de9ff;margin-bottom:8px}
+.banger-top-player{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:7px;align-items:center;padding:7px 0;border-top:1px solid #ffffff16;font-size:13px}
+.banger-top-player strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.banger-top-player>span:last-child{font-size:11px;color:#aac9db;white-space:nowrap}
+.banger-top-rank{color:#69eaff;font-weight:800}
+.banger-goalie-name{font-weight:800;margin-bottom:10px}
+.banger-goalie-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center}
+.banger-goalie-metrics span{display:flex;flex-direction:column;gap:3px}
+.banger-goalie-metrics b{color:#83ecff;font-size:17px}
+.banger-goalie-metrics small{font-size:11px;color:#a5bfd0}
+.banger-goalie-details{margin:9px 0 15px}
+.banger-goalie-details summary{cursor:pointer;color:#84eaff;padding:10px;border:1px solid #315b76;border-radius:10px}
+@media(max-width:390px){.banger-top-player{grid-template-columns:19px minmax(0,1fr);gap:5px}.banger-top-player>span:last-child{grid-column:2}.banger-goalie-metrics b{font-size:15px}}
+
+
+/* Override legacy four-column rules; keep dropdown inside viewport */
+#arenaBody .match-tabs{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;overflow:visible!important;position:relative!important}
+#arenaBody .match-tabs>.match-tab,#arenaBody .match-tabs>.match-more-wrap{grid-column:auto!important;grid-row:auto!important;min-width:0!important;width:100%!important}
+#arenaBody .match-more-wrap{position:relative!important;display:block!important;overflow:visible!important}
+#arenaBody .match-more-toggle{display:block!important;width:100%!important;min-width:0!important;white-space:nowrap!important;padding:5px 2px!important}
+#arenaBody .match-more-menu{position:absolute!important;left:auto!important;right:0!important;top:calc(100% + 6px)!important;width:150px!important;min-width:150px!important;z-index:999!important;display:grid!important;grid-template-columns:1fr!important;gap:5px!important;overflow:visible!important}
+#arenaBody .match-more-menu.hidden{display:none!important}
+#arenaBody .match-more-menu .match-tab{width:100%!important;min-width:0!important;white-space:nowrap!important;text-align:left!important;padding:10px!important}
+@media(max-width:520px){#arenaBody .match-tabs>.match-tab{padding:7px 1px!important;font-size:clamp(9px,2.45vw,12px)!important;letter-spacing:-.3px!important}#arenaBody .match-more-toggle{font-size:clamp(9px,2.45vw,12px)!important}}
+
+
+#arenaBody .match-tabs{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:5px!important;overflow:visible!important;position:relative!important;align-items:stretch!important}
+#arenaBody .match-tabs>.match-tab,#arenaBody .match-tabs>.match-more-wrap{grid-column:auto!important;grid-row:1!important;min-width:0!important;width:100%!important;max-width:none!important;margin:0!important}
+#arenaBody .match-tabs>.match-tab{display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;padding:8px 2px!important;font-size:clamp(9px,2.35vw,12px)!important;letter-spacing:-.3px!important}
+#arenaBody .match-more-wrap{position:relative!important;display:block!important;overflow:visible!important}
+#arenaBody .match-more-toggle{display:flex!important;justify-content:center!important;align-items:center!important;width:100%!important;height:100%!important;min-width:0!important;white-space:nowrap!important;padding:8px 2px!important;font-size:clamp(9px,2.35vw,12px)!important}
+#arenaBody .match-more-menu{position:absolute!important;right:0!important;left:auto!important;top:calc(100% + 7px)!important;width:160px!important;min-width:160px!important;z-index:100!important;display:grid!important;grid-template-columns:1fr!important;gap:5px!important}
+#arenaBody .match-more-menu.hidden{display:none!important}
+#arenaBody .match-more-menu .match-tab{grid-column:auto!important;width:100%!important;display:block!important;min-width:0!important;white-space:nowrap!important;text-align:left!important;padding:10px 12px!important;font-size:12px!important}

@@ -1123,53 +1123,8 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid #86f2ff;out
 .dash-games-unified .dash-games-actions #dashAllGames{display:none!important}
 .dash-games-unified #dashRefresh{width:34px!important;height:34px!important;min-height:34px!important;flex-basis:34px!important;font-size:20px!important}
 }
-</style><style>
-#boxscoreContent .banger-team-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 18px}
-#boxscoreContent .banger-team-switch button{min-height:43px;border-radius:12px;border:1px solid #376987;background:linear-gradient(160deg,#173e59,#0a2039);color:#c8dce9;font:700 15px system-ui;cursor:pointer}
-#boxscoreContent .banger-team-switch button.is-active{border-color:#58e9ff;background:linear-gradient(135deg,#19718b,#11415e);color:#fff;box-shadow:0 0 13px #30dfff33}
-#boxscoreContent [data-box-team-panel][hidden]{display:none!important}
-#boxscoreContent .boxtable thead th{cursor:pointer;user-select:none}
-#boxscoreContent .boxtable thead th[data-sort-direction="asc"]::after{content:" ▲";font-size:9px;color:#5eeaff}
-#boxscoreContent .boxtable thead th[data-sort-direction="desc"]::after{content:" ▼";font-size:9px;color:#5eeaff}
-</style><style>
-#boxscoreContent .boxsection{margin-top:10px}
-#boxscoreContent .boxsection>h3{margin:10px 0}
-#boxscoreContent .boxsection>h4{margin:14px 0 8px}
-.banger-top-players,.banger-goalie-card{border:1px solid #2c607b;border-radius:14px;background:linear-gradient(135deg,#123c58,#081d35);padding:11px 12px;margin:9px 0}
-.banger-mini-title{font-weight:800;color:#7de9ff;margin-bottom:8px}
-.banger-top-player{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:7px;align-items:center;padding:7px 0;border-top:1px solid #ffffff16;font-size:13px}
-.banger-top-player strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.banger-top-player>span:last-child{font-size:11px;color:#aac9db;white-space:nowrap}
-.banger-top-rank{color:#69eaff;font-weight:800}
-.banger-goalie-name{font-weight:800;margin-bottom:10px}
-.banger-goalie-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center}
-.banger-goalie-metrics span{display:flex;flex-direction:column;gap:3px}
-.banger-goalie-metrics b{color:#83ecff;font-size:17px}
-.banger-goalie-metrics small{font-size:11px;color:#a5bfd0}
-.banger-goalie-details{margin:9px 0 15px}
-.banger-goalie-details summary{cursor:pointer;color:#84eaff;padding:10px;border:1px solid #315b76;border-radius:10px}
-@media(max-width:390px){.banger-top-player{grid-template-columns:19px minmax(0,1fr);gap:5px}.banger-top-player>span:last-child{grid-column:2}.banger-goalie-metrics b{font-size:15px}}
-</style><style id="banger-match-more-fix">
-/* Override legacy four-column rules; keep dropdown inside viewport */
-#arenaBody .match-tabs{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;overflow:visible!important;position:relative!important}
-#arenaBody .match-tabs>.match-tab,#arenaBody .match-tabs>.match-more-wrap{grid-column:auto!important;grid-row:auto!important;min-width:0!important;width:100%!important}
-#arenaBody .match-more-wrap{position:relative!important;display:block!important;overflow:visible!important}
-#arenaBody .match-more-toggle{display:block!important;width:100%!important;min-width:0!important;white-space:nowrap!important;padding:5px 2px!important}
-#arenaBody .match-more-menu{position:absolute!important;left:auto!important;right:0!important;top:calc(100% + 6px)!important;width:150px!important;min-width:150px!important;z-index:999!important;display:grid!important;grid-template-columns:1fr!important;gap:5px!important;overflow:visible!important}
-#arenaBody .match-more-menu.hidden{display:none!important}
-#arenaBody .match-more-menu .match-tab{width:100%!important;min-width:0!important;white-space:nowrap!important;text-align:left!important;padding:10px!important}
-@media(max-width:520px){#arenaBody .match-tabs>.match-tab{padding:7px 1px!important;font-size:clamp(9px,2.45vw,12px)!important;letter-spacing:-.3px!important}#arenaBody .match-more-toggle{font-size:clamp(9px,2.45vw,12px)!important}}
-</style>
-<style id="banger-match-tabs-five-final">
-#arenaBody .match-tabs{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:5px!important;overflow:visible!important;position:relative!important;align-items:stretch!important}
-#arenaBody .match-tabs>.match-tab,#arenaBody .match-tabs>.match-more-wrap{grid-column:auto!important;grid-row:1!important;min-width:0!important;width:100%!important;max-width:none!important;margin:0!important}
-#arenaBody .match-tabs>.match-tab{display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;padding:8px 2px!important;font-size:clamp(9px,2.35vw,12px)!important;letter-spacing:-.3px!important}
-#arenaBody .match-more-wrap{position:relative!important;display:block!important;overflow:visible!important}
-#arenaBody .match-more-toggle{display:flex!important;justify-content:center!important;align-items:center!important;width:100%!important;height:100%!important;min-width:0!important;white-space:nowrap!important;padding:8px 2px!important;font-size:clamp(9px,2.35vw,12px)!important}
-#arenaBody .match-more-menu{position:absolute!important;right:0!important;left:auto!important;top:calc(100% + 7px)!important;width:160px!important;min-width:160px!important;z-index:100!important;display:grid!important;grid-template-columns:1fr!important;gap:5px!important}
-#arenaBody .match-more-menu.hidden{display:none!important}
-#arenaBody .match-more-menu .match-tab{grid-column:auto!important;width:100%!important;display:block!important;min-width:0!important;white-space:nowrap!important;text-align:left!important;padding:10px 12px!important;font-size:12px!important}
-</style>
+</style><link rel="stylesheet" href="./original-match-detail-tabs.css?v=game-center-01b">
+
 <style id="banger-shared-mobile-header-density-v1">
 /* Identical compact brand header and projection status on every main tab.
    This intentionally supersedes the older home-only density rules. */
@@ -2426,34 +2381,7 @@ refresh();document.addEventListener("visibilitychange",()=>{if(!document.hidden)
 <script defer src="./model-input-audit.js?v=19"></script>
 <script defer src="./engine-lab.js?v=20261108-ux8"></script>
 <script defer src="./language.js?v=0.7"></script>
-<style>
-.lineup-team-item[hidden]{display:none!important}
-#actualGameGoalies[data-final-boxscore="true"]{margin:18px 0}
-.final-goalie-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.final-goalie-team{min-width:0;padding:14px;border:1px solid #306a8c;border-top:3px solid var(--final-club,#387a9e);border-radius:18px;background:linear-gradient(145deg,#102b46,#0b1b35);box-shadow:0 6px 18px #06142688}
-.final-goalie-team-title{display:flex;justify-content:space-between;align-items:center;color:#e7f5ff;padding-bottom:10px;border-bottom:1px solid #29455d}
-.final-goalie-club{display:flex;align-items:center;gap:8px;min-width:0;font-size:17px}
-.final-goalie-club-logo{object-fit:contain;flex-shrink:0}
-.final-goalie-team-title small,.final-goalie-role,.final-goalie-empty{color:#a7bbce}
-.final-goalie-player{display:flex;gap:12px;align-items:flex-start;padding:14px 0}
-.final-goalie-player+.final-goalie-player{border-top:1px solid #29455d}
-.final-goalie-portrait{object-fit:contain;flex-shrink:0;border-radius:14px;background:linear-gradient(145deg,var(--final-club,#387a9e),#102840 75%);border:1px solid #365773}
-.final-goalie-portrait[hidden]{display:none}
-.final-goalie-info{min-width:0;flex:1;overflow-wrap:anywhere}
-.final-goalie-info strong{display:block;font-size:17px;line-height:1.2}
-.final-goalie-role{display:inline-block;font-size:11px;margin:5px 0 9px;padding:3px 8px;border:1px solid #365773;border-radius:999px;background:#102840}
-.final-goalie-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-.final-goalie-metrics span{min-width:0;padding:6px 4px;background:#09172b;border-radius:8px;text-align:center}
-.final-goalie-metrics small{display:block;color:#a7bbce;font-size:10px}
-.final-goalie-metrics b{display:block;color:#f1f8ff;font-size:14px}
-@media(max-width:600px){.final-goalie-grid{grid-template-columns:1fr;gap:10px}.final-goalie-team{padding:10px}.final-goalie-player{gap:9px}.final-goalie-portrait{width:72px;height:72px}.final-goalie-metrics b{font-size:13px}}
-@media(max-width:360px){.final-goalie-player{flex-wrap:wrap}.final-goalie-info{flex-basis:100%}.final-goalie-portrait{width:64px;height:64px}}
-#lineupProjection details{overflow:hidden}
-.lineup-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 16px}
-.lineup-switch button{background:#0b213a;border:1px solid #356786;border-radius:12px;color:#c4d8e8;font:inherit;font-weight:700;padding:12px;cursor:pointer}
-.lineup-switch button[aria-pressed=true]{background:#145375;border-color:#5de6ff;color:white;box-shadow:0 0 10px #145375}
-@media(max-width:600px){#lineupProjection section{padding:10px!important}}
-</style>
+<link rel="stylesheet" href="./original-match-detail-lineups-stats.css?v=game-center-01b">
 <script>
 (function(){
 let running=false;
@@ -2479,106 +2407,21 @@ nav.querySelectorAll('button').forEach(btn=>btn.setAttribute('aria-pressed',Stri
 }
 new MutationObserver(sync).observe(document.body,{childList:true,subtree:true});
 })();
-</script><style>
-.lineup-formation{margin:8px 0;border:1px solid #2b5878;border-radius:12px;background:#0e2943;overflow:hidden}
-.lineup-formation>summary{cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px;list-style:none;flex-wrap:wrap}
-.lineup-formation>summary::-webkit-details-marker{display:none}
-.lineup-formation>summary:before{content:'▸';color:#65dfff}
-.lineup-formation[open]>summary:before{content:'▾'}
-.lineup-formation-label{font-size:12px;color:#75dfff;font-weight:800;min-width:55px}
-.lineup-formation-names{font-size:13px;color:#e7f3ff;flex:1;min-width:140px;overflow-wrap:anywhere}
-.lineup-formation-hint{font-size:11px;color:#91b6cc}
-.lineup-rink-note{font-size:11px;color:#9db2c6;padding:0 12px 7px}
-.lineup-formation>div:last-child{margin:0 8px 8px!important}
-</style><style>
-/* Kompaktní sestavy: pouze vzhled, bez zásahu do NHL API. */
-#lineupProjection .lineup-formation{margin:6px 0;border-radius:10px}
-#lineupProjection .lineup-formation>summary{padding:9px 10px;gap:7px}
-#lineupProjection .lineup-formation-label{min-width:67px;font-size:12px}
-#lineupProjection .lineup-formation-names{font-size:12px;line-height:1.35;min-width:100px}
-#lineupProjection .lineup-formation-hint{font-size:10px}
-#lineupProjection .lineup-team-item>section{padding:11px!important}
-@media(max-width:600px){#lineupProjection .lineup-formation>summary{gap:6px}#lineupProjection .lineup-formation-label{min-width:64px}}
-</style><style>
-#lineupProjection>details{margin:7px 0!important;border-radius:11px!important}
-#lineupProjection>details>summary{padding:10px 12px!important;font-size:14px}
-#lineupProjection>details>div{padding-left:8px!important;padding-right:8px!important;padding-bottom:9px!important;gap:8px!important}
-#lineupProjection>details .lineup-team-item>section{border:0!important;background:transparent!important;padding:5px!important;border-radius:0!important}
-#lineupProjection .lineup-source-strip{padding:0 3px}
-</style>
-<style id="banger-live-compact-20261107">
-/* Kompaktní LIVE centrum – čistě vizuální změny. */
-#arenaBody .arenatop{min-height:34px;gap:8px}
-#arenaBody .arenatop .tag{font-size:10px;letter-spacing:1.1px}
-#arenaBody .arena-status{margin:6px 0 5px!important;gap:5px!important}
-#arenaBody .arena-status>span{padding:4px 9px!important;font-size:11px}
-#arenaBody .arenascore{padding:9px 8px!important;min-height:90px;border-radius:15px}
-#arenaBody .arenateam img{width:36px!important;height:36px!important;margin:0 auto 3px!important}
-#arenaBody .arenateam{font-size:13px}
-#arenaBody .arenanum{font-size:clamp(30px,8vw,43px)!important;line-height:1.1}
-#arenaBody .ux-match-summary{gap:7px!important;margin:7px 0!important}
-#arenaBody .ux-match-fact{padding:7px 9px!important;border-radius:9px}
-#arenaBody .ux-match-fact small{font-size:9px!important;margin-bottom:3px}
-#arenaBody .ux-match-fact strong{font-size:13px!important}
-#arenaBody .ux-match-fact span{font-size:10px!important;margin-top:2px}
-#arenaBody .match-tabs{top:0!important;gap:3px!important;padding:5px 0!important;margin:5px 0 8px!important}
-#arenaBody .match-tab{padding:9px 2px!important;border-radius:9px!important;font-size:11px!important;white-space:nowrap}
-#arenaBody .bv-panel{padding:9px!important;margin:0 0 8px!important;border-radius:12px!important}
-#arenaBody .bv-panel .bv-controls{gap:5px!important;margin:6px 0!important}
-#arenaBody .bv-panel button{min-height:35px!important;padding:7px 8px!important}
-#arenaBody .banger-map-fold{margin:6px 0!important}
-#arenaBody .banger-commentary-head{margin:6px 0 7px!important}
-@media(max-width:400px){#arenaBody .match-tab{font-size:10px!important}#arenaBody .arenascore{min-height:78px}#arenaBody .ux-match-fact{padding:6px!important}}
-</style>
+</script>
 
 
 
-<style id="banger-match-tabs-polish">
-#arenaBody .match-tabs{column-gap:5px!important;row-gap:5px!important;padding:3px 0 7px!important;margin:4px 0 8px!important;align-items:stretch!important}
-#arenaBody .match-tab{appearance:none!important;background:linear-gradient(160deg,#133c59,#09233b)!important;border:1px solid #326783!important;color:#bcd5e4!important;box-shadow:inset 0 1px 0 #ffffff12!important;min-height:38px!important;height:38px!important;padding:5px 2px!important;font-size:clamp(10px,2.7vw,12px)!important;font-weight:700!important;letter-spacing:-.2px!important;border-radius:9px!important;line-height:1!important}
-#arenaBody .match-tab.active{color:#f0ffff!important;background:linear-gradient(150deg,#176b8c,#10415f)!important;border-color:#65ecff!important;box-shadow:0 0 12px #24dfff30,inset 0 1px 0 #ffffff25!important}
-#arenaBody .match-tab:focus-visible{outline:2px solid #a8f6ff!important;outline-offset:2px!important}
-@media(max-width:370px){#arenaBody .match-tabs{column-gap:3px!important;row-gap:4px!important}#arenaBody .match-tab{font-size:9.5px!important}}
-</style>
 
-<style id="banger-boxscore-mobile-sticky">
-/* Kompletní statistiky zůstávají dostupné; jméno je ukotvené. */
-#boxscoreContent .boxscroll{position:relative;max-width:100%;overflow-x:auto!important;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;border:1px solid #2b6886;border-radius:12px;background:#071a30;scrollbar-width:thin;scrollbar-color:#48d9ee #09233c}
-#boxscoreContent .boxtable{border-collapse:separate!important;border-spacing:0!important;min-width:max-content!important;width:max-content!important;table-layout:auto!important}
-#boxscoreContent .boxtable th,#boxscoreContent .boxtable td{white-space:nowrap!important;min-width:52px!important;padding:10px 11px!important;text-align:center!important;font-variant-numeric:tabular-nums}
-#boxscoreContent .boxtable th:first-child,#boxscoreContent .boxtable td:first-child{position:sticky!important;left:0!important;z-index:2!important;min-width:132px!important;max-width:155px!important;text-align:left!important;background:#0b2944!important;box-shadow:3px 0 8px #0008;border-right:1px solid #34758d!important}
-#boxscoreContent .boxtable th:first-child{z-index:4!important;background:#154465!important}
-#boxscoreContent .boxtable thead th{position:sticky;top:0;z-index:3;background:#154465;color:#b6eafa}
-#boxscoreContent .boxtable tbody tr:nth-child(even) td:first-child{background:#0d304d!important}
-#boxscoreContent .boxsection{min-width:0!important;max-width:100%!important;overflow:hidden}
-@media(max-width:420px){#boxscoreContent .boxtable th,#boxscoreContent .boxtable td{padding:9px 8px!important;min-width:45px!important;font-size:12px!important}#boxscoreContent .boxtable th:first-child,#boxscoreContent .boxtable td:first-child{min-width:120px!important;max-width:135px!important}}
-</style>
 
-<style id="banger-stat-groups-v1">
-#boxscoreContent .banger-stat-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0 12px}
-#boxscoreContent .banger-stat-tab{min-width:0;cursor:pointer;border:1px solid #376b87;border-radius:11px;background:linear-gradient(160deg,#173d58,#0a253e);color:#bcd8e8;font:600 13px inherit;padding:11px 5px;min-height:43px}
-#boxscoreContent .banger-stat-tab.is-active{border-color:#59e5f4;background:linear-gradient(150deg,#19768c,#124361);color:white;box-shadow:0 0 12px #28cbe344}
-#boxscoreContent .banger-stat-panel{display:none;min-width:0}
-#boxscoreContent .banger-stat-panel.is-active{display:block}
-#boxscoreContent .banger-stat-panel .boxtable{min-width:100%!important;width:100%!important}
-#boxscoreContent .banger-stat-panel .boxtable th:first-child,#boxscoreContent .banger-stat-panel .boxtable td:first-child{min-width:112px!important;max-width:145px!important}
-#boxscoreContent .banger-stat-panel .boxtable th,#boxscoreContent .banger-stat-panel .boxtable td{min-width:45px!important}
-</style>
+
+
+
+
 <script id="banger-stat-groups-handler">
 document.addEventListener('click',function(e){const btn=e.target.closest('[data-stat-tab]');if(!btn)return;const widget=btn.closest('.banger-stat-widget');if(!widget)return;const id=btn.getAttribute('data-stat-tab');widget.querySelectorAll('[data-stat-tab]').forEach(el=>{const active=el.getAttribute('data-stat-tab')===id;el.classList.toggle('is-active',active);el.setAttribute('aria-pressed',String(active))});widget.querySelectorAll('[data-stat-panel]').forEach(el=>el.classList.toggle('is-active',el.getAttribute('data-stat-panel')===id))});
 </script>
 
-<style id="banger-stat-compact-v2">
-#boxscoreContent .banger-stat-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:5px 0 8px}
-#boxscoreContent .banger-stat-tab{padding:7px 2px;min-height:35px;font-size:clamp(10px,2.8vw,13px);line-height:1.15;border-radius:9px;white-space:normal}
-#boxscoreContent .banger-stat-panel .boxtable th,#boxscoreContent .banger-stat-panel .boxtable td{padding:8px 5px!important;min-width:43px!important}
-#boxscoreContent .banger-stat-panel .boxtable th:first-child,#boxscoreContent .banger-stat-panel .boxtable td:first-child{min-width:110px!important;max-width:135px!important;width:35%!important}
-#boxscoreContent .banger-stat-panel[data-stat-panel="time"] .boxtable{table-layout:fixed!important}
-#boxscoreContent .banger-stat-panel[data-stat-panel="time"] .boxtable th:first-child,#boxscoreContent .banger-stat-panel[data-stat-panel="time"] .boxtable td:first-child{width:42%!important;min-width:0!important;max-width:none!important}
-#boxscoreContent .banger-stat-panel[data-stat-panel="time"] .boxtable th:not(:first-child),#boxscoreContent .banger-stat-panel[data-stat-panel="time"] .boxtable td:not(:first-child){width:29%!important}
-#boxscoreContent .banger-stat-panel .banger-point-row td{background:rgba(43,197,216,.075)}
-#boxscoreContent .banger-stat-panel .banger-point-row td:first-child{color:#a5f5ff;font-weight:650}
-</style>
+
 <script>
 /* Sorting is scoped to the clicked statistical table and does not change NHL source data. */
 document.addEventListener('click',function(ev){const th=ev.target.closest('.banger-sort-head');if(!th)return;const table=th.closest('table'),body=table?.querySelector('tbody');if(!body)return;const heads=[...th.parentElement.children],index=heads.indexOf(th);const asc=th.getAttribute('aria-sort')!=='ascending';heads.forEach(h=>h.removeAttribute('aria-sort'));th.setAttribute('aria-sort',asc?'ascending':'descending');const rows=[...body.rows];rows.sort((a,b)=>{const x=a.cells[index]?.dataset.sortValue??'',y=b.cells[index]?.dataset.sortValue??'';const nx=Number(x),ny=Number(y),numeric=x.trim()!==''&&y.trim()!==''&&Number.isFinite(nx)&&Number.isFinite(ny);const cmp=numeric?nx-ny:x.localeCompare(y,'cs',{numeric:true});return asc?cmp:-cmp});rows.forEach(row=>body.appendChild(row));});
@@ -2967,38 +2810,13 @@ html body header.top .fan-team-picker summary,html body[data-fan-team] header.to
 html body header.top .fan-team-picker summary::after,html body header.top #bangerLanguageBox::after{content:none!important;display:none!important}
 html body header.top .fan-header-club-logo,html body header.top #bangerLanguageBox .fan-header-language-flag{width:34px!important;height:34px!important;object-fit:contain!important;margin:0!important;flex:none!important}
 }
-</style><style id="banger-match-01">
-#arenaBody .arenascore.match-broadcast-score{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(70px,1.15fr) minmax(0,1fr);align-items:center;gap:8px!important;min-height:132px!important;padding:14px 8px!important;border:1px solid #78cde599!important;border-radius:16px!important;background:radial-gradient(ellipse at center,#081b30 8%,transparent 80%),linear-gradient(110deg,var(--match-away,#18384c),#081b30 50%,var(--match-home,#18384c))!important;box-shadow:inset 0 0 24px #07182788!important}
-#arenaBody .match-broadcast-score:before,#arenaBody .match-broadcast-score:after{display:none!important}
-#arenaBody .match-broadcast-score .arenateam{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;font-size:15px!important;font-weight:800;color:#fff}
-#arenaBody .match-broadcast-score .arenateam img{width:64px!important;height:64px!important;max-width:100%!important;max-height:64px!important;object-fit:contain;margin:0 auto 5px!important}
-#arenaBody .match-broadcast-score .arenanum{text-align:center;font-size:clamp(28px,8vw,52px)!important;letter-spacing:0!important;white-space:nowrap}
-#arenaBody .arena-status .arena-state{border-color:#78cde588!important;font-weight:850}
-@media(min-width:761px){#arenaBody .arenascore.match-broadcast-score{min-height:168px!important}#arenaBody .match-broadcast-score .arenateam img{width:88px!important;height:88px!important;max-height:88px!important}}
-</style><style id="banger-home-live-overflow-fix">
+</style><link rel="stylesheet" href="./original-match-detail-broadcast.css?v=game-center-01b"><style id="banger-home-live-overflow-fix">
 @media(max-width:760px){
 html body #content .dash-layout>.dash-panel.dash-wide button.dash-game.dash-game-live{height:auto!important;min-height:68px!important;max-height:none!important;grid-template-rows:minmax(18px,auto) 34px!important;align-content:center!important;row-gap:4px!important;padding-block:5px!important}
 html body #content .dash-layout>.dash-panel.dash-wide button.dash-game.dash-game-live>.dash-game-state{grid-column:1 / 3!important;grid-row:1!important;position:static!important;transform:none!important;align-self:center!important;white-space:normal!important;margin:0!important}
 html body #content .dash-layout>.dash-panel.dash-wide button.dash-game.dash-game-live>.dash-game-teams{grid-column:2!important;grid-row:2!important;align-self:center!important}
 html body #content .dash-layout>.dash-panel.dash-wide button.dash-game.dash-game-live>.dash-game-hint{grid-column:3!important;grid-row:1 / 3!important}
 }
-</style><style id="banger-match-02">
-#arenaBody .match-pregame-center{padding:12px;border:1px solid #477f9b;border-radius:15px;background:linear-gradient(145deg,#102d43,#081827);margin:10px 0;display:grid;gap:10px}
-#arenaBody .match-pregame-center h3{margin:0!important}
-#arenaBody .match-pregame-goalies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow-wrap:anywhere}
-#arenaBody .match-pregame-goalies>div{min-width:0;padding:10px!important}
-#arenaBody .match-pregame-center>small{color:#a9c5d6}
-#arenaBody .match-pregame-center>button{width:100%;min-height:44px}
-</style><style id="banger-match-03">
-#arenaBody #lineupProjection .lineup-formation{background:linear-gradient(120deg,#15364d,#0a2033);border-color:#477f9b;border-radius:12px}
-#arenaBody #lineupProjection .lineup-formation>summary{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:6px 8px;padding:10px}
-#arenaBody #lineupProjection .lineup-formation-label{grid-column:2;min-width:0;color:#9ce8fa}
-#arenaBody #lineupProjection .lineup-formation-hint{grid-column:3;grid-row:1}
-#arenaBody #lineupProjection .lineup-formation-names{grid-column:2 / 4;min-width:0;font-size:13px;line-height:1.45}
-#arenaBody #lineupProjection .match-lineup-rink{height:160px!important;background:linear-gradient(90deg,transparent 32%,#4384b8 32%,#4384b8 33%,transparent 33%,transparent 67%,#4384b8 67%,#4384b8 68%,transparent 68%),linear-gradient(90deg,transparent 49.6%,#b44b59 49.6%,#b44b59 50.4%,transparent 50.4%),#d9eaf2!important;box-shadow:inset 0 0 18px #537f9a66!important;border-color:#82b5d1!important}
-#arenaBody #lineupProjection .match-lineup-rink>div:first-child{display:none}
-#arenaBody #lineupProjection .match-lineup-rink>div:nth-child(2){border-color:#4384b8!important}
-#arenaBody #lineupProjection .match-lineup-rink button{min-height:44px}
 </style>
 <link rel="stylesheet" href="styles/vol2-theme.css?v=asset-cleanup-13a"><link rel="stylesheet" href="styles/unified-shell.css?v=1"><script>
 (function(){

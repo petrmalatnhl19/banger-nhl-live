@@ -1,0 +1,27 @@
+
+#arenaBody .arenascore.match-broadcast-score{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(70px,1.15fr) minmax(0,1fr);align-items:center;gap:8px!important;min-height:132px!important;padding:14px 8px!important;border:1px solid #78cde599!important;border-radius:16px!important;background:radial-gradient(ellipse at center,#081b30 8%,transparent 80%),linear-gradient(110deg,var(--match-away,#18384c),#081b30 50%,var(--match-home,#18384c))!important;box-shadow:inset 0 0 24px #07182788!important}
+#arenaBody .match-broadcast-score:before,#arenaBody .match-broadcast-score:after{display:none!important}
+#arenaBody .match-broadcast-score .arenateam{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;font-size:15px!important;font-weight:800;color:#fff}
+#arenaBody .match-broadcast-score .arenateam img{width:64px!important;height:64px!important;max-width:100%!important;max-height:64px!important;object-fit:contain;margin:0 auto 5px!important}
+#arenaBody .match-broadcast-score .arenanum{text-align:center;font-size:clamp(28px,8vw,52px)!important;letter-spacing:0!important;white-space:nowrap}
+#arenaBody .arena-status .arena-state{border-color:#78cde588!important;font-weight:850}
+@media(min-width:761px){#arenaBody .arenascore.match-broadcast-score{min-height:168px!important}#arenaBody .match-broadcast-score .arenateam img{width:88px!important;height:88px!important;max-height:88px!important}}
+
+
+#arenaBody .match-pregame-center{padding:12px;border:1px solid #477f9b;border-radius:15px;background:linear-gradient(145deg,#102d43,#081827);margin:10px 0;display:grid;gap:10px}
+#arenaBody .match-pregame-center h3{margin:0!important}
+#arenaBody .match-pregame-goalies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow-wrap:anywhere}
+#arenaBody .match-pregame-goalies>div{min-width:0;padding:10px!important}
+#arenaBody .match-pregame-center>small{color:#a9c5d6}
+#arenaBody .match-pregame-center>button{width:100%;min-height:44px}
+
+
+#arenaBody #lineupProjection .lineup-formation{background:linear-gradient(120deg,#15364d,#0a2033);border-color:#477f9b;border-radius:12px}
+#arenaBody #lineupProjection .lineup-formation>summary{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:6px 8px;padding:10px}
+#arenaBody #lineupProjection .lineup-formation-label{grid-column:2;min-width:0;color:#9ce8fa}
+#arenaBody #lineupProjection .lineup-formation-hint{grid-column:3;grid-row:1}
+#arenaBody #lineupProjection .lineup-formation-names{grid-column:2 / 4;min-width:0;font-size:13px;line-height:1.45}
+#arenaBody #lineupProjection .match-lineup-rink{height:160px!important;background:linear-gradient(90deg,transparent 32%,#4384b8 32%,#4384b8 33%,transparent 33%,transparent 67%,#4384b8 67%,#4384b8 68%,transparent 68%),linear-gradient(90deg,transparent 49.6%,#b44b59 49.6%,#b44b59 50.4%,transparent 50.4%),#d9eaf2!important;box-shadow:inset 0 0 18px #537f9a66!important;border-color:#82b5d1!important}
+#arenaBody #lineupProjection .match-lineup-rink>div:first-child{display:none}
+#arenaBody #lineupProjection .match-lineup-rink>div:nth-child(2){border-color:#4384b8!important}
+#arenaBody #lineupProjection .match-lineup-rink button{min-height:44px}

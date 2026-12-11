@@ -30,5 +30,41 @@ const compactDetailCSS = fs.readFileSync('original-match-detail-compact.css', 'u
 assert.equal(html.split('href="./original-match-detail-compact.css?').length - 1, 1, 'Compact detail styles must be connected exactly once');
 assert(html.indexOf('id="banger-dashboard-compact-leaders"') < html.indexOf('href="./original-match-detail-compact.css?') && html.indexOf('href="./original-match-detail-compact.css?') < html.indexOf('id="banger-compact-home-games-20261107"'), 'Compact detail cascade order must stay unchanged');
 for (const selector of ['.arenacard', '.match-tabs', '.banger-commentary-head', '.banger-shotmap', '.banger-period-stats', '.bv-panel', '#arenaBody .match-tab.active']) assert(compactDetailCSS.includes(selector), 'Missing compact detail style: ' + selector);
+const additionalDetailStyles = [
+  {
+    "path": "original-match-detail-tabs.css",
+    "selectors": [
+      "#boxscoreContent .banger-team-switch",
+      ".banger-top-players",
+      "#arenaBody .match-tabs"
+    ]
+  },
+  {
+    "path": "original-match-detail-lineups-stats.css",
+    "selectors": [
+      ".final-goalie-grid",
+      ".lineup-switch",
+      ".lineup-formation",
+      "#lineupProjection",
+      "#boxscoreContent .banger-stat-tabs",
+      ".boxtable"
+    ]
+  },
+  {
+    "path": "original-match-detail-broadcast.css",
+    "selectors": [
+      ".match-broadcast-score",
+      ".match-pregame-center",
+      ".match-lineup-rink"
+    ]
+  }
+];
+for (const {path: stylesheet, selectors} of additionalDetailStyles) {
+  const css = fs.readFileSync(stylesheet, 'utf8');
+  assert.equal(html.split('href="./' + stylesheet + '?').length - 1, 1, 'Expected exactly one stylesheet link: ' + stylesheet);
+  for (const selector of selectors) assert(css.includes(selector), 'Missing detail CSS selector: ' + selector);
+}
+const detailStyleOrder = ['original-match-detail-compact.css', ...additionalDetailStyles.map(item => item.path)].map(file => html.indexOf('href="./' + file + '?'));
+assert(detailStyleOrder.every((position, index) => position >= 0 && (index === 0 || position > detailStyleOrder[index - 1])), 'Original detail stylesheet order changed');
 assert(/<\/html\s*>/i.test(html), 'Missing closing HTML tag');
 console.log('PASS: ' + inlineCount + ' inline and ' + externalCount + ' local external scripts parse; essential NHL app features present.');
