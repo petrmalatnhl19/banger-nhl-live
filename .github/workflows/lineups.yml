@@ -3,6 +3,9 @@ on:
   schedule:
     - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['data/nhl.json']
 permissions:
   contents: write
   pull-requests: write
@@ -10,11 +13,42 @@ concurrency:
   group: nhl-lineups-main
   cancel-in-progress: false
 jobs:
+  due:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    outputs:
+      refresh: ${{ steps.age.outputs.refresh }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Check the published goalie age
+        id: age
+        run: |
+          python3 - <<'PYTHON'
+          import json, os
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+          from scripts.validate_goalie_display_refresh import timestamp
+          published = timestamp(json.loads(Path("rotowire_goalies.json").read_text())["updatedAt"])
+          due = not timedelta(0) <= datetime.now(timezone.utc) - published < timedelta(minutes=30)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print(f"refresh={str(due).lower()}", file=out)
+          PYTHON
   refresh:
+    needs: due
+    if: always() && !cancelled() && (github.event_name != 'push' || needs.due.outputs.refresh == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
