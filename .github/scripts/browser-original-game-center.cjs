@@ -193,10 +193,10 @@ const base='http://127.0.0.1:8765';
          const source='https://www.rotowire.com/hockey/starting-goalies.php',name='Test Goalie',id=8470001;
          const row={gameId:fixture.id,team,opponent,date:fixture.gameDate,goalie:name,goalieId:id,status:'confirmed',source,startTimeUTC:start,confirmationBasis:'explicit_pregame_report',confirmationEvidence:'fixture'};
          const files={'rotowire_goalies_diagnostic.json':{checkedAt:checked,source,matches:[row]},'rotowire_goalies.json':{updatedAt:checked,games:[row]},'nhl_rosters.json':{teams:{[team]:{abbrev:team,goalies:[name],playerIds:{[name]:id}}}},'starting_goalies.json':{conflicts:[]}};
-         const root=document.createElement('div');root.id='matchPregameGoalies';document.body.appendChild(root);
-         try{await loadFanGoaliePanel(fixture,root,async path=>files[path],now,[team,opponent]);const card=root.firstElementChild;return {status:card.dataset.observation,text:card.textContent,face:card.querySelector('.pregame-goalie-face')?.src,empty:root.lastElementChild.textContent}}finally{root.remove()}
+         const root=document.createElement('div');root.id='matchPregameGoalies';document.getElementById('arenaBody').appendChild(root);
+         try{await loadFanGoaliePanel(fixture,root,async path=>files[path],now,[team,opponent]);const card=root.firstElementChild;return {status:card.dataset.observation,text:card.textContent,face:card.querySelector('.pregame-goalie-face')?.src,fit:getComputedStyle(card.querySelector('.pregame-goalie-face')).objectFit,empty:root.lastElementChild.textContent}}finally{root.remove()}
         },landing);
-        assert.equal(report.status,'stale');assert.match(report.text,/Aktuální start není ověřen/);assert.match(report.text,/Test Goalie/);assert.match(report.face,/8470001\.png$/);assert.match(report.empty,/Žádný ověřitelný údaj/);
+        assert.equal(report.fit,'contain','compact goalie portrait must not crop the original image');assert.equal(report.status,'stale');assert.match(report.text,/Aktuální start není ověřen/);assert.match(report.text,/Test Goalie/);assert.match(report.face,/8470001\.png$/);assert.match(report.empty,/Žádný ověřitelný údaj/);
        }
        assert.match(await modal.locator('.match-pregame-center').innerText(),/Projekce nejsou potvrzené soupisky/);
        assert.ok(await modal.locator('.match-pregame-center').evaluate(el=>getComputedStyle(el).backgroundImage.includes('stadium-ice.webp')),'pregame shares ice background');
