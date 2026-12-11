@@ -53,3 +53,12 @@ test('explicit RotoWire news permalink is accepted and bound to the published so
   f[2].matches[0].source=f[3].games[0].source='https://example.com/hockey/headlines/example';
   assert.equal(fanGoalieSource(...f),null);
 });
+
+test('ignore a postponed game even when NHL gameState is still FUT',()=>{
+  const f=fixture();
+  f[0].gameState='FUT';
+  f[0].gameScheduleState='PPD';
+  assert.equal(fanGoalieSource(...f),null);
+  f[0].gameScheduleState='OK';
+  assert.equal(fanGoalieSource(...f)?.name,'Example');
+});

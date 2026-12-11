@@ -1,6 +1,6 @@
 # Produkční architektura a provoz — BANGER 13B
 
-Referenční revize: `afb475c26bcf435366cb06aa8abf7eb571473770`, 11. prosince 2026. Tento dokument popisuje pozorovaný zdrojový stav a dostupná GitHub evidence, nikoliv živé ověření všech externích služeb.
+Referenční provozní revize je `003ffcba816917494d64c9d41bc7b8ab4f5249cb` z 11. prosince 2026. Následující poznámky rozlišují GitHub Actions, GitHub Pages a konfiguraci Cloudflare.
 
 ## Rozhraní a odpovědnosti
 
@@ -14,7 +14,7 @@ Referenční revize: `afb475c26bcf435366cb06aa8abf7eb571473770`, 11. prosince 20
 | Kompatibilita | classic.html, styles/vol2-theme.css | Původní nástroje, přístup z patičky; ponechat do ověření náhrady |
 | Vzhled | styles/unified-shell.css, art-ice.js, assets/ | Společná grafika a lokální obrazové prostředky |
 
-Hlavní vstup má 11 externích skriptů s atributem defer a čtyři externí styly. To je výchozí stav pro měření výkonu, nikoliv doporučení mazat moduly. Aréna ukládá oblíbený a naposledy zvolený klub odděleně v localStorage. Starší klíč slouží jako kompatibilní fallback. Ověřit dvě nezávislé prohlížečové relace; stejný prohlížečový profil může sdílet localStorage napříč kartami.
+Hlavní vstup má 11 externích skriptů s atributem defer a čtyři externí styly. To je výchozí stav pro měření výkonu, nikoliv doporučení mazat moduly. Tři samostatné klíče localStorage uchovávají oblíbený klub, klub arény a ručně vybraný klub v sestavách. Classic sdílí oblíbený klub na stejném originu. Karty stejného profilu sdílí localStorage. Samostatné profily mají izolované preference.
 
 ## Veřejná data
 
@@ -24,10 +24,10 @@ Hlavní vstup má 11 externích skriptů s atributem defer a čtyři externí st
 | SEASON | data/player-stats.json | public-nhl-season.yml |
 | HISTORICAL | data/historical-special-teams.json | public-nhl-historical.yml |
 | Klubová historie | data/club-history.json, data/club-records.json | Existující verzované snímky; samostatnou aktuálnost ověřovat |
-| Sestavy, soupisky a brankáři | lineups.json, nhl_rosters.json, starting_goalies.json, rotowire_goalies.json, nhl_goalies.json a související exporty | lineups.yml; nezávislý kandidát goalie-display-refresh.yml |
+| Sestavy, soupisky a brankáři | lineups.json, nhl_rosters.json, starting_goalies.json, rotowire_goalies.json, nhl_goalies.json a související exporty | lineups.yml; ruční diagnostický artefakt goalie-display-refresh.yml |
 | Novinky | nhl_news.json | refresh-nhl-news.yml a volitelný krok lineups.yml |
 
-BASIC, SEASON a HISTORICAL mají kompaktní metadata se skutečným časem zdrojového snímku a Git blob SHA. Publikační kontroly ověřují obsah, aktuálnost, přesný rozsah a shodu metadata/blob. Nezaměňovat čas kandidáta za čas nasazení. Veřejné výsledky a statistiky mají být prezentovány podle skutečného zdrojového stavu; pozorované historické kombinace nejsou potvrzené budoucí sestavy. Novinky vycházejí z oficiálního NHL zdroje, brankářský export zahrnuje RotoWire s odlišením stavu. Samostatný brankářský workflow generuje kandidáta, nikoli automaticky ověřené nasazení.
+BASIC, SEASON a HISTORICAL mají kompaktní metadata se skutečným časem zdrojového snímku a Git blob SHA. Publikační kontroly ověřují obsah, aktuálnost, přesný rozsah a shodu metadata/blob. Nezaměňovat čas kandidáta za čas nasazení. Veřejné výsledky a statistiky mají být prezentovány podle skutečného zdrojového stavu; pozorované historické kombinace nejsou potvrzené budoucí sestavy. Novinky vycházejí z oficiálního NHL zdroje, brankářský export zahrnuje RotoWire s odlišením stavu. Předzápasový Game Center ověřuje RotoWire proti identitě zápasu a soupisce NHL. Výslovný důkaz je nutný pro potvrzení. Dohrané detailní zápasy používají skutečné starty z oficiálních boxscores v diagnostics/official-final-goalies.json.
 
 ## Automatizace a odpovědnosti
 
@@ -35,7 +35,10 @@ Veřejný plánovač je oddělen od importu sestav. Konfigurace scheduler/public
 
 Rozhodovací intervaly v policy.mjs: BASIC 15 min, SEASON 120 min, HISTORICAL 360 min a review 10 min. Nejde o garantované publikační intervaly. Veřejné workflow mají vlastní validační brány a stávající chráněný merge mechanismus. Nativní GitHub plánování závisí na příslušných proměnných; jejich skutečnou hodnotu ověřit v oprávněném prostředí. Nezapínat paralelní plánovače, neupravovat bezpečnostní přepínače, neslučovat zastaralý kandidát. Nezaměňovat úspěšný import, schválenou publikaci a skutečně dostupnou stránku.
 
-Sestavy a nezávislá příprava brankářského kandidáta používají společnou concurrency skupinu nhl-lineups-main. lineups-auto-merge.yml má samostatnou kontrolu způsobilosti. Novinkový a brankářský kandidát mohou zastarat, když novější data publikuje hlavní import sestav. Neřešit to přepsáním novějšího main.
+Publikace BASIC na main mění data/nhl.json a vyvolá kontrolu věku brankářského exportu. Při věku alespoň 30 minut navazuje stávající LINEUPS. LINEUPS má vlastní plánovaný a ruční vstup a společnou concurrency skupinu pro své běhy. Veřejný historický audit má vlastní šestihodinový interval. Automatické slučování prověřuje přesný head, povinné kontroly, povolené soubory a stáří či úplnost dat proti main.
+
+Ostrý průchod #606 → LINEUPS → #609 → Pages je potvrzený. Aktualizace SEASON v následném main 003ffcb změnila pouze hráčské statistiky, takže LINEUPS nespustila. Dlouhodobá pravidelnost a provozní stav Cloudflare vyžadují další samostatné pozorování.
+
 
 ## Testy a nasazení
 

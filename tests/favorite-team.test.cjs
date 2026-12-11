@@ -87,18 +87,40 @@ assert.equal(fixture('NYR').ctx.window.BangerFavoriteTeam.get(),'NYR','restore s
 assert.equal(fixture('INVALID').ctx.window.BangerFavoriteTeam.get(),'','reject invalid saved preference');
 console.log('FAN-06 offline preference and highlighting checks passed');
 
-// FAN-17: verify advanced statistics use the actual data team code, not only table column 3.
-const html=fs.readFileSync(require('node:path').join(__dirname,'../classic.html'),'utf8');
-const advStart=html.indexOf('function renderAdvanced(){');
-const advEnd=html.indexOf('const bangerNavigationTabs=',advStart);
-assert(advStart>0&&advEnd>advStart,'advanced renderer exists');
-const advanced=html.slice(advStart,advEnd);
-assert(advanced.includes('x.teamAbbrevs'),'advanced player/team code sourced from NHL row');
-assert(advanced.includes("codes.includes(fanCode)"),'favorite club exact code matching');
-assert(advanced.includes("adv-podium-card'+fanClass(x)"),'favorite podium highlight');
-assert(advanced.includes('favorite:fanMatch(x)'),'favorite top ten chart receives exact team match');
-assert(html.includes("e.favorite?' fan-favorite-advanced-row':''"),'favorite chart row highlight');
-assert(advanced.includes("fanMatch(x)?'fan-favorite-advanced-row'"),'favorite full table highlight');
+// The shared renderer is loaded by the classic and native hosts.
+const script = fs.readFileSync(require('node:path').join(__dirname, '../expanded-stats.js'), 'utf8');
+const nodes = {
+  '#advResults': { querySelectorAll: () => [] },
+  '#advToggleTable': {},
+};
+const advancedContext = {
+  window: {}, document: { addEventListener() {} },
+  root: { isConnected: true, querySelector: id => nodes[id] },
+  rows: [
+    { skaterFullName: 'Exact', teamAbbrevs: 'NYR, DAL', points: 10 },
+    { skaterFullName: 'Substring', teamAbbrevs: 'DALX', points: 8 },
+    { skaterFullName: 'Abbrev', teamAbbrev: 'DAL', points: 6 },
+  ],
+};
+const end = script.lastIndexOf('})();');
+assert(end > 0, 'shared renderer module exists');
+vm.runInNewContext(script.slice(0, end) + `
+  hostRoot = root;
+  hostActive = () => true;
+  hostFavorite = () => 'DAL';
+  advRows = rows;
+  advColumns = ['skaterFullName', 'teamAbbrevs', 'points'];
+  advSort = 'points';
+  advDetails = true;
+  refreshFavorite();
+})();`, advancedContext);
+const markup = nodes['#advResults'].innerHTML;
+for (const part of ['adv-podium-card', 'adv-chart-row']) {
+  assert.equal((markup.match(new RegExp(part + ' fan-favorite-advanced-row', 'g')) || []).length, 2);
+}
+assert.match(markup, /<tr class="fan-favorite-advanced-row"><td>Exact/);
+assert.match(markup, /<tr class="fan-favorite-advanced-row"><td>Abbrev/);
+assert.match(markup, /<tr class=""><td>Substring/);
 assert(source.includes('--fan-control-bg'),'secondary color control palette');
 assert(source.includes('.adv-rank-row.fan-favorite-advanced-row'),'advanced ranking visual style');
 console.log('FAN-17 advanced player identity and dual-tone regression checks passed');

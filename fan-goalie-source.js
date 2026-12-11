@@ -7,6 +7,7 @@ function fanGoalieSource(game, team, diagnostic, published, roster, starters, no
   const checked = Date.parse(diagnostic?.checkedAt);
   const updated = Date.parse(published?.updatedAt);
   const start = Date.parse(game?.startTimeUTC);
+  if (game?.gameScheduleState && game.gameScheduleState !== 'OK') return null;
   if (game?.gameState && !['FUT', 'PRE'].includes(game.gameState)) return null;
   if (!gameId || !opponent || !date || !starters || !Number.isFinite(checked) ||
       !Number.isFinite(updated) || !Number.isFinite(start) || now >= start ||
