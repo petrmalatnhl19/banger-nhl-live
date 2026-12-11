@@ -50,7 +50,8 @@ async function check(browser, width) {
     assert.equal(await page.evaluate(()=>typeof window.BangerAnalystListView?.matches),"function");
     assert.equal(await page.evaluate(()=>typeof window.BangerAnalystDialogView?.open),"function");
     assert.equal(await page.evaluate(()=>typeof window.analyzeGame),"function");
-    assert.equal(await page.locator('script[src="./analyst-report.js?v=1"]').count(),1);
+    assert.equal(await page.locator('script[src="./analyst-report.js?v=2"]').count(),1);
+    assert.equal(await page.evaluate(()=>typeof window.BangerAnalystReport?.open),"function");
     const mobileNav = page.locator("#uxMobileNav");
     const analyst = mobileNav.getByRole("button", { name: "Analytika" });
     const trigger = page.locator(".analyst-list [data-analyze]").first();
@@ -116,6 +117,18 @@ async function check(browser, width) {
     // Repeated close must not leave the host inert or create duplicate dialogs.
     const closed=await page.evaluate(()=>{const app=document.querySelector(".wrap");const instance=BangerAnalystDialogView.open({app,opener:document.activeElement});instance.close();instance.close();return {inert:app.inert,dialogs:document.querySelectorAll(".analysis-panel").length}});
     assert.deepEqual(closed,{inert:false,dialogs:0});
+    // Inject an independent host and check that error/retry uses only that host.
+    await page.evaluate(async()=>{const app=document.createElement('div');app.id='analyst-host-fixture';document.body.appendChild(app);window.__hostCalls={detail:0,team:0};await BangerAnalystReport.open('2026020100',document.activeElement,{app,get:async()=>{window.__hostCalls.detail++;throw Error('fixture unavailable')},teamApi:async()=>{window.__hostCalls.team++;return {standings:[]}}})});
+    await dialog.getByText('Detail zápasu není dostupný').waitFor();
+    assert.equal(await page.locator('#analyst-host-fixture').evaluate(el=>el.inert),true);
+    assert.equal(await page.locator('.wrap').evaluate(el=>el.inert),false);
+    await dialog.getByRole('button',{name:'Zkusit znovu'}).click();
+    await page.waitForFunction(()=>window.__hostCalls.detail===2&&window.__hostCalls.team===2&&!!document.querySelector('.analyst-retry'));
+    await close.click();
+    await dialog.waitFor({state:'detached'});
+    assert.equal(await page.locator('#analyst-host-fixture').evaluate(el=>el.inert),false);
+    await page.locator('#analyst-host-fixture').evaluate(el=>el.remove());
+    console.log('ANALYST HOST CONTRACT PASS',width);
     assert.deepEqual(errors, []);
     console.log(`PASS UX-04 Analytika ${width} × 530`);
   } finally {
