@@ -11,7 +11,7 @@ function loadAsset(path,css=false){
   const node=document.createElement(css?'link':'script');
   node.onload=()=>{loadedAssets.add(path);resolve()};node.onerror=()=>{node.remove();reject(Error('Nelze načíst '+path))};
   if(css){node.rel='stylesheet';node.href=path+'?v=game-center-01e';document.head.append(node)}
-  else{node.src=path+'?v=game-center-01e';document.head.append(node)}
+  else{node.src=path+'?v='+(path==='original-match-detail.js'?'game-center-premium-02':'game-center-01e');document.head.append(node)}
  });
 }
 async function initialize(){

@@ -91,6 +91,13 @@ const base='http://127.0.0.1:8765';
      assert.ok(await modal.locator(selector).evaluate(el=>getComputedStyle(el).backgroundImage.includes('stadium-ice.webp')),'native game center shares ice: '+selector);
     }
     if(width<=699)assert.equal(await modal.evaluate(el=>getComputedStyle(el).backdropFilter),'none','mobile detail avoids blur');
+    assert.equal(await modal.locator('#arenaBody').getAttribute('data-game-phase'),'final');
+    assert.equal(await modal.locator('.match-tab svg').count(),9,'each existing navigation control gets a vector icon');
+    assert.equal(await modal.locator('.arenatop').evaluate(el=>getComputedStyle(el).position),'sticky');
+    assert.ok(await modal.locator('#premiumFinalPlayers').isVisible());
+    await modal.locator('#arenaBody').evaluate(el=>{el.scrollTop=el.scrollHeight});
+    assert.ok(await modal.locator('#closeArena').evaluate(el=>{const box=el.getBoundingClientRect();const host=document.getElementById('arenaBody').getBoundingClientRect();return box.top>=host.top-1&&box.bottom<=host.bottom+1}),'close remains visible on scroll');
+    await modal.locator('#arenaBody').evaluate(el=>{el.scrollTop=0});
     assert.equal(await modal.count(),1);
     assert.equal(await page.locator('iframe').count(),0);
     assert.equal(await page.locator('#native-match-open-error').count(),0);
@@ -170,6 +177,23 @@ const base='http://127.0.0.1:8765';
       assert.ok((await modal.locator('.arena-state').innerText()).includes(expected),gameState+' status');
       assert.equal(await modal.locator('.match-pregame-center').count(),pre?1:0);
       if(pre){
+       assert.equal(await modal.locator('#arenaBody').getAttribute('data-game-phase'),'pregame');
+       assert.deepEqual(await modal.locator('.match-tabs > [data-match-tab]').evaluateAll(els=>els.map(el=>el.dataset.matchTab)),['overview','lineups','actual-lineups','timeline','goals']);
+       await modal.locator('#matchPregameGoalies .pregame-goalie-profile').first().waitFor();
+       assert.equal(await modal.locator('#matchPregameGoalies .pregame-goalie-profile').count(),2);
+       // A controlled source observation verifies the native rendering, not real starters.
+       if(gameState==='FUT'){
+        const report=await page.evaluate(async game=>{
+         const now=Date.now(),start=new Date(now+7200000).toISOString(),checked=new Date(now-2400000).toISOString();
+         const fixture={...game,startTimeUTC:start},team=fixture.awayTeam.abbrev,opponent=fixture.homeTeam.abbrev;
+         const source='https://www.rotowire.com/hockey/starting-goalies.php',name='Test Goalie',id=8470001;
+         const row={gameId:fixture.id,team,opponent,date:fixture.gameDate,goalie:name,goalieId:id,status:'confirmed',source,startTimeUTC:start,confirmationBasis:'explicit_pregame_report',confirmationEvidence:'fixture'};
+         const files={'rotowire_goalies_diagnostic.json':{checkedAt:checked,source,matches:[row]},'rotowire_goalies.json':{updatedAt:checked,games:[row]},'nhl_rosters.json':{teams:{[team]:{abbrev:team,goalies:[name],playerIds:{[name]:id}}}},'starting_goalies.json':{conflicts:[]}};
+         const root=document.createElement('div');root.id='matchPregameGoalies';document.body.appendChild(root);
+         try{await loadFanGoaliePanel(fixture,root,async path=>files[path],now,[team,opponent]);const card=root.firstElementChild;return {status:card.dataset.observation,text:card.textContent,face:card.querySelector('.pregame-goalie-face')?.src,empty:root.lastElementChild.textContent}}finally{root.remove()}
+        },landing);
+        assert.equal(report.status,'stale');assert.match(report.text,/Aktuální start není ověřen/);assert.match(report.text,/Test Goalie/);assert.match(report.face,/8470001\.png$/);assert.match(report.empty,/Žádný ověřitelný údaj/);
+       }
        assert.match(await modal.locator('.match-pregame-center').innerText(),/Projekce nejsou potvrzené soupisky/);
        assert.ok(await modal.locator('.match-pregame-center').evaluate(el=>getComputedStyle(el).backgroundImage.includes('stadium-ice.webp')),'pregame shares ice background');
        await page.screenshot({path:'original-game-center-screenshots/pregame-ice-'+gameState+'.png'});
@@ -182,6 +206,8 @@ const base='http://127.0.0.1:8765';
        scenario.pbp={...scenario.pbp,gameState:'LIVE',awayTeam:{...away,score:0,sog:1},homeTeam:{...home,score:0,sog:0},clock:{timeRemaining:'19:52'}};
        await page.waitForFunction(()=>document.querySelector('#liveArena .arena-state')?.textContent.endsWith('ŽIVĚ'),null,{timeout:15000});
        assert.equal(await modal.locator('.match-pregame-center').count(),0,'pregame view must yield to live detail');
+       assert.equal(await modal.locator('#arenaBody').getAttribute('data-game-phase'),'live');
+       assert.equal(await modal.locator('.match-tabs > [data-match-tab]').nth(1).getAttribute('data-match-tab'),'timeline');
        assert.equal(await modal.locator('[data-match-tab="lineups"]').getAttribute('aria-selected'),'true','transition must keep selected tab');
        assert.equal(await modal.locator('.arenanum').innerText(),'0 : 0');
       }

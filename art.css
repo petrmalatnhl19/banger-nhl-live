@@ -1181,3 +1181,44 @@ body{
 @media (max-width:699px), (pointer:coarse){
   body.fan-native #liveArena{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 }
+
+/* GAME CENTER 02 — compact premium hierarchy, native only. */
+body.fan-native #arenaBody{scroll-padding-top:56px}
+body.fan-native #arenaBody .arenatop{
+  position:sticky;top:0;z-index:20;min-height:44px;
+  padding:4px 0 7px!important;background:#071827;
+  border-bottom:1px solid #47778f!important;
+}
+body.fan-native #arenaBody .arenatop .close{min-height:44px!important;flex-shrink:0}
+body.fan-native #arenaBody .match-tab{
+  display:flex!important;align-items:center;justify-content:center;gap:5px;
+  min-height:44px!important;height:auto!important;font-size:clamp(11px,3vw,13px)!important;
+}
+body.fan-native #arenaBody .match-tab svg{width:17px;height:17px;flex-shrink:0}
+body.fan-native #arenaBody .match-more-menu .match-tab{justify-content:flex-start;padding-inline:8px!important}
+body.fan-native #arenaBody .match-broadcast-score .arenateam img{
+  width:clamp(74px,23vw,110px)!important;height:clamp(74px,23vw,110px)!important;
+  max-height:110px!important;margin-bottom:3px!important;
+}
+body.fan-native #arenaBody .arenascore.match-broadcast-score{min-height:0!important;padding:8px 6px!important}
+body.fan-native #arenaBody .match-broadcast-score .arenanum{font-size:clamp(32px,9vw,54px)!important;font-variant-numeric:tabular-nums}
+body.fan-native #arenaBody .match-pregame-goalies>.pregame-goalie-profile{
+  display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;padding:8px!important;
+  background:#081b2c!important;border-color:#41657b!important;
+}
+body.fan-native #arenaBody .pregame-goalie-heading{display:flex;align-items:center;gap:5px;align-self:stretch}
+body.fan-native #arenaBody .pregame-goalie-logo{width:25px;height:25px;object-fit:contain}
+body.fan-native #arenaBody .pregame-goalie-face{width:clamp(66px,22vw,100px);height:clamp(66px,22vw,100px);object-fit:contain}
+body.fan-native #arenaBody .pregame-goalie-profile img[hidden]{display:none}
+body.fan-native #arenaBody .pregame-goalie-name{font-size:clamp(13px,3.8vw,16px);line-height:1.15;overflow-wrap:anywhere}
+body.fan-native #arenaBody .pregame-goalie-badge{font-size:11px;font-weight:800;color:#ffe0a2;background:#392c18;border:1px solid #8a6c38;border-radius:6px;padding:3px 5px}
+body.fan-native #arenaBody .pregame-goalie-profile[data-observation="confirmed"] .pregame-goalie-badge{color:#b4f1d7;background:#123c33;border-color:#438a72}
+body.fan-native #arenaBody .pregame-goalie-caution,body.fan-native #arenaBody .pregame-goalie-checked{font-size:11px;color:#b9cfdd;line-height:1.3}
+body.fan-native #arenaBody .pregame-goalie-source{font-size:12px;margin-top:auto;padding:5px 0;color:#9ce8fa}
+body.fan-native #arenaBody .pregame-goalie-empty{font-size:12px;color:#b9cfdd}
+body.fan-native #arenaBody .match-footnote{font-size:11px;line-height:1.4;color:#a6c1d2;margin:8px 0 0}
+body.fan-native #arenaBody #premiumFinalPlayers{width:100%;margin:5px 0;min-height:44px;font-weight:750}
+@media (forced-colors:none){
+  body.fan-native #arenaBody{--game-ice-surface:linear-gradient(110deg,#071a2cde,#041221e8 55%,#092237d9),var(--ice-photo) center/cover no-repeat,#061423;background:linear-gradient(145deg,#071a2ce8,#030d1bf5 78%),var(--ice-photo) center top/cover no-repeat,#030a13!important}
+  body.fan-native #arenaBody .match-tab.active{background:linear-gradient(150deg,#25657a,#103849 72%)!important;border-color:#a1e7f2!important;color:#fff!important}
+}
