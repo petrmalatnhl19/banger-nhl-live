@@ -9,7 +9,7 @@ Neoficiální fanouškovská aplikace pro sledování NHL, výsledků, statistik
 Hlavní vstup je `index.html` s grafikou Volume 2 a osmi nativními sekcemi: Aréna, Domů, Zápasy, Statistiky, Sestavy, Analytika, Brankáři, Novinky. Původní `classic.html` zůstává kompatibilním vstupem pro dosud nepřevedené nástroje; nesmí být odstraněn bez inventáře jeho funkcí a závislostí.
 
 - `arena.js`, `arena.css`, `art.css`: hlavní fanouškovské rozhraní.
-- `match-center.js`, `match-center.css`: detail utkání.
+- `original-match-detail-native.js`, `original-match-detail.js`: výchozí detail utkání v jednotném rozhraní.
 - `analyst-*.js`, `core-performance.js`, `expanded-stats.js`: existující analytické a statistické zobrazení; výpočetní logika je mimo rozsah konsolidace.
 - `styles/unified-shell.css`: společný vzhled; `styles/vol2-theme.css`: kompatibilní klasické rozhraní.
 - `data/`: publikované veřejné NHL snímky; kořenové JSON soubory: sestavy, soupisky, brankáři a novinky.

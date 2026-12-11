@@ -1,8 +1,8 @@
 "use strict";
 const fs=require("node:fs"),assert=require("node:assert/strict");
-const html=fs.readFileSync("classic.html","utf8");
+const html=fs.readFileSync("original-match-detail.js","utf8");
 assert(html.includes("loadBoxscore(id,d);loadLineupProjection(d)"),"detail must pass landing payload to boxscore");
-const start=html.indexOf("async function loadBoxscore(id,landing=null)");
+const start=html.indexOf("async function loadBoxscore(id,landing=null,refresh=false)");
 assert(start>=0,"boxscore must accept existing landing payload");
 const end=html.indexOf("\nasync function ",start+20);
 const code=html.slice(start,end<0?start+12000:end);

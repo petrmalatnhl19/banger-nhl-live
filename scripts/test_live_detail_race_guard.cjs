@@ -2,7 +2,7 @@
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const vm=require("node:vm");
-const html=fs.readFileSync("classic.html","utf8");
+const html=fs.readFileSync("original-match-detail.js","utf8");
 const begin=html.indexOf("let bangerDetailRequestId=0;");
 const end=html.indexOf("async function detail(",begin);
 assert(begin>=0&&end>begin,"LIVE detail request guard must exist");

@@ -1,7 +1,7 @@
 /* ART 19: select independent crops of the generated stadium ice texture.
    Only CSS custom properties; no data fetching or continuous animation. */
 (()=>{"use strict";
- const selector=".section,.masthead.hero,.source-strip,#nav,.match-row,.game-card,.leader-row,.standing-row,.news-card,.match-center";
+ const selector=".section,.masthead.hero,.source-strip,#nav,.match-row,.game-card,.leader-row,.standing-row,.news-card";
  const seen=new WeakSet();let sequence=0;
  const observer=typeof ResizeObserver==="function"?new ResizeObserver(entries=>{
    for(const {target,contentRect:{width,height}} of entries){

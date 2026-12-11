@@ -32,7 +32,8 @@ async function checkLocalOnly(browser,compatibility=false){
       away:{...game.awayTeam,groups:{forwards:[],defense:[],goalies:[]}},
       home:{...game.homeTeam,groups:{forwards:[],defense:[],goalies:[]}},
       events:[{type:'game-end',period:3,time:'20:00',assists:[]}]};
-    // Detail is a controlled fixture: the real independent collector is tested in import-preview.
+    // Exercise the same native detail during a feed outage and in compatibility mode.
+    await page.route('**/functions/v1/nhl-feed?**',r=>r.fulfill({status:503,json:{}}));
     await page.route('**/data/games/'+game.id+'.json',r=>r.fulfill({json:detail}));
     await page.goto('http://127.0.0.1:8765/index.html'+(compatibility?'?data=local':'')+'#home',{waitUntil:'load'});
     assert.equal(await page.evaluate(()=>localDataOnly),compatibility);
@@ -51,9 +52,10 @@ async function checkLocalOnly(browser,compatibility=false){
     await page.waitForFunction(()=>typeof seasonStats!=='undefined'&&seasonStats?.skaters?.length>0);
     assert.equal(await page.evaluate(()=>seasonStats.skaters.length),season.skaters.length);
     await page.evaluate(id=>openMatch(id),game.id);
-    await page.locator('.match-center[open] .mc-heading').first().waitFor();
-    assert.equal(await page.evaluate(()=>mcData?.id),game.id);
-    await page.locator('[data-mc-close]').click();
+    await page.locator('#liveArena .match-broadcast-score').waitFor();
+    assert.match(await page.locator('#liveArena .arenascore').innerText(),new RegExp(game.awayTeam.abbrev));
+    await page.locator('#liveArena #closeArena').click();
+    await page.waitForFunction(()=>!history.state?.bangerModal);
     failBasic=true;
     const retained=await page.evaluate(async()=>{const before=snapshot.updatedAt;await data(true);return {same:snapshot.updatedAt===before,failed:dataFailed}});
     assert.deepEqual(retained,{same:true,failed:true});
@@ -147,9 +149,10 @@ async function checkNativeAnalyst(browser){
   assert.equal(await core.count(),1);
   console.log('NATIVE CORE PERFORMANCE PASS: existing historical panel, mode, graph, verified view, error/retry');
   await list.locator('[data-game]').click();
-  await page.locator('.match-center[open] .mc-heading').first().waitFor();
-  assert.equal(await page.evaluate(()=>mcData?.id),game.id);
-  await page.locator('[data-mc-close]').click();
+  await page.locator('#liveArena .match-broadcast-score').waitFor();
+  assert.match(await page.locator('#liveArena .arenascore').innerText(),new RegExp(game.awayTeam.abbrev));
+  await page.locator('#liveArena #closeArena').click();
+  await page.waitForFunction(()=>!history.state?.bangerModal);
   await page.goBack();
   await page.locator('#nav button[data-tab="home"][aria-current="page"]').waitFor();
   await page.goForward();

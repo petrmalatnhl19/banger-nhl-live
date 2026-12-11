@@ -11,7 +11,7 @@ const assert=require('node:assert/strict');
   await page.waitForFunction(()=>Boolean(window.BangerLiveHighlights&&window.BangerGoalVideoMap));
   const report=await page.evaluate(async()=>{
    const gameId='2026020335';
-   const fixture={gameState:'OFF',awayTeam:{abbrev:'EDM',score:3},homeTeam:{abbrev:'FLA',score:4},summary:{scoring:[{periodDescriptor:{number:1},goals:[
+   const fixture={id:Number(gameId),gameState:'OFF',awayTeam:{abbrev:'EDM',score:3},homeTeam:{abbrev:'FLA',score:4},summary:{scoring:[{periodDescriptor:{number:1},goals:[
     {eventId:208,name:{default:'Test goal 1'},teamAbbrev:'EDM',timeInPeriod:'02:10',highlightClip:111,highlightClipSharingUrl:'https://www.nhl.com/video/video17-real-modal-test'},
     {eventId:402,name:{default:'Test goal 2'},teamAbbrev:'FLA',timeInPeriod:'04:20'},
     {eventId:620,name:{default:'Test goal 3'},teamAbbrev:'FLA',timeInPeriod:'07:30',highlightClipSharingUrl:'https://nhl.com.evil.example/watch'}

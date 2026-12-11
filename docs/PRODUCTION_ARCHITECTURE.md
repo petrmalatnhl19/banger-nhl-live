@@ -8,7 +8,7 @@ Referenční provozní revize je `003ffcba816917494d64c9d41bc7b8ab4f5249cb` z 11
 |---|---|---|
 | Hlavní aplikace | index.html | Osm nativních sekcí, společná navigace |
 | Aréna, zápasy, statistiky, sestavy, brankáři, novinky | arena.js, arena.css, art.css | Řízení sekcí, lokální preference, veřejná data a klubová grafika |
-| Detail zápasu | match-center.js, match-center.css | Zobrazení detailu podle identity zápasu |
+| Detail zápasu | original-match-detail-native.js, original-match-detail.js | Jediný detail zápasu, načítaný při otevření |
 | Analytické zobrazení | analyst-list-view.js, analyst-shared.js, analyst-dialog-view.js, analyst-report.js | Existující uživatelské rozhraní a reporty; neměnit výpočetní logiku |
 | Historické a rozšířené statistiky | core-performance.js, expanded-stats.js | Existující statistické zobrazení |
 | Kompatibilita | classic.html, styles/vol2-theme.css | Původní nástroje, přístup z patičky; ponechat do ověření náhrady |

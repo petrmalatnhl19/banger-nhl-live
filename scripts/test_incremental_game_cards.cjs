@@ -2,7 +2,7 @@
 const fs=require("node:fs"),assert=require("node:assert/strict");
 const html=fs.readFileSync("classic.html","utf8");
 const start=html.indexOf("let bangerGamesRequestId=0;");
-const end=html.indexOf("let bangerDetailRequestId=0;",start);
+const end=html.indexOf('</script>',start);
 assert(start>=0&&end>start);
 const code=html.slice(start,end);
 new Function(code);

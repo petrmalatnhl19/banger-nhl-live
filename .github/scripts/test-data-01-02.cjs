@@ -41,7 +41,7 @@ test('DATA-02: every published starter has explicit status and same-date evidenc
  }
 });
 test('DATA-02: frontend preserves projected vs confirmed wording',()=>{
- const html=fs.readFileSync(path.join(__dirname,'..','..','classic.html'),'utf8');
+ const html=fs.readFileSync(path.join(__dirname,'..','..','classic.html'),'utf8')+'\n'+fs.readFileSync(path.join(__dirname,'..','..','original-match-detail.js'),'utf8');
  assert.match(html,/status==='confirmed'\?'Potvrzený start':'Předpokládaný start'/);
  assert.match(html,/status==='confirmed'\|\|status==='projected'/);
 });

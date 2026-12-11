@@ -2,12 +2,13 @@
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const vm=require("node:vm");
-const html=fs.readFileSync("classic.html","utf8");
+const html=fs.readFileSync("original-match-detail.js","utf8");
 const start=html.indexOf("const bangerPlayByPlayInflight=new Map();");
 const end=html.indexOf("let czTimer=null,czToken=0;",start);
 assert(start>=0&&end>start,"shared play-by-play loader must exist");
-assert(html.includes("const d=await bangerGetPlayByPlay(id);"),"LIVE consumers must use shared loader");
-assert.equal((html.match(/const d=await bangerGetPlayByPlay\(id\);/g)||[]).length,2,"timeline and commentary must both use shared loader");
+assert(html.includes("const d=await bangerGetPlayByPlay(id);"),"commentary must use shared loader");
+assert(html.includes("const d=feed??await bangerGetPlayByPlay(id);"),"timeline must reuse the response or the shared loader");
+assert(html.includes("loadGameTimeline(id,d)"),"live timeline uses the already fetched response");
 let calls=0,release;
 let response=new Promise(resolve=>{release=resolve});
 let rejectRequest;
