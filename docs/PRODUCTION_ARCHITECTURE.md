@@ -62,3 +62,7 @@ Inventář PR je v CONSOLIDATION_PR_INVENTORY.md. Před mazáním kódu ověřit
 ## 13C — omezená konsolidace CSS
 
 Audit všech šesti externích CSS souborů našel pět skupin shodných pravidel ve stejných media podmínkách v art.css. Odstraněno šest dřívějších výskytů; poslední výskyty zůstávají na původních místech. Bez změny selektorů, hodnot nebo pořadí ostatních pravidel. Velikost art.css 115 110 → 114 797 bajtů (313 B úspora, nikoli změřený výkon). Změna vyžaduje nové CI na společném head; bez prohlížečové kontroly nejde o potvrzenou vizuální ekvivalenci. Rozsáhlejší úklid JS/CSS až podle měření a mapy závislostí.
+
+## 14A — měřicí základna hlavního rozhraní
+
+Existující fan-baseline workflow nyní spouští samostatný browser-native-performance.cjs. Tři cold/warm dvojice na šířce 390 a 1280 px, verzované veřejné snímky, lokální server, blokované externí HTTPS, bez síťového/CPU throttlingu. Zaznamenává FCP, pozorované LCP a CLS do konce pevného měřicího okna, dlouhé úlohy, lokální přenosy a počty požadavků, čas zobrazení Domů a přepnutí Zápasy/Statistiky/Aréna/Domů. Warm znamená opakovanou navigaci ve stejném kontextu, nikoli zaručený cache hit. INP není měřen. Hodnoty jsou laboratorní, nikoli produkční Core Web Vitals. Výstup native-performance.json a stručné NATIVE_PERF řádky v logu. Bez časových regresních limitů do získání výchozích výsledků. Žádné nové workflow ani produkční změny; výsledky zatím neověřeny.
