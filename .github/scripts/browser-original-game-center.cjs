@@ -17,7 +17,7 @@ const base='http://127.0.0.1:8765';
   const pbp=game([play(208,'goal','02:10',{eventOwnerTeamId:1,scoringPlayerId:10,awayScore:1,homeScore:0})],{gameState:'FINAL',awayTeam:away,homeTeam:home});
   const box={...fixture,playerByGameStats:{awayTeam:{forwards:[{playerId:10,name:{default:'Jason Robertson'},position:'L',goals:1,points:1,sog:4,toi:'18:20'}],defense:[],goalies:[]},homeTeam:{forwards:[{playerId:20,name:{default:'Pavel Zacha'},position:'C',goals:1,points:1,sog:2,toi:'17:10'}],defense:[],goalies:[{playerId:30,name:{default:'Jeremy Swayman'},position:'G',starter:true,saves:22,shotsAgainst:24,goalsAgainst:2,toi:'60:00'}]}}};
   await fs.mkdir('original-game-center-screenshots',{recursive:true});
-  for(const width of [390,1280]){
+  for(const width of [360,390,430,768,1280]){
    const page=await browser.newPage({viewport:{width,height:844}});
    const errors=[],documents=[],requests=[];
    page.on('pageerror',error=>errors.push(error.message));
@@ -47,12 +47,18 @@ const base='http://127.0.0.1:8765';
     assert.equal(await card.innerText(),label,'legacy detail may not rewrite native card label');
     assert.equal(await page.evaluate(()=>history.state?.bangerModal),true);
     assert.equal(documents.length,1,'original detail must not navigate to classic.html');
+    assert.equal(await modal.locator('.ux-match-summary').evaluate(el=>getComputedStyle(el).display),'grid');
+    assert.equal(await modal.locator('.ux-match-fact small').first().evaluate(el=>getComputedStyle(el).display),'block');
+    assert.equal(await modal.locator('.ux-goal-center').evaluate(el=>getComputedStyle(el).display),'grid');
+    assert.equal(await modal.locator('.ux-goal-center-action').evaluate(el=>getComputedStyle(el).flexDirection),'column');
     for(const name of ['overview','timeline','goals','actual-lineups','lineups','players','penalties','commentary']){
      const tab=modal.locator('[data-match-tab="'+name+'"]');
      if(!await tab.isVisible())await modal.locator('#matchMoreToggle').click();
      await tab.click();
      assert.equal(await tab.getAttribute('aria-selected'),'true');
      await modal.locator('[data-match-pane="'+name+'"]').waitFor({state:'visible'});
+     assert.equal(await modal.locator('#arenaBody').evaluate(el=>el.scrollWidth<=el.clientWidth+2),true,'overflow in '+name+' at '+width+'px');
+     await page.screenshot({path:'original-game-center-screenshots/'+name+'-'+width+'.png'});
     }
     await modal.locator('#matchMoreToggle').click();
     await modal.locator('[data-match-tab="players"]').click();
@@ -77,6 +83,12 @@ const base='http://127.0.0.1:8765';
     await modal.waitFor({state:'hidden'});
     assert.equal(new URL(page.url()).hash,'#games');
     assert.equal(await page.evaluate(()=>document.body.classList.contains('ux-arena-open')),false);
+    await card.click();
+    await modal.locator('.match-broadcast-score').waitFor();
+    await page.keyboard.press('Escape');
+    await modal.waitFor({state:'hidden'});
+    await page.waitForFunction(()=>!history.state?.bangerModal);
+    assert.equal(new URL(page.url()).hash,'#games');
     assert.deepEqual(errors,[]);
     console.log('Original native game center PASS',width,'px: cards, tabs, players, stats, video, same-document navigation and Back');
    }finally{await page.close()}
