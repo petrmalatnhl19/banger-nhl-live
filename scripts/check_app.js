@@ -23,6 +23,8 @@ for (const [tag, attributes, source] of tags) {
 }
 assert(inlineCount > 0, 'Expected app inline scripts');
 const required = ['loadGameTimeline(', 'loadBoxscore(', 'startCzechCommentary(', 'loadLineupProjection(', 'bangerGameTimeline', 'data-match-tab="timeline"'];
-for (const term of required) assert(html.includes(term), 'Missing app feature: ' + term);
+const detailSource = fs.readFileSync('original-match-detail.js', 'utf8');
+for (const term of required) assert(detailSource.includes(term), 'Missing app feature: ' + term);
+assert(html.includes('src="./original-match-detail.js?'), 'Original detail script must be connected to classic host');
 assert(/<\/html\s*>/i.test(html), 'Missing closing HTML tag');
 console.log('PASS: ' + inlineCount + ' inline and ' + externalCount + ' local external scripts parse; essential NHL app features present.');

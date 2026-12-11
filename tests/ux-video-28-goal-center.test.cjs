@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const html = fs.readFileSync(path.join(__dirname, '../classic.html'), 'utf8');
+const html = fs.readFileSync(path.join(__dirname, '../original-match-detail.js'), 'utf8');
 const nav = html.split('<nav class="match-tabs"')[1]?.split('</nav>')[0] || '';
 
 test('Goals are a primary match tab, not hidden in More', () => {
