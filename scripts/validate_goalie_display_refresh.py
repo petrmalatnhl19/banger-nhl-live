@@ -26,7 +26,7 @@ def validate(feed, diagnostic, previous, now, *, max_check_age=dt.timedelta(minu
         raise ValueError('insufficient source coverage')
     seen = set()
     for row in rows:
-        key = (row['gameId'], row['team'])
+        key = (str(row['gameId']), row['team'])
         if key in seen or not row['goalie'] or row['status'] not in ('confirmed', 'projected'):
             raise ValueError('invalid or duplicate goalie row')
         seen.add(key)
@@ -37,6 +37,17 @@ def validate(feed, diagnostic, previous, now, *, max_check_age=dt.timedelta(minu
             not isinstance(row.get('confirmationEvidence'), str) or
             not row['confirmationEvidence'].strip()):
             raise ValueError('confirmation lacks explicit evidence')
+
+    # A truncated page can leave a perfectly parseable but much smaller set of
+    # claims. Compare still-future identities instead of total rows, since
+    # completed games and explicitly disputed rows legitimately disappear.
+    previous_upcoming = {(str(row["gameId"]), row["team"]) for row in previous.get("games", [])
+                         if timestamp(row["startTimeUTC"]) > updated}
+    conflicts = {(str(row.get("gameId")), row.get("team")) for row in feed.get("conflicts", [])
+                 if row.get("reason") in ("conflicting_goalies", "conflicting_status", "conflicting RotoWire rows")}
+    missing = previous_upcoming - seen - conflicts
+    if missing and len(missing) > max(2, len(previous_upcoming) // 5):
+        raise ValueError(f"source omitted {len(missing)} still-upcoming goalie rows")
 
 
 if __name__ == '__main__':
