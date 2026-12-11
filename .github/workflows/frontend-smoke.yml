@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Check canonical assets and removed references
+        run: node scripts/test_canonical_assets.cjs
       - name: Public NHL merge policy regression
         run: python3 -m unittest scripts.test_public_nhl_merge_policy scripts.test_public_nhl_review scripts.test_public_nhl_metadata
       - name: Verify committed public NHL metadata matches exact data blobs
