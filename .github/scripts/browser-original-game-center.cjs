@@ -180,6 +180,10 @@ const base='http://127.0.0.1:8765';
        assert.equal(await modal.locator('#arenaBody').getAttribute('data-game-phase'),'pregame');
        assert.deepEqual(await modal.locator('.match-tabs > [data-match-tab]').evaluateAll(els=>els.map(el=>el.dataset.matchTab)),['overview','lineups','actual-lineups','timeline','goals']);
        await modal.locator('#matchPregameGoalies .pregame-goalie-profile').first().waitFor();
+       assert.equal(await modal.locator('#matchTeamStats').isVisible(),false,'pregame hides unavailable stats');
+       assert.equal(await modal.locator('#matchTeamStatsTitle').isVisible(),false);
+       assert.equal(await modal.locator('.ux-goal-center').isVisible(),false,'pregame hides unavailable video');
+       assert.equal(await modal.locator('[data-match-tab="goals"]').isVisible(),true,'goals tab stays accessible');
        assert.equal(await modal.locator('#matchPregameGoalies .pregame-goalie-profile').count(),2);
        // A controlled source observation verifies the native rendering, not real starters.
        if(gameState==='FUT'){
@@ -207,6 +211,8 @@ const base='http://127.0.0.1:8765';
        await page.waitForFunction(()=>document.querySelector('#liveArena .arena-state')?.textContent.endsWith('ŽIVĚ'),null,{timeout:15000});
        assert.equal(await modal.locator('.match-pregame-center').count(),0,'pregame view must yield to live detail');
        assert.equal(await modal.locator('#arenaBody').getAttribute('data-game-phase'),'live');
+       assert.equal(await modal.locator('.ux-goal-center').isVisible(),true,'live restores goal center');
+       assert.notEqual(await modal.locator('#matchTeamStats').evaluate(el=>getComputedStyle(el).display),'none','live restores statistics');
        assert.equal(await modal.locator('.match-tabs > [data-match-tab]').nth(1).getAttribute('data-match-tab'),'timeline');
        assert.equal(await modal.locator('[data-match-tab="lineups"]').getAttribute('aria-selected'),'true','transition must keep selected tab');
        assert.equal(await modal.locator('.arenanum').innerText(),'0 : 0');
