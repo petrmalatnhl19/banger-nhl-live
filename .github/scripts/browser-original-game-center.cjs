@@ -55,6 +55,20 @@ const base='http://127.0.0.1:8765';
     const card=page.locator('[data-match-id="'+id+'"]').first();
     await card.waitFor({timeout:15000});
     const label=await card.innerText();
+    let overlappingAssets=false;
+    if(width===360){
+     let notifyNavigation;
+     const navigationRequested=new Promise(resolve=>{notifyNavigation=resolve});
+     await page.route(/\/original-match-detail-helpers\.js(?:\?|$)/,async route=>{
+      let timeout;
+      try{await Promise.race([navigationRequested.then(()=>{overlappingAssets=true}),new Promise(resolve=>{timeout=setTimeout(resolve,5000)})]);}
+      finally{clearTimeout(timeout)}
+      await route.continue();
+     });
+     await page.route(/\/original-match-detail-navigation\.js(?:\?|$)/,route=>{
+      notifyNavigation();return route.continue();
+     });
+    }
     if(width===390){
      let failed=false;
      await page.route(/\/original-match-detail\.js(?:\?|$)/,route=>{
@@ -67,9 +81,12 @@ const base='http://127.0.0.1:8765';
      assert.equal(await page.locator('#liveArena').count(),1,'failed initialization must not duplicate modal');
      assert.equal(await page.locator('#liveArena').isVisible(),false);
     }
+    const firstStarted=performance.now(),firstRequests=requests.length;
     await card.click();
     const modal=page.locator('#liveArena');
     await modal.locator('.match-broadcast-score').waitFor({timeout:15000});
+    console.log('GAME CENTER open measurement',JSON.stringify({width,mode:width===390?'retry':'cold',ms:Math.round(performance.now()-firstStarted),feedRequestsUntilScore:requests.length-firstRequests}));
+    if(width===360)assert.ok(overlappingAssets,'independent script requests must overlap');
     assert.equal(await modal.count(),1);
     assert.equal(await page.locator('iframe').count(),0);
     assert.equal(await page.locator('#native-match-open-error').count(),0);
@@ -113,8 +130,10 @@ const base='http://127.0.0.1:8765';
     await modal.locator('#closeArena').click();
     await modal.waitFor({state:'hidden'});
     await page.waitForFunction(()=>!history.state?.bangerModal);
+    const warmStarted=performance.now(),warmRequests=requests.length;
     await card.click();
     await modal.locator('.match-broadcast-score').waitFor();
+    console.log('GAME CENTER open measurement',JSON.stringify({width,mode:'warm',ms:Math.round(performance.now()-warmStarted),feedRequestsUntilScore:requests.length-warmRequests}));
     await page.goBack();
     await modal.waitFor({state:'hidden'});
     assert.equal(new URL(page.url()).hash,'#games');
