@@ -17,6 +17,7 @@ function styleNativeGameCenter(gameState){
  const root=$('arenaBody'),nav=root.querySelector('.match-tabs'),goals=root.querySelector('.ux-goal-center');
  if(!nav||!goals)return;
  const phase=['FUT','PRE'].includes(gameState)?'pregame':['FINAL','OFF'].includes(gameState)?'final':'live';
+ if(root.dataset.gamePhase===phase)return;
  root.dataset.gamePhase=phase;
  const order=phase==='pregame'?['overview','lineups','actual-lineups','timeline','goals']:phase==='final'?['overview','goals','timeline','actual-lineups','lineups']:['overview','timeline','goals','actual-lineups','lineups'];
  const more=nav.querySelector('.match-more-wrap');
