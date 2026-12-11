@@ -542,7 +542,7 @@ function analystMatches(d){
  const dates=[today(),shift(today(),1)];
  const items=dates.flatMap(day=>(d.scores[day]||[]).map(g=>({...g,analysisDate:day})));
  const list=items.length?BangerAnalystListView.matches(items,esc,code=>'https://assets.nhle.com/logos/nhl/svg/'+encodeURIComponent(code)+'_dark.svg'):BangerAnalystListView.empty();
- return section('Analýza zápasů NHL','<p class="section-sub">Dnes a zítra · vlastní publikovaný rozpis</p><div class="fan-analyst-view">'+list+'</div>')+section('Statistické nástroje','<p class="section-sub">Rozbor zápasu se otevírá přímo v aplikaci. Další původní statistické nástroje zůstávají dostupné samostatně během sjednocování.</p><button type="button" data-legacy-analytics>Otevřít původní analytické nástroje</button>');
+ return section('Analýza zápasů NHL','<p class="section-sub">Dnes a zítra · vlastní publikovaný rozpis</p><div class="fan-analyst-view">'+list+'</div>')+'<div id="fan-core-performance"></div>'+section('Statistické nástroje','<p class="section-sub">Rozbor zápasu i přehled výkonnosti jsou přímo v aplikaci. Další původní nástroje zůstávají dostupné během sjednocování.</p><button type="button" data-legacy-analytics>Otevřít původní analytické nástroje</button>');
 }
 async function show(force=false,quiet=false){
   const id=++seq,view=tab;viewBusy=id;
@@ -562,7 +562,13 @@ async function show(force=false,quiet=false){
     if(id===seq){
       if(quiet&&refreshBlocked())return;
       const scroll=window.scrollY;
+      const retainedCore=quiet&&view==='analyst'?panel.querySelector('#corePerformancePanel'):null;
       panel.innerHTML=html;renderedStamp=d?.updatedAt||'';renderedDay=today();
+      if(view==='analyst'){
+        const target=$('#fan-core-performance');
+        if(retainedCore&&target)target.appendChild(retainedCore);
+        else window.BangerCorePerformanceView?.mount(target);
+      }
       if(quiet)window.scrollTo(0,scroll);
       if(view==='home'){
         if(rosterLoad&&!rosters)rosterLoad.then(r=>{if(r)patchHomePart(id,'leaders',homeLeaders(d,r))});
