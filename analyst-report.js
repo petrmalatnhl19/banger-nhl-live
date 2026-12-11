@@ -1613,5 +1613,5 @@ async function open(id,opener,host){
  if(diag){const tmp=document.createElement('div');tmp.innerHTML=diagnostics();diag.replaceWith(tmp.firstElementChild)}
 }
 
-global.BangerAnalystReport=Object.freeze({open});
+global.BangerAnalystReport=Object.freeze({open,close:()=>closeActiveAnalysis?.()});
 })(window);
