@@ -3,7 +3,7 @@
   "teams": {
     "avalanche": {
       "team": "COL",
-      "rosterUpdatedAt": "2026-12-10T17:58:34.988202+00:00",
+      "rosterUpdatedAt": "2026-12-11T09:08:35.388898+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -54,12 +54,12 @@
     },
     "canucks": {
       "team": "VAN",
-      "rosterUpdatedAt": "2026-12-10T17:58:36.551392+00:00",
+      "rosterUpdatedAt": "2026-12-11T09:08:40.167581+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "validatedForwardLines": 3,
-      "validatedDefensePairs": 2,
+      "validatedDefensePairs": 3,
       "rejected": [
         {
           "group": "forwards",
@@ -77,17 +77,29 @@
               "requiresIndependentGameEvidence": true
             }
           ]
-        },
+        }
+      ]
+    },
+    "devils": {
+      "team": "NJD",
+      "rosterUpdatedAt": "2026-12-11T09:08:37.230163+00:00",
+      "rosterSnapshotPresent": true,
+      "candidateForwardLines": 4,
+      "candidateDefensePairs": 3,
+      "validatedForwardLines": 3,
+      "validatedDefensePairs": 3,
+      "rejected": [
         {
-          "group": "defense",
+          "group": "forwards",
           "sourceLineNumber": 3,
           "sourceLine": [
-            "Kirill Kudryatsev",
-            "Luke Schenn"
+            "Riley Tufte",
+            "Marc McLaughlin",
+            "Stefan Noesen"
           ],
           "unverifiedPlayers": [
             {
-              "name": "Kirill Kudryatsev",
+              "name": "Riley Tufte",
               "reason": "not_in_current_roster",
               "inLocalCurrentRoster": false,
               "requiresIndependentGameEvidence": true
@@ -98,7 +110,7 @@
     },
     "flames": {
       "team": "CGY",
-      "rosterUpdatedAt": "2026-12-10T17:58:34.854446+00:00",
+      "rosterUpdatedAt": "2026-12-11T09:08:34.924313+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -126,7 +138,7 @@
     },
     "jets": {
       "team": "WPG",
-      "rosterUpdatedAt": "2026-12-10T17:58:36.639000+00:00",
+      "rosterUpdatedAt": "2026-12-11T09:08:40.610816+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -154,7 +166,7 @@
     },
     "kraken": {
       "team": "SEA",
-      "rosterUpdatedAt": "2026-12-10T17:58:36.066851+00:00",
+      "rosterUpdatedAt": "2026-12-11T09:08:38.618469+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -165,7 +177,7 @@
           "group": "forwards",
           "sourceLineNumber": 2,
           "sourceLine": [
-            "Bobby McMann",
+            "Chandler Stephenson",
             "Freddy Gaudreau",
             "Jordan Eberle"
           ],
@@ -182,36 +194,19 @@
     },
     "lightning": {
       "team": "TBL",
-      "rosterUpdatedAt": "2026-12-10T17:58:36.396452+00:00",
+      "rosterUpdatedAt": "2026-12-11T09:08:39.277063+00:00",
       "rosterSnapshotPresent": true,
-      "candidateForwardLines": 4,
-      "candidateDefensePairs": 3,
-      "validatedForwardLines": 1,
+      "candidateForwardLines": 3,
+      "candidateDefensePairs": 4,
+      "validatedForwardLines": 2,
       "validatedDefensePairs": 3,
       "rejected": [
         {
           "group": "forwards",
           "sourceLineNumber": 2,
           "sourceLine": [
-            "Ilya Mikheyev",
-            "Zemgus Girgensons",
-            "Tristan Allard"
-          ],
-          "unverifiedPlayers": [
-            {
-              "name": "Tristan Allard",
-              "reason": "not_in_current_roster",
-              "inLocalCurrentRoster": false,
-              "requiresIndependentGameEvidence": true
-            }
-          ]
-        },
-        {
-          "group": "forwards",
-          "sourceLineNumber": 3,
-          "sourceLine": [
             "Jacob Pelletier",
-            "Dominic James",
+            "Brayden Point",
             "Gage Goncalves"
           ],
           "unverifiedPlayers": [
@@ -224,46 +219,23 @@
           ]
         },
         {
-          "group": "forwards",
-          "sourceLineNumber": 4,
+          "group": "defense",
+          "sourceLineNumber": 1,
           "sourceLine": [
-            "Jeff Viel",
-            "Lucas Mercuri",
-            "Scott Sabourin"
+            "Jansen Harkins",
+            "Yanni Gourde"
           ],
           "unverifiedPlayers": [
             {
-              "name": "Jeff Viel",
-              "reason": "not_in_current_roster",
-              "inLocalCurrentRoster": false,
+              "name": "Jansen Harkins",
+              "reason": "other_position_group",
+              "inLocalCurrentRoster": true,
               "requiresIndependentGameEvidence": true
-            }
-          ]
-        }
-      ]
-    },
-    "mammoth": {
-      "team": "UTA",
-      "rosterUpdatedAt": "2026-12-10T17:58:36.510162+00:00",
-      "rosterSnapshotPresent": true,
-      "candidateForwardLines": 4,
-      "candidateDefensePairs": 3,
-      "validatedForwardLines": 3,
-      "validatedDefensePairs": 3,
-      "rejected": [
-        {
-          "group": "forwards",
-          "sourceLineNumber": 3,
-          "sourceLine": [
-            "Yegor Borikov",
-            "Barrett Hayton",
-            "Daniil But"
-          ],
-          "unverifiedPlayers": [
+            },
             {
-              "name": "Daniil But",
-              "reason": "not_in_current_roster",
-              "inLocalCurrentRoster": false,
+              "name": "Yanni Gourde",
+              "reason": "other_position_group",
+              "inLocalCurrentRoster": true,
               "requiresIndependentGameEvidence": true
             }
           ]
@@ -272,7 +244,7 @@
     },
     "panthers": {
       "team": "FLA",
-      "rosterUpdatedAt": "2026-12-10T17:58:35.278763+00:00",
+      "rosterUpdatedAt": "2026-12-11T09:08:36.292768+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 3,
       "candidateDefensePairs": 4,

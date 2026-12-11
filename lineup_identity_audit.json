@@ -74,17 +74,6 @@
         }
       ]
     },
-    "mammoth": {
-      "players": [
-        {
-          "sourceName": "Daniil But",
-          "expectedRole": "forwards",
-          "sameSurnameInRoster": [],
-          "classification": "not_on_current_roster",
-          "automaticApproval": false
-        }
-      ]
-    },
     "jets": {
       "players": [
         {
@@ -101,15 +90,19 @@
         }
       ]
     },
-    "lightning": {
+    "devils": {
       "players": [
         {
-          "sourceName": "Tristan Allard",
+          "sourceName": "Riley Tufte",
           "expectedRole": "forwards",
           "sameSurnameInRoster": [],
           "classification": "not_on_current_roster",
           "automaticApproval": false
-        },
+        }
+      ]
+    },
+    "lightning": {
+      "players": [
         {
           "sourceName": "Jacob Pelletier",
           "expectedRole": "forwards",
@@ -123,11 +116,23 @@
           "automaticApproval": false
         },
         {
-          "sourceName": "Jeff Viel",
-          "expectedRole": "forwards",
+          "sourceName": "Jansen Harkins",
+          "expectedRole": "defense",
           "sameSurnameInRoster": [
             {
-              "name": "Jeffrey Viel",
+              "name": "Jansen Harkins",
+              "role": "forwards"
+            }
+          ],
+          "classification": "possible_name_variant_needs_review",
+          "automaticApproval": false
+        },
+        {
+          "sourceName": "Yanni Gourde",
+          "expectedRole": "defense",
+          "sameSurnameInRoster": [
+            {
+              "name": "Yanni Gourde",
               "role": "forwards"
             }
           ],
@@ -164,13 +169,6 @@
             }
           ],
           "classification": "possible_name_variant_needs_review",
-          "automaticApproval": false
-        },
-        {
-          "sourceName": "Kirill Kudryatsev",
-          "expectedRole": "defense",
-          "sameSurnameInRoster": [],
-          "classification": "not_on_current_roster",
           "automaticApproval": false
         }
       ]
