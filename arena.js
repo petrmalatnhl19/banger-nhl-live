@@ -53,10 +53,10 @@ async function data(force=false){
 
 // PERFORMANCE 01: independent, deduplicated supplementary loads.
 let rosterPending=null,lineupPending=null,newsPending=null,newsLast=0;
-async function rosterData(){
-  if(rosters)return rosters;
+async function rosterData(force=false){
   if(rosterPending)return rosterPending;
-  rosterPending=(async()=>{const d=await request('nhl_rosters.json','default');if(!d?.teams||typeof d.teams!=='object')throw Error('Neplatné soupisky');return rosters=d})();
+  if(rosters&&!force)return rosters;
+  rosterPending=(async()=>{const d=await request('nhl_rosters.json',force?'no-store':'default');if(!d?.teams||typeof d.teams!=='object')throw Error('Neplatné soupisky');return rosters=d})();
   try{return await rosterPending}finally{rosterPending=null}
 }
 async function lineupData(force=false){
@@ -534,7 +534,7 @@ function goalieCatalogView(catalog,roster,filter='all'){
  return '<div class="lineup-page goalie-directory">'+section('Brankáři NHL',note+controls,'<button data-refresh>Obnovit</button>',true)+'<div class="goalie-directory-grid">'+groups+'</div></div>';
 }
 async function goalieDirectory(force=false){
- const [catalog,roster]=await Promise.all([request('nhl_goalies.json'),force?request('nhl_rosters.json'):rosterData()]);
+ const [catalog,roster]=await Promise.all([request('nhl_goalies.json'),rosterData(force)]);
  if(!Array.isArray(catalog?.goalies)||!Number.isFinite(Date.parse(catalog.updatedAt))||Date.parse(catalog.updatedAt)>Date.now()+120000||!roster?.teams)throw Error('Neplatný zdroj brankářů');
  return goalieCatalogView(catalog,roster,goalieClub);
 }
