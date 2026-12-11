@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const fs=require('node:fs/promises');
-const {chromium}=require('playwright');
+const {chromium,devices}=require('playwright');
 const {game,play}=require('../../scripts/commentary_fixture.cjs');
 const base='http://127.0.0.1:8765';
 (async()=>{
@@ -18,25 +18,28 @@ const base='http://127.0.0.1:8765';
   const box={...fixture,playerByGameStats:{awayTeam:{forwards:[{playerId:10,name:{default:'Jason Robertson'},position:'L',goals:1,points:1,sog:4,toi:'18:20'}],defense:[],goalies:[]},homeTeam:{forwards:[{playerId:20,name:{default:'Pavel Zacha'},position:'C',goals:1,points:1,sog:2,toi:'17:10'}],defense:[],goalies:[{playerId:30,name:{default:'Jeremy Swayman'},position:'G',starter:true,saves:22,shotsAgainst:24,goalsAgainst:2,toi:'60:00'}]}}};
   await fs.mkdir('original-game-center-screenshots',{recursive:true});
   for(const width of [360,390,430,768,1280]){
-   const page=await browser.newPage({viewport:{width,height:844}});
+   const page=await browser.newPage({...(width===390?devices['Pixel 7']:{}),viewport:{width,height:844},deviceScaleFactor:1});
    const errors=[],documents=[],requests=[],stateFixtures=new Map();
    page.on('pageerror',error=>errors.push(error.message));
    page.on('request',req=>{if(req.isNavigationRequest()&&req.resourceType()==='document')documents.push(req.url())});
    try{
+    await page.clock.setFixedTime(fixed);
     await page.addInitScript(()=>{
      const set=window.setInterval.bind(window),clear=window.clearInterval.bind(window);
      const intervals=new Map();
+     const callbacks=new Map();
      window.matchIntervals=intervals;
+     window.tickMatchInterval=delay=>callbacks.get([...intervals].find(([,value])=>value===delay)?.[0])?.();
      window.setInterval=(callback,delay,...args)=>{
       const handle=set(callback,delay,...args);
       if(new Error().stack.includes('original-match-detail.js')||new Error().stack.includes('video/live-refresh.js')){
        intervals.set(handle,delay);
+       callbacks.set(handle,()=>callback(...args));
       }
       return handle;
      };
-     window.clearInterval=handle=>{intervals.delete(handle);return clear(handle)};
+     window.clearInterval=handle=>{intervals.delete(handle);callbacks.delete(handle);return clear(handle)};
     });
-    await page.clock.setFixedTime(fixed);
     await page.route('https://**/*',r=>{
      const u=new URL(r.request().url());
      if(u.pathname.endsWith('/functions/v1/nhl-feed')){
@@ -166,13 +169,36 @@ const base='http://127.0.0.1:8765';
        await page.waitForFunction(()=>document.querySelector('#liveArena .arenanum')?.textContent==='3 : 1',null,{timeout:15000});
        assert.match(await modal.locator('.arena-clock').innerText(),/Přestávka/);
        await modal.locator('[data-match-tab="timeline"]').click();
-       await modal.locator('#bangerGameTimeline').getByText(/Vyloučení/).first().waitFor();
+       await modal.locator('#bangerGameTimeline').getByText(/Trest ·/).first().waitFor();
        assert.equal(await modal.locator('.ux-match-fact').nth(1).locator('strong').innerText(),'25 : 20');
        scenario.pbp={...scenario.pbp,gameState:'FINAL',periodDescriptor:{number:4,periodType:'OT'}};
+       scenario.landing={...scenario.landing,...scenario.pbp,summary:{
+        scoring:[{periodDescriptor:{number:4,periodType:'OT'},goals:[
+         {eventId:220,name:{default:'Matt Duchene'},assists:[{name:{default:'Tyler Seguin'}}],
+          teamAbbrev:'DAL',timeInPeriod:'03:12',awayScore:3,homeScore:1,
+          highlightClip:220,highlightClipSharingUrl:'https://www.nhl.com/video/native-final-test'}
+        ]}],
+        penalties:[{periodDescriptor:{number:3,periodType:'REG'},penalties:[
+         {committedByPlayer:{default:'Jason Robertson'},descKey:'tripping',duration:2,timeInPeriod:'09:00'}
+        ]}]
+       }};
+       scenario.box={...scenario.box,gameState:'FINAL',playerByGameStats:{
+        ...scenario.box.playerByGameStats,
+        awayTeam:{...scenario.box.playerByGameStats.awayTeam,forwards:[{playerId:21,name:{default:'Matt Duchene'},position:'C',goals:2,sog:4,toi:'20:10'}]}
+       }};
        await page.waitForFunction(()=>document.querySelector('#liveArena .arena-state')?.textContent==='KONEC PO PRODLOUŽENÍ',null,{timeout:15000});
        assert.equal(await modal.locator('.arena-state-live').count(),0);
        assert.equal(await modal.locator('.arenanum').innerText(),'3 : 1');
        assert.deepEqual(await page.evaluate(()=>[...window.matchIntervals.values()]),[45000],'final must stop the 8s live feed');
+       await page.clock.setFixedTime(new Date(fixed.getTime()+46000));
+       await page.evaluate(()=>window.tickMatchInterval(45000));
+       await modal.locator('[data-match-tab="goals"]').click();
+       await modal.locator('#matchGoalEvents').getByText('Asistence: Tyler Seguin').waitFor();
+       assert.equal(await modal.locator('#matchGoalEvents a').getAttribute('href'),'https://www.nhl.com/video/native-final-test');
+       await modal.locator('#matchPenalties').getByText(/Jason Robertson/).first().waitFor({state:'attached'});
+       await modal.locator('#boxscoreContent').getByText('Matt Duchene',{exact:true}).first().waitFor({state:'attached'});
+       assert.equal(await page.evaluate(()=>window.matchIntervals.size),0,'official final landing must stop the remaining poll');
+
       }
       await page.screenshot({path:'original-game-center-screenshots/state-'+gameState+'-'+periodType+'.png'});
       await modal.locator('#closeArena').click();
