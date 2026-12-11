@@ -89,8 +89,9 @@ async function checkNativeAnalyst(browser){
  const game=Object.values(basic.scores).flat().find(g=>['OFF','FINAL'].includes(g.gameState));
  assert.ok(game,'completed match fixture');
  const page=await browser.newPage({viewport:{width:390,height:800}});
- const errors=[],documents=[];let failReport=true;
+ const errors=[],warnings=[],documents=[];let failReport=true;
  page.on('pageerror',error=>errors.push(error.message));
+ page.on('console',message=>{if(['warning','error'].includes(message.type()))warnings.push(message.text())});
  page.on('request',req=>{if(req.isNavigationRequest()&&req.resourceType()==='document')documents.push(req.url())});
  try{
   const fixed=new Date(Date.parse(basic.updatedAt)+60000);
@@ -131,6 +132,7 @@ async function checkNativeAnalyst(browser){
   assert.equal(await page.evaluate(()=>window.__nativeMarker),true);
   await page.reload();
   await list.waitFor();
+  assert.equal(await page.evaluate(()=>typeof selectPregameGoalie),'function','native report must load the same verified goalie selector');
   const before=documents.length,reportUrl=page.url();
   const trigger=list.locator('[data-analyze]');
   await trigger.click();
@@ -154,6 +156,9 @@ async function checkNativeAnalyst(browser){
   assert.equal(await page.locator('iframe').count(),0);
   assert.deepEqual(errors,[]);
   console.log('NATIVE ANALYST PASS: same document list and full report, error/retry, focus, history, no classic navigation');
+ }catch(error){
+  console.error('NATIVE ANALYST DIAGNOSTICS',JSON.stringify({errors,warnings:warnings.slice(-15),url:page.url(),report:await page.locator('.analysis-panel').innerText({timeout:1000}).catch(()=>null)}).slice(0,6000));
+  throw error;
  }finally{await page.close()}
 }
 
