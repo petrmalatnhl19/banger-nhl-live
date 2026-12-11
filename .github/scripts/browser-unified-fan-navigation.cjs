@@ -14,7 +14,7 @@ async function capture(page,name){
  console.log('Screenshot asset coverage',name,images);
 }
 
-async function checkLocalOnly(browser){
+async function checkLocalOnly(browser,compatibility=false){
   const basic=JSON.parse(await fs.readFile('data/nhl.json','utf8'));
   const season=JSON.parse(await fs.readFile('data/player-stats.json','utf8'));
   const catalog=JSON.parse(await fs.readFile('nhl_goalies.json','utf8'));
@@ -34,7 +34,8 @@ async function checkLocalOnly(browser){
       events:[{type:'game-end',period:3,time:'20:00',assists:[]}]};
     // Detail is a controlled fixture: the real independent collector is tested in import-preview.
     await page.route('**/data/games/'+game.id+'.json',r=>r.fulfill({json:detail}));
-    await page.goto('http://127.0.0.1:8765/index.html?data=local#home',{waitUntil:'load'});
+    await page.goto('http://127.0.0.1:8765/index.html'+(compatibility?'?data=local':'')+'#home',{waitUntil:'load'});
+    assert.equal(await page.evaluate(()=>localDataOnly),compatibility);
     await page.waitForFunction(()=>document.querySelector('#source-label').textContent.includes('VLASTNÍ'));
     await page.locator('#nav button[data-tab="goalies"]').click();
     await page.locator('[data-goalie-team="DAL"]').waitFor();
@@ -60,16 +61,18 @@ async function checkLocalOnly(browser){
     assert.ok(local.some(url=>url.endsWith('/data/player-stats.json')));
     assert.ok(local.some(url=>url.endsWith('/data/games/'+game.id+'.json')));
     failBasic=false;
+    const recovered=await page.evaluate(async()=>{await data(true);return {failed:dataFailed,source:dataSource}});
+    assert.deepEqual(recovered,{failed:false,source:'local'});
     await page.route('**/rest/v1/**',r=>r.fulfill({json:[]}));
     await page.route('**/functions/v1/nhl-feed?**',r=>r.fulfill({json:{games:[],standings:[],data:[],total:0}}));
     await page.locator('#nav .nav-ext').click();
-    await page.waitForURL(/classic\.html\?tab=analyst&shell=unified&data=local/);
+    await page.waitForURL(compatibility?/classic\.html\?tab=analyst&shell=unified&data=local/:/classic\.html\?tab=analyst&shell=unified$/);
     const unified=page.locator('.unified-fan-nav.banger-shell-nav');
     await unified.waitFor();
     await unified.getByRole('link',{name:'Brankáři'}).click();
-    await page.waitForURL(/index\.html\?data=local#goalies/);
+    await page.waitForURL(compatibility?/index\.html\?data=local#goalies/:/index\.html#goalies/);
     await page.locator('[data-goalie-team="DAL"]').waitFor();
-    assert.equal(await page.evaluate(()=>localDataOnly),true);
+    assert.equal(await page.evaluate(()=>localDataOnly),compatibility);
     console.log('Local preview survives shared-shell round trip PASS');
     assert.deepEqual(remote,[],'local-only mode must never contact VOL2, including failures');
     console.log('Local-only public data PASS: schedule, season, game fixture, outage retention; VOL2 requests=0');
@@ -150,5 +153,6 @@ async function checkLocalOnly(browser){
       } finally { await page.close(); }
     }
     await checkLocalOnly(browser);
+    await checkLocalOnly(browser,true);
   } finally { await browser.close(); }
 })().catch(err=>{console.error(err);process.exitCode=1;});

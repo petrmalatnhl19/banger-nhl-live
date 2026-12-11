@@ -5,20 +5,13 @@ const colors={ANA:'#8d431c',BOS:'#74601d',BUF:'#103d83',CAR:'#751d30',CBJ:'#132e
 const logo=(code,cls='mini-logo')=>`<img class="${cls}" loading="lazy" decoding="async" src="https://assets.nhle.com/logos/nhl/svg/${esc(code)}_dark.svg" alt="${esc(code)}">`;
 const color=code=>colors[code]||'#23435e', gameStyle=g=>`style="--away:${color(g.awayTeam.abbrev)};--home:${color(g.homeTeam.abbrev)}"`, chip=(name,attr,active=false)=>`<button ${attr} class="${active?'active':''}">${esc(name)}</button>`;
 const settled=g=>['FINAL','OFF'].includes(g.gameState), playing=g=>['LIVE','CRIT'].includes(g.gameState), score=g=>g.awayTeam.score!=null&&g.homeTeam.score!=null?`${g.awayTeam.score} : ${g.homeTeam.score}`:'VS', state=g=>settled(g)?'UKONČENO':playing(g)?'ŽIVĚ':'NAPLÁNOVÁNO';
-// Explicit local-only preview; default source stays unchanged until production publication is verified.
+// Own published snapshots are the only fan data source. Keep the old URL flag
+// for compatibility with links through the shared classic shell.
 const localDataOnly=new URLSearchParams(location.search).get('data')==='local';
-const legacyDataRoot='https://raw.githubusercontent.com/petrmalatnhl19/banger-nhl-live-vol2/main/';
 async function readPublishedData(path,validate,previous){
-  const paths=localDataOnly?[{url:path,source:'local'}]:[{url:legacyDataRoot+path,source:'legacy'},{url:path,source:'local'}];
-  let error;
-  for(const entry of paths){
-    try{
-      const data=await request(entry.url);
-      if(!validate(data)||snapshotStamp(data)<snapshotStamp(previous))throw Error('Starší nebo neplatný snímek');
-      return {data,source:entry.source};
-    }catch(e){error=e}
-  }
-  throw error||Error('Data nejsou dostupná');
+  const data=await request(path);
+  if(!validate(data)||snapshotStamp(data)<snapshotStamp(previous))throw Error('Starší nebo neplatný snímek');
+  return {data,source:'local'};
 }
 const request=async (url,cache='no-store')=>{const r=await fetch(url,{cache,signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error('HTTP '+r.status);return r.json()};
 let snapshot=null, last=0, rosters=null,lineups=null,articles=null, tab='home', date=today(), filter='all', stat='players', rankBy='points', term='', lang='cs', seq=0, selected='DAL';

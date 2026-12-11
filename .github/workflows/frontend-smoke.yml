@@ -22,7 +22,7 @@ jobs:
       - name: Verify committed public NHL metadata matches exact data blobs
         run: python3 -B -m scripts.public_nhl_metadata verify all
       - name: Verify published public NHL data from GitHub Pages
-        if: github.event_name == 'pull_request' && github.event.pull_request.number == 539
+        if: github.event_name == 'pull_request' && (github.event.pull_request.number == 539 || github.head_ref == 'consolidation/08-own-public-data')
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 -B -m scripts.verify_public_nhl_pages
@@ -405,10 +405,10 @@ jobs:
       - name: Test application startup in Chromium
         run: node .github/scripts/browser-smoke.cjs
       - name: Test unified fan navigation on mobile and desktop
-        if: github.event_name == 'pull_request' && github.event.pull_request.number == 534
+        if: github.event_name == 'pull_request' && (github.event.pull_request.number == 534 || startsWith(github.head_ref, 'consolidation/'))
         run: node .github/scripts/browser-unified-fan-navigation.cjs
       - name: Upload unified fan navigation screenshots
-        if: always() && github.event_name == 'pull_request' && github.event.pull_request.number == 534
+        if: always() && github.event_name == 'pull_request' && (github.event.pull_request.number == 534 || startsWith(github.head_ref, 'consolidation/'))
         uses: actions/upload-artifact@v4
         with:
           name: unified-nav-screenshots
