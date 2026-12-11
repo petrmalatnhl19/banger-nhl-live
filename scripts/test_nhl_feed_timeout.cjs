@@ -2,11 +2,11 @@
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const vm=require("node:vm");
-const html=fs.readFileSync("classic.html","utf8");
-const start=html.indexOf("const bangerNhlFeedInflight=new Map();");
-const end=html.indexOf("function state(v)",start);
+const shared=fs.readFileSync("analyst-shared.js","utf8");
+const start=shared.indexOf("const bangerNhlFeedInflight=new Map();");
+const end=shared.indexOf("function normalizeGoalieSavePct(",start);
 assert(start>=0&&end>start,"NHL feed wrapper must exist");
-const wrapper=html.slice(start,end);
+const wrapper=shared.slice(start,end);
 assert(wrapper.includes("AbortSignal.timeout(12000)"),"NHL feed must enforce a 12-second timeout");
 const score="https://api-web.nhle.com/v1/score/2026-11-14";
 function harness(fetchImpl,timeoutMs=20){
