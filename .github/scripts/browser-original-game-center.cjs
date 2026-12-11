@@ -87,6 +87,10 @@ const base='http://127.0.0.1:8765';
     await modal.locator('.match-broadcast-score').waitFor({timeout:15000});
     console.log('GAME CENTER open measurement',JSON.stringify({width,mode:width===390?'retry':'cold',ms:Math.round(performance.now()-firstStarted),feedRequestsUntilScore:requests.length-firstRequests}));
     if(width===360)assert.ok(overlappingAssets,'independent script requests must overlap');
+    for(const selector of ['#arenaBody','.match-broadcast-score','.ux-goal-center-action','.ux-goal-center-recaps','#matchTeamStats']){
+     assert.ok(await modal.locator(selector).evaluate(el=>getComputedStyle(el).backgroundImage.includes('stadium-ice.webp')),'native game center shares ice: '+selector);
+    }
+    if(width<=699)assert.equal(await modal.evaluate(el=>getComputedStyle(el).backdropFilter),'none','mobile detail avoids blur');
     assert.equal(await modal.count(),1);
     assert.equal(await page.locator('iframe').count(),0);
     assert.equal(await page.locator('#native-match-open-error').count(),0);
@@ -167,6 +171,8 @@ const base='http://127.0.0.1:8765';
       assert.equal(await modal.locator('.match-pregame-center').count(),pre?1:0);
       if(pre){
        assert.match(await modal.locator('.match-pregame-center').innerText(),/Projekce nejsou potvrzené soupisky/);
+       assert.ok(await modal.locator('.match-pregame-center').evaluate(el=>getComputedStyle(el).backgroundImage.includes('stadium-ice.webp')),'pregame shares ice background');
+       await page.screenshot({path:'original-game-center-screenshots/pregame-ice-'+gameState+'.png'});
        await modal.locator('#matchPregameProjection').click();
        assert.equal(await modal.locator('[data-match-tab="lineups"]').getAttribute('aria-selected'),'true');
       }else{
