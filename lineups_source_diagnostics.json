@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T16:42:16.637641+00:00",
+  "generatedAt": "2026-12-11T18:02:13.808836+00:00",
   "teams": {
     "golden knights": {
       "team": "VGK",
@@ -42,21 +42,54 @@
     "red wings": {
       "team": "DET",
       "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/detroit-red-wings-new-jersey-devils-game-preview-december-9-2026",
-      "candidatePublishedAt": "2026-12-09T17:22:30.735000+00:00",
-      "candidateForwardLines": 4,
-      "candidateDefensePairs": 3,
+      "candidateSource": "https://www.nhl.com/news/new-york-rangers-detroit-red-wings-game-preview-december-11-2026",
+      "candidatePublishedAt": "2026-12-11T17:50:00+00:00",
+      "candidateForwardLines": 3,
+      "candidateDefensePairs": 4,
       "rosterValidation": "passed",
-      "roleMismatches": [],
-      "rejectedLines": [],
-      "rejectedPlayerReasons": [],
-      "validatedForwardLines": 4,
+      "roleMismatches": [
+        {
+          "sourcePair": 1,
+          "players": [
+            "Kirby Dach",
+            "Keegan Kolesar"
+          ],
+          "reason": "forward_in_defense_row"
+        }
+      ],
+      "rejectedLines": [
+        {
+          "group": "defense",
+          "line": 1,
+          "players": [
+            "Kirby Dach",
+            "Keegan Kolesar"
+          ],
+          "sourceLine": [
+            "Kirby Dach",
+            "Keegan Kolesar"
+          ]
+        }
+      ],
+      "rejectedPlayerReasons": [
+        {
+          "name": "Kirby Dach",
+          "expectedRole": "defense",
+          "reason": "other_position_group"
+        },
+        {
+          "name": "Keegan Kolesar",
+          "expectedRole": "defense",
+          "reason": "other_position_group"
+        }
+      ],
+      "validatedForwardLines": 3,
       "validatedDefensePairs": 3,
-      "accepted": false,
-      "publishedRosterVerification": "previous_import",
-      "publicationDecision": "candidate_older",
-      "retainedPrevious": true,
-      "publishedSourceTimestamp": "2026-12-09T19:27:00+00:00"
+      "accepted": true,
+      "publishedRosterVerification": "current_import",
+      "publicationDecision": "accepted",
+      "retainedPrevious": false,
+      "publishedSourceTimestamp": "2026-12-11T17:50:00+00:00"
     },
     "panthers": {
       "team": "FLA",
@@ -193,8 +226,8 @@
     "flames": {
       "team": "CGY",
       "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/calgary-flames-new-york-islanders-game-preview-december-10-2026",
-      "candidatePublishedAt": "2026-12-10T17:30:36.260000+00:00",
+      "candidateSource": "https://www.nhl.com/news/calgary-flames-philadelphia-flyers-game-preview-december-11-2026",
+      "candidatePublishedAt": "2026-12-11T17:19:24.755000+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -364,45 +397,8 @@
     "rangers": {
       "team": "NYR",
       "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/new-york-rangers-carolina-hurricanes-game-preview-december-8-2026",
-      "candidatePublishedAt": "2026-12-08T14:06:00+00:00",
-      "candidateForwardLines": 4,
-      "candidateDefensePairs": 3,
-      "rosterValidation": "passed",
-      "roleMismatches": [],
-      "rejectedLines": [
-        {
-          "group": "defense",
-          "line": 3,
-          "players": [
-            "Braden Schneider"
-          ],
-          "sourceLine": [
-            "Scott Morrow",
-            "Braden Schneider"
-          ]
-        }
-      ],
-      "rejectedPlayerReasons": [
-        {
-          "name": "Braden Schneider",
-          "expectedRole": "defense",
-          "reason": "not_in_current_roster"
-        }
-      ],
-      "validatedForwardLines": 4,
-      "validatedDefensePairs": 2,
-      "accepted": false,
-      "publishedRosterVerification": "previous_import",
-      "publicationDecision": "candidate_historical",
-      "retainedPrevious": true,
-      "publishedSourceTimestamp": "2026-12-08T19:58:00+00:00"
-    },
-    "islanders": {
-      "team": "NYI",
-      "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-11T16:37:00+00:00",
+      "candidateSource": "https://www.nhl.com/news/new-york-rangers-detroit-red-wings-game-preview-december-11-2026",
+      "candidatePublishedAt": "2026-12-11T17:50:00+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -415,7 +411,26 @@
       "publishedRosterVerification": "current_import",
       "publicationDecision": "accepted",
       "retainedPrevious": false,
-      "publishedSourceTimestamp": "2026-12-11T16:37:00+00:00"
+      "publishedSourceTimestamp": "2026-12-11T17:50:00+00:00"
+    },
+    "islanders": {
+      "team": "NYI",
+      "candidateFound": true,
+      "candidateSource": "https://www.nhl.com/news/new-york-islanders-carolina-hurricanes-game-preview-december-11-2026",
+      "candidatePublishedAt": "2026-12-11T17:05:00+00:00",
+      "candidateForwardLines": 4,
+      "candidateDefensePairs": 3,
+      "rosterValidation": "passed",
+      "roleMismatches": [],
+      "rejectedLines": [],
+      "rejectedPlayerReasons": [],
+      "validatedForwardLines": 4,
+      "validatedDefensePairs": 3,
+      "accepted": true,
+      "publishedRosterVerification": "current_import",
+      "publicationDecision": "accepted",
+      "retainedPrevious": false,
+      "publishedSourceTimestamp": "2026-12-11T17:05:00+00:00"
     },
     "devils": {
       "team": "NJD",
@@ -458,8 +473,8 @@
     "hurricanes": {
       "team": "CAR",
       "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-11T16:37:00+00:00",
+      "candidateSource": "https://www.nhl.com/news/new-york-islanders-carolina-hurricanes-game-preview-december-11-2026",
+      "candidatePublishedAt": "2026-12-11T17:05:00+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -472,7 +487,7 @@
       "publishedRosterVerification": "current_import",
       "publicationDecision": "accepted",
       "retainedPrevious": false,
-      "publishedSourceTimestamp": "2026-12-11T16:37:00+00:00"
+      "publishedSourceTimestamp": "2026-12-11T17:05:00+00:00"
     },
     "lightning": {
       "team": "TBL",
@@ -623,39 +638,21 @@
     "flyers": {
       "team": "PHI",
       "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/philadelphia-flyers-winnipeg-jets-game-preview-december-8-2026",
-      "candidatePublishedAt": "2026-12-08T17:29:40.815000+00:00",
+      "candidateSource": "https://www.nhl.com/news/calgary-flames-philadelphia-flyers-game-preview-december-11-2026",
+      "candidatePublishedAt": "2026-12-11T17:19:24.755000+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
       "roleMismatches": [],
-      "rejectedLines": [
-        {
-          "group": "defense",
-          "line": 3,
-          "players": [
-            "Oliver Bonk"
-          ],
-          "sourceLine": [
-            "Nick Seeler",
-            "Oliver Bonk"
-          ]
-        }
-      ],
-      "rejectedPlayerReasons": [
-        {
-          "name": "Oliver Bonk",
-          "expectedRole": "defense",
-          "reason": "not_in_current_roster"
-        }
-      ],
+      "rejectedLines": [],
+      "rejectedPlayerReasons": [],
       "validatedForwardLines": 4,
-      "validatedDefensePairs": 2,
-      "accepted": false,
-      "publishedRosterVerification": "previous_import",
-      "publicationDecision": "candidate_older",
-      "retainedPrevious": true,
-      "publishedSourceTimestamp": "2026-12-08T19:58:00+00:00"
+      "validatedDefensePairs": 3,
+      "accepted": true,
+      "publishedRosterVerification": "current_import",
+      "publicationDecision": "accepted",
+      "retainedPrevious": false,
+      "publishedSourceTimestamp": "2026-12-11T17:19:24.755000+00:00"
     },
     "capitals": {
       "team": "WSH",

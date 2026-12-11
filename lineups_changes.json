@@ -292,20 +292,66 @@
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
     },
     "flyers": {
-      "updatedAt": "2026-12-09T00:23:23.072121+00:00",
-      "previousPublishedAt": "2026-12-05T23:17:00+00:00",
-      "publishedAt": "2026-12-08T19:58:00+00:00",
-      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "updatedAt": "2026-12-11T18:02:13.813017+00:00",
+      "previousPublishedAt": "2026-12-08T19:58:00+00:00",
+      "publishedAt": "2026-12-11T17:19:24.755000+00:00",
+      "source": "https://www.nhl.com/news/calgary-flames-philadelphia-flyers-game-preview-december-11-2026",
       "events": [
         {
+          "type": "moved",
+          "player": "Travis Konecny",
+          "from": "Útok 2",
+          "to": "Útok 1"
+        },
+        {
+          "type": "moved",
+          "player": "Noah Cates",
+          "from": "Útok 2",
+          "to": "Útok 1"
+        },
+        {
+          "type": "moved",
+          "player": "Matvei Michkov",
+          "from": "Útok 2",
+          "to": "Útok 1"
+        },
+        {
           "type": "added",
-          "player": "Noel Acciari",
-          "to": "Útok 4"
+          "player": "Cole Knuble",
+          "to": "Útok 2"
+        },
+        {
+          "type": "moved",
+          "player": "Denver Barkey",
+          "from": "Útok 3",
+          "to": "Útok 2"
+        },
+        {
+          "type": "moved",
+          "player": "Tyson Foerster",
+          "from": "Útok 1",
+          "to": "Útok 2"
+        },
+        {
+          "type": "moved",
+          "player": "Christian Dvorak",
+          "from": "Útok 1",
+          "to": "Útok 3"
+        },
+        {
+          "type": "added",
+          "player": "David Jiricek",
+          "to": "Obrana 3"
         },
         {
           "type": "removed",
-          "player": "Cole Knuble",
-          "from": "Útok 4"
+          "player": "Porter Martone",
+          "from": "Útok 1"
+        },
+        {
+          "type": "removed",
+          "player": "Oliver Bonk",
+          "from": "Obrana 3"
         }
       ],
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
@@ -523,72 +569,76 @@
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
     },
     "rangers": {
-      "updatedAt": "2026-12-09T00:23:23.073229+00:00",
-      "previousPublishedAt": "2026-12-07T21:30:00+00:00",
-      "publishedAt": "2026-12-08T19:58:00+00:00",
-      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "updatedAt": "2026-12-11T18:02:13.813580+00:00",
+      "previousPublishedAt": "2026-12-08T19:58:00+00:00",
+      "publishedAt": "2026-12-11T17:50:00+00:00",
+      "source": "https://www.nhl.com/news/new-york-rangers-detroit-red-wings-game-preview-december-11-2026",
       "events": [
         {
           "type": "moved",
-          "player": "Tye Kartye",
-          "from": "Útok 2",
-          "to": "Útok 1"
-        },
-        {
-          "type": "moved",
-          "player": "J.T. Miller",
-          "from": "Útok 2",
-          "to": "Útok 1"
-        },
-        {
-          "type": "moved",
-          "player": "Alexis Lafreniere",
-          "from": "Útok 2",
-          "to": "Útok 1"
-        },
-        {
-          "type": "moved",
           "player": "Will Cuylle",
-          "from": "Útok 1",
-          "to": "Útok 2"
-        },
-        {
-          "type": "moved",
-          "player": "Noah Laba",
-          "from": "Útok 3",
-          "to": "Útok 2"
+          "from": "Útok 2",
+          "to": "Útok 1"
         },
         {
           "type": "moved",
           "player": "Vladimir Tarasenko",
+          "from": "Útok 2",
+          "to": "Útok 1"
+        },
+        {
+          "type": "moved",
+          "player": "Tye Kartye",
           "from": "Útok 1",
           "to": "Útok 2"
         },
         {
           "type": "added",
-          "player": "Anton Blidh",
+          "player": "Mika Zibanejad",
+          "to": "Útok 2"
+        },
+        {
+          "type": "moved",
+          "player": "Alexis Lafreniere",
+          "from": "Útok 1",
+          "to": "Útok 2"
+        },
+        {
+          "type": "added",
+          "player": "Ryan McLeod",
           "to": "Útok 3"
         },
         {
           "type": "moved",
-          "player": "Max Sasson",
-          "from": "Útok 4",
-          "to": "Útok 3"
-        },
-        {
-          "type": "added",
-          "player": "Glenn Gawdin",
+          "player": "Anton Blidh",
+          "from": "Útok 3",
           "to": "Útok 4"
         },
         {
-          "type": "removed",
-          "player": "Mika Zibanejad",
-          "from": "Útok 1"
+          "type": "moved",
+          "player": "Noah Laba",
+          "from": "Útok 2",
+          "to": "Útok 4"
+        },
+        {
+          "type": "added",
+          "player": "Matthew Robertson",
+          "to": "Obrana 3"
         },
         {
           "type": "removed",
-          "player": "Eeli Tolvanen",
-          "from": "Útok 3"
+          "player": "Taylor Raddysh",
+          "from": "Útok 4"
+        },
+        {
+          "type": "removed",
+          "player": "Glenn Gawdin",
+          "from": "Útok 4"
+        },
+        {
+          "type": "removed",
+          "player": "Braden Schneider",
+          "from": "Obrana 3"
         }
       ],
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
@@ -898,77 +948,6 @@
         {
           "type": "removed",
           "player": "Artyom Levshunov",
-          "from": "Obrana 3"
-        }
-      ],
-      "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
-    },
-    "red wings": {
-      "updatedAt": "2026-12-10T02:54:40.599656+00:00",
-      "previousPublishedAt": "2026-12-03T18:17:34.622000+00:00",
-      "publishedAt": "2026-12-09T19:27:00+00:00",
-      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "events": [
-        {
-          "type": "moved",
-          "player": "Emmitt Finnie",
-          "from": "Útok 2",
-          "to": "Útok 1"
-        },
-        {
-          "type": "moved",
-          "player": "Alex DeBrincat",
-          "from": "Útok 1",
-          "to": "Útok 2"
-        },
-        {
-          "type": "added",
-          "player": "Nate Danielson",
-          "to": "Útok 2"
-        },
-        {
-          "type": "moved",
-          "player": "Marco Kasper",
-          "from": "Útok 2",
-          "to": "Útok 3"
-        },
-        {
-          "type": "moved",
-          "player": "Kirby Dach",
-          "from": "Útok 3",
-          "to": "Útok 4"
-        },
-        {
-          "type": "added",
-          "player": "Simon Edvinsson",
-          "to": "Obrana 2"
-        },
-        {
-          "type": "moved",
-          "player": "Anton Johansson",
-          "from": "Obrana 3",
-          "to": "Obrana 2"
-        },
-        {
-          "type": "moved",
-          "player": "Albert Johansson",
-          "from": "Obrana 2",
-          "to": "Obrana 3"
-        },
-        {
-          "type": "moved",
-          "player": "Justin Faulk",
-          "from": "Obrana 2",
-          "to": "Obrana 3"
-        },
-        {
-          "type": "removed",
-          "player": "Michael Rasmussen",
-          "from": "Útok 4"
-        },
-        {
-          "type": "removed",
-          "player": "Andreas Englund",
           "from": "Obrana 3"
         }
       ],
