@@ -38,10 +38,28 @@ const base='http://127.0.0.1:8765';
     const card=page.locator('[data-match-id="'+id+'"]').first();
     await card.waitFor({timeout:15000});
     const label=await card.innerText();
+    if(width===390){
+     let failed=false;
+     await page.route(/\/original-match-detail\.js(?:\?|$)/,route=>{
+      if(!failed){failed=true;return route.abort('failed')}
+      return route.continue();
+     });
+     await card.click();
+     await page.locator('#native-match-open-error').waitFor({state:'visible'});
+     assert.equal(failed,true,'test must simulate an actual asset failure');
+     assert.equal(await page.locator('#liveArena').count(),1,'failed initialization must not duplicate modal');
+     assert.equal(await page.locator('#liveArena').isVisible(),false);
+    }
     await card.click();
     const modal=page.locator('#liveArena');
     await modal.locator('.match-broadcast-score').waitFor({timeout:15000});
     assert.equal(await modal.count(),1);
+    assert.equal(await page.locator('#native-match-open-error').count(),0);
+    if(width===390){
+     for(const file of ['original-match-detail-helpers.js','original-match-detail-navigation.js','original-match-detail.js']){
+      assert.equal(await page.locator('script[src^="'+file+'?"]').count(),1,'retry must not duplicate '+file);
+     }
+    }
     assert.equal(await page.locator('.match-center[open]').count(),0,'preview must not open the duplicate modal');
     assert.match(await modal.locator('.arenascore').innerText(),/DAL[\s\S]*2\s*:\s*1[\s\S]*BOS/);
     assert.equal(await card.innerText(),label,'legacy detail may not rewrite native card label');
