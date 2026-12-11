@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T16:42:20.899778+00:00",
+  "updatedAt": "2026-12-11T18:02:18.844703+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
   "goalieCount": 98,
   "games": [
@@ -245,15 +245,18 @@
     },
     {
       "team": "MTL",
-      "goalie": "Jacob Fowler",
+      "goalie": "Jakub Dobes",
       "opponent": "CBJ",
       "venue": "away",
-      "status": "projected",
+      "status": "confirmed",
       "date": "2026-12-12",
       "gameId": 2026020515,
       "startTimeUTC": "2026-12-12T18:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8484170"
+      "source": "https://www.rotowire.com/hockey/headlines/jakub-dobes-news-defending-road-crease-saturday-603220",
+      "confirmationBasis": "explicit_pregame_report",
+      "confirmationEvidence": "Dobes will start Saturday's road game against Columbus.",
+      "sourcePublishedAt": "2026-12-11T17:58:03Z",
+      "goalieId": "8482487"
     },
     {
       "team": "NJD",
