@@ -69,5 +69,8 @@ assert(detailStyleOrder.every((position, index) => position >= 0 && (index === 0
 const originalControls = fs.readFileSync('original-match-detail-controls.js', 'utf8');
 assert.equal(html.split('src="./original-match-detail-controls.js?').length - 1, 1, 'Original detail controls must load exactly once');
 for (const term of ['new MutationObserver(sync)', '[data-stat-tab]', '.banger-sort-head']) assert(originalControls.includes(term), 'Missing original detail control: ' + term);
+assert.equal(html.split('src="./original-match-detail-navigation.js?').length - 1, 1, 'Match detail navigation must load exactly once');
+assert(html.indexOf('src="./original-match-detail-navigation.js?') < html.indexOf('src="./original-match-detail.js?'), 'Navigation must load before original detail');
+assert(detailSource.includes('bangerDetailNavigation.open();') && detailSource.includes('bangerDetailNavigation.close(fromHistory);'), 'Original detail must delegate navigation');
 assert(/<\/html\s*>/i.test(html), 'Missing closing HTML tag');
 console.log('PASS: ' + inlineCount + ' inline and ' + externalCount + ' local external scripts parse; essential NHL app features present.');

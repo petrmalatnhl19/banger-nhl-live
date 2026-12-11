@@ -1764,6 +1764,11 @@ if(canPatch){
 root.innerHTML=metrics+'<div class="grid">'+arr.map(renderGameCard).join('')+'</div>';
 root.querySelectorAll('.grid > article').forEach((node,index)=>{node.dataset.gameId=String(arr[index].id);node.dataset.cardMarkup=renderGameCard(arr[index])});
 uxApplyGameFilter();root.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>detail(b.dataset.game,b));root.querySelectorAll('[data-analyze]').forEach(b=>b.onclick=()=>analyzeGame(b.dataset.analyze))}catch(e){if(requestId!==bangerGamesRequestId||S.tab!=='games')return;$('status').textContent='Nepodařilo se aktualizovat NHL data';if(!keepCurrentCards)$('content').innerHTML='<div class="empty">⚠️ Připojení k NHL API selhalo: '+safe(e.message)+'. Zkus tlačítko Obnovit. Pokud chyba přetrvá, bude potřeba serverové propojení přes Supabase.</div>'}}
+</script><script src="./original-match-detail-navigation.js?v=game-center-01c"></script><script>
+const bangerDetailNavigation=createBangerDetailNavigation({
+  history,location,getTab:()=>S.tab,isRestoring:()=>bangerRestoringHistory,
+  isHidden:()=>$('liveArena').classList.contains('hidden')
+});
 </script><script src="./original-match-detail.js?v=original-detail-01a"></script><script>
 const season=()=>{const d=new Date(),y=d.getMonth()>=8?d.getFullYear():d.getFullYear()-1;return ''+y+(y+1)};
 let bangerStatsRequestId=0;
