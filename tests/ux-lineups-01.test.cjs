@@ -1,4 +1,4 @@
-const test=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const html=fs.readFileSync(require('node:path').join(__dirname,'../original-match-detail.js'),'utf8');const nav=html.split('<nav class="match-tabs"')[1]?.split('</nav>')[0]||'';
+const test=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const html=fs.readFileSync(require('node:path').join(__dirname,'../original-match-detail.js'),'utf8');const classic=fs.readFileSync(require('node:path').join(__dirname,'../classic.html'),'utf8');const nav=html.split('<nav class="match-tabs"')[1]?.split('</nav>')[0]||'';
 test('separate official and projected lineup tabs',()=>{assert.ok(nav.includes('data-match-tab="actual-lineups"'));assert.ok(nav.includes('data-match-tab="lineups"'));assert.ok(html.includes('data-match-pane="actual-lineups"'));assert.ok(html.includes('data-match-pane="lineups"'));assert.ok(html.includes('id="actualLineups"'));assert.ok(html.includes('id="lineupProjection"'))});
 test('commentary moved to More',()=>{const menu=nav.split('id="matchMoreMenu"')[1]||'';assert.ok(menu.includes('data-match-tab="commentary"'));assert.ok(html.includes("['commentary','players','penalties'].includes(selected)"))});
 test('actual rosters sourced from official boxscore, not projection',()=>{assert.ok(html.includes("const actualRoot=$('actualLineups')"));assert.ok(html.includes('d.playerByGameStats?.[key]'));assert.ok(html.includes('Seznam nemusí odpovídat přesným kombinacím útoků'))});
@@ -24,7 +24,7 @@ test('historical portrait rejects mismatched IDs and third-party URLs',()=>{cons
 
 
 test('completed goalie team switch does not open a second team profile',()=>{
- const source=html.match(/btn\.onclick=(event=>\{[^\n]*?sync\(\)\});nav\.appendChild\(btn\)/)?.[1];
+ const source=classic.match(/btn\.onclick=(event=>\{[^\n]*?sync\(\)\});nav\.appendChild\(btn\)/)?.[1];
  assert.ok(source,'team switch handler found');
  const arena={dataset:{},querySelector:selector=>selector==='#actualGameGoalies'?{dataset:{finalBoxscore:'true'}}:null};
  let stopped=0,synced=0;
@@ -49,7 +49,7 @@ test('completed overview owns the only historical goalie container',()=>{
  assert.ok(html.includes('data-match-pane="overview"'));
  assert.ok(html.includes("uxFinal?'<section id=\"actualGameGoalies\" data-final-boxscore=\"true\""));
  assert.equal((html.match(/<section id="actualGameGoalies"/g)||[]).length,1);
- assert.ok(html.includes("actual?.parentNode===root.parentNode?actual:root"));
+ assert.ok(classic.includes("actual?.parentNode===root.parentNode?actual:root"));
 });
 test('completed overview suppresses duplicate projected goalie cards even when official rows are missing',()=>{
  const source=html.slice(html.indexOf('function mergeLineupGoalieCards('),html.indexOf('function finalBoxscoreGoalies('));
