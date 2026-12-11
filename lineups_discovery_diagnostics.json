@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T23:12:07.307727+00:00",
+  "generatedAt": "2026-12-11T23:47:00.533872+00:00",
   "checked": 19,
   "articlesFound": 5,
   "errors": [],
@@ -208,6 +208,16 @@
       "teams": []
     },
     {
+      "url": "https://www.nhl.com/news/vancouver-canucks-los-angeles-kings-game-preview-december-12-2026",
+      "result": "no_complete_projection",
+      "teams": []
+    },
+    {
+      "url": "https://www.nhl.com/news/los-angeles-kings-vancouver-canucks-game-preview-december-12-2026",
+      "result": "no_complete_projection",
+      "teams": []
+    },
+    {
       "url": "https://www.nhl.com/news/vegas-golden-knights-toronto-maple-leafs-game-preview-december-12-2026",
       "result": "no_complete_projection",
       "teams": []
@@ -236,27 +246,17 @@
       "url": "https://www.nhl.com/news/buffalo-sabres-anaheim-ducks-game-preview-december-12-2026",
       "result": "no_complete_projection",
       "teams": []
-    },
-    {
-      "url": "https://www.nhl.com/news/florida-panthers-detroit-red-wings-game-preview-december-12-2026",
-      "result": "no_complete_projection",
-      "teams": []
-    },
-    {
-      "url": "https://www.nhl.com/news/detroit-red-wings-florida-panthers-game-preview-december-12-2026",
-      "result": "no_complete_projection",
-      "teams": []
     }
   ],
   "note": "Upcoming games today through two days ahead; prioritize older sources and nearest games. A fixture is not proof a preview article exists.",
   "fixturesSelected": 12,
   "fixturesDeferred": 9,
   "rotation": {
-    "window": 1996700,
+    "window": 1996703,
     "fixed": 8,
     "rotating": 4,
     "remainingPool": 13,
-    "rotationStart": 3
+    "rotationStart": 2
   },
   "selectedFixtures": [
     {
@@ -301,6 +301,11 @@
     },
     {
       "date": "2026-12-12",
+      "away": "VAN",
+      "home": "LAK"
+    },
+    {
+      "date": "2026-12-12",
       "away": "VGK",
       "home": "TOR"
     },
@@ -313,11 +318,6 @@
       "date": "2026-12-12",
       "away": "ANA",
       "home": "BUF"
-    },
-    {
-      "date": "2026-12-12",
-      "away": "FLA",
-      "home": "DET"
     }
   ]
 }
