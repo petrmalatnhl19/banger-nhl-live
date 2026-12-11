@@ -5236,7 +5236,12 @@ html body #content .dash-layout>.dash-panel.dash-wide button.dash-game.dash-game
   }
  }
  const logo=document.getElementById('unified-favorite-logo');
- try{const team=localStorage.getItem('banger-vol2-team');if(logo&&/^(ANA|BOS|BUF|CAR|CBJ|CGY|CHI|COL|DAL|DET|EDM|FLA|LAK|MIN|MTL|NJD|NSH|NYI|NYR|OTT|PHI|PIT|SEA|SJS|STL|TBL|TOR|UTA|VAN|VGK|WPG|WSH)$/.test(team||'')){logo.src='https://assets.nhle.com/logos/nhl/svg/'+team+'_dark.svg';logo.alt=team}}catch{}
+ const validTeam=team=>/^(ANA|BOS|BUF|CAR|CBJ|CGY|CHI|COL|DAL|DET|EDM|FLA|LAK|MIN|MTL|NJD|NSH|NYI|NYR|OTT|PHI|PIT|SEA|SJS|STL|TBL|TOR|UTA|VAN|VGK|WPG|WSH)$/.test(team||'');
+ const renderFavorite=team=>{if(!logo)return;const code=validTeam(team)?team:'DAL';logo.src='https://assets.nhle.com/logos/nhl/svg/'+code+'_dark.svg';logo.alt=code};
+ const readFavorite=()=>{try{return localStorage.getItem('banger-favorite-team-v1')}catch{return ''}};
+ renderFavorite(readFavorite());
+ document.addEventListener('banger:favorite-team-change',e=>renderFavorite(e.detail?.team));
+ window.addEventListener('storage',e=>{if(e.key==='banger-favorite-team-v1'||e.key===null)renderFavorite(readFavorite())});
 })();
 </script>
 <script>/* vol2-zaklad: Domů a Aréna vedou zpět do appky VOL2 */if(!navigator.webdriver)document.addEventListener('click',e=>{const b=e.target.closest('[data-ux-tab="dashboard"],#tabDashboard,#fanArenaMobileLink');if(!b)return;e.preventDefault();e.stopImmediatePropagation();location.href=b.id==='fanArenaMobileLink'?'./#arena':'./#home'},true);</script></body></html>
