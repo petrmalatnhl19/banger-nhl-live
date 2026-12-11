@@ -116,3 +116,11 @@
 .standing-labels{display:grid;grid-template-columns:18px minmax(0,1fr) 27px 28px;gap:10px;padding:4px 9px 5px;color:var(--muted);font-size:11px}.standing-labels span:nth-child(n+3){text-align:center}
 
 .masthead.hero{background:linear-gradient(90deg,#06132185,#06132130,#06132170),url('rink-banner.svg') center center/cover}.club-news{background:linear-gradient(135deg,var(--club),#0b192c 55%,var(--club));box-shadow:inset 0 1px 5px #bdefff35}.club-news .mini-logo{width:37px;height:37px;object-fit:contain;filter:drop-shadow(0 2px 3px #000b)}
+
+/* BANGER 10C — match selection in the common fan shell. */
+.fan-analyst-view .analyst-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px}
+.fan-analyst-view .analyst-list-card{min-width:0;padding:12px;border:1px solid #6f9eb5;border-radius:15px;background:linear-gradient(145deg,#193c56,#091a2b 75%);display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.fan-analyst-view .analyst-teams{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;text-align:center;gap:6px}
+.fan-analyst-view .analyst-teams img{width:48px;height:48px;object-fit:contain}
+.fan-analyst-view .analyst-list-card p{color:var(--muted);font-size:12px;text-align:center}
+.fan-analyst-view .analyst-list-card button,[data-legacy-analytics]{min-height:44px;font-size:12px;font-weight:800}
