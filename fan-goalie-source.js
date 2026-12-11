@@ -128,9 +128,14 @@ async function loadFanGoaliePanel(game, root, read = readFanGoalieFile, now = Da
         confirmed ? 'Potvrzen podle RotoWire' : 'Očekávaný podle RotoWire';
       card.dataset.observation = confirmed ? 'confirmed' : observation.conflict ? 'conflict' : observation.stale ? 'stale' : 'projected';
       add('span', 'pregame-goalie-badge', label);
-      if (!confirmed) add('small', 'pregame-goalie-caution', observation.stale || observation.conflict || observation.sourceStatus === 'confirmed' ? 'Aktuální start není ověřen' : 'Start není potvrzen');
-      if (observation.sourceStatus === 'confirmed' && !confirmed) add('small', 'pregame-goalie-caution', 'Zdroj uvádí potvrzení');
-      add('small', 'pregame-goalie-checked', 'Kontrola: ' + new Date(observation.checkedAt).toLocaleString('cs-CZ', {timeZone:'Europe/Prague'}));
+      if (!confirmed) {
+        const caution = observation.stale || observation.conflict || observation.sourceStatus === 'confirmed' ? 'Aktuální start není ověřen' : 'Start není potvrzen';
+        add('small', 'pregame-goalie-caution', caution + (observation.sourceStatus === 'confirmed' ? ' (zdroj uvádí potvrzení)' : ''));
+      }
+      const checked = new Date(observation.checkedAt);
+      const time = add('time', 'pregame-goalie-checked', 'Kontrola: ' + checked.toLocaleString('cs-CZ', {day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Prague'}));
+      time.dateTime = checked.toISOString();
+      time.title = checked.toLocaleString('cs-CZ', {timeZone:'Europe/Prague'});
       const link = add('a', 'pregame-goalie-source', 'RotoWire ↗');
       link.href = observation.source; link.target = '_blank'; link.rel = 'noopener noreferrer';
       root.appendChild(card); continue;
