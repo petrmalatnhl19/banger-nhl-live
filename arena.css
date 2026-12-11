@@ -123,7 +123,7 @@
 .fan-analyst-view .analyst-teams{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;text-align:center;gap:6px}
 .fan-analyst-view .analyst-teams img{width:48px;height:48px;object-fit:contain}
 .fan-analyst-view .analyst-list-card p{color:var(--muted);font-size:12px;text-align:center}
-.fan-analyst-view .analyst-list-card button,[data-legacy-analytics]{min-height:44px;font-size:12px;font-weight:800}
+.fan-analyst-view .analyst-list-card button{min-height:44px;font-size:12px;font-weight:800}
 
 /* BANGER 10E — shared report rendered in the fan shell, without global legacy styling. */
 body.fan-native:has(>.analysis-panel){overflow:hidden}
@@ -198,3 +198,5 @@ body.fan-native:has(>.analysis-panel){overflow:hidden}
 #fan-expanded-stats .hidden{display:none!important}
 #fan-expanded-stats .fan-favorite-advanced-row{box-shadow:inset 3px 0 #83e5fa;background:#16445a}
 @media(min-width:761px){#fan-expanded-stats .adv-section-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.compat-footer{display:block;margin-top:8px}.compat-footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:8px 0}
