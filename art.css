@@ -1238,7 +1238,7 @@ body.fan-native #arenaBody[data-game-phase="pregame"] .ux-goal-center:has(.ux-go
 body.fan-native #arenaBody[data-game-phase="pregame"] .ux-goal-center:has(.ux-goal-center-recaps a){grid-template-columns:1fr}
 body.fan-native #arenaBody .pregame-goalie-face{
   width:clamp(72px,24vw,110px);height:clamp(54px,17vw,80px);
-  object-fit:cover;object-position:center bottom;
+  object-fit:contain;object-position:center bottom;
 }
 body.fan-native #arenaBody .pregame-goalie-profile{gap:3px!important}
 body.fan-native #arenaBody .pregame-goalie-checked{white-space:normal}
