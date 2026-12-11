@@ -544,6 +544,22 @@ function analystMatches(d){
  const list=items.length?BangerAnalystListView.matches(items,esc,code=>'https://assets.nhle.com/logos/nhl/svg/'+encodeURIComponent(code)+'_dark.svg'):BangerAnalystListView.empty();
  return section('Analýza zápasů NHL','<p class="section-sub">Dnes a zítra · vlastní publikovaný rozpis</p><div class="fan-analyst-view">'+list+'</div>')+'<div id="fan-core-performance"></div>'+section('Statistické nástroje','<p class="section-sub">Rozšířené žebříčky, grafy a porovnání hráčů a týmů přímo v aplikaci.</p><button type="button" data-tab="advanced">Rozšířené statistiky NHL</button>');
 }
+// PERFORMANCE 14B experiment: load only the optional expanded-statistics view.
+let expandedStatsPending=null;
+async function loadExpandedStats(){
+  if(window.BangerExpandedStats)return window.BangerExpandedStats;
+  if(expandedStatsPending)return expandedStatsPending;
+  const pending=new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src='expanded-stats.js?v=2';
+    const fail=()=>{script.remove();reject(Error('Rozšířené statistiky se nepodařilo načíst.'))};
+    script.onload=()=>window.BangerExpandedStats?resolve(window.BangerExpandedStats):fail();
+    script.onerror=fail;
+    document.head.appendChild(script);
+  });
+  expandedStatsPending=pending;
+  try{return await pending}finally{if(expandedStatsPending===pending)expandedStatsPending=null}
+}
 async function show(force=false,quiet=false){
   const id=++seq,view=tab;viewBusy=id;
   const rosterLoad=view==='home'&&!rosters?rosterData().catch(()=>null):null;
@@ -551,13 +567,13 @@ async function show(force=false,quiet=false){
   if(!quiet)panel.innerHTML='<div class="loading">Načítám NHL data…</div>';
   $('#masthead').classList.toggle('hero',view==='home');
   try{
-    let html,d;
+    let html,d,expandedModule;
     if(view==='goalies')html=await goalieDirectory();
     else if(view==='news')html=await news(force);
     else if(view==='stats'){d=await data(force);const [full,r]=await Promise.all([seasonData(force),rosterData().catch(()=>null)]);html=stats(d,full,r)}
     else if(view==='arena'){d=await data(force);html=await arena(d,force)}
     else if(view==='lineups'){d=await data(force);html=await rosterPage(d,force)}
-    else if(view==='advanced')html='<button type="button" data-tab="analyst">← Analytika</button><div id="fan-expanded-status" class="section-sub" role="status"></div><section id="fan-expanded-stats" class="section"></section>';
+    else if(view==='advanced'){expandedModule=await loadExpandedStats();html='<button type="button" data-tab="analyst">← Analytika</button><div id="fan-expanded-status" class="section-sub" role="status"></div><section id="fan-expanded-stats" class="section"></section>';}
     else if(view==='analyst'){d=await data(force);html=analystMatches(d)}
     else{d=await data(force);html=await ({home,games,stats,arena,lineups:rosterPage}[view]||home)(d)}
     if(id===seq){
@@ -565,7 +581,7 @@ async function show(force=false,quiet=false){
       const scroll=window.scrollY;
       const retainedCore=quiet&&view==='analyst'?panel.querySelector('#corePerformancePanel'):null;
       panel.innerHTML=html;renderedStamp=d?.updatedAt||'';renderedDay=today();
-      if(view==='advanced')BangerExpandedStats.mount($('#fan-expanded-stats'),{status:$('#fan-expanded-status'),active:()=>tab==='advanced',favorite:()=>favorite});
+      if(view==='advanced')expandedModule.mount($('#fan-expanded-stats'),{status:$('#fan-expanded-status'),active:()=>tab==='advanced',favorite:()=>favorite});
       if(view==='analyst'){
         const target=$('#fan-core-performance');
         if(retainedCore&&target)target.appendChild(retainedCore);

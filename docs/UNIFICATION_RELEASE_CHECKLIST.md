@@ -1,3 +1,5 @@
+> **Historický dokument z 9. prosince 2026.** Následující checklist zachovává tehdejší předintegrační rozhodnutí, nikoli aktuální provozní stav. Pro nynější architekturu a ověřené nasazení viz [PRODUCTION_ARCHITECTURE.md](PRODUCTION_ARCHITECTURE.md).
+
 # UNIFICATION 30B — release checklist and recovery
 
 Scope: fan interface, public NHL results, statistics, rosters and historical combinations. This checklist does not authorize deployment, changes to CORE calculations, database writes, or activation of independent failover.
