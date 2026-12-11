@@ -104,12 +104,15 @@ class TestPublicationIntegration(unittest.TestCase):
         pr["head"]["sha"] = "old"
         now = dt.datetime.now(dt.timezone.utc)
         feed = {"updatedAt": (now - dt.timedelta(hours=4)).isoformat(),
-                "games": list(range(10)), "goalieCount": 10}
+                "games": [{"gameId": number, "team": "DAL", "goalie": "Example",
+                           "status": "projected", "startTimeUTC": (now + dt.timedelta(hours=4)).isoformat()}
+                          for number in range(10)], "goalieCount": 10}
+        baseline = {"updatedAt": (now - dt.timedelta(hours=2)).isoformat()}
         writes = []
         def api(path, token, method="GET", payload=None):
             if method == "PUT":
                 writes.append(payload)
-                return {"merged": payload["sha"] == pr["head"]["sha"]}
+                return {"merged": payload["sha"] == pr["head"]["sha"], "sha": "merged"}
             if path.startswith("/pulls?"):
                 return [pr]
             if path == "/pulls/460":
@@ -118,8 +121,18 @@ class TestPublicationIntegration(unittest.TestCase):
                 return files
             if path.startswith("/commits/"):
                 return {"check_runs": checks}
+            if path == "/branches/main":
+                return {"commit": {"sha": "base"}}
             if path.startswith("/contents/"):
-                data = feed if "diagnostic" not in path else {"candidateCount": 10, "matchedCount": 10}
+                if path.endswith("ref=base"):
+                    data = {**baseline, "teams": {}, "conflicts": []}
+                elif "diagnostic" in path:
+                    data = {"candidateCount": 10, "matchedCount": 10,
+                            "checkedAt": (now - dt.timedelta(minutes=1)).isoformat()}
+                elif "starting" in path:
+                    data = {"updatedAt": feed["updatedAt"], "teams": {}, "conflicts": []}
+                else:
+                    data = feed
                 return {"content": base64.b64encode(json.dumps(data).encode()).decode()}
             self.fail(path)
         with patch.dict(os.environ, {"GITHUB_TOKEN": "fake", "LINEUPS_PR_TOKEN": "fake"}), patch.object(merger, "api", side_effect=api), patch.object(merger.urllib.request, "urlopen", side_effect=lambda *a, **k: io.BytesIO(b"{}")):
@@ -129,20 +142,35 @@ class TestPublicationIntegration(unittest.TestCase):
             pr["head"]["sha"] = "new"
             merger.main()
             self.assertEqual([w["sha"] for w in writes], ["new"])
+            baseline["updatedAt"] = feed["updatedAt"]
+            with self.assertRaisesRegex(ValueError, "non-monotonic"):
+                merger.main()
+            self.assertEqual(len(writes), 1)
+            baseline["updatedAt"] = (now - dt.timedelta(hours=2)).isoformat()
             original = api
+            refs = iter(("base", "advanced"))
+            def advancing_main(path, token, method="GET", payload=None):
+                if path == "/branches/main":
+                    return {"commit": {"sha": next(refs)}}
+                return original(path, token, method, payload)
+            with patch.object(merger, "api", side_effect=advancing_main):
+                merger.main()
+            self.assertEqual(len(writes), 1)
+
             def racing_api(path, token, method="GET", payload=None):
                 if method == "PUT":
                     pr["head"]["sha"] = "changed"
                 return original(path, token, method, payload)
             with patch.object(merger, "api", side_effect=racing_api):
-                merger.main()
+                with self.assertRaisesRegex(ValueError, "did not merge"):
+                    merger.main()
             self.assertEqual(writes[-1]["sha"], "new")
             self.assertNotEqual(writes[-1]["sha"], pr["head"]["sha"])
 
     def test_workflow_trust_configuration(self):
         workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/lineups-auto-merge.yml").read_text()
         for required in ("workflows: ['Frontend smoke checks']", "types: [completed]",
-                         "branches: ['automation/refresh-nhl-lineups']",
+                         "branches: ['automation/refresh-nhl-lineups', 'automation/official-final-goalie-audit']",
                          "github.event.workflow_run.conclusion == 'success'",
                          "github.event.workflow_run.event == 'pull_request'",
                          "github.event.workflow_run.head_repository.full_name == github.repository",

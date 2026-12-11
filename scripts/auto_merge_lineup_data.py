@@ -1,17 +1,27 @@
 #!/usr/bin/env python3
-"""Conservative, fail-closed auto-merge of the generated lineup-data PR only."""
+"""Conservative auto-merge of allowlisted lineup or official goalie data."""
+import base64
 import datetime as dt
 import json
 import os
 import sys
 import time
 import urllib.error
-import urllib.parse
 import urllib.request
+
+if __package__:
+    from .audit_official_final_goalies import validate_publication as validate_official
+    from .validate_goalie_display_refresh import timestamp, validate
+else:
+    from audit_official_final_goalies import validate_publication as validate_official
+    from validate_goalie_display_refresh import timestamp, validate
 
 REPO = "petrmalatnhl19/banger-nhl-live"
 BRANCH = "automation/refresh-nhl-lineups"
 TITLE = "Automated NHL projected lineups refresh"
+OFFICIAL_BRANCH = "automation/official-final-goalie-audit"
+OFFICIAL_TITLE = "Refresh verified official NHL final goalies"
+OFFICIAL_FILE = "diagnostics/official-final-goalies.json"
 REQUIRED = {"frontend-smoke", "browser-smoke"}
 ALLOWED = {
     "nhl_news.json", "lineups.json", "lineups_archive.json", "nhl_rosters.json",
@@ -26,17 +36,19 @@ ALLOWED = {
     "lineup_identity_audit.json", "tampa_source_excerpt.json",
 }
 
-def eligible(pr, files, checks):
-    if pr.get("state") != "open" or pr.get("draft") or pr.get("title") != TITLE:
+def eligible(pr, files, checks, official=False):
+    branch, title = (OFFICIAL_BRANCH, OFFICIAL_TITLE) if official else (BRANCH, TITLE)
+    allowed = {OFFICIAL_FILE} if official else ALLOWED
+    if pr.get("state") != "open" or pr.get("draft") or pr.get("title") != title:
         return False, "not an open expected data PR"
-    if pr.get("head", {}).get("ref") != BRANCH or pr.get("base", {}).get("ref") != "main":
+    if pr.get("head", {}).get("ref") != branch or pr.get("base", {}).get("ref") != "main":
         return False, "unexpected source or target branch"
     if pr.get("head", {}).get("repo", {}).get("full_name") != REPO:
         return False, "unexpected head repository"
     if pr.get("mergeable") is not True:
         return False, "GitHub reports merge conflict or has not calculated mergeability"
     names = [f.get("filename") for f in files]
-    if not names or len(names) != pr.get("changed_files") or any(n not in ALLOWED for n in names):
+    if not names or len(names) != pr.get("changed_files") or any(n not in allowed for n in names):
         return False, "changed files outside approved JSON allowlist"
     if any(f.get("status") not in ("modified", "added") for f in files):
         return False, "unexpected file deletion or rename"
@@ -88,11 +100,36 @@ def freshness(feed, now):
     return True, "fresh", age
 
 
-def main():
+def snapshot(name, sha, token):
+    blob = api(f"/contents/{name}?ref={sha}", token)
+    return json.loads(base64.b64decode(blob["content"]))
+
+
+def validate_goalie_publication(sha, base, now, token):
+    feed = snapshot("rotowire_goalies.json", sha, token)
+    fresh, reason, age = freshness(feed, now)
+    if not fresh:
+        return False, reason, age
+    diagnostic = snapshot("rotowire_goalies_diagnostic.json", sha, token)
+    previous = snapshot("rotowire_goalies.json", base, token)
+    # The source check must precede the export. An older or equal bundle may
+    # never replace main even if it is still within the review freshness limit.
+    validate(feed, diagnostic, previous, now, max_check_age=dt.timedelta(hours=3))
+    starters = snapshot("starting_goalies.json", sha, token)
+    previous_starters = snapshot("starting_goalies.json", base, token)
+    if starters != previous_starters and not timestamp(previous_starters["updatedAt"]) < timestamp(starters["updatedAt"]) <= now:
+        raise ValueError("non-monotonic or future starting goalie export")
+    if type(starters.get("teams")) is not dict or type(starters.get("conflicts")) is not list:
+        raise ValueError("starting goalie source unavailable or invalid")
+    return True, reason, age
+
+
+def main(official=False):
+    branch = OFFICIAL_BRANCH if official else BRANCH
     read_token = os.environ["GITHUB_TOKEN"]
     write_token = os.environ["LINEUPS_PR_TOKEN"]
     prs = api("/pulls?state=open&per_page=100", read_token)
-    matches = [p for p in prs if p.get("head", {}).get("ref") == BRANCH and p.get("base", {}).get("ref") == "main"]
+    matches = [p for p in prs if p.get("head", {}).get("ref") == branch and p.get("base", {}).get("ref") == "main"]
     if len(matches) != 1:
         print("No unique generated data PR; skipping")
         return
@@ -103,7 +140,7 @@ def main():
     sha = pr["head"]["sha"]
     files = api(f"/pulls/{number}/files?per_page=100", read_token)
     checks = api(f"/commits/{sha}/check-runs?per_page=100", read_token)["check_runs"]
-    ok, reason = eligible(pr, files, checks)
+    ok, reason = eligible(pr, files, checks, official)
     if not ok:
         print("Not merging PR", number, ":", reason)
         return
@@ -114,40 +151,35 @@ def main():
         req = urllib.request.Request(raw_url, headers={"Authorization": "Bearer " + read_token})
         with urllib.request.urlopen(req, timeout=25) as response:
             json.load(response)
-    goalie = api("/contents/rotowire_goalies.json?ref=" + sha, read_token)
-    import base64
-    feed = json.loads(base64.b64decode(goalie["content"]))
+    base = api("/branches/main", read_token)["commit"]["sha"]
     now = dt.datetime.now(dt.timezone.utc)
-    fresh, reason, age = freshness(feed, now)
-    print(json.dumps({"pr": number, "head": sha, "checkedAt": now.isoformat(),
-                      "updatedAt": feed.get("updatedAt"), "ageSeconds": age,
-                      "freshness": reason, "maxAgeSeconds": 10800,
-                      "maxFutureSeconds": 300}))
-    if not fresh:
-        return
-    diagnostic_file = api("/contents/rotowire_goalies_diagnostic.json?ref=" + sha, read_token)
-    diagnostic = json.loads(base64.b64decode(diagnostic_file["content"]))
-    candidates = diagnostic.get("candidateCount", 0)
-    matched = diagnostic.get("matchedCount", 0)
-    games = feed["games"]
-    if (not isinstance(candidates, int) or not isinstance(matched, int)
-            or candidates < 10 or matched < 10 or matched > candidates
-            or matched / candidates < 0.75
-            or feed.get("goalieCount") != len(games)
-            or len(games) < 10 or len(games) > matched):
-        print("RotoWire coverage or published record counts invalid; skipping")
+    if official:
+        validate_official(snapshot(OFFICIAL_FILE, sha, read_token),
+                          snapshot(OFFICIAL_FILE, base, read_token), now)
+    else:
+        fresh, reason, age = validate_goalie_publication(sha, base, now, read_token)
+        print(json.dumps({"pr": number, "head": sha, "base": base,
+                          "checkedAt": now.isoformat(), "ageSeconds": age, "freshness": reason}))
+        if not fresh:
+            return
+    if api("/branches/main", read_token)["commit"]["sha"] != base:
+        print("Main changed during data validation; the next review will retry.")
         return
     # GitHub rechecks the exact expected head SHA; branch protection still applies.
     result = api(f"/pulls/{number}/merge", write_token, "PUT", {
-        "commit_title": "Update verified NHL lineup data",
+        "commit_title": OFFICIAL_TITLE if official else "Update verified NHL lineup data",
         "merge_method": "squash",
         "sha": sha,
     })
-    print("Merged generated lineup data PR", number, ":", result.get("merged"))
+    if result.get("merged") is not True:
+        raise ValueError(f"GitHub did not merge PR {number}")
+    print("Merged verified data PR", number, ":", result["sha"])
 
 if __name__ == "__main__":
     try:
-        main()
+        if sys.argv[1:] not in ([], ["--official-final"]):
+            raise ValueError("unexpected publication arguments")
+        main(official=bool(sys.argv[1:]))
     except (KeyError, ValueError, urllib.error.HTTPError, urllib.error.URLError) as error:
         print("Auto-merge blocked:", str(error), file=sys.stderr)
         sys.exit(1)

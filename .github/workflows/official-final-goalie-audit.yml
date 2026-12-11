@@ -35,7 +35,8 @@ jobs:
           import json
           from pathlib import Path
           summary = json.loads(Path("diagnostics/official-final-goalies.json").read_text())["summary"]
-          if summary["fetchFailures"] or not summary["finalGames"]:
+          if (summary["fetchFailures"] or not summary["finalGames"]
+                  or summary["withBothGoalieParticipants"] != summary["finalGames"]):
               raise SystemExit(f"Final goalie audit incomplete: {summary}")
           PYTHON
       - name: Propose verified audit for GitHub Pages
@@ -45,7 +46,8 @@ jobs:
           token: ${{ secrets.LINEUPS_PR_TOKEN }}
           base: main
           branch: automation/official-final-goalie-audit
-          draft: true
+          draft: false
+          delete-branch: true
           title: Refresh verified official NHL final goalies
           commit-message: Refresh verified official NHL final goalies
           body: Review official final-game starter evidence and required checks before publication.

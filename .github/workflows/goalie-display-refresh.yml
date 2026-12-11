@@ -1,17 +1,15 @@
 name: Independent NHL goalie display refresh
 
-# Scheduled candidate generation; publication still requires review.
+# Optional diagnostic. LINEUPS owns publication of all three goalie files.
 on:
-  schedule:
-    - cron: '4,19,34,49 * * * *'
   workflow_dispatch:
 
 permissions:
   contents: read
 
-# Serialize generation with the existing lineup refresh.
+# Diagnostic only. Do not share the LINEUPS concurrency queue.
 concurrency:
-  group: nhl-lineups-main
+  group: nhl-goalie-display-diagnostic
   cancel-in-progress: false
 
 jobs:
@@ -32,6 +30,7 @@ jobs:
           baseline=$(mktemp)
           git show HEAD:rotowire_goalies.json > "$baseline"
           python scripts/update_starting_goalies.py
+          rm -f rotowire_goalies_diagnostic.json
           python scripts/parse_rotowire_goalies.py
           python scripts/publish_rotowire_goalies.py
           python scripts/validate_goalie_display_refresh.py "$baseline"
@@ -51,22 +50,12 @@ jobs:
               except (OSError, ValueError):
                   print(f'- {name}: unavailable')
           PY
-      - name: Open data-only draft for review
-        uses: peter-evans/create-pull-request@v7
+      - uses: actions/upload-artifact@v4
         with:
-          token: ${{ secrets.LINEUPS_PR_TOKEN }}
-          base: main
-          branch: automation/refresh-nhl-goalie-display
-          draft: true
-          delete-branch: true
-          title: Independent NHL goalie display data refresh
-          commit-message: Refresh public NHL goalie display
-          body: |
-            Standalone sports-data export. Review source freshness, conflicts,
-            and any pending lineup data PR before approving publication.
-            No database writes or automatic merge. Compare the candidate timestamp
-            to current main again before review, since lineup publication can run later.
-          add-paths: |
+          name: goalie-display-diagnostic
+          path: |
             starting_goalies.json
             rotowire_goalies.json
             rotowire_goalies_diagnostic.json
+          retention-days: 7
+          if-no-files-found: error
