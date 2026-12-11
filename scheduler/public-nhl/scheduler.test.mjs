@@ -18,7 +18,21 @@ const ready=()=>{const p=pr();return {...obs(),prs:[p],candidates:[evidence(p)]}
 const run=m=>({id:42,status:'completed',conclusion:'success',created_at:stamp(m)});
 test('due basic snapshot',()=>assert.equal(decide(obs(),NOW).action,'basic'));
 test('current data no dispatch',()=>assert.equal(decide({...obs(),snapshots:{basic:stamp(2),season:stamp(2),historical:stamp(2)}},NOW).action,null));
-test('prioritize normalized overdue age',()=>{const o=obs();o.snapshots.historical=stamp(1200);assert.equal(decide(o,NOW).action,'historical')});
+test('dispatch the collector whose target deadline was missed first',()=>{
+  const o=obs();
+  o.snapshots={basic:stamp(30),season:stamp(180),historical:stamp(599)};
+  assert.deepEqual(decide(o,NOW),{action:'historical',reason:'snapshot_due'});
+  o.latest.basic=run(8);
+  o.latest.historical=run(4);
+  assert.deepEqual(decide(o,NOW),{action:'season',reason:'snapshot_due'});
+});
+test('a slower collector cannot consume two slots while basic remains eligible',()=>{
+  const o=obs();
+  o.snapshots={basic:stamp(60),season:stamp(180),historical:stamp(599)};
+  o.latest.basic=run(60);
+  o.latest.season=run(30);
+  assert.deepEqual(decide(o,NOW),{action:'basic',reason:'snapshot_due'});
+});
 test('recent execution cools down even with old data',()=>{const o=obs();o.latest.basic=run(4);assert.equal(decide(o,NOW).action,null)});
 test('active job blocks all public data dispatches',()=>{const o=obs();o.active.season=true;assert.equal(decide(o,NOW).reason,'workflow_active')});
 test('unknown activity and incomplete observation block',()=>{let o=obs();delete o.active.review;assert.equal(decide(o,NOW).action,null);assert.equal(decide({...obs(),complete:false},NOW).action,null)});
@@ -181,16 +195,17 @@ test('metadata API failure does not silently bypass permission or rate-limit fai
   },MAIN),/github_http_429/);
 });
 
-test('two stale branches like overnight incident choose one refresh, never merge',()=>{
+test('with stale candidates refresh the most overdue eligible category',()=>{
   const o=ready(),p=pr('season',541,'c'.repeat(40),'d'.repeat(40));
   o.prs[0].base.sha='d'.repeat(40);
   o.prs.push(p);o.candidates[0].comparison={status:'diverged',behind_by:1};
   o.candidates.push(evidence(p,stamp(180),{status:'diverged',behind_by:1}));
   o.snapshots={basic:stamp(960),season:stamp(1080),historical:stamp(1080)};
-  assert.deepEqual(decide(o,NOW),{action:'basic',reason:'candidate_behind_main',pr:540,head:HEAD});
+  assert.deepEqual(decide(o,NOW),{action:'season',reason:'candidate_behind_main',pr:541,head:p.head.sha});
+  o.latest.season=run(4);
+  assert.equal(decide(o,NOW).action,'basic');
   o.latest.basic=run(4);
-  assert.equal(decide(o,NOW).action,'season');
-  o.latest.season=run(4);assert.equal(decide(o,NOW).action,null);
+  assert.equal(decide(o,NOW).action,null);
 });
 test('a current green candidate can be reviewed despite another stale branch',()=>{
   const o=ready(),p=pr('season',541,'c'.repeat(40),'d'.repeat(40));

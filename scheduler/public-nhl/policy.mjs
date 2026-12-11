@@ -29,6 +29,16 @@ function readyChecks(checks) {
     REQUIRED_CHECKS.every(name=>checks.some(c=>c.name===name && c.status==='completed' &&
       c.conclusion==='success' && c.app?.slug==='github-actions'));
 }
+function chooseImport(candidates, latest) {
+  const basic = candidates.find(candidate => candidate.action === 'basic');
+  // Give an eligible BASIC job the next slot after a slower collector, so
+  // simultaneous long-overdue jobs cannot displace BASIC repeatedly.
+  const basicRun = Date.parse(latest.basic?.created_at) || 0;
+  if (basic && IMPORTS.some(key => key !== 'basic' && Date.parse(latest[key]?.created_at) > basicRun)) {
+    return basic;
+  }
+  return candidates.sort((a,b)=>b.overdue-a.overdue||IMPORTS.indexOf(a.action)-IMPORTS.indexOf(b.action))[0];
+}
 export function identifyPR(pr) {
   const key=IMPORTS.find(k=>JOBS[k].branch===pr?.head?.ref);
   return key && pr.title===JOBS[key].title && pr.state==='open' && pr.draft===false &&
@@ -84,7 +94,7 @@ export function decide(obs, now) {
         waitReason='candidate_refresh_cooldown';
         if(!recent[key]&&publishedAge>=JOBS[key].interval)
           refreshable.push({action:key,reason:behind?'candidate_behind_main':'candidate_stale_or_not_newer',
-            pr:pr.number,head:pr.head.sha,overdue:publishedAge/JOBS[key].interval});
+            pr:pr.number,head:pr.head.sha,overdue:publishedAge-JOBS[key].interval});
       }
     }
     // A verified, current candidate is more valuable than a new collection.
@@ -97,8 +107,7 @@ export function decide(obs, now) {
     // Do not refresh any candidate while another has unresolved CI.
     if(obs.candidates.some(e=>!e.checks.length||e.checks.some(c=>c.status!=='completed')))return stop('ci_not_ready');
     if(refreshable.length){
-      refreshable.sort((a,b)=>b.overdue-a.overdue||IMPORTS.indexOf(a.action)-IMPORTS.indexOf(b.action));
-      const {overdue,...plan}=refreshable[0];return plan;
+      const {overdue,...plan}=chooseImport(refreshable,obs.latest);return plan;
     }
     return stop(waitReason);
   }
@@ -107,8 +116,9 @@ export function decide(obs, now) {
   for(const key of IMPORTS) {
     const a=age(obs.snapshots[key],now);
     if(a===null) return stop('invalid_snapshot_timestamp');
-    if(a>=JOBS[key].interval&&!recent[key]) due.push({key,overdue:a/JOBS[key].interval});
+    // Rank by time past the deadline. Shorter target intervals should
+    // not repeatedly send the same collector ahead of older overdue work.
+    if(a>=JOBS[key].interval&&!recent[key]) due.push({action:key,overdue:a-JOBS[key].interval});
   }
-  due.sort((a,b)=>b.overdue-a.overdue||IMPORTS.indexOf(a.key)-IMPORTS.indexOf(b.key));
-  return due.length ? {action:due[0].key,reason:'snapshot_due'} : stop('current_or_cooldown');
+  return due.length ? {action:chooseImport(due,obs.latest).action,reason:'snapshot_due'} : stop('current_or_cooldown');
 }
