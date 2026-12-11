@@ -40,7 +40,7 @@ vm.runInContext(html.slice(from,to),sandbox);
  assert.equal(nodes.get("status").textContent,"Načítám kompletní žebříček NHL…","old same-tab failure must not overwrite new screen");
  pending.shift().resolve({data:[],total:0});
  await fourth;
- const news=html.slice(html.indexOf("let bangerNewsPageRequestId=0;"),html.indexOf("const ADV_REPORTS="));
+ const news=html.slice(html.indexOf("let bangerNewsPageRequestId=0;"),html.indexOf('</script><script src="./expanded-stats.js?v=2">'));
  assert(news.includes("pageRequestId!==bangerNewsPageRequestId||requestId!==drawRequestId"),"news success must check page and refresh generation");
  assert(news.includes("pageRequestId===bangerNewsPageRequestId&&requestId===drawRequestId"),"news error must check page and refresh generation");
  console.log("STAB-04.1 navigation race regression tests passed");
