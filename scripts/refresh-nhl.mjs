@@ -6,7 +6,7 @@ const BASE = 'https://api-web.nhle.com/v1';
 const name = value => typeof value === 'string' ? value : value?.default || '';
 const number = value => typeof value === 'number' && Number.isFinite(value) ? value : null;
 const team = t => ({ abbrev: String(t?.abbrev || ''), name: name(t?.placeName) || name(t?.name), score: number(t?.score) });
-export const gameView = g => ({ id: g.id, startTimeUTC: g.startTimeUTC, gameState: g.gameState, awayTeam: team(g.awayTeam), homeTeam: team(g.homeTeam), period: number(g.periodDescriptor?.number), clock: g.clock?.timeRemaining || null });
+export const gameView = g => ({ id: g.id, startTimeUTC: g.startTimeUTC, gameState: g.gameState, gameScheduleState: g.gameScheduleState, awayTeam: team(g.awayTeam), homeTeam: team(g.homeTeam), period: number(g.periodDescriptor?.number), clock: g.clock?.timeRemaining || null });
 export const standingsView = t => ({ teamName: name(t.teamName), teamAbbrev: name(t.teamAbbrev), conference: name(t.conferenceName), division: name(t.divisionName), conferenceRank: number(t.conferenceSequence), divisionRank: number(t.divisionSequence), gamesPlayed: number(t.gamesPlayed), wins: number(t.wins), losses: number(t.losses), otLosses: number(t.otLosses), points: number(t.points), goalFor: number(t.goalFor), goalAgainst: number(t.goalAgainst) });
 export const leaderView = p => ({ name: [name(p.firstName), name(p.lastName)].filter(Boolean).join(' '), team: name(p.teamAbbrev), value: number(p.value) });
 export async function collect(fetcher = fetch, now = new Date()) {

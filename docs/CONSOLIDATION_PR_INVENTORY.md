@@ -1,28 +1,32 @@
-# BANGER 13B — inventář otevřených PR
+# Konsolidace 13 — inventář PR
 
-Stav 11. prosince 2026, main `afb475c26bcf435366cb06aa8abf7eb571473770`. Po sloučení #599: 24 otevřených PR. První stránka REST seznamu (per_page=100) obsahuje všechny uvedené položky; před #599 bylo ověřeno i prázdné pokračování. Toto je evidenční inventář, nikoliv hromadné schválení nebo uzavření. Částečně prozkoumané PR jsou označeny jako kandidáti, ne jako prokázané duplicity.
+11. prosince 2026. Snímek před konsolidačním PR na main `003ffcba816917494d64c9d41bc7b8ab4f5249cb`. REST seznam měl 22 otevřených PR, druhá stránka byla prázdná. Po uzavření #7 zůstalo z tohoto snímku 21. Stránkování seznamu změn bylo provedeno i pro rozsáhlé větve.
 
-| PR | Kategorie / zjištění | Dispozice |
-|---|---|---|
-| #532 | Starší vol2-shell; změny classic.html + nový vol2-shell.css; hlavní index dnes nativní | Kandidát k archivaci po kontrole kompatibilního rozhraní |
-| #512 | Automatický brankářský datový kandidát, tři JSON; main 09:09 UTC a 98 záznamů, kandidát 07:59 UTC a 82 | Neslučovat starý head; větev může znovu využít automatizace, neodstraňovat |
-| #483–489 (7 PR) | Výzkumné etapy FACTOR LAB, draft | Zmrazeno; žádný zásah |
-| #443 | Automatický diagnostický export; main 56 zápasů 18.–25.11., kandidát 63 zápasů 1.–9.12. | Nejde o prostou aktualizaci stejného rozsahu; uchovat, zvláštní kontrola |
-| #385 | Rozsáhlá výzkumná větev sestav a speciálních týmů, první stránka 100 změn | Ponechat, posoudit jednotlivé funkce proti main |
-| #379 | Audit zdrojů a aktuálnosti sestav, 14 souborů | Ponechat jako nedokončený audit; porovnat s novými importy |
-| #375 | Tři dokumenty auditu oficiálních video embedů | Historická dokumentace; vyhodnotit zachování unikátní evidence |
-| #353 | Kontrola stáří údajů; existující test-data-06.cjs v main cílí na classic.html, CI jej spouští | Částečně nahrazeno; ověřit zbývající diff před uzavřením |
-| #279 | Android komentář; v main existují voice/android-commentary.js, dokumentace a browser testy | Kandidát k archivaci po porovnání všech změn |
-| #274 | Bezpečnostní audit; v main dokument security274-minimal-integration.md popisuje selektivní přenos pouze TV fixu | Bezpečnostní zbytek ponechat draft; znovu ověřit aktuální oprávnění, žádná SQL změna |
-| #270 | Historický experiment českého komentáře | Ponechat pro oddělené posouzení unikátní práce |
-| #258 | Historický výzkum | Zmrazeno, obsah zatím neověřen |
-| #230 | Historický experiment | Zmrazeno, obsah zatím neověřen |
-| #132 | Historický výzkum | Zmrazeno, obsah zatím neověřen |
-| #92 | Automatický kandidát novinek, jeden JSON; main 09:08 UTC, kandidát 08:17 UTC | Neslučovat starý head; automatizace může větev znovu využít |
-| #34 | Historický výzkum | Zmrazeno, obsah zatím neověřen |
-| #33 | Bezpečnostní SQL rozdíl: navrhuje rozšířit REVOKE i na anon/authenticated; main v tomto konkrétním souboru stále uvádí pouze PUBLIC | Neuzavírat; mapovat skutečně nasazené ACL a testy, nic neaplikovat |
-| #7 | Jednosouborový testovací dokument kontroly branch protection | Kandidát k archivaci po ověření současných pravidel větve; zelené CI samo ochranu neprokazuje |
+Sloupce uvádějí počet souborů v diffu, počet stejných cest v main a počet identických blobů na stejných cestách. Přejmenované nebo přepracované náhrady popisuje poslední sloupec.
 
-## Pravidla další práce
+| PR | Kategorie | Diff / cesta / shodný blob | Dispozice |
+|---|---|---:|---|
+| [#532](https://github.com/petrmalatnhl19/banger-nhl-live/pull/532) | Konfliktní starší návrh | 2 / 1 / 0 | Nativní Analytika běží v indexu. Dva soubory upravují staré Classic a jeho vlastní CSS. Zachovat do samostatné kontroly kompatibilních detailů. |
+| [#489](https://github.com/petrmalatnhl19/banger-nhl-live/pull/489) | Historický experiment FACTOR LAB | 6 / 0 / 0 | Samostatné moduly a analytické důkazy. Ponechat zmrazené. |
+| [#488](https://github.com/petrmalatnhl19/banger-nhl-live/pull/488) | Historický experiment FACTOR LAB | 15 / 0 / 0 | Samostatné moduly a analytické důkazy. Ponechat zmrazené. |
+| [#487](https://github.com/petrmalatnhl19/banger-nhl-live/pull/487) | Historický experiment FACTOR LAB | 8 / 0 / 0 | Samostatné moduly a analytické důkazy. Ponechat zmrazené. |
+| [#486](https://github.com/petrmalatnhl19/banger-nhl-live/pull/486) | Historický experiment FACTOR LAB | 8 / 0 / 0 | Samostatné moduly a analytické důkazy. Ponechat zmrazené. |
+| [#485](https://github.com/petrmalatnhl19/banger-nhl-live/pull/485) | Historický experiment FACTOR LAB | 12 / 0 / 0 | Samostatné moduly a analytické důkazy. Ponechat zmrazené. |
+| [#484](https://github.com/petrmalatnhl19/banger-nhl-live/pull/484) | Historický experiment FACTOR LAB | 9 / 0 / 0 | Samostatné moduly a analytické důkazy. Ponechat zmrazené. |
+| [#483](https://github.com/petrmalatnhl19/banger-nhl-live/pull/483) | Historický experiment FACTOR LAB | 10 / 0 / 0 | Samostatné moduly a analytické důkazy. Ponechat zmrazené. |
+| [#385](https://github.com/petrmalatnhl19/banger-nhl-live/pull/385) | Platná nedokončená práce | 119 / 4 / 0 | Projekce a část ověřených sestav už běží. Větev má rozsáhlé unikátní důkazy a testy herních sestav. |
+| [#379](https://github.com/petrmalatnhl19/banger-nhl-live/pull/379) | Platná nedokončená práce | 14 / 1 / 0 | Main publikuje vlastní diagnostiku aktuálnosti. Větev doplňuje adaptéry, zdrojová oprávnění a dry-run. |
+| [#375](https://github.com/petrmalatnhl19/banger-nhl-live/pull/375) | Historický audit | 3 / 0 / 0 | Tři dokumenty obsahují samostatné důkazy a rozhodnutí k video embedům. Ponechat. |
+| [#353](https://github.com/petrmalatnhl19/banger-nhl-live/pull/353) | Částečně nahrazená změna | 4 / 4 / 0 | Main přidal kontrolu stáří zdrojů, dat zápasu a testy. Staré změny současně sahají do odlišného vstupu index.html. Ponechat kvůli zbývajícímu diffu. |
+| [#279](https://github.com/petrmalatnhl19/banger-nhl-live/pull/279) | Částečně nahrazená změna | 14 / 9 / 4 | Lokální Android TTS existuje v main. Větev navíc odpojuje starší hlasové komponenty a upravuje starý index. Ponechat. |
+| [#274](https://github.com/petrmalatnhl19/banger-nhl-live/pull/274) | Bezpečnostně důležitá změna | 238 / 2 / 0 | Jen dílčí TV oprava byla převzata. Zbytek zahrnuje nezávislé bezpečnostní testy, SQL a důkazy. Ponechat. |
+| [#270](https://github.com/petrmalatnhl19/banger-nhl-live/pull/270) | Historický experiment | 8 / 1 / 0 | Vlastní modul a worker komentáře. Ponechat. |
+| [#258](https://github.com/petrmalatnhl19/banger-nhl-live/pull/258) | Historický experiment | 41 / 1 / 0 | Unikátní kód a výsledky hodnocení, vlastní workflow. Ponechat. |
+| [#230](https://github.com/petrmalatnhl19/banger-nhl-live/pull/230) | Historický experiment | 198 / 0 / 0 | Samostatný dry-run, audit provenance a podpisů. Ponechat bez aktivace. |
+| [#132](https://github.com/petrmalatnhl19/banger-nhl-live/pull/132) | Historický experiment | 3 / 0 / 0 | Samostatná read-only evaluace a testy. Ponechat. |
+| [#92](https://github.com/petrmalatnhl19/banger-nhl-live/pull/92) | Aktivní automatický datový PR | 1 / 1 / 0 | Pouze nhl_news.json. Větev patří automatizaci, bez zásahu. |
+| [#34](https://github.com/petrmalatnhl19/banger-nhl-live/pull/34) | Historický experiment | 3 / 0 / 0 | Samostatný research engine a testy. Ponechat. |
+| [#33](https://github.com/petrmalatnhl19/banger-nhl-live/pull/33) | Bezpečnostně důležitá změna | 1 / 1 / 0 | Rozdílný rozsah REVOKE pro anon/authenticated musí projít samostatným ověřením oprávnění. |
+| [#7](https://github.com/petrmalatnhl19/banger-nhl-live/pull/7) | Uzavřený testovací PR | 1 / 0 / 0 | Pouze poznámka k povinným checks. Běžné PR již spouštějí frontend-smoke a browser-smoke, ochrana odmítla nezařazené kontroly u #443. |
 
-Nejsou evidovány žádné nové otevřené veřejné BASIC/SEASON/HISTORICAL kandidáty v tomto snímku. Automatické PR #512, #443 a #92 se mohou v čase aktualizovat, proto před rozhodnutím vždy ověřit nový head, data a aktivní workflow. Staré konfliktní větve neslučovat hromadně. Archivace/uzavření není mazání větve, ale i uzavření automatického PR může ovlivnit publikaci. Žádný PR z tohoto inventáře nebyl uzavřen. Pro definitivní uzavření je nutná kontrola náhrady, unikátních změn a závislostí.
+#443 byl mezitím ověřen proti NHL a automaticky sloučen. Zastaralý #512 byl uzavřen po nahrazení jeho publikační cesty v #607. Automatický #609 byl sloučen a nasazen na Pages.

@@ -16,6 +16,12 @@ Hlavní vstup je `index.html` s grafikou Volume 2 a osmi nativními sekcemi: Ar�
 - `scripts/`, `.github/workflows/`, `tests/`: importy, validace, testy a chráněná publikace.
 - `scheduler/public-nhl/`: oddělený plánovač veřejných dat. Provozní konfiguraci ověřovat nezávisle na zdrojovém kódu.
 
+## Publikace sestav a brankářů
+
+Publikace BASIC do `data/nhl.json` spouští kontrolu stáří brankářského exportu. Pokud má export alespoň 30 minut, pokračuje stávající LINEUPS. Chráněná kontrola publikuje ověřený datový PR, potom jej GitHub Pages vystaví. Pro budoucí zápasy se používá RotoWire vázaný na NHL identitu zápasu. Skutečné starty pro dohrané zápasy pocházejí z oficiálních NHL boxscores.
+
+Obnova aplikace probíhá úzce zaměřeným revert PR, který zachová novější datové commity. Po nasazení porovnej dotčené soubory na Pages s přesným commitem v main.
+
 ## Dokumentace a provoz
 
 - [Aktuální mapa architektury a provozu](docs/PRODUCTION_ARCHITECTURE.md)
@@ -31,7 +37,7 @@ Základní kontrola po instalaci odpovídajících verzí Node/Python:
 
 ```sh
 node scripts/test_canonical_assets.cjs
-node --test tests/nhl-snapshot.test.mjs tests/player-stats.test.mjs
+node --test tests/nhl-snapshot.test.mjs tests/player-stats.test.mjs tests/fan-goalie-source.test.cjs tests/favorite-team.test.cjs
 python3 -m unittest scripts.test_public_nhl_merge_policy scripts.test_public_nhl_review scripts.test_public_nhl_metadata
 ```
 

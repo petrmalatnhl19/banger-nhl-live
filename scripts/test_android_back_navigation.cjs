@@ -23,7 +23,16 @@ sandbox.bangerRememberTab("games");assert.equal(stack.length,2,"same tab must no
 history.pushState({bangerTab:"games",bangerModal:true});modal=true;
 history.back();assert.equal(modal,false,"Back must close open match detail");
 assert.equal(sandbox.S.tab,"games","closing detail must preserve selected tab");
-assert(html.includes("const bangerInitialTab=bangerNavigationTabs.has(history.state?.bangerTab)?history.state.bangerTab:'dashboard'"),"initial page must restore valid tab or default to dashboard");
+const initialStart=html.indexOf("const bangerRequestedTab=");
+const initialEnd=html.indexOf("try{",initialStart);
+assert(initialStart>=0&&initialEnd>initialStart,"initial route declarations exist");
+const initialScript=html.slice(initialStart,initialEnd);
+const initialize=(state,search)=>vm.runInNewContext(initialScript+"\nbangerInitialTab",{
+ URLSearchParams,history:{state},location:{search},bangerNavigationTabs:new Set(["games","analyst"])
+});
+assert.equal(initialize({bangerTab:"games"},"?tab=analyst"),"games","reload restores saved tab");
+assert.equal(initialize(null,"?tab=analyst"),"analyst","initial deep link picks tab directly");
+assert.equal(initialize({bangerTab:"unknown"},"?tab=unknown"),"dashboard","invalid tabs fall back to dashboard");
 assert(html.includes("history.pushState({bangerTab:S.tab||'dashboard',bangerModal:true}"),"opening detail must add Back target");
 assert(html.includes("if(!fromHistory&&history.state?.bangerModal)history.back();"),"manual close must consume modal entry");
 console.log("STAB-04.2 Android Back navigation regression tests passed");
