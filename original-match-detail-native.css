@@ -25,3 +25,23 @@ body.fan-native #arenaBody{position:relative;width:min(100%,960px);max-height:94
 /* Six direct navigation controls must not create an implicit overflow column. */
 body.fan-native #arenaBody .match-tabs{grid-template-columns:repeat(6,minmax(0,1fr))!important}
 @media(max-width:520px){body.fan-native #arenaBody .match-tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}body.fan-native #arenaBody .match-tabs>.match-tab,body.fan-native #arenaBody .match-tabs>.match-more-wrap{grid-row:auto!important}}
+
+/* Native scorecard and goal center: original classic layout, scoped to native modal. */
+body.fan-native #liveArena .ux-match-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 16px}
+body.fan-native #liveArena .ux-match-fact{border:1px solid #386d8c77;border-radius:13px;padding:12px;background:linear-gradient(145deg,#102b49,#0a1c33);min-width:0}
+body.fan-native #liveArena .ux-match-fact small{display:block;color:#9bbcd0;font-size:11px;letter-spacing:.4px;margin-bottom:5px}
+body.fan-native #liveArena .ux-match-fact strong{display:block;color:#effcff;font-size:15px;overflow-wrap:anywhere}
+body.fan-native #liveArena .ux-match-fact span{display:block;color:#a9cadc;font-size:11px;margin-top:4px}
+body.fan-native #liveArena .ux-match-fact.live{border-color:#ff6c7999;background:linear-gradient(145deg,#4c1b36,#14263d)}
+body.fan-native #liveArena .ux-match-fact.live strong{color:#ffb3bb}
+body.fan-native #liveArena .ux-match-preview-note{margin:10px 0 14px;padding:12px;border:1px solid #4acde055;border-radius:12px;background:#0d2d45;color:#bce6f5;font-size:13px}
+body.fan-native #liveArena .ux-goal-center{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 4px}
+body.fan-native #liveArena .ux-goal-center-action,body.fan-native #liveArena .ux-goal-center-recaps{min-width:0;border:1px solid #398ca8;border-radius:13px;background:linear-gradient(135deg,#103e58,#081f36);padding:12px;color:#eafaff}
+body.fan-native #liveArena .ux-goal-center-action{cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:4px;font:inherit}
+body.fan-native #liveArena .ux-goal-center-action strong{font-size:14px}
+body.fan-native #liveArena .ux-goal-center-action small{font-size:11px;color:#b3d3e5}
+body.fan-native #liveArena .ux-goal-center-recaps{display:flex;flex-direction:column;justify-content:center;gap:6px}
+body.fan-native #liveArena .ux-goal-center-recaps a{color:#a6f2ff;font-size:13px;font-weight:750;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+body.fan-native #liveArena .ux-goal-center-unavailable{font-size:12px;color:#b3d3e5}
+body.fan-native #liveArena .ux-goal-center-action:focus-visible,body.fan-native #liveArena .ux-goal-center-recaps a:focus-visible{outline:2px solid white;outline-offset:3px}
+@media(max-width:520px){body.fan-native #liveArena .ux-goal-center{gap:6px}body.fan-native #liveArena .ux-goal-center-action,body.fan-native #liveArena .ux-goal-center-recaps{padding:10px 8px}body.fan-native #liveArena .ux-goal-center-action strong,body.fan-native #liveArena .ux-goal-center-recaps a{font-size:12px}}
