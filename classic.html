@@ -2956,6 +2956,7 @@ activate(bangerInitialTab);$('tabDashboard').onclick=()=>activate('dashboard');$
 })();
 </script>
 <script src="./analyst-list-view.js?v=1"></script>
+<script src="./analyst-dialog-view.js?v=1"></script>
 <script>
 /* Experimental pre-game team-strength report using available official standings. */
 let analystPageRequest=0;
@@ -2995,32 +2996,13 @@ let closeActiveAnalysis;
 async function analyzeGame(id,opener=document.activeElement){
  const analystStarted=performance.now();const analystTimings={};const markAnalyst=(name)=>{analystTimings[name]=Math.round(performance.now()-analystStarted)};
  closeActiveAnalysis?.(false);
- const root=document.createElement('div');root.className='analysis-panel';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','BANGER ANALYST PRO');
- document.body.appendChild(root);
- const app=document.querySelector('.wrap');
- const wasInert=app.inert;
- app.inert=true;
+ const {root,card,reportContent,close,shell}=BangerAnalystDialogView.open({
+  app:document.querySelector('.wrap'),opener,onClose:()=>{closeActiveAnalysis=null}
+ });
+ closeActiveAnalysis=close;
  const clean=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  const fmt=n=>Number(n).toLocaleString('cs-CZ',{maximumFractionDigits:2,minimumFractionDigits:2});
  const pct=n=>Math.round(n*100)+' %';
- const close=(restoreFocus=true)=>{
-  root.remove();
-  app.inert=wasInert;
-  closeActiveAnalysis=null;
-  document.removeEventListener('keydown',onKey);
-  if(restoreFocus&&opener?.isConnected)opener.focus({preventScroll:true});
- };
- closeActiveAnalysis=close;
- const onKey=e=>{
-  if(e.key==='Escape'){e.preventDefault();close();}
- };
- document.addEventListener('keydown',onKey);
- root.onclick=e=>{if(e.target===root||e.target.closest('.analysis-close'))close()};
- const shell=()=>'<div class="tag">NHL · DATOVÉ CENTRUM</div><h2>◈ BANGER ANALYST PRO</h2>';
- root.innerHTML='<div class="analysis-card"><button class="analysis-close" type="button">✕ Zavřít</button><div class="analysis-content">'+shell()+'<div class="analyst-loading-stage" role="status" aria-live="polite"><div class="analyst-loading-line"><span class="analyst-loading-dot"></span><strong>Připravuji přehled zápasu</strong></div><p>Načítám ověřené informace z NHL. Další podrobnosti doplním průběžně.</p><div class="analyst-skeleton analyst-skeleton-score" aria-hidden="true"></div><div class="analyst-skeleton analyst-skeleton-line" aria-hidden="true"></div><div class="analyst-skeleton analyst-skeleton-line short" aria-hidden="true"></div><div class="analyst-skeleton analyst-skeleton-grid" aria-hidden="true"></div></div></div></div>';
- const card=root.querySelector('.analysis-card');
- const reportContent=card.querySelector('.analysis-content');
- card.querySelector('.analysis-close').focus({preventScroll:true});
  const timeout=(promise,ms)=>Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(Error('Časový limit '+ms+' ms')),ms))]);
  const safe=async(fn,ms)=>{try{return {ok:true,data:await timeout(Promise.resolve().then(fn),ms)}}catch(e){return {ok:false,error:String(e.message||e)}}};
  const status={game:'čeká',stand:'čeká',form:'čeká',goalies:'čeká'};
