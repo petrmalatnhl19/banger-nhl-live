@@ -89,6 +89,9 @@ async function checkNativeAnalyst(browser){
  const game=Object.values(basic.scores).flat().find(g=>['OFF','FINAL'].includes(g.gameState));
  assert.ok(game,'completed match fixture');
  const page=await browser.newPage({viewport:{width:390,height:800}});
+ const errors=[],documents=[];let failReport=true;
+ page.on('pageerror',error=>errors.push(error.message));
+ page.on('request',req=>{if(req.isNavigationRequest()&&req.resourceType()==='document')documents.push(req.url())});
  try{
   const fixed=new Date(Date.parse(basic.updatedAt)+60000);
   const day=fixed.toLocaleDateString('sv-SE',{timeZone:'Europe/Prague'});
@@ -100,7 +103,14 @@ async function checkNativeAnalyst(browser){
     home:{...game.homeTeam,groups:{forwards:[],defense:[],goalies:[]}},events:[]};
   await page.route('**/data/games/'+game.id+'.json',r=>r.fulfill({json:detail}));
   await page.route('**/rest/v1/**',r=>r.fulfill({json:[]}));
-  await page.route('**/functions/v1/nhl-feed?**',r=>r.fulfill({json:{games:[],standings:[],data:[],total:0}}));
+  await page.route('**/v1/club-schedule-season/**',r=>r.fulfill({json:{games:[]}}));
+  await page.route('**/functions/v1/nhl-feed?**',r=>{
+   const kind=new URL(r.request().url()).searchParams.get('kind');
+   if(kind==='game'&&failReport)return r.fulfill({status:503,json:{}});
+   if(kind==='game')return r.fulfill({json:{id:game.id,season:20262027,gameDate:day,gameState:'FINAL',awayTeam:game.awayTeam,homeTeam:game.homeTeam}});
+   if(kind==='standings')return r.fulfill({json:{standings:[game.awayTeam.abbrev,game.homeTeam.abbrev].map(code=>({teamAbbrev:{default:code},gamesPlayed:17,points:24,goalFor:54,goalAgainst:43}))}});
+   return r.fulfill({json:{games:[],standings:[],data:[],total:0}});
+  });
   await page.goto('http://127.0.0.1:8765/index.html#home');
   await page.evaluate(()=>window.__nativeMarker=true);
   await page.locator('#nav button[data-tab="analyst"]').click();
@@ -121,9 +131,29 @@ async function checkNativeAnalyst(browser){
   assert.equal(await page.evaluate(()=>window.__nativeMarker),true);
   await page.reload();
   await list.waitFor();
-  await list.locator('[data-analyze]').click();
-  await page.waitForURL(u=>u.pathname.endsWith('/classic.html')&&u.searchParams.get('game')===String(game.id)&&u.searchParams.get('shell')==='unified');
-  console.log('NATIVE ANALYST PASS: same document list, local data, match detail, history, reload, legacy report link');
+  const before=documents.length,reportUrl=page.url();
+  const trigger=list.locator('[data-analyze]');
+  await trigger.click();
+  const dialog=page.getByRole('dialog',{name:'BANGER ANALYST PRO'});
+  await dialog.getByText('Detail zápasu není dostupný').waitFor();
+  assert.equal(await page.locator('#fan-app').evaluate(el=>el.inert),true);
+  assert.equal(page.url(),reportUrl);
+  failReport=false;
+  await dialog.getByRole('button',{name:'Zkusit znovu'}).click();
+  await dialog.locator('.analysis-match').waitFor();
+  await dialog.locator('.analyst-expert-report').waitFor({state:'attached'});
+  assert.equal(await dialog.locator('.analysis-card').evaluate(el=>el.scrollWidth<=el.clientWidth+2),true);
+  await dialog.locator('[data-ux-jump="report"]').click();
+  await dialog.locator('.analyst-expert-report[open]').waitFor();
+  await dialog.getByRole('button',{name:'Zavřít'}).click();
+  await dialog.waitFor({state:'detached'});
+  assert.equal(await page.locator('#fan-app').evaluate(el=>el.inert),false);
+  assert.equal(await trigger.evaluate(el=>document.activeElement===el),true);
+  assert.equal(page.url(),reportUrl);
+  assert.equal(documents.length,before);
+  assert.equal(await page.locator('iframe').count(),0);
+  assert.deepEqual(errors,[]);
+  console.log('NATIVE ANALYST PASS: same document list and full report, error/retry, focus, history, no classic navigation');
  }finally{await page.close()}
 }
 
