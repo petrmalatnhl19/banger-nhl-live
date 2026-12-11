@@ -1,0 +1,23 @@
+/* Native preview shell only. Detailed overrides are loaded from shared stylesheets. */
+body.fan-native #liveArena{position:fixed;inset:0;z-index:10020;display:flex;align-items:center;justify-content:center;padding:12px;background:#000d;backdrop-filter:blur(9px);color:var(--ink);font:15px system-ui,Arial,sans-serif}
+body.fan-native #liveArena.hidden,body.fan-native #liveArena .hidden{display:none!important}
+body.fan-native #arenaBody{position:relative;width:min(100%,960px);max-height:94dvh;overflow:auto;overscroll-behavior:contain;border:1px solid #39dfff;border-radius:20px;padding:22px;background:linear-gradient(155deg,#0d3558,#041020 80%);box-shadow:0 0 65px #16bfff50}
+#liveArena .arenatop,#liveArena .arena-status,#liveArena .arenascore{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#liveArena .arena-status{justify-content:center;flex-wrap:wrap;margin:18px 0 4px;color:#a8c8da;font-size:12px;font-weight:750}
+#liveArena .arena-status>span{padding:7px 12px;border:1px solid #376985;border-radius:30px;background:#061e33}
+#liveArena .arenateam{text-align:center;flex:1;min-width:0;font-weight:800}
+#liveArena .arenateam img{display:block;max-width:65px;height:65px;object-fit:contain;margin:0 auto 8px}
+#liveArena .arenanum{font-size:clamp(29px,7vw,56px);font-weight:900;color:#6aeaff;white-space:nowrap}
+#liveArena h3{margin:24px 0 10px;color:#70eaff}
+#liveArena .arenastat{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px;padding:10px 0;border-bottom:1px solid #24506c;text-align:center}
+#liveArena .event{border-left:3px solid #39dcff;padding:10px 14px;margin:8px 0;background:#092a45;border-radius:0 10px 10px 0}
+#liveArena .boxscroll{max-width:100%;overflow:auto}
+#liveArena .boxtable{width:100%;border-collapse:collapse;min-width:500px;font-size:13px}
+#liveArena th,#liveArena td{padding:9px 8px;border-bottom:1px solid #25506a;white-space:nowrap;text-align:right}
+#liveArena th:first-child,#liveArena td:first-child{text-align:left}
+#liveArena .match-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:8px 0 12px;position:relative}
+#liveArena .match-tab{min-width:0;padding:9px 4px;font-size:12px}
+#liveArena .periodscore{border:1px solid #245b7a;border-radius:12px;padding:10px;background:#08233b;overflow:auto}
+#liveArena .periodscoreline{display:grid;grid-template-columns:minmax(80px,1.5fr) repeat(var(--periods,3),minmax(0,1fr)) minmax(46px,1fr);gap:8px;text-align:center}
+#liveArena .match-more-menu{position:absolute;right:0;z-index:8;background:#071a31;border:1px solid #3489a6;border-radius:10px;padding:5px}
+@media(max-width:760px){body.fan-native #liveArena{padding:6px}body.fan-native #arenaBody{padding:12px;max-height:95dvh}}

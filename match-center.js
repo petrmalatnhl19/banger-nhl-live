@@ -132,6 +132,9 @@ function mcFreshness(){
   return 'Zdroj: NHL · '+(mcData?'Aktualizováno '+new Date(mcData.updatedAt).toLocaleString('cs-CZ',{timeZone:'Europe/Prague'})+(Date.now()-mcDetailStamp(mcData)>3600000&&!['OFF','FINAL'].includes(mcData.state)?' · STARŠÍ DATA':''):'Detail dosud není dostupný.')+(mcFailed?' · BEZ AKTUALIZACE':'');
 }
 async function openMatch(id){
+  if(window.BangerNativeOriginalDetail){
+    try{return await window.BangerNativeOriginalDetail.open(id)}catch(error){console.error('Original match detail preview failed',error);return}
+  }
   const game=mcFindGame(snapshot?.scores,id);
   if(!game)return;
   const token=++mcSeq;mcGame=game;mcData=null;mcGoalieSnapshot=null;mcFailed=false;mcTab='overview';mcFilter='all';mcSide=0;
