@@ -1770,6 +1770,12 @@ const bangerDetailNavigation=createBangerDetailNavigation({
   isHidden:()=>$('liveArena').classList.contains('hidden')
 });
 </script><script src="./original-match-detail.js?v=original-detail-01a"></script><script>
+const bangerOriginalMatchDetail=createBangerOriginalMatchDetail({
+  $,safe,state,dashClubColor,teamLogo,get,bangerDetailNavigation,document,window,location
+});
+var detail=bangerOriginalMatchDetail.detail,closeArena=bangerOriginalMatchDetail.closeArena;
+Object.defineProperty(window,'bangerActiveDetailGameId',{get:()=>bangerOriginalMatchDetail.activeGameId,configurable:true});
+</script><script>
 const season=()=>{const d=new Date(),y=d.getMonth()>=8?d.getFullYear():d.getFullYear()-1;return ''+y+(y+1)};
 let bangerStatsRequestId=0;
 const statsCache=new Map();

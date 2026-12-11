@@ -72,5 +72,32 @@ for (const term of ['new MutationObserver(sync)', '[data-stat-tab]', '.banger-so
 assert.equal(html.split('src="./original-match-detail-navigation.js?').length - 1, 1, 'Match detail navigation must load exactly once');
 assert(html.indexOf('src="./original-match-detail-navigation.js?') < html.indexOf('src="./original-match-detail.js?'), 'Navigation must load before original detail');
 assert(detailSource.includes('bangerDetailNavigation.open();') && detailSource.includes('bangerDetailNavigation.close(fromHistory);'), 'Original detail must delegate navigation');
+// The original detail must work with injected host helpers, not the native shell's $ or state.
+const detailSandbox = { $: () => { throw Error('Global selector must not be used'); } };
+vm.runInNewContext(detailSource + '\nthis.createDetail = createBangerOriginalMatchDetail;', detailSandbox);
+const detailListeners = [], detailEvents = [], navCloses = [];
+const modalClasses = new Set(['hidden']), bodyClasses = new Set(['ux-arena-open']);
+const modal = {classList: {add: value => modalClasses.add(value), contains: value => modalClasses.has(value)}};
+const fakeBody = {classList: {remove: value => bodyClasses.delete(value)}, style: {overflow: 'hidden'}};
+const fakeDoc = {body: fakeBody, addEventListener: (type, handler) => detailListeners.push({type, handler}), dispatchEvent: event => detailEvents.push(event.type)};
+detailSandbox.Event = class {constructor(type){this.type=type;}};
+const isolatedDetail = detailSandbox.createDetail({
+  $: id => {assert.equal(id, 'liveArena'); return modal;},
+  safe: String, state: String, dashClubColor: () => '#123456', teamLogo: String,
+  get: () => {throw Error('No request expected');},
+  bangerDetailNavigation: {open(){},close: fromHistory => navCloses.push(fromHistory)},
+  document: fakeDoc, window: {}, location: {search: ''}
+});
+assert.equal(typeof isolatedDetail.detail, 'function');
+assert.equal(isolatedDetail.activeGameId, null);
+assert.equal(typeof modal.onclick, 'function');
+assert.deepEqual(detailListeners.map(item => item.type), ['click','keydown']);
+isolatedDetail.closeArena(true);
+assert.deepEqual(navCloses, [true]);
+assert.deepEqual(detailEvents, ['banger:commentary-stop']);
+assert.equal(fakeBody.style.overflow, '');
+assert(!bodyClasses.has('ux-arena-open'));
+assert(modalClasses.has('hidden'));
+assert(html.includes('createBangerOriginalMatchDetail({'), 'Classic must explicitly bind original detail host');
 assert(/<\/html\s*>/i.test(html), 'Missing closing HTML tag');
 console.log('PASS: ' + inlineCount + ' inline and ' + externalCount + ' local external scripts parse; essential NHL app features present.');
