@@ -42,6 +42,38 @@ test('duplicate public PR identity blocks',()=>{const o=ready();o.prs.push(pr())
 test('foreign repo blocks and verified stale ancestry permits only regeneration',()=>{const o=ready();o.prs[0].head.repo.full_name='other/repo';assert.equal(decide(o,NOW).action,null);const p=ready();p.candidates[0].comparison={status:'diverged',behind_by:1};assert.equal(decide(p,NOW).action,'basic')});
 test('missing, failed or pending checks block',()=>{for(const status of ['in_progress','completed']){const o=ready();o.candidates[0].checks[0].status=status;o.candidates[0].checks[0].conclusion='failure';assert.equal(decide(o,NOW).action,null)}const o=ready();o.candidates[0].checks.pop();assert.equal(decide(o,NOW).action,null)});
 test('stale candidate regenerates only after cooldown; review cooldown remains',()=>{const p=ready();p.candidates[0].timestamp=stamp(31);assert.equal(decide(p,NOW).action,'basic');p.latest.basic=run(3);assert.equal(decide(p,NOW).action,null);const o=ready();o.latest.review=run(3);assert.equal(decide(o,NOW).action,null)});
+test('a stale season candidate in cooldown leaves slots for due collectors without candidates',()=>{
+  const o=obs(),p=pr('season',590,HEAD,'d'.repeat(40));
+  o.prs=[p];
+  o.candidates=[evidence(p,stamp(73),{status:'diverged',behind_by:35})];
+  o.snapshots={basic:stamp(103),season:stamp(223),historical:stamp(283)};
+  o.latest.season=run(73);
+  assert.deepEqual(decide(o,NOW),{action:'basic',reason:'snapshot_due'});
+  o.latest.basic=run(6);
+  assert.equal(decide(o,NOW).reason,'candidate_refresh_cooldown');
+  o.snapshots.historical=stamp(361);
+  assert.deepEqual(decide(o,NOW),{action:'historical',reason:'snapshot_due'});
+  o.latest.season=run(120);
+  assert.deepEqual(decide(o,NOW),{action:'season',reason:'candidate_behind_main',pr:590,head:HEAD});
+});
+test('unknown or unfinished candidate evidence still blocks other collectors',()=>{
+  for(const variant of ['pending','missing-required','unknown-mergeability','current-failed']){
+    const o=obs(),p=pr('season');
+    const entry=evidence(p,stamp(5),{status:'diverged',behind_by:2});
+    o.prs=[p];
+    o.candidates=[entry];
+    o.snapshots.season=stamp(145);
+    o.latest.season=run(73);
+    if(variant==='pending')entry.checks[0].status='in_progress';
+    if(variant==='missing-required')entry.checks.pop();
+    if(variant==='unknown-mergeability')p.mergeable=null;
+    if(variant==='current-failed'){
+      entry.comparison={status:'ahead',behind_by:0};
+      entry.checks[0].conclusion='failure';
+    }
+    assert.equal(decide(o,NOW).action,null,variant);
+  }
+});
 test('dispatcher only permits four named workflows and main',()=>{for(const [key,job] of Object.entries(JOBS)){const d=dispatchRequest(key);assert.equal(d.url,API+'/actions/workflows/'+job.file+'/dispatches');assert.deepEqual(d.body,{ref:'main',inputs:{[job.input]:true}})}assert.throws(()=>dispatchRequest('core43-starter-feed.yml'));assert.throws(()=>dispatchRequest('constructor'))});
 function mockGitHub({failPath=null,changeMain=false,activeStatus=null,activeKey=null,incompleteProbe=false,incompleteExact=false}={}){
   const calls=[];let mainReads=0;
@@ -205,6 +237,8 @@ test('with stale candidates refresh the most overdue eligible category',()=>{
   o.latest.season=run(4);
   assert.equal(decide(o,NOW).action,'basic');
   o.latest.basic=run(4);
+  assert.equal(decide(o,NOW).action,'historical');
+  o.latest.historical=run(4);
   assert.equal(decide(o,NOW).action,null);
 });
 test('a current green candidate can be reviewed despite another stale branch',()=>{

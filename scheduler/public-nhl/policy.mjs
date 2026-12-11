@@ -61,6 +61,7 @@ export function decide(obs, now) {
     recent[key]=a<JOBS[key].interval;
   }
   if(!Array.isArray(obs.prs)) return stop('unknown_pull_requests');
+  let occupied=[];
   if(obs.prs.length){
     // All candidates must be independently identified and observed. A duplicate,
     // foreign or incomplete candidate never authorizes a refresh or review.
@@ -70,7 +71,7 @@ export function decide(obs, now) {
     if(!Array.isArray(obs.candidates)||obs.candidates.length!==keys.length)
       return stop('incomplete_pr_evidence');
     const reviewable=[],refreshable=[];
-    let waitReason='ci_not_ready';
+    let heldCandidates=0;
     for(let i=0;i<keys.length;i++){
       const pr=obs.prs[i],key=keys[i];
       const ev=obs.candidates.find(e=>e?.number===pr.number&&e?.head===pr.head.sha);
@@ -91,7 +92,7 @@ export function decide(obs, now) {
       const terminal=ev.checks.length>0&&ev.checks.every(c=>c.status==='completed'&&typeof c.conclusion==='string')&&
         REQUIRED_CHECKS.every(name=>ev.checks.some(c=>c.name===name&&c.app?.slug==='github-actions'));
       if((behind||stale)&&terminal&&typeof pr.mergeable==='boolean'){
-        waitReason='candidate_refresh_cooldown';
+        heldCandidates++;
         if(!recent[key]&&publishedAge>=JOBS[key].interval)
           refreshable.push({action:key,reason:behind?'candidate_behind_main':'candidate_stale_or_not_newer',
             pr:pr.number,head:pr.head.sha,overdue:publishedAge-JOBS[key].interval});
@@ -109,7 +110,10 @@ export function decide(obs, now) {
     if(refreshable.length){
       const {overdue,...plan}=chooseImport(refreshable,obs.latest);return plan;
     }
-    return stop(waitReason);
+    if(heldCandidates!==keys.length)return stop('ci_not_ready');
+    // Verified stale candidates stay in quarantine. While their own collectors
+    // are cooling down, another category may collect without touching them.
+    occupied=keys;
   }
   if(!obs.snapshots) return stop('unknown_snapshots');
   const due=[];
@@ -118,7 +122,9 @@ export function decide(obs, now) {
     if(a===null) return stop('invalid_snapshot_timestamp');
     // Rank by time past the deadline. Shorter target intervals should
     // not repeatedly send the same collector ahead of older overdue work.
-    if(a>=JOBS[key].interval&&!recent[key]) due.push({action:key,overdue:a-JOBS[key].interval});
+    if(!occupied.includes(key)&&a>=JOBS[key].interval&&!recent[key])
+      due.push({action:key,overdue:a-JOBS[key].interval});
   }
-  return due.length ? {action:chooseImport(due,obs.latest).action,reason:'snapshot_due'} : stop('current_or_cooldown');
+  if(due.length)return {action:chooseImport(due,obs.latest).action,reason:'snapshot_due'};
+  return stop(occupied.length?'candidate_refresh_cooldown':'current_or_cooldown');
 }
