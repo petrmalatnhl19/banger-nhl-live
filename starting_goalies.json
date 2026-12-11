@@ -1,17 +1,7 @@
 {
   "date": "2026-12-11",
-  "updatedAt": "2026-12-11T09:09:13.726591+00:00",
+  "updatedAt": "2026-12-11T16:42:20.899778+00:00",
   "teams": {
-    "CAR": {
-      "name": "Pyotr Kochetkov",
-      "status": "projected",
-      "date": "2026-12-11",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8481611",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-11T09:09:13.225791+00:00",
-      "gameId": 2026020512
-    },
     "CGY": {
       "name": "Devin Cooley",
       "status": "projected",
@@ -19,7 +9,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8482445",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-11T09:09:13.225791+00:00",
+      "checkedAt": "2026-12-11T16:42:19.625525+00:00",
       "gameId": 2026020511
     },
     "DET": {
@@ -29,7 +19,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8480193",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-11T09:09:13.225791+00:00",
+      "checkedAt": "2026-12-11T16:42:19.625525+00:00",
       "gameId": 2026020510
     },
     "LAK": {
@@ -39,7 +29,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8475311",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-11T09:09:13.225791+00:00",
+      "checkedAt": "2026-12-11T16:42:19.625525+00:00",
       "gameId": 2026020513
     },
     "NYR": {
@@ -49,7 +39,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8476914",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-11T09:09:13.225791+00:00",
+      "checkedAt": "2026-12-11T16:42:19.625525+00:00",
       "gameId": 2026020510
     },
     "PHI": {
@@ -59,7 +49,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8479361",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-11T09:09:13.225791+00:00",
+      "checkedAt": "2026-12-11T16:42:19.625525+00:00",
       "gameId": 2026020511
     }
   },
@@ -79,6 +69,14 @@
       "reason": "cross_source_conflicting_goalies",
       "previous": "Alex Nedeljkovic",
       "rotowire": "Yaroslav Askarov"
+    },
+    {
+      "date": "2026-12-11",
+      "team": "CAR",
+      "gameId": 2026020512,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Pyotr Kochetkov",
+      "rotowire": "Brandon Bussi"
     }
   ],
   "sourceErrors": [],
