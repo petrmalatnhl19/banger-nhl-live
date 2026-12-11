@@ -1,12 +1,15 @@
-/* BANGER 10D: existing report implementation, extracted unchanged from classic.html.
- * This script still uses the classic host's helpers; no standalone host is enabled yet.
+/* BANGER 10E: explicit report host contract for presentation and existing data access.
+ * The classic host remains the only production caller until the fan integration is verified.
  */
+(function(global){
 let closeActiveAnalysis;
-async function analyzeGame(id,opener=document.activeElement){
+async function open(id,opener,host){
+ if(!host?.app||typeof host.get!=='function'||typeof host.teamApi!=='function')throw Error('Missing analyst host dependencies');
+ const {app,get,teamApi}=host;
  const analystStarted=performance.now();const analystTimings={};const markAnalyst=(name)=>{analystTimings[name]=Math.round(performance.now()-analystStarted)};
  closeActiveAnalysis?.(false);
  const {root,card,reportContent,close,shell}=BangerAnalystDialogView.open({
-  app:document.querySelector('.wrap'),opener,onClose:()=>{closeActiveAnalysis=null}
+  app,opener,onClose:()=>{closeActiveAnalysis=null}
  });
  closeActiveAnalysis=close;
  const clean=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -21,7 +24,7 @@ async function analyzeGame(id,opener=document.activeElement){
  const [dr,sr]=await Promise.all([safe(()=>get('https://api-web.nhle.com/v1/gamecenter/'+encodeURIComponent(id)+'/landing'),6500),safe(()=>teamApi('standings',''),6500)]);
  if(!root.isConnected)return;
  markAnalyst('NHL zápas + tabulka');state('game',dr.ok);state('stand',sr.ok);
- if(!dr.ok){reportContent.innerHTML=shell()+'<section class="analysis-section"><h3>Detail zápasu není dostupný</h3><p>Načítání zápasu selhalo. Ostatní části aplikace zůstávají funkční.</p><button class="btn analyst-retry" type="button">Zkusit znovu</button></section>'+diagnostics();card.querySelector('.analyst-retry').onclick=()=>{close(false);analyzeGame(id,opener)};return}
+ if(!dr.ok){reportContent.innerHTML=shell()+'<section class="analysis-section"><h3>Detail zápasu není dostupný</h3><p>Načítání zápasu selhalo. Ostatní části aplikace zůstávají funkční.</p><button class="btn analyst-retry" type="button">Zkusit znovu</button></section>'+diagnostics();card.querySelector('.analyst-retry').onclick=()=>{close(false);open(id,opener,host)};return}
  const d=dr.data,away=d.awayTeam||{},home=d.homeTeam||{},ac=away.abbrev||'?',hc=home.abbrev||'?',day=d.gameDate||new Date().toISOString().slice(0,10);
  const rows=Array.isArray(sr.data?.standings)?sr.data.standings:[];
  const find=code=>rows.find(x=>(x.teamAbbrev?.default||x.teamAbbrev)===code);
@@ -1609,3 +1612,6 @@ async function analyzeGame(id,opener=document.activeElement){
  const diag=Array.from(card.querySelectorAll('details')).find(el=>el.querySelector('summary')?.textContent.includes('Diagnostika dat'));
  if(diag){const tmp=document.createElement('div');tmp.innerHTML=diagnostics();diag.replaceWith(tmp.firstElementChild)}
 }
+
+global.BangerAnalystReport=Object.freeze({open});
+})(window);
