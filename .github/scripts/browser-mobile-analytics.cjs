@@ -24,6 +24,7 @@ async function check(browser, width) {
   try {
     const page = await context.newPage();
     let failScores = false;
+    let emptyScores = false;
     let failDetail = false;
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
@@ -38,7 +39,7 @@ async function check(browser, width) {
       if ((kind === "score" && failScores) || (kind === "game" && failDetail)) {
         return route.fulfill({ status: 503, json: {} });
       }
-      const data = kind === "score" ? { games: params.get("date") === date ? [game] : [] }
+      const data = kind === "score" ? { games: params.get("date") === date && !emptyScores ? [game] : [] }
         : kind === "game" ? game
         : kind === "standings" ? { standings }
         : { data: [], total: 0, games: [] };
@@ -46,6 +47,7 @@ async function check(browser, width) {
     });
     await page.goto("http://127.0.0.1:8765/classic.html", { waitUntil: "domcontentloaded" });
     await page.locator("#dashRefresh").waitFor({ state: "attached" });
+    assert.equal(await page.evaluate(()=>typeof window.BangerAnalystListView?.matches),"function");
     const mobileNav = page.locator("#uxMobileNav");
     const analyst = mobileNav.getByRole("button", { name: "Analytika" });
     const trigger = page.locator(".analyst-list [data-analyze]").first();
@@ -57,8 +59,14 @@ async function check(browser, width) {
     await listRetry.waitFor();
     assert.match(await page.locator("#content").innerText(), /nepodařilo načíst/);
     failScores = false;
+    emptyScores = true;
     await listRetry.click();
+    await page.getByText("Pro dnešek a zítřek nejsou dostupné zápasy. Zkus to později.").waitFor();
+    emptyScores = false;
+    await page.evaluate(()=>analystPage());
     await trigger.waitFor();
+    assert.equal(await trigger.getAttribute("data-analyze"),String(game.id));
+    assert.equal(await page.locator(".analyst-list [data-game]").first().getAttribute("data-game"),String(game.id));
     await page.locator("#corePerformancePanel").waitFor();
     const bounds = await trigger.evaluate(button => ({
       bottom: button.getBoundingClientRect().bottom,
