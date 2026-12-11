@@ -70,7 +70,7 @@ async function checkLocalOnly(browser,compatibility=false){
     await page.locator('#panel').getByRole('heading',{name:'Analýza zápasů NHL',exact:true}).waitFor();
     assert.equal(await page.evaluate(()=>window.__fanNavigationMarker),'same-document');
     assert.equal(await page.locator('#nav button[data-tab="analyst"]').getAttribute('aria-current'),'page');
-    await page.locator('[data-legacy-analytics]').click();
+    await page.locator('[data-classic-compat]').click();
     await page.waitForURL(compatibility?/classic\.html\?tab=analyst&shell=unified&data=local/:/classic\.html\?tab=analyst&shell=unified$/);
     const unified=page.locator('.unified-fan-nav.banger-shell-nav');
     await unified.waitFor();
@@ -179,7 +179,23 @@ async function checkNativeAnalyst(browser){
   assert.equal(documents.length,before);
   assert.equal(await page.locator('iframe').count(),0);
   assert.deepEqual(errors,[]);
+  await page.evaluate(()=>window.__nativeToolsMarker=true);
+  await page.locator('#panel [data-tab="advanced"]').click();
+  await page.locator('#fan-expanded-stats [data-adv-section]').first().waitFor();
+  assert.equal(await page.locator('#fan-expanded-stats [data-adv-section]').count(),6);
+  assert.equal(new URL(page.url()).hash,'#advanced');
+  assert.equal(await page.locator('#nav [data-tab="analyst"]').getAttribute('aria-current'),'page');
+  assert.equal(await page.evaluate(()=>window.__nativeToolsMarker),true);
+  assert.equal(documents.length,before);
+  await page.locator('#panel [data-tab="analyst"]').click();
+  await list.waitFor();
+  assert.equal(await page.evaluate(()=>window.__nativeToolsMarker),true);
+  assert.equal(documents.length,before);
+  assert.equal(await page.locator('#panel [data-classic-compat]').count(),0);
+  assert.equal(await page.locator('footer [data-classic-compat]').count(),1);
+  assert.equal(await page.locator('#panel [data-legacy-analytics]').count(),0);
   console.log('NATIVE ANALYST PASS: same document list and full report, error/retry, focus, history, no classic navigation');
+  console.log('NATIVE TOOLS PASS: expanded categories and return in same document, optional legacy footer only');
  }catch(error){
   console.error('NATIVE ANALYST DIAGNOSTICS',JSON.stringify({errors,warnings:warnings.slice(-15),url:page.url(),report:await page.locator('.analysis-panel').innerText({timeout:1000}).catch(()=>null)}).slice(0,6000));
   throw error;
@@ -221,7 +237,7 @@ async function checkPreferences(browser){
   assert.equal(await pa.evaluate(()=>localStorage.getItem('banger-favorite-team-v1')),'BOS');
   assert.equal(await pb.evaluate(()=>localStorage.getItem('banger-favorite-team-v1')),'TOR');
   await pa.locator('#nav button[data-tab="analyst"]').click();
-  await pa.locator('[data-legacy-analytics]').click();
+  await pa.locator('[data-classic-compat]').click();
   await pa.waitForURL(/classic\.html\?tab=analyst&shell=unified/);
   await pa.waitForFunction(()=>document.querySelector('#unified-favorite-logo')?.alt==='BOS');
   await pa.locator('.unified-fan-nav').getByRole('link',{name:'Aréna'}).click();
@@ -295,7 +311,7 @@ async function checkPreferences(browser){
     await page.locator('#panel').getByRole('heading',{name:'Analýza zápasů NHL',exact:true}).waitFor();
     assert.equal(await page.evaluate(()=>window.__fanNavigationMarker),'same-document');
     assert.equal(await page.locator('#nav button[data-tab="analyst"]').getAttribute('aria-current'),'page');
-    await page.locator('[data-legacy-analytics]').click();
+    await page.locator('[data-classic-compat]').click();
         await page.waitForURL(/classic\.html\?tab=analyst&shell=unified/);
         await page.locator('body.banger-unified-classic .banger-shell-header').waitFor();
         const unified=page.locator('.unified-fan-nav.banger-shell-nav');
