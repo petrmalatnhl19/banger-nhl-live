@@ -103,19 +103,23 @@ assert(modalClasses.has('hidden'));
 assert(html.includes('createBangerOriginalMatchDetail({'), 'Classic must explicitly bind original detail host');
 const nativePreview = fs.readFileSync('original-match-detail-native.js','utf8');
 const nativeIndex = fs.readFileSync('index.html','utf8');
-const nativeMatchCenter = fs.readFileSync('match-center.js','utf8');
 const helpersSource = fs.readFileSync('original-match-detail-helpers.js','utf8');
 const helpers = vm.runInNewContext(helpersSource + '\ncreateBangerDetailPresentationHelpers()');
 assert.equal(helpers.safe('<a>'), '&lt;a&gt;');
 assert.equal(helpers.state('FUT'), 'PLÁNOVÁNO');
 assert.equal(helpers.dashClubColor('DAL'), '#006847');
 const previewWindow = {};
-vm.runInNewContext(nativePreview,{URLSearchParams,location:{search:''},window:previewWindow});
-assert.equal(previewWindow.BangerNativeOriginalDetail,undefined,'Default native route must remain untouched');
-vm.runInNewContext(nativePreview,{URLSearchParams,location:{search:'?gameCenter=original'},window:previewWindow});
-assert.equal(typeof previewWindow.BangerNativeOriginalDetail.open,'function','Preview must be explicitly opt-in');
+const nativeListeners = [];
+vm.runInNewContext(nativePreview,{window:previewWindow,document:{
+  addEventListener:(type,listener)=>nativeListeners.push({type,listener})
+}});
+assert.equal(typeof previewWindow.BangerNativeOriginalDetail.open,'function','Original detail must be the default');
+assert.deepEqual(nativeListeners.map(item=>item.type),['click']);
 assert(nativeIndex.includes('src="original-match-detail-native.js?'));
-assert(nativeMatchCenter.includes('window.BangerNativeOriginalDetail.open(id)'));
-for(const match of nativePreview.matchAll(/'([\w./-]+\.(?:js|css))'/g))assert(fs.existsSync(match[1]),'Missing native preview asset: '+match[1]);
+for(const path of ['match-center.js','match-center.css']){
+  assert(!nativeIndex.includes(path), 'Retired match center referenced by native host');
+  assert(!fs.existsSync(path), 'Retired match center asset still exists');
+}
+for(const match of nativePreview.matchAll(/'([\w./-]+\.(?:js|css))'/g))assert(fs.existsSync(match[1]),'Missing native detail asset: '+match[1]);
 assert(/<\/html\s*>/i.test(html), 'Missing closing HTML tag');
 console.log('PASS: ' + inlineCount + ' inline and ' + externalCount + ' local external scripts parse; essential NHL app features present.');

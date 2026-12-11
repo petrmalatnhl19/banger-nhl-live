@@ -89,23 +89,6 @@ border-color:#6eafcd;box-shadow:inset 0 1px 2px #e6faff55,inset 0 -1px 3px #8ce5
 @media(prefers-reduced-motion:no-preference){.match-row[data-live="true"]::after{animation:art-energy-breathe 4s ease-in-out infinite}#nav button.active::after{animation:art-energy-breathe 5s ease-in-out 2}}
 @media(prefers-reduced-motion:reduce){.match-row[data-live="true"]::after,#nav button.active::after{animation:none}}
 
-/* ART 07 — Frozen Match Center, decorative overrides only. */
-.match-center{border-color:#82d8ef;background:radial-gradient(ellipse at 50% 0%,#1d4b62,#081b2d 68%);box-shadow:inset 0 1px 3px #c6f7ff80,0 0 18px #3ec4e333,0 20px 70px #000b}
-.match-center .mc-top{background:radial-gradient(ellipse 42% 3px at 48% 0%,#b5f7ffaa,transparent),linear-gradient(145deg,#21485d,#0c283b);border-bottom-color:#69b9d260}
-.match-center .mc-score{background:radial-gradient(ellipse 36% 4px at 20% 0%,#e0faffaa,transparent),radial-gradient(ellipse 36% 4px at 80% 100%,#a1efffaa,transparent),linear-gradient(115deg,var(--away,#21455c),#081d32 48%,var(--home,#21455c));border-color:#8ad9ef;box-shadow:inset 0 1px 4px #d6f8ff70,inset 0 -2px 6px #65cef230}
-.match-center .mc-score>strong{text-shadow:0 2px 3px #000,0 0 10px #80dfff55;font-variant-numeric:tabular-nums}
-.match-center .mc-score img{filter:drop-shadow(0 2px 3px #0009) drop-shadow(0 0 5px #b8efff40)}
-.match-center .mc-summary>div,.match-center .mc-counts,.match-center .mc-table,.match-center .mc-compare,.match-center .mc-roster,.match-center .mc-period{background:radial-gradient(ellipse 45% 3px at 25% 0%,#b6efff55,transparent),linear-gradient(145deg,#163d51,#0a2033 75%);border-color:#5896ae;box-shadow:inset 0 1px 3px #bdefff24}
-.match-center .mc-tabs button.active,.match-center .mc-filters button.active{background:radial-gradient(ellipse 60% 5px at 50% 0%,#a6f7ff88,transparent),linear-gradient(145deg,#235b68,#0e3044);border-color:#9aeaff;box-shadow:inset 0 0 8px #78eaff38,0 0 6px #48dbe62a}
-.match-center .mc-bars i{background:linear-gradient(180deg,#9cefff,#2c9bd3 60%,#217ac4);box-shadow:inset 0 1px #d6f8ff88}
-.match-center .mc-bars i:last-child{background:linear-gradient(180deg,#ffc0d6,#dc719d 60%,#ab3677)}
-.match-center .mc-event{background:linear-gradient(115deg,#183c52,#10283b);box-shadow:inset 0 1px #bdefff18}
-.match-center .mc-event.goal{background:radial-gradient(ellipse at 0% 50%,#b6843b45,transparent 65%),linear-gradient(110deg,#5d492b,#132e43);box-shadow:inset 0 1px #ffdb8155}
-.match-center .mc-event.penalty{background:linear-gradient(110deg,#542a42,#102b40);box-shadow:inset 0 1px #ff9db633}
-.match-center .mc-event.period{background:linear-gradient(110deg,#16465a,#103044)}
-.match-center .mc-goal-score{background:linear-gradient(145deg,#735a3433,#122b3d);box-shadow:inset 0 1px #ffdc9544}
-.match-center .mc-player-list>div{background:linear-gradient(110deg,#15384a,#0d263a)}
-.match-center .mc-player-list>div:nth-child(even){background:linear-gradient(110deg,#194052,#123047)}
 
 /* ART 08 — unified secondary screens; decorative CSS only. */
 .arena-hero{position:relative;isolation:isolate;border-color:#84cfe1;border-bottom-color:var(--club,#369b83);box-shadow:inset 0 1px 5px #c4f4ff85,inset 0 -2px 9px #60d9ff35,0 6px 18px #0006}
@@ -172,10 +155,6 @@ body{
   background:linear-gradient(150deg,#071a2cd9,#030d1bf0 74%),
     var(--ice-photo) var(--ice-photo-position)/var(--ice-photo-size) no-repeat,#0b263c;
   border-color:#6fabc6;
-}
-.match-center{
-  background:linear-gradient(150deg,#07192dc5,#041121ed),
-    var(--ice-photo) var(--ice-photo-position)/var(--ice-photo-size) no-repeat,#081b2d;
 }
 .section-head,.section-sub{ text-shadow:0 1px 3px #031221cc }
 @media(forced-colors:active){
@@ -544,35 +523,14 @@ body{
 .formation-players span{min-width:0;padding:5px 3px;text-align:center;border-radius:5px;background:#0b1c2b80;color:#e5f3fa;font-size:12px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
 .formation-players span+span{border-left:1px solid #456b803d}
 .roster-empty{font-size:12px;color:#a6c1d1;padding:6px 0}
-.match-center .mc-score{
-  background:linear-gradient(180deg,#c1eaff0b,transparent 55%,#020b151e),
-    linear-gradient(108deg,color-mix(in srgb,var(--away,#21455c) 40%,#0b1c2b),#0b1d2e 43%,#0b1d2e 57%,color-mix(in srgb,var(--home,#21455c) 40%,#0b1c2b));
-  border-color:#568399;box-shadow:inset 0 1px 1px #d5f3ff48,0 2px 5px #0006;
-}
-.match-center .mc-score img{width:55px;height:55px;filter:drop-shadow(0 2px 2px #0009)}
-.match-center .mc-score>strong{text-shadow:0 2px 2px #000b}
-.match-center .mc-top{background:linear-gradient(150deg,#183548,#0c2132);border-bottom-color:#568399}
-.match-center .mc-summary>div,.match-center .mc-counts,.match-center .mc-table,.match-center .mc-compare,.match-center .mc-roster,.match-center .mc-period{
-  background:linear-gradient(145deg,#132c3e,#0a1d2d);border-color:#456d83;box-shadow:inset 0 1px 0 #cceeff22;
-}
-.match-center .mc-tabs button,.match-center .mc-filters button,.game-card .mc-open{
+.game-card .mc-open{
   background:linear-gradient(150deg,#17374b,#0b2031);border-color:#568399;box-shadow:inset 0 1px 0 #cceeff24;
 }
-.match-center .mc-tabs button.active,.match-center .mc-filters button.active{
-  background:linear-gradient(150deg,#235365,#102c3e);border-color:#8ad0e2;box-shadow:inset 0 1px 0 #cceeff55;
-}
-.match-center .mc-event{background:#122b3d;box-shadow:none}
-.match-center .mc-event.goal{background:linear-gradient(110deg,#5b47284d,#10283a 80%)}
-.match-center .mc-event.penalty{background:linear-gradient(110deg,#73304442,#10283a 80%)}
-.match-center .mc-event.period{background:#122e40}
-.match-center .mc-player-list>div{background:#0d2435}
-.match-center .mc-player-list>div:nth-child(even){background:#142d40}
-@media(min-width:650px){.match-center .mc-score img{width:72px;height:72px}}
-@media(max-width:350px){.formation-players span{font-size:11px;padding-inline:1px}.stats-table .stats-club .mini-logo{width:23px;height:23px}.match-center .mc-score img{width:47px;height:47px}}
+@media(max-width:350px){.formation-players span{font-size:11px;padding-inline:1px}.stats-table .stats-club .mini-logo{width:23px;height:23px}}
 @media(forced-colors:active){
-  .table-wrap,.roster-item,.formation-line,.arena-hero,.match-center .mc-score{border:1px solid CanvasText;box-shadow:none;background:Canvas}
+  .table-wrap,.roster-item,.formation-line,.arena-hero{border:1px solid CanvasText;box-shadow:none;background:Canvas}
   .stats-table th,.stats-table td,.formation-players span{color:CanvasText;background:Canvas}
-  .stats-table .stats-club .mini-logo,.arena-hero img,.match-center .mc-score img{filter:none}
+  .stats-table .stats-club .mini-logo,.arena-hero img img{filter:none}
 }
 
 /* ART 33R1 — UNIFIED HOME RANKINGS.
@@ -629,7 +587,6 @@ body{
       -webkit-backdrop-filter:none;backdrop-filter:none;
       background:linear-gradient(180deg,#0e273b,#050e1c 85%);
     }
-    .match-center::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none}
     .match-row::before,.game-card::before,.leader-row::before,.standing-row::before,.news-card::before{
       display:none;mix-blend-mode:normal;
     }

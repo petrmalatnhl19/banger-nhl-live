@@ -23,6 +23,19 @@ const base='http://127.0.0.1:8765';
    page.on('pageerror',error=>errors.push(error.message));
    page.on('request',req=>{if(req.isNavigationRequest()&&req.resourceType()==='document')documents.push(req.url())});
    try{
+    await page.addInitScript(()=>{
+     const set=window.setInterval.bind(window),clear=window.clearInterval.bind(window);
+     const intervals=new Map();
+     window.matchIntervals=intervals;
+     window.setInterval=(callback,delay,...args)=>{
+      const handle=set(callback,delay,...args);
+      if(new Error().stack.includes('original-match-detail.js')||new Error().stack.includes('video/live-refresh.js')){
+       intervals.set(handle,delay);
+      }
+      return handle;
+     };
+     window.clearInterval=handle=>{intervals.delete(handle);return clear(handle)};
+    });
     await page.clock.setFixedTime(fixed);
     await page.route('https://**/*',r=>{
      const u=new URL(r.request().url());
@@ -35,7 +48,7 @@ const base='http://127.0.0.1:8765';
      return r.abort();
     });
     await page.route('**/data/nhl.json',r=>r.fulfill({json:{...basic,scores:{[day]:[fixture]}}}));
-    await page.goto(base+'/index.html?gameCenter=original#games');
+    await page.goto(base+'/index.html#games');
     const card=page.locator('[data-match-id="'+id+'"]').first();
     await card.waitFor({timeout:15000});
     const label=await card.innerText();
@@ -55,13 +68,14 @@ const base='http://127.0.0.1:8765';
     const modal=page.locator('#liveArena');
     await modal.locator('.match-broadcast-score').waitFor({timeout:15000});
     assert.equal(await modal.count(),1);
+    assert.equal(await page.locator('iframe').count(),0);
     assert.equal(await page.locator('#native-match-open-error').count(),0);
     if(width===390){
      for(const file of ['original-match-detail-helpers.js','original-match-detail-navigation.js','original-match-detail.js']){
       assert.equal(await page.locator('script[src^="'+file+'?"]').count(),1,'retry must not duplicate '+file);
      }
     }
-    assert.equal(await page.locator('.match-center[open]').count(),0,'preview must not open the duplicate modal');
+    assert.equal(await page.locator('.match-center').count(),0,'duplicate modal must be absent');
     assert.match(await modal.locator('.arenascore').innerText(),/DAL[\s\S]*2\s*:\s*1[\s\S]*BOS/);
     assert.equal(await card.innerText(),label,'legacy detail may not rewrite native card label');
     assert.equal(await page.evaluate(()=>history.state?.bangerModal),true);
@@ -102,6 +116,7 @@ const base='http://127.0.0.1:8765';
     await modal.waitFor({state:'hidden'});
     assert.equal(new URL(page.url()).hash,'#games');
     assert.equal(await page.evaluate(()=>document.body.classList.contains('ux-arena-open')),false);
+    assert.equal(await page.evaluate(()=>window.matchIntervals.size),0,'Back must release match polling');
     await card.click();
     await modal.locator('.match-broadcast-score').waitFor();
     await page.keyboard.press('Escape');
@@ -135,24 +150,55 @@ const base='http://127.0.0.1:8765';
       }else{
        assert.equal(await modal.locator('.arenanum').innerText(),'2 : 1');
       }
+      if(gameState==='PRE'){
+       scenario.pbp={...scenario.pbp,gameState:'LIVE',awayTeam:{...away,score:0,sog:1},homeTeam:{...home,score:0,sog:0},clock:{timeRemaining:'19:52'}};
+       await page.waitForFunction(()=>document.querySelector('#liveArena .arena-state')?.textContent.endsWith('ŽIVĚ'),null,{timeout:15000});
+       assert.equal(await modal.locator('.match-pregame-center').count(),0,'pregame view must yield to live detail');
+       assert.equal(await modal.locator('[data-match-tab="lineups"]').getAttribute('aria-selected'),'true','transition must keep selected tab');
+       assert.equal(await modal.locator('.arenanum').innerText(),'0 : 0');
+      }
       if(gameState==='LIVE'){
+       assert.deepEqual(await page.evaluate(()=>[...window.matchIntervals.values()].sort((a,b)=>a-b)),[8000,45000]);
        // A changed official play-by-play response must update the visible score
        // on the existing automatic poll, with no second modal or reload.
-       scenario.pbp={...scenario.pbp,awayTeam:{...currentAway,score:3,sog:25},clock:{timeRemaining:'11:00'}};
+       scenario.pbp={...scenario.pbp,awayTeam:{...currentAway,score:3,sog:25},clock:{timeRemaining:'11:00',inIntermission:true},
+        plays:[...scenario.pbp.plays,play(209,'penalty','09:00',{eventOwnerTeamId:1,duration:2})]};
        await page.waitForFunction(()=>document.querySelector('#liveArena .arenanum')?.textContent==='3 : 1',null,{timeout:15000});
-       assert.match(await modal.locator('.arena-clock').innerText(),/11:00/);
+       assert.match(await modal.locator('.arena-clock').innerText(),/Přestávka/);
+       await modal.locator('[data-match-tab="timeline"]').click();
+       await modal.locator('#bangerGameTimeline').getByText(/Vyloučení/).first().waitFor();
        assert.equal(await modal.locator('.ux-match-fact').nth(1).locator('strong').innerText(),'25 : 20');
        scenario.pbp={...scenario.pbp,gameState:'FINAL',periodDescriptor:{number:4,periodType:'OT'}};
        await page.waitForFunction(()=>document.querySelector('#liveArena .arena-state')?.textContent==='KONEC PO PRODLOUŽENÍ',null,{timeout:15000});
        assert.equal(await modal.locator('.arena-state-live').count(),0);
        assert.equal(await modal.locator('.arenanum').innerText(),'3 : 1');
+       assert.deepEqual(await page.evaluate(()=>[...window.matchIntervals.values()]),[45000],'final must stop the 8s live feed');
       }
       await page.screenshot({path:'original-game-center-screenshots/state-'+gameState+'-'+periodType+'.png'});
       await modal.locator('#closeArena').click();
       await modal.waitFor({state:'hidden'});
       await page.waitForFunction(()=>!history.state?.bangerModal);
      }
-     console.log('Original native game state scenarios PASS: FUT, PRE, LIVE updates, CRIT, FINAL OT, OFF SO');
+     assert.equal(await page.evaluate(()=>window.matchIntervals.size),0,'closing the detail must stop both match intervals');
+     console.log('Original native game state scenarios PASS: FUT, PRE to LIVE, intermission, live timeline, CRIT, FINAL OT, OFF SO and timer cleanup');
+     const closedId=id+19;
+     const closedURL=u=>u.pathname.endsWith('/functions/v1/nhl-feed')&&u.searchParams.get('kind')==='game'&&u.searchParams.get('id')===String(closedId);
+     let releaseLanding, observeLanding;
+     const landingGate=new Promise(resolve=>{releaseLanding=resolve});
+     const observedLanding=new Promise(resolve=>{observeLanding=resolve});
+     const pendingLanding=async route=>{observeLanding();await landingGate;await route.fulfill({json:{...fixture,id:closedId}})};
+     await page.route(closedURL,pendingLanding);
+     try{
+      const opening=page.evaluate(matchId=>window.BangerNativeOriginalDetail.open(matchId),closedId);
+      await Promise.race([observedLanding,new Promise((_,reject)=>setTimeout(()=>reject(Error('pending landing request missing')),10000))]);
+      await modal.locator('#closeArena').click();
+      releaseLanding();
+      await opening;
+      await modal.waitFor({state:'hidden'});
+      await page.waitForFunction(()=>!history.state?.bangerModal);
+      assert.equal(await page.evaluate(()=>window.matchIntervals.size),0,'late landing must not start polling');
+     }finally{releaseLanding();await page.unroute(closedURL,pendingLanding)}
+
      const slowId=id+20, nextId=id+21;
      const slowLanding={...fixture,id:slowId,gameState:'LIVE',clock:{timeRemaining:'10:00'}};
      const nextLanding={...fixture,id:nextId,gameState:'LIVE',clock:{timeRemaining:'09:00'},awayTeam:{...away,score:4},homeTeam:{...home,score:2}};

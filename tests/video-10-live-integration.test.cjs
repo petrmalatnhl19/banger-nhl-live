@@ -8,6 +8,7 @@ test('live video refresh is wired into game detail and stops on close',()=>{
  assert.match(html,/async function detail\(id,b\)\{if\(bangerVideoRefresh\)/);
  assert.match(html,/expectedRequest===bangerDetailRequestId/);
  assert.match(html,/isVisible:\(\)=>!document\.hidden/);
- assert.match(html,/holder\.appendChild\(a\)/);
- assert.match(html,/rel='noopener noreferrer'/);
+ assert.match(html,/matchGoalEvents'\)\.innerHTML=events/);
+ assert.match(html,/matchGoalSummary\(id,landing\)/);
+ assert.match(html,/noopener noreferrer/);
 });

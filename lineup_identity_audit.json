@@ -1,5 +1,33 @@
 {
   "teams": {
+    "red wings": {
+      "players": [
+        {
+          "sourceName": "Kirby Dach",
+          "expectedRole": "defense",
+          "sameSurnameInRoster": [
+            {
+              "name": "Kirby Dach",
+              "role": "forwards"
+            }
+          ],
+          "classification": "possible_name_variant_needs_review",
+          "automaticApproval": false
+        },
+        {
+          "sourceName": "Keegan Kolesar",
+          "expectedRole": "defense",
+          "sameSurnameInRoster": [
+            {
+              "name": "Keegan Kolesar",
+              "role": "forwards"
+            }
+          ],
+          "classification": "possible_name_variant_needs_review",
+          "automaticApproval": false
+        }
+      ]
+    },
     "panthers": {
       "players": [
         {
@@ -90,28 +118,6 @@
         }
       ]
     },
-    "rangers": {
-      "players": [
-        {
-          "sourceName": "Braden Schneider",
-          "expectedRole": "defense",
-          "sameSurnameInRoster": [],
-          "classification": "not_on_current_roster",
-          "automaticApproval": false
-        }
-      ]
-    },
-    "devils": {
-      "players": [
-        {
-          "sourceName": "Riley Tufte",
-          "expectedRole": "forwards",
-          "sameSurnameInRoster": [],
-          "classification": "not_on_current_roster",
-          "automaticApproval": false
-        }
-      ]
-    },
     "lightning": {
       "players": [
         {
@@ -157,17 +163,6 @@
         {
           "sourceName": "Ryan McLeod",
           "expectedRole": "forwards",
-          "sameSurnameInRoster": [],
-          "classification": "not_on_current_roster",
-          "automaticApproval": false
-        }
-      ]
-    },
-    "flyers": {
-      "players": [
-        {
-          "sourceName": "Oliver Bonk",
-          "expectedRole": "defense",
           "sameSurnameInRoster": [],
           "classification": "not_on_current_roster",
           "automaticApproval": false

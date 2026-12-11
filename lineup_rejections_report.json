@@ -1,9 +1,9 @@
 {
-  "teamsWithRejectedLines": 11,
+  "teamsWithRejectedLines": 9,
   "teams": {
     "avalanche": {
       "team": "COL",
-      "rosterUpdatedAt": "2026-12-11T16:41:39.040647+00:00",
+      "rosterUpdatedAt": "2026-12-11T20:01:32.543096+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -54,7 +54,7 @@
     },
     "canucks": {
       "team": "VAN",
-      "rosterUpdatedAt": "2026-12-11T16:41:42.519020+00:00",
+      "rosterUpdatedAt": "2026-12-11T20:01:33.866638+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -80,37 +80,9 @@
         }
       ]
     },
-    "devils": {
-      "team": "NJD",
-      "rosterUpdatedAt": "2026-12-11T16:41:40.326399+00:00",
-      "rosterSnapshotPresent": true,
-      "candidateForwardLines": 4,
-      "candidateDefensePairs": 3,
-      "validatedForwardLines": 3,
-      "validatedDefensePairs": 3,
-      "rejected": [
-        {
-          "group": "forwards",
-          "sourceLineNumber": 3,
-          "sourceLine": [
-            "Riley Tufte",
-            "Marc McLaughlin",
-            "Stefan Noesen"
-          ],
-          "unverifiedPlayers": [
-            {
-              "name": "Riley Tufte",
-              "reason": "not_in_current_roster",
-              "inLocalCurrentRoster": false,
-              "requiresIndependentGameEvidence": true
-            }
-          ]
-        }
-      ]
-    },
     "flames": {
       "team": "CGY",
-      "rosterUpdatedAt": "2026-12-11T16:41:38.636463+00:00",
+      "rosterUpdatedAt": "2026-12-11T20:01:32.459384+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -136,36 +108,9 @@
         }
       ]
     },
-    "flyers": {
-      "team": "PHI",
-      "rosterUpdatedAt": "2026-12-11T16:41:41.188424+00:00",
-      "rosterSnapshotPresent": true,
-      "candidateForwardLines": 4,
-      "candidateDefensePairs": 3,
-      "validatedForwardLines": 4,
-      "validatedDefensePairs": 2,
-      "rejected": [
-        {
-          "group": "defense",
-          "sourceLineNumber": 3,
-          "sourceLine": [
-            "Nick Seeler",
-            "Oliver Bonk"
-          ],
-          "unverifiedPlayers": [
-            {
-              "name": "Oliver Bonk",
-              "reason": "not_in_current_roster",
-              "inLocalCurrentRoster": false,
-              "requiresIndependentGameEvidence": true
-            }
-          ]
-        }
-      ]
-    },
     "jets": {
       "team": "WPG",
-      "rosterUpdatedAt": "2026-12-11T16:41:42.852375+00:00",
+      "rosterUpdatedAt": "2026-12-11T20:01:33.975664+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -193,7 +138,7 @@
     },
     "kraken": {
       "team": "SEA",
-      "rosterUpdatedAt": "2026-12-11T16:41:41.547205+00:00",
+      "rosterUpdatedAt": "2026-12-11T20:01:33.447261+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -221,7 +166,7 @@
     },
     "lightning": {
       "team": "TBL",
-      "rosterUpdatedAt": "2026-12-11T16:41:42.047995+00:00",
+      "rosterUpdatedAt": "2026-12-11T20:01:33.614567+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 3,
       "candidateDefensePairs": 4,
@@ -271,7 +216,7 @@
     },
     "panthers": {
       "team": "FLA",
-      "rosterUpdatedAt": "2026-12-11T16:41:39.734441+00:00",
+      "rosterUpdatedAt": "2026-12-11T20:01:32.770893+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 3,
       "candidateDefensePairs": 4,
@@ -302,27 +247,33 @@
         }
       ]
     },
-    "rangers": {
-      "team": "NYR",
-      "rosterUpdatedAt": "2026-12-11T16:41:40.843485+00:00",
+    "red wings": {
+      "team": "DET",
+      "rosterUpdatedAt": "2026-12-11T20:01:32.688498+00:00",
       "rosterSnapshotPresent": true,
-      "candidateForwardLines": 4,
-      "candidateDefensePairs": 3,
-      "validatedForwardLines": 4,
-      "validatedDefensePairs": 2,
+      "candidateForwardLines": 3,
+      "candidateDefensePairs": 4,
+      "validatedForwardLines": 3,
+      "validatedDefensePairs": 3,
       "rejected": [
         {
           "group": "defense",
-          "sourceLineNumber": 3,
+          "sourceLineNumber": 1,
           "sourceLine": [
-            "Scott Morrow",
-            "Braden Schneider"
+            "Kirby Dach",
+            "Keegan Kolesar"
           ],
           "unverifiedPlayers": [
             {
-              "name": "Braden Schneider",
-              "reason": "not_in_current_roster",
-              "inLocalCurrentRoster": false,
+              "name": "Kirby Dach",
+              "reason": "other_position_group",
+              "inLocalCurrentRoster": true,
+              "requiresIndependentGameEvidence": true
+            },
+            {
+              "name": "Keegan Kolesar",
+              "reason": "other_position_group",
+              "inLocalCurrentRoster": true,
               "requiresIndependentGameEvidence": true
             }
           ]
@@ -331,7 +282,7 @@
     },
     "sabres": {
       "team": "BUF",
-      "rosterUpdatedAt": "2026-12-11T16:41:38.055112+00:00",
+      "rosterUpdatedAt": "2026-12-11T20:01:32.191543+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
