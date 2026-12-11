@@ -2992,7 +2992,9 @@ async function analystPage(){
  $('content').querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>detail(b.dataset.game,b));
  }catch(e){showError()}
 }
-</script><script src="./analyst-report.js?v=1"></script><script>(function(){
+</script><script src="./analyst-report.js?v=2"></script><script>
+function analyzeGame(id,opener=document.activeElement){return BangerAnalystReport.open(id,opener,{app:document.querySelector(".wrap"),get,teamApi})}
+</script><script>(function(){
 const codes={ANA:"ducks",BOS:"bruins",BUF:"sabres",CAR:"hurricanes",CBJ:"blue jackets",CGY:"flames",CHI:"blackhawks",COL:"avalanche",DAL:"stars",DET:"red wings",EDM:"oilers",FLA:"panthers",LAK:"kings",MIN:"wild",MTL:"canadiens",NJD:"devils",NSH:"predators",NYI:"islanders",NYR:"rangers",OTT:"senators",PHI:"flyers",PIT:"penguins",SEA:"kraken",SJS:"sharks",STL:"blues",TBL:"lightning",TOR:"maple leafs",UTA:"mammoth",VAN:"canucks",VGK:"golden knights",WPG:"jets",WSH:"capitals"};
 const el=id=>document.getElementById(id);
 const stamp=s=>{const v=Date.parse(s||"");return Number.isFinite(v)?v:null};
