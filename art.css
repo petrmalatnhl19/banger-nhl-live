@@ -1222,3 +1222,40 @@ body.fan-native #arenaBody #premiumFinalPlayers{width:100%;margin:5px 0;min-heig
   body.fan-native #arenaBody{--game-ice-surface:linear-gradient(110deg,#071a2cde,#041221e8 55%,#092237d9),var(--ice-photo) center/cover no-repeat,#061423;background:linear-gradient(145deg,#071a2ce8,#030d1bf5 78%),var(--ice-photo) center top/cover no-repeat,#030a13!important}
   body.fan-native #arenaBody .match-tab.active{background:linear-gradient(150deg,#25657a,#103849 72%)!important;border-color:#a1e7f2!important;color:#fff!important}
 }
+
+/* GAME CENTER 02B — compact mobile polish, keep all tab content accessible. */
+body.fan-native #arenaBody .match-pregame-goalies>.pregame-goalie-profile:first-child{--goalie-club:var(--game-away-color,#27577a)}
+body.fan-native #arenaBody .match-pregame-goalies>.pregame-goalie-profile:nth-child(2){--goalie-club:var(--game-home-color,#27577a)}
+@media (forced-colors:none){
+  body.fan-native #arenaBody .match-pregame-goalies>.pregame-goalie-profile{
+    background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--goalie-club,#27577a) 36%,#081b2c),#081b2c 75%)!important;
+  }
+}
+body.fan-native #arenaBody[data-game-phase="pregame"] #matchTeamStats[data-available="false"],
+body.fan-native #arenaBody[data-game-phase="pregame"] #matchTeamStatsTitle:has(+ #matchTeamStats[data-available="false"]),
+body.fan-native #arenaBody[data-game-phase="pregame"] .ux-goal-center:not(:has(.ux-goal-center-recaps a)){display:none!important}
+body.fan-native #arenaBody[data-game-phase="pregame"] .ux-goal-center:has(.ux-goal-center-recaps a) .ux-goal-center-action{display:none!important}
+body.fan-native #arenaBody[data-game-phase="pregame"] .ux-goal-center:has(.ux-goal-center-recaps a){grid-template-columns:1fr}
+body.fan-native #arenaBody .pregame-goalie-face{
+  width:clamp(72px,24vw,110px);height:clamp(54px,17vw,80px);
+  object-fit:cover;object-position:center bottom;
+}
+body.fan-native #arenaBody .pregame-goalie-profile{gap:3px!important}
+body.fan-native #arenaBody .pregame-goalie-checked{white-space:normal}
+body.fan-native #arenaBody .pregame-goalie-source{padding:2px 0}
+@media(max-width:699px){
+  body.fan-native #arenaBody{scroll-padding-top:48px}
+  body.fan-native #arenaBody .arenatop{padding:2px 0 4px!important;min-height:44px}
+  body.fan-native #arenaBody .arenatop .close{font-size:13px!important;padding:4px 8px!important;min-height:44px!important}
+  body.fan-native #arenaBody .match-broadcast-score .arenateam{gap:0;line-height:1.15}
+  body.fan-native #arenaBody .match-broadcast-score .arenateam img{width:clamp(85px,27vw,112px)!important;height:clamp(66px,21vw,88px)!important;max-height:88px!important;margin:0 auto 1px!important}
+  body.fan-native #arenaBody .arenascore.match-broadcast-score{padding:5px 4px!important}
+  body.fan-native #arenaBody .match-tab{padding:4px 2px!important;min-height:44px!important}
+  body.fan-native #arenaBody .match-tabs{gap:4px!important;margin:4px 0 5px!important;padding:3px 0 5px!important}
+  body.fan-native #arenaBody .match-pregame-center{padding:8px;gap:6px;margin:6px 0}
+  body.fan-native #arenaBody .match-pregame-goalies{gap:6px}
+  body.fan-native #arenaBody .match-pregame-goalies>.pregame-goalie-profile{padding:6px!important}
+  body.fan-native #arenaBody .pregame-goalie-heading{gap:4px}
+  body.fan-native #arenaBody .pregame-goalie-logo{width:22px;height:22px}
+  body.fan-native #arenaBody .match-footnote{margin:5px 0 0}
+}
