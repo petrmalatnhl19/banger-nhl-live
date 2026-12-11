@@ -66,3 +66,16 @@ Audit všech šesti externích CSS souborů našel pět skupin shodných pravide
 ## 14A — měřicí základna hlavního rozhraní
 
 Existující fan-baseline workflow nyní spouští samostatný browser-native-performance.cjs. Tři cold/warm dvojice na šířce 390 a 1280 px, verzované veřejné snímky, lokální server, blokované externí HTTPS, bez síťového/CPU throttlingu. Zaznamenává FCP, pozorované LCP a CLS do konce pevného měřicího okna, dlouhé úlohy, lokální přenosy a počty požadavků, čas zobrazení Domů a přepnutí Zápasy/Statistiky/Aréna/Domů. Warm znamená opakovanou navigaci ve stejném kontextu, nikoli zaručený cache hit. INP není měřen. Hodnoty jsou laboratorní, nikoli produkční Core Web Vitals. Výstup native-performance.json a stručné NATIVE_PERF řádky v logu. Bez časových regresních limitů do získání výchozích výsledků. Žádné nové workflow ani produkční změny; výsledky zatím neověřeny.
+
+### První platné měření 14A (referenční snímek před publikací #602)
+
+GitHub Actions run 48806757767, job 150059090380, head `5bc86383805ada32528dad5bf56acb19ea44aed5`, artifact 16533243282. Všech 12 scénářů PASS. Mediány ze tří opakování:
+
+| Viewport / návštěva | Domů ready (ms) | FCP (ms) | LCP (ms) | Pozorované CLS | Lokální přenos (B) |
+|---|---:|---:|---:|---:|---:|
+| 390 cold | 168.45 | 60 | 176 | 0 | 632195 |
+| 390 warm | 89.92 | 52 | 100 | 0 | 74135 |
+| 1280 cold | 185.17 | 84 | 212 | 0.04767 | 632195 |
+| 1280 warm | 126.24 | 100 | 168 | 0.04267 | 74135 |
+
+V každém scénáři 22 lokálních požadavků do konce počátečního okna, 21 resource entries, nulové dlouhé úlohy v tomto okně; warm 19 entries s nulovým transferSize a nenulovým encodedBodySize. Přepnutí Zápasy a návrat Domů bez dalších lokálních požadavků, Statistiky jeden, Aréna jeden až dva. Lokální přenos warm je o 88,27 % nižší. Jde o nezrychlený loopback bez externích HTTPS zdrojů, nikoli reálný mobilní výkon. INP není měřen. Následující změny porovnat na shodném snímku, stejných scénářích a podmínkách; po synchronizaci dat jde o novou referenci. Neoptimalizovat pouze na základě časů loopbacku.
