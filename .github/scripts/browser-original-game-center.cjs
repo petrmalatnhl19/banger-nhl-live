@@ -153,6 +153,34 @@ const base='http://127.0.0.1:8765';
       await page.waitForFunction(()=>!history.state?.bangerModal);
      }
      console.log('Original native game state scenarios PASS: FUT, PRE, LIVE updates, CRIT, FINAL OT, OFF SO');
+     const slowId=id+20, nextId=id+21;
+     const slowLanding={...fixture,id:slowId,gameState:'LIVE',clock:{timeRemaining:'10:00'}};
+     const nextLanding={...fixture,id:nextId,gameState:'LIVE',clock:{timeRemaining:'09:00'},awayTeam:{...away,score:4},homeTeam:{...home,score:2}};
+     stateFixtures.set(slowId,{landing:slowLanding,box:{...box,...slowLanding},pbp:{...pbp,...slowLanding}});
+     stateFixtures.set(nextId,{landing:nextLanding,box:{...box,...nextLanding},pbp:{...pbp,...nextLanding}});
+     let releaseSlow, seenSlow;
+     const slowGate=new Promise(resolve=>{releaseSlow=resolve});
+     const slowSeen=new Promise(resolve=>{seenSlow=resolve});
+     const slowRoute=async route=>{seenSlow();await slowGate;await route.fulfill({json:{...pbp,...slowLanding,awayTeam:{...away,score:9}}})};
+     const slowURL=u=>u.pathname.endsWith('/functions/v1/nhl-feed')&&u.searchParams.get('kind')==='playbyplay'&&u.searchParams.get('id')===String(slowId);
+     await page.route(slowURL,slowRoute);
+     try{
+      await page.evaluate(id=>window.BangerNativeOriginalDetail.open(id),slowId);
+      await Promise.race([slowSeen,new Promise((_,reject)=>setTimeout(()=>reject(Error('slow play-by-play request missing')),10000))]);
+      await page.evaluate(id=>window.BangerNativeOriginalDetail.open(id),nextId);
+      await modal.locator('.match-broadcast-score').waitFor();
+      assert.equal(await modal.locator('.arenanum').innerText(),'4 : 2');
+      const response=page.waitForResponse(res=>slowURL(new URL(res.url())));
+      releaseSlow();
+      await response;
+      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+      assert.equal(await modal.locator('.arenanum').innerText(),'4 : 2','late previous-game response must not overwrite current score');
+      assert.equal(await modal.count(),1);
+      await modal.locator('#closeArena').click();
+      await modal.waitFor({state:'hidden'});
+      await page.waitForFunction(()=>!history.state?.bangerModal);
+     }finally{releaseSlow();await page.unroute(slowURL,slowRoute)}
+     console.log('Original native game switch PASS: delayed previous-game play-by-play response isolated');
     }
     assert.deepEqual(errors,[]);
     console.log('Original native game center PASS',width,'px: cards, tabs, players, stats, video, same-document navigation and Back');
