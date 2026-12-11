@@ -4,13 +4,13 @@
    Vrácení: v index.html smazat jeden řádek <link … styles/vol2-theme.css>. */
 
 :root{--v2-ink:#eefbff;--v2-muted:#a0bacd;--v2-cyan:#83e5fa;--v2-line:#568399;--v2-edge:#83c9df;
-  --v2-ice:url("../assets/vol2/stadium-ice.webp")}
+  --v2-ice:url("../stadium-ice.webp")}
 
 /* ---------- pozadí ---------- */
 html body:not(#v2a){background:radial-gradient(ellipse at 12% 6%,#27648340,transparent 28%),radial-gradient(ellipse at 94% 36%,#124c6940,transparent 25%),linear-gradient(180deg,#071827,#050e19)!important;background-attachment:scroll!important;color:var(--v2-ink)}
 
 /* ---------- hlavička: stadion jako ve VOL2 ---------- */
-html body:not(#v2a):not(#v2b) header.top{background:linear-gradient(90deg,#030d1ab0 0%,#06132132 42%,#04101e29 65%,#04101e8a 100%),url("../assets/vol2/rink-banner.svg") center center/cover!important;
+html body:not(#v2a):not(#v2b) header.top{background:linear-gradient(90deg,#030d1ab0 0%,#06132132 42%,#04101e29 65%,#04101e8a 100%),url("../rink-banner.svg") center center/cover!important;
   border:1px solid var(--v2-edge)!important;border-radius:20px!important;
   box-shadow:inset 0 1px 2px #e3faff98,inset 0 -2px 3px #72c9e655,0 4px 14px #0009!important}
 
