@@ -89,7 +89,7 @@ async function checkNativeAnalyst(browser){
  const game=Object.values(basic.scores).flat().find(g=>['OFF','FINAL'].includes(g.gameState));
  assert.ok(game,'completed match fixture');
  const page=await browser.newPage({viewport:{width:390,height:800}});
- const errors=[],warnings=[],documents=[];let failReport=true;
+ const errors=[],warnings=[],documents=[];let failReport=true,failCore=false;
  page.on('pageerror',error=>errors.push(error.message));
  page.on('console',message=>{if(['warning','error'].includes(message.type()))warnings.push(message.text())});
  page.on('request',req=>{if(req.isNavigationRequest()&&req.resourceType()==='document')documents.push(req.url())});
@@ -103,7 +103,15 @@ async function checkNativeAnalyst(browser){
     away:{...game.awayTeam,groups:{forwards:[],defense:[],goalies:[]}},
     home:{...game.homeTeam,groups:{forwards:[],defense:[],goalies:[]}},events:[]};
   await page.route('**/data/games/'+game.id+'.json',r=>r.fulfill({json:detail}));
-  await page.route('**/rest/v1/**',r=>r.fulfill({json:[]}));
+  await page.route('**/rest/v1/**',r=>{
+   const path=new URL(r.request().url()).pathname;
+   if(path.endsWith('/nhl_core_model_accuracy')||path.endsWith('/nhl_core_model_head_to_head')){
+    if(failCore)return r.fulfill({status:503,json:{}});
+    return r.fulfill({json:[{model:'CORE 3.0',games:path.endsWith('/nhl_core_model_accuracy')?8:4,winner_accuracy_pct:50,goal_mae:1.2}]});
+   }
+   if(path.endsWith('/nhl_core_model_trend'))return r.fulfill({json:[{model:'CORE 3.0',games:1,winner_accuracy_pct:50},{model:'CORE 3.0',games:2,winner_accuracy_pct:50}]});
+   return r.fulfill({json:[]});
+  });
   await page.route('**/v1/club-schedule-season/**',r=>r.fulfill({json:{games:[]}}));
   await page.route('**/functions/v1/nhl-feed?**',r=>{
    const kind=new URL(r.request().url()).searchParams.get('kind');
@@ -121,6 +129,22 @@ async function checkNativeAnalyst(browser){
   assert.equal(await list.locator('[data-analyze]').getAttribute('data-analyze'),String(game.id));
   assert.equal(await page.evaluate(()=>window.__nativeMarker),true);
   assert.equal(new URL(page.url()).hash,'#analyst');
+  const core=page.locator('#fan-core-performance #corePerformancePanel');
+  await core.locator('[data-core-body] tbody tr').waitFor();
+  await core.locator('[data-core-verified] table').first().waitFor();
+  assert.equal(await core.locator('[data-core-body] tbody tr td').nth(1).textContent(),'4');
+  await core.locator('[data-core-mode="all"]').click();
+  assert.equal(await core.locator('[data-core-body] tbody tr td').nth(1).textContent(),'8');
+  assert.equal(await core.locator('[data-core-mode="all"]').getAttribute('aria-pressed'),'true');
+  await core.locator('[data-core-trend] svg').waitFor();
+  failCore=true;
+  await core.locator('[data-core-refresh]').click();
+  await core.getByText('Přehled se nepodařilo načíst:',{exact:false}).waitFor();
+  failCore=false;
+  await core.locator('[data-core-refresh]').click();
+  await core.locator('[data-core-body] tbody tr').waitFor();
+  assert.equal(await core.count(),1);
+  console.log('NATIVE CORE PERFORMANCE PASS: existing historical panel, mode, graph, verified view, error/retry');
   await list.locator('[data-game]').click();
   await page.locator('.match-center[open] .mc-heading').first().waitFor();
   assert.equal(await page.evaluate(()=>mcData?.id),game.id);
