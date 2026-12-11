@@ -4,7 +4,7 @@ const fs=require("node:fs");
 const vm=require("node:vm");
 const html=fs.readFileSync("classic.html","utf8");
 const from=html.indexOf("let bangerStatsRequestId=0;");
-const to=html.indexOf("function normalizeGoalieSavePct(",from);
+const to=html.indexOf("const statsTeamAliases=",from);
 assert(from>=0&&to>from,"stats function must exist");
 const nodes=new Map();
 for(const id of ["calendarBar","search","sort","content","status"])nodes.set(id,{classList:{add(){},remove(){}},innerHTML:"",textContent:"",value:""});

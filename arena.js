@@ -506,7 +506,7 @@ panel.addEventListener('touchmove',()=>{lastInteraction=Date.now()},{passive:tru
 // Do not rebuild live cards during native scrolling, including momentum.
 window.addEventListener('scroll',()=>{lastInteraction=Date.now()},{passive:true});
 function refreshBlocked(){
-  return document.hidden||Date.now()-lastInteraction<2500||Boolean(document.querySelector('dialog[open]'))||
+  return document.hidden||Date.now()-lastInteraction<2500||Boolean(document.querySelector('dialog[open],.analysis-panel'))||
     Boolean(panel.querySelector('details[open]'))||
     Boolean(document.activeElement?.closest?.('input,select,textarea,[contenteditable]'))||
     Boolean(window.getSelection?.()?.toString());
@@ -537,6 +537,13 @@ async function goalieDirectory(){
  if(!Array.isArray(catalog?.goalies)||!Number.isFinite(Date.parse(catalog.updatedAt))||Date.parse(catalog.updatedAt)>Date.now()+120000||!roster?.teams)throw Error('Neplatný zdroj brankářů');
  return goalieCatalogView(catalog,roster,goalieClub);
 }
+// BANGER 10C: use the common match list in the native fan route.
+function analystMatches(d){
+ const dates=[today(),shift(today(),1)];
+ const items=dates.flatMap(day=>(d.scores[day]||[]).map(g=>({...g,analysisDate:day})));
+ const list=items.length?BangerAnalystListView.matches(items,esc,code=>'https://assets.nhle.com/logos/nhl/svg/'+encodeURIComponent(code)+'_dark.svg'):BangerAnalystListView.empty();
+ return section('Analýza zápasů NHL','<p class="section-sub">Dnes a zítra · vlastní publikovaný rozpis</p><div class="fan-analyst-view">'+list+'</div>')+section('Statistické nástroje','<p class="section-sub">Rozbor zápasu se otevírá přímo v aplikaci. Další původní statistické nástroje zůstávají dostupné samostatně během sjednocování.</p><button type="button" data-legacy-analytics>Otevřít původní analytické nástroje</button>');
+}
 async function show(force=false,quiet=false){
   const id=++seq,view=tab;viewBusy=id;
   const rosterLoad=view==='home'&&!rosters?rosterData().catch(()=>null):null;
@@ -550,6 +557,7 @@ async function show(force=false,quiet=false){
     else if(view==='stats'){d=await data(force);const [full,r]=await Promise.all([seasonData(force),rosterData().catch(()=>null)]);html=stats(d,full,r)}
     else if(view==='arena'){d=await data(force);html=await arena(d,force)}
     else if(view==='lineups'){d=await data(force);html=await rosterPage(d,force)}
+    else if(view==='analyst'){d=await data(force);html=analystMatches(d)}
     else{d=await data(force);html=await ({home,games,stats,arena,lineups:rosterPage}[view]||home)(d)}
     if(id===seq){
       if(quiet&&refreshBlocked())return;
@@ -566,7 +574,7 @@ async function show(force=false,quiet=false){
 }
 async function refreshVisible(){
   updateSourceLabel();
-  if(refreshBusy||viewBusy||refreshBlocked()||!['home','games','arena'].includes(tab))return;
+  if(refreshBusy||viewBusy||refreshBlocked()||!['home','games','arena','analyst'].includes(tab))return;
   refreshBusy=true;const id=seq,view=tab;
   try{
     const d=await data(true);
@@ -585,8 +593,22 @@ function openUnifiedClassic(){
  if(localDataOnly)url.searchParams.set('data','local');
  location.assign(url.href);
 }
-const fanRoutes=new Set(['arena','home','games','stats','standings','lineups','goalies','news']);
-function nav(t,recordHistory=true){if(!fanRoutes.has(t))return;const route=t;if(recordHistory&&location.hash!=='#'+route)history.pushState(null,'','#'+route);if(t==='standings'){stat='standings';t='stats'}else if(t==='stats')stat='players';tab=t;document.querySelectorAll('#nav button').forEach(b=>{const active=b.dataset.tab===tab;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo(0,0);show()}
+async function openNativeAnalysis(id,opener){
+ if(!/^\d{6,12}$/.test(String(id)))return;
+ try{
+  await BangerAnalystReport.open(id,opener,{app:$('#fan-app'),get,teamApi});
+ }catch(error){
+  BangerAnalystReport.close();
+  const notice=document.createElement('p');
+  notice.className='section-sub';notice.setAttribute('role','status');
+  notice.textContent='Rozbor se nepodařilo otevřít. Zkus to znovu.';
+  const card=opener.closest('.analyst-list-card');
+  if(card&&!card.querySelector('[role="status"]'))card.appendChild(notice);
+  console.warn('Analyst view unavailable',error);
+ }
+}
+const fanRoutes=new Set(['arena','home','games','stats','standings','lineups','analyst','goalies','news']);
+function nav(t,recordHistory=true){if(!fanRoutes.has(t))return;BangerAnalystReport.close();const route=t;if(recordHistory&&location.hash!=='#'+route)history.pushState(null,'','#'+route);if(t==='standings'){stat='standings';t='stats'}else if(t==='stats')stat='players';tab=t;document.querySelectorAll('#nav button').forEach(b=>{const active=b.dataset.tab===tab;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo(0,0);show()}
 
 window.addEventListener('hashchange',()=>{const route=location.hash.slice(1)||'home';if(fanRoutes.has(route))nav(route,false)});
 
@@ -600,7 +622,7 @@ function swipeTab(order,current,dx,dy,elapsed){
 function installSwipeNavigation(){
   let start=null;
   const blocked='input,select,textarea,label,summary,details,a,[contenteditable],.table-wrap,.date-rail,.table-controls,.control-line,.filters,[data-no-swipe],dialog,button:not(.match-row)';
-  const modalOpen=()=>Boolean(document.querySelector('dialog[open]'));
+  const modalOpen=()=>Boolean(document.querySelector('dialog[open],.analysis-panel'));
   panel.addEventListener('touchstart',e=>{
     start=null;
     if(e.touches.length!==1||modalOpen()||e.target.closest?.(blocked))return;
@@ -631,7 +653,7 @@ function installSwipeNavigation(){
   },{passive:false});
 }
 installSwipeNavigation();
-document.addEventListener('click',e=>{const b=e.target.closest('button,a[data-tab]');if(!b)return;const d=b.dataset;if(d.tab){e.preventDefault();if(d.tab==='lineups'&&['formations','roster'].includes(d.lineupTarget)){lineupView=d.lineupTarget;if(tab==='arena')lineupClub=selected}nav(d.tab)}else if(d.setFavorite!==undefined&&tab==='arena')toggleFavorite();else if(d.refresh!==undefined)show(true);else if(tab==='arena'&&arenaViews.some(([k])=>k===d.arenaView)){arenaView=d.arenaView;show()}else if(['formations','roster'].includes(d.lineupView)&&tab==='lineups'){lineupView=d.lineupView;show()}else if(d.gameDay){date=d.gameDay;filter='all';nav('games')}else if(d.date){date=d.date;filter='all';show()}else if(d.step){date=shift(date,Number(d.step));filter='all';show()}else if(d.filter){filter=d.filter;show()}else if(d.stat){stat=d.stat;term='';statPosition='all';rankDirection=null;statsLimit=30;show()}else if(d.statPosition){statPosition=d.statPosition;statsLimit=30;show()}else if(d.teamGroup){teamGroup=d.teamGroup;show()}else if(d.rankSort){const k=d.rankSort;rankDirection=rankBy===k?(sortDirection(k)==='asc'?'desc':'asc'):defaultDirection(k);rankBy=k;statsLimit=30;show()}else if(d.statsMore!==undefined){statsLimit+=30;show()}else if(d.search!==undefined){term=$('#search')?.value||'';statsLimit=30;show()}else if(d.lang){lang=d.lang;show()}});
+document.addEventListener('click',e=>{const b=e.target.closest('button,a[data-tab]');if(!b)return;const d=b.dataset;if(d.tab){e.preventDefault();if(d.tab==='lineups'&&['formations','roster'].includes(d.lineupTarget)){lineupView=d.lineupTarget;if(tab==='arena')lineupClub=selected}nav(d.tab)}else if(d.legacyAnalytics!==undefined&&tab==='analyst')openUnifiedClassic();else if(d.analyze&&tab==='analyst'&&b.closest('.fan-analyst-view'))openNativeAnalysis(d.analyze,b);else if(d.game&&tab==='analyst'&&b.closest('.fan-analyst-view'))openMatch(d.game);else if(d.setFavorite!==undefined&&tab==='arena')toggleFavorite();else if(d.refresh!==undefined)show(true);else if(tab==='arena'&&arenaViews.some(([k])=>k===d.arenaView)){arenaView=d.arenaView;show()}else if(['formations','roster'].includes(d.lineupView)&&tab==='lineups'){lineupView=d.lineupView;show()}else if(d.gameDay){date=d.gameDay;filter='all';nav('games')}else if(d.date){date=d.date;filter='all';show()}else if(d.step){date=shift(date,Number(d.step));filter='all';show()}else if(d.filter){filter=d.filter;show()}else if(d.stat){stat=d.stat;term='';statPosition='all';rankDirection=null;statsLimit=30;show()}else if(d.statPosition){statPosition=d.statPosition;statsLimit=30;show()}else if(d.teamGroup){teamGroup=d.teamGroup;show()}else if(d.rankSort){const k=d.rankSort;rankDirection=rankBy===k?(sortDirection(k)==='asc'?'desc':'asc'):defaultDirection(k);rankBy=k;statsLimit=30;show()}else if(d.statsMore!==undefined){statsLimit+=30;show()}else if(d.search!==undefined){term=$('#search')?.value||'';statsLimit=30;show()}else if(d.lang){lang=d.lang;show()}});
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='date'){date=t.value;filter='all';show()}else if(t.id==='rank-by'){rankBy=t.value;rankDirection=null;statsLimit=30;show()}else if(t.id==='goalie-club'){goalieClub=t.value;show()}else if(t.id==='club'&&validClub(t.value)){if(tab==='lineups')lineupClub=t.value;else if(tab==='arena'){selected=t.value;try{localStorage.setItem(ARENA_VIEW_KEY,selected)}catch{}}show()}});
 document.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement&&e.target.classList.contains('news-photo')&&e.target.naturalWidth>0)e.target.classList.add('news-photo-ready')},true);
 document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement&&e.target.classList.contains('news-photo'))e.target.remove()},true);

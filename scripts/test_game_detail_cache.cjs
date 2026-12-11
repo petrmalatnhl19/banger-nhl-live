@@ -1,9 +1,9 @@
 "use strict";
 const fs=require("node:fs"),vm=require("node:vm"),assert=require("node:assert/strict");
-const html=fs.readFileSync("classic.html","utf8");
-const a=html.indexOf("const bangerGameDetailCache=new Map();"),b=html.indexOf("function state(v)",a);
+const shared=fs.readFileSync("analyst-shared.js","utf8");
+const a=shared.indexOf("const bangerNhlFeedInflight=new Map();"),b=shared.indexOf("function normalizeGoalieSavePct(",a);
 assert(a>=0&&b>a);
-const code=html.slice(a,b);
+const code=shared.slice(a,b);
 new Function(code);
 assert(code.includes("kind==='game'||kind==='boxscore'"),"cache only game detail sources");
 assert(code.includes("while(bangerGameDetailCache.size>24)"),"bounded cache");
