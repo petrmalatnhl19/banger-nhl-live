@@ -79,6 +79,60 @@ async function checkLocalOnly(browser,compatibility=false){
   }catch(error){console.error('Local preview failure:',await page.locator('#panel').innerText().catch(()=>''));throw error}finally{await page.close()}
 }
 
+async function checkPreferences(browser){
+ const url='http://127.0.0.1:8765/';
+ const a=await browser.newContext({viewport:{width:390,height:800}});
+ const b=await browser.newContext({viewport:{width:390,height:800}});
+ try{
+  const pa=await a.newPage(),pb=await b.newPage();
+  for(const p of [pa,pb]){
+   await p.route('https://raw.githubusercontent.com/**',r=>r.abort());
+   await p.route('**/rest/v1/**',r=>r.fulfill({json:[]}));
+   await p.route('**/functions/v1/nhl-feed?**',r=>r.fulfill({json:{games:[],standings:[],data:[],total:0}}));
+   await p.goto(url+'index.html#arena');
+   await p.locator('#club').waitFor();
+  }
+  await pa.locator('#club').selectOption('BOS');
+  await pa.locator('[data-set-favorite]').click();
+  await pa.waitForFunction(()=>document.querySelector('#favorite-logo').alt==='BOS');
+  await pb.locator('#club').selectOption('TOR');
+  await pb.locator('[data-set-favorite]').click();
+  await pb.waitForFunction(()=>document.querySelector('#favorite-logo').alt==='TOR');
+  await pa.locator('#club').selectOption('NYR');
+  await pa.waitForFunction(()=>document.querySelector('#club')?.value==='NYR');
+  assert.equal(await pa.locator('#favorite-logo').getAttribute('alt'),'BOS');
+  await pa.locator('[data-lineup-target="roster"]').click();
+  await pa.waitForFunction(()=>location.hash==='#lineups'&&document.querySelector('#club')?.value==='NYR');
+  await pa.locator('#club').selectOption('EDM');
+  await pa.waitForFunction(()=>document.querySelector('#club')?.value==='EDM');
+  assert.equal(await pa.locator('#favorite-logo').getAttribute('alt'),'BOS');
+  await pa.locator('#nav button[data-tab="arena"]').click();
+  await pa.waitForFunction(()=>location.hash==='#arena'&&document.querySelector('#club')?.value==='NYR');
+  await pa.reload();
+  await pa.waitForFunction(()=>document.querySelector('#club')?.value==='NYR'&&document.querySelector('#favorite-logo')?.alt==='BOS');
+  assert.equal(await pb.locator('#favorite-logo').getAttribute('alt'),'TOR');
+  assert.equal(await pa.evaluate(()=>localStorage.getItem('banger-favorite-team-v1')),'BOS');
+  assert.equal(await pb.evaluate(()=>localStorage.getItem('banger-favorite-team-v1')),'TOR');
+  await pa.locator('#nav .nav-ext').click();
+  await pa.waitForURL(/classic\.html\?tab=analyst&shell=unified/);
+  await pa.waitForFunction(()=>document.querySelector('#unified-favorite-logo')?.alt==='BOS');
+  await pa.locator('.unified-fan-nav').getByRole('link',{name:'Aréna'}).click();
+  await pa.waitForFunction(()=>document.querySelector('#club')?.value==='NYR'&&document.querySelector('#favorite-logo')?.alt==='BOS');
+  await pa.locator('#club').selectOption('BOS');
+  await pa.locator('[data-set-favorite]').click();
+  await pa.waitForFunction(()=>document.querySelector('#favorite-logo')?.alt==='DAL');
+  assert.equal(await pa.evaluate(()=>localStorage.getItem('banger-favorite-team-v1')),null);
+  assert.equal(await pb.evaluate(()=>localStorage.getItem('banger-favorite-team-v1')),'TOR');
+  // A legacy browsing key must not silently become an explicit favorite.
+  await pa.evaluate(()=>{localStorage.removeItem('banger-arena-last-team-v1');localStorage.setItem('banger-vol2-team','WSH')});
+  await pa.reload();
+  await pa.waitForFunction(()=>document.querySelector('#club')?.value==='WSH');
+  assert.equal(await pa.evaluate(()=>localStorage.getItem('banger-favorite-team-v1')),null);
+  assert.equal(await pa.locator('#favorite-logo').getAttribute('alt'),'DAL');
+  console.log('USER PREFERENCES PASS: two isolated contexts, arena/lineups separation, reload, classic header, reset, legacy browsing migration');
+ }finally{await a.close();await b.close()}
+}
+
 (async () => {
   const browser = await chromium.launch({headless:true});
   await fs.mkdir('unified-nav-screenshots',{recursive:true});
@@ -154,5 +208,6 @@ async function checkLocalOnly(browser,compatibility=false){
     }
     await checkLocalOnly(browser);
     await checkLocalOnly(browser,true);
+    await checkPreferences(browser);
   } finally { await browser.close(); }
 })().catch(err=>{console.error(err);process.exitCode=1;});
