@@ -68,15 +68,15 @@ module.exports = async function testGameLineups(page, assert) {
     try {
       const results=[];
       for(const [away,home] of [['CHI','WPG'],['CGY','NJD']]){
-        await loadLineupProjection({gameState:'FUT',awayTeam:{abbrev:away},homeTeam:{abbrev:home}});
+        await bangerOriginalMatchDetail.loadLineupProjection({gameState:'FUT',awayTeam:{abbrev:away},homeTeam:{abbrev:home}});
         results.push({text:root.innerText,overflow:root.scrollWidth>root.clientWidth+2});
       }
       evidence.jets.publicationProvenance='retained_previous';
       evidence.jets.rosterValidatedThisImport=false;
-      await loadLineupProjection({gameState:'FUT',awayTeam:{abbrev:'CHI'},homeTeam:{abbrev:'WPG'}});
+      await bangerOriginalMatchDetail.loadLineupProjection({gameState:'FUT',awayTeam:{abbrev:'CHI'},homeTeam:{abbrev:'WPG'}});
       results.push({text:root.innerText,overflow:root.scrollWidth>root.clientWidth+2});
       delete evidence.jets;
-      await loadLineupProjection({gameState:'FUT',awayTeam:{abbrev:'CHI'},homeTeam:{abbrev:'WPG'}});
+      await bangerOriginalMatchDetail.loadLineupProjection({gameState:'FUT',awayTeam:{abbrev:'CHI'},homeTeam:{abbrev:'WPG'}});
       results.push({text:root.innerText,overflow:root.scrollWidth>root.clientWidth+2});
       return results;
     } finally {window.fetch=oldFetch;root.remove();}

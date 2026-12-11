@@ -1771,7 +1771,7 @@ const bangerDetailNavigation=createBangerDetailNavigation({
 });
 </script><script src="./original-match-detail.js?v=original-detail-01a"></script><script>
 const bangerOriginalMatchDetail=createBangerOriginalMatchDetail({
-  $,safe,state,dashClubColor,teamLogo,get,bangerDetailNavigation,document,window,location
+  $,safe,state,dashClubColor,teamLogo,get:(...args)=>get(...args),bangerDetailNavigation,document,window,location
 });
 var detail=bangerOriginalMatchDetail.detail,closeArena=bangerOriginalMatchDetail.closeArena;
 Object.defineProperty(window,'bangerActiveDetailGameId',{get:()=>bangerOriginalMatchDetail.activeGameId,configurable:true});

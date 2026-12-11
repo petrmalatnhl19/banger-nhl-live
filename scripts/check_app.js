@@ -89,6 +89,8 @@ const isolatedDetail = detailSandbox.createDetail({
   document: fakeDoc, window: {}, location: {search: ''}
 });
 assert.equal(typeof isolatedDetail.detail, 'function');
+assert.equal(typeof isolatedDetail.loadLineupProjection, 'function');
+assert(html.includes('get:(...args)=>get(...args)'), 'Classic data provider must resolve the current host implementation');
 assert.equal(isolatedDetail.activeGameId, null);
 assert.equal(typeof modal.onclick, 'function');
 assert.deepEqual(detailListeners.map(item => item.type), ['click','keydown']);
