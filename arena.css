@@ -124,3 +124,35 @@
 .fan-analyst-view .analyst-teams img{width:48px;height:48px;object-fit:contain}
 .fan-analyst-view .analyst-list-card p{color:var(--muted);font-size:12px;text-align:center}
 .fan-analyst-view .analyst-list-card button,[data-legacy-analytics]{min-height:44px;font-size:12px;font-weight:800}
+
+/* BANGER 10E — shared report rendered in the fan shell, without global legacy styling. */
+body.fan-native:has(>.analysis-panel){overflow:hidden}
+.fan-native>.analysis-panel{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:12px;background:#020b16e8;overscroll-behavior:contain}
+.fan-native .analysis-card{width:min(920px,100%);max-height:calc(100dvh - 24px);min-width:0;overflow:auto;overscroll-behavior:contain;padding:16px;border:1px solid #82c3d6;border-radius:20px;background:linear-gradient(145deg,#173b51,#091a2b 75%);box-shadow:0 12px 40px #000b;line-height:1.55;scroll-padding-top:62px;overflow-wrap:anywhere}
+.fan-native .analysis-close{position:sticky;top:0;z-index:5;display:block;margin:0 0 10px auto;min-height:44px;background:#102e47;box-shadow:0 4px 12px #0009}
+.fan-native .analysis-content h2{margin:8px 0 14px}
+.fan-native .analysis-content h3{margin:0 0 8px}
+.fan-native .analysis-content p{margin:7px 0 12px}
+.fan-native .analysis-content .tag,.fan-native .analysis-small{font-size:12px;color:#a6c1d2}
+.fan-native .analysis-match,.fan-native .banger-match-score{display:flex;justify-content:space-around;align-items:center;gap:8px;font-size:clamp(20px,5vw,36px);font-weight:850;margin:10px 0;padding:14px;border:1px solid #6f9eb5;border-radius:14px;background:#071a2c}
+.fan-native .analysis-section,.fan-native .analysis-summary,.fan-native .analyst-fold,.fan-native .analyst-extras-drawer{margin:10px 0;padding:12px;min-width:0;border:1px solid #46748b;border-radius:14px;background:#0b2236}
+.fan-native .analysis-content details>summary{cursor:pointer;min-height:30px;font-weight:750;color:#c5efff}
+.fan-native .analysis-content summary small{display:block;color:#a6c1d2;font-weight:500;font-size:12px}
+.fan-native .analyst-fold-body,.fan-native .analyst-extras-drawer-body{padding-top:8px;min-width:0}
+.fan-native .analysis-grid,.fan-native .analyst-mini-grid,.fan-native .analysis-content .metrics,.fan-native .analysis-prob{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));gap:8px;margin:10px 0}
+.fan-native .analysis-grid>div,.fan-native .analysis-prob>div,.fan-native .analyst-mini-grid>div,.fan-native .analysis-content .metric{padding:9px;min-width:0;border:1px solid #46748b;border-radius:12px;background:#102e47}
+.fan-native .analysis-grid strong,.fan-native .analysis-prob strong,.fan-native .analyst-mini-grid strong{display:block;color:#a6e2ef;font-size:20px}
+.fan-native .analysis-meter,.fan-native .analyst-score-track{display:flex;height:8px;border-radius:8px;overflow:hidden;background:#26465b}
+.fan-native .analysis-meter i,.fan-native .analyst-score-track i{display:block;background:#82c3d6}
+.fan-native .analysis-meter i:nth-child(2){background:#a6c1d2}.fan-native .analysis-meter i:nth-child(3){background:#527286}
+.fan-native .analyst-score-row{display:grid;grid-template-columns:54px minmax(0,1fr) 48px;align-items:center;gap:8px;margin:8px 0}
+.fan-native .analysis-content .tablewrap{max-width:100%;overflow:auto}
+.fan-native .analysis-content table{border-collapse:collapse;min-width:100%;font-size:12px}
+.fan-native .analysis-content th,.fan-native .analysis-content td{padding:8px;border-bottom:1px solid #46748b;text-align:left}
+.fan-native .analysis-content img{max-width:100%;object-fit:contain}
+.fan-native .analysis-content button{min-height:44px}
+.fan-native .analysis-content .toolbar,.fan-native .banger-match-actions,.fan-native .ux-analyst-nav{display:flex;flex-wrap:wrap;gap:6px}
+.fan-native .analyst-loading-stage{padding:12px;border:1px solid #46748b;border-radius:14px}
+.fan-native .analyst-skeleton{height:12px;margin:12px 0;background:#27455b;border-radius:8px}
+.fan-native .analyst-skeleton-score{height:52px}
+@media(max-width:480px){.fan-native>.analysis-panel{padding:5px}.fan-native .analysis-card{max-height:calc(100dvh - 10px);padding:10px;border-radius:14px}.fan-native .analysis-section,.fan-native .analyst-fold,.fan-native .analyst-extras-drawer{padding:8px}}
