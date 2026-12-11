@@ -90,6 +90,17 @@
         }
       ]
     },
+    "rangers": {
+      "players": [
+        {
+          "sourceName": "Braden Schneider",
+          "expectedRole": "defense",
+          "sameSurnameInRoster": [],
+          "classification": "not_on_current_roster",
+          "automaticApproval": false
+        }
+      ]
+    },
     "devils": {
       "players": [
         {
@@ -137,6 +148,28 @@
             }
           ],
           "classification": "possible_name_variant_needs_review",
+          "automaticApproval": false
+        }
+      ]
+    },
+    "sabres": {
+      "players": [
+        {
+          "sourceName": "Ryan McLeod",
+          "expectedRole": "forwards",
+          "sameSurnameInRoster": [],
+          "classification": "not_on_current_roster",
+          "automaticApproval": false
+        }
+      ]
+    },
+    "flyers": {
+      "players": [
+        {
+          "sourceName": "Oliver Bonk",
+          "expectedRole": "defense",
+          "sameSurnameInRoster": [],
+          "classification": "not_on_current_roster",
           "automaticApproval": false
         }
       ]
