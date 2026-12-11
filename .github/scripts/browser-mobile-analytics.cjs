@@ -48,6 +48,7 @@ async function check(browser, width) {
     await page.goto("http://127.0.0.1:8765/classic.html", { waitUntil: "domcontentloaded" });
     await page.locator("#dashRefresh").waitFor({ state: "attached" });
     assert.equal(await page.evaluate(()=>typeof window.BangerAnalystListView?.matches),"function");
+    assert.equal(await page.evaluate(()=>typeof window.BangerAnalystDialogView?.open),"function");
     const mobileNav = page.locator("#uxMobileNav");
     const analyst = mobileNav.getByRole("button", { name: "Analytika" });
     const trigger = page.locator(".analyst-list [data-analyze]").first();
@@ -102,12 +103,17 @@ async function check(browser, width) {
     await dialog.waitFor({ state: "detached" });
     assert.equal(await trigger.evaluate(button => document.activeElement === button), true);
     assert.equal(await mobileNav.isVisible(), true);
+    assert.equal(await page.locator(".wrap").evaluate(el=>el.inert),false);
 
     await trigger.click();
     await dialog.locator(".analysis-match").waitFor();
     await page.keyboard.press("Escape");
     await dialog.waitFor({ state: "detached" });
     assert.equal(await trigger.evaluate(button => document.activeElement === button), true);
+    assert.equal(await page.locator(".wrap").evaluate(el=>el.inert),false);
+    // Repeated close must not leave the host inert or create duplicate dialogs.
+    const closed=await page.evaluate(()=>{const app=document.querySelector(".wrap");const instance=BangerAnalystDialogView.open({app,opener:document.activeElement});instance.close();instance.close();return {inert:app.inert,dialogs:document.querySelectorAll(".analysis-panel").length}});
+    assert.deepEqual(closed,{inert:false,dialogs:0});
     assert.deepEqual(errors, []);
     console.log(`PASS UX-04 Analytika ${width} × 530`);
   } finally {
