@@ -3,6 +3,7 @@ const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const vm=require("node:vm");
 const html=fs.readFileSync("classic.html","utf8");
+const detailSource=fs.readFileSync("original-match-detail.js","utf8");
 const begin=html.indexOf("const bangerNavigationTabs=new Set(");
 const end=html.indexOf("function activate(t)",begin);
 assert(begin>=0&&end>begin,"history navigation helpers must exist");
@@ -33,6 +34,6 @@ const initialize=(state,search)=>vm.runInNewContext(initialScript+"\nbangerIniti
 assert.equal(initialize({bangerTab:"games"},"?tab=analyst"),"games","reload restores saved tab");
 assert.equal(initialize(null,"?tab=analyst"),"analyst","initial deep link picks tab directly");
 assert.equal(initialize({bangerTab:"unknown"},"?tab=unknown"),"dashboard","invalid tabs fall back to dashboard");
-assert(html.includes("history.pushState({bangerTab:S.tab||'dashboard',bangerModal:true}"),"opening detail must add Back target");
-assert(html.includes("if(!fromHistory&&history.state?.bangerModal)history.back();"),"manual close must consume modal entry");
+assert(detailSource.includes("history.pushState({bangerTab:S.tab||'dashboard',bangerModal:true}"),"opening detail must add Back target");
+assert(detailSource.includes("if(!fromHistory&&history.state?.bangerModal)history.back();"),"manual close must consume modal entry");
 console.log("STAB-04.2 Android Back navigation regression tests passed");

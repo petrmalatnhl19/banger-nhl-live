@@ -3,7 +3,7 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const html=fs.readFileSync(path.join(__dirname,'..','..','classic.html'),'utf8');
+const html=fs.readFileSync(path.join(__dirname,'..','..','classic.html'),'utf8')+'\n'+fs.readFileSync(path.join(__dirname,'..','..','original-match-detail.js'),'utf8');
 test('DATA-06: lineup projections require valid non-future publication timestamp',()=>{
  assert.ok(html.includes('live.publishedAt&&Number.isFinite(Date.parse(live.publishedAt))'));
  assert.ok(html.includes('Date.now()-Date.parse(live.publishedAt)>=0'));
