@@ -41,3 +41,13 @@ class DisplayRefreshTests(unittest.TestCase):
     def test_low_coverage(self):
         self.diag['candidateCount'] = 100
         with self.assertRaises(ValueError): self.check()
+
+    def test_partial_but_valid_source_cannot_drop_most_upcoming_teams(self):
+        older = self.feed["games"] + [
+            {**self.feed["games"][0], "gameId": number} for number in range(10, 25)]
+        self.previous["games"] = older
+        with self.assertRaisesRegex(ValueError, "omitted 15 still-upcoming goalie rows"):
+            self.check()
+        self.feed["conflicts"] = [{"gameId": str(row["gameId"]), "team": row["team"],
+                                   "reason": "conflicting_status"} for row in older[10:]]
+        self.check()

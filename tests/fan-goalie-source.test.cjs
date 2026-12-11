@@ -37,3 +37,19 @@ test('final starter must match exact NHL game, date, side and explicit official 
   player.starter=false;
   assert.equal(officialFanGoalie(game,'AAA',audit),null);
 });
+
+test('explicit RotoWire news permalink is accepted and bound to the published source',()=>{
+  const f=fixture();
+  const report='https://www.rotowire.com/hockey/headlines/example-will-start-12345';
+  Object.assign(f[2].matches[0],{source:report,confirmationBasis:'explicit_pregame_report',
+    confirmationEvidence:'Example will start.'});
+  Object.assign(f[3].games[0],{...f[2].matches[0]});
+  assert.equal(fanGoalieSource(...f)?.status,'confirmed');
+  assert.equal(fanGoalieSource(...f)?.source,report);
+  f[3].games[0].status='projected';
+  assert.equal(fanGoalieSource(...f)?.source,f[2].source);
+  f[3].games[0].source=f[2].source;
+  assert.equal(fanGoalieSource(...f),null);
+  f[2].matches[0].source=f[3].games[0].source='https://example.com/hockey/headlines/example';
+  assert.equal(fanGoalieSource(...f),null);
+});

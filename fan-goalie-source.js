@@ -22,8 +22,10 @@ function fanGoalieSource(game, team, diagnostic, published, roster, starters, no
   if (row.opponent !== opponent || validated.opponent !== opponent ||
       typeof row.goalie !== 'string' || row.goalie !== validated.goalie ||
       !['confirmed', 'projected'].includes(row.status) ||
-      row.source !== diagnostic.source ||
-      !/^https:\/\/www\.rotowire\.com\/hockey\/starting-goalies\.php(?:\?|$)/.test(row.source) ||
+      !/^https:\/\/www\.rotowire\.com\/hockey\/starting-goalies\.php(?:\?[^#]*)?$/.test(diagnostic.source) ||
+      row.source !== validated.source ||
+      (row.source !== diagnostic.source &&
+       !/^https:\/\/www\.rotowire\.com\/hockey\/headlines\/[a-z0-9-]+$/.test(row.source)) ||
       !roster?.goalies?.some(name => typeof name === 'string' && name.toLowerCase() === row.goalie.toLowerCase())) return null;
   if (Date.parse(row.startTimeUTC) !== start || Date.parse(validated.startTimeUTC) !== start ||
       !['confirmed', 'projected'].includes(validated.status)) return null;
@@ -32,7 +34,8 @@ function fanGoalieSource(game, team, diagnostic, published, roster, starters, no
   const confirmed = row.status === 'confirmed' && validated.status === 'confirmed' &&
     validated.confirmationBasis === 'explicit_pregame_report' &&
     typeof validated.confirmationEvidence === 'string' && validated.confirmationEvidence.trim() && !conflict;
-  return {name: row.goalie, playerId: Number(expectedId), sourceStatus: row.status, status: confirmed ? 'confirmed' : 'projected', checkedAt: diagnostic.checkedAt, source: row.source,
+  const source = confirmed ? row.source : diagnostic.source;
+  return {name: row.goalie, playerId: Number(expectedId), sourceStatus: row.status, status: confirmed ? 'confirmed' : 'projected', checkedAt: diagnostic.checkedAt, source,
     conflict, stale: now - checked > 30 * 60000};
 }
 function officialFanGoalie(game, team, audit) {
