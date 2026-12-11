@@ -10,7 +10,7 @@ const basic = JSON.parse(fs.readFileSync('data/nhl.json', 'utf8'));
 const season = JSON.parse(fs.readFileSync('data/player-stats.json', 'utf8'));
 const clock = new Date(Math.max(Date.parse(basic.updatedAt), Date.parse(season.updatedAt)) + 60000);
 const report = { schemaVersion: 1, sourceSha: execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
-  clock: clock.toISOString(), environment: 'Chromium, loopback Python HTTP server, committed snapshots, external HTTPS blocked, no CPU/network throttling',
+  clock: clock.toISOString(), environment: 'Chromium, loopback Python HTTP server, committed snapshots, external HTTPS blocked, no CPU/network throttling, wall-clock Date only fixed',
   method: '3 cold/warm pairs per viewport; same context for warm navigation, no Playwright routing; 1s settling after home content; counts include local HTTP only; warm is reuse/revalidation under local server, not Pages cache; INP not measured', scenarios: [] };
 const round = v => Math.round(v*100)/100;
 async function measure(page, phase, viewport, repeat) {
@@ -31,6 +31,7 @@ async function measure(page, phase, viewport, repeat) {
     await page.waitForTimeout(1000);
     item.initial = await page.evaluate(()=>{
       const nav = performance.getEntriesByType('navigation')[0];
+      if(!nav)throw new Error('Native PerformanceNavigationTiming unavailable');
       const local = performance.getEntriesByType('resource').filter(e=>new URL(e.name).origin===location.origin);
       const all = [nav,...local].filter(Boolean);
       return {domContentLoadedMs:nav.domContentLoadedEventEnd, fcpMs:performance.getEntriesByName('first-contentful-paint')[0]?.startTime??null,
@@ -62,7 +63,16 @@ async function main(){
       const context=await browser.newContext({viewport:{width,height:844},isMobile:width===390,hasTouch:width===390,timezoneId:'Europe/Prague',serviceWorkers:'block'});
       try{
         const page=await context.newPage();
-        await page.clock.setFixedTime(clock);
+        // Freeze wall-clock dates only. Preserve native Performance and its entry buffers.
+        await page.addInitScript(epoch=>{
+          const RealDate=Date;
+          const FixedDate=new Proxy(RealDate,{
+            apply(){return new RealDate(epoch).toString()},
+            construct(target,args,newTarget){return Reflect.construct(target,args.length?args:[epoch],newTarget)},
+            get(target,key,receiver){return key==='now'?()=>epoch:Reflect.get(target,key,receiver)}
+          });
+          window.Date=FixedDate;
+        },clock.getTime());
         const cdp=await context.newCDPSession(page);
         await cdp.send('Network.enable');
         await cdp.send('Network.setBlockedURLs',{urls:['https://*']});
