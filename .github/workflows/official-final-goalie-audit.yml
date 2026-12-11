@@ -6,6 +6,9 @@ on:
       - 'scripts/test_official_final_goalies.py'
       - '.github/workflows/official-final-goalie-audit.yml'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['data/nhl.json']
   schedule:
     - cron: '17 */6 * * *'
 permissions:
@@ -18,34 +21,58 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check whether official goalie data is due
+        id: due
+        env:
+          REFRESH_EVENT: ${{ github.event_name }}
+        run: |
+          python3 - <<'PYTHON'
+          import json, os
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+          from scripts.validate_goalie_display_refresh import timestamp
+          published = timestamp(json.loads(Path("diagnostics/official-final-goalies.json").read_text())["generatedAt"])
+          due = os.environ["REFRESH_EVENT"] != "push" or not timedelta(0) <= datetime.now(timezone.utc) - published < timedelta(hours=6)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print(f"refresh={str(due).lower()}", file=out)
+          PYTHON
       - uses: actions/setup-python@v5
+        if: steps.due.outputs.refresh == 'true'
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s scripts -p 'test_official_final_goalies.py'
+        if: steps.due.outputs.refresh == 'true'
       - run: python scripts/audit_official_final_goalies.py --days 10
+        if: steps.due.outputs.refresh == 'true'
       - uses: actions/upload-artifact@v4
+        if: steps.due.outputs.refresh == 'true'
         with:
           name: official-final-goalie-audit
           path: diagnostics/official-final-goalies.json
           retention-days: 14
           if-no-files-found: error
       - name: Require a complete NHL collection before publication
+        if: steps.due.outputs.refresh == 'true'
         run: |
           python - <<'PYTHON'
           import json
           from pathlib import Path
           summary = json.loads(Path("diagnostics/official-final-goalies.json").read_text())["summary"]
-          if summary["fetchFailures"] or not summary["finalGames"]:
+          if (summary["fetchFailures"] or not summary["finalGames"]
+                  or summary["withBothGoalieParticipants"] != summary["finalGames"]):
               raise SystemExit(f"Final goalie audit incomplete: {summary}")
           PYTHON
       - name: Propose verified audit for GitHub Pages
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: steps.due.outputs.refresh == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ secrets.LINEUPS_PR_TOKEN }}
           base: main
           branch: automation/official-final-goalie-audit
-          draft: true
+          draft: false
+          delete-branch: true
           title: Refresh verified official NHL final goalies
           commit-message: Refresh verified official NHL final goalies
           body: Review official final-game starter evidence and required checks before publication.

@@ -32,9 +32,28 @@ function fanGoalieSource(game, team, diagnostic, published, roster, starters, no
   const confirmed = row.status === 'confirmed' && validated.status === 'confirmed' &&
     validated.confirmationBasis === 'explicit_pregame_report' &&
     typeof validated.confirmationEvidence === 'string' && validated.confirmationEvidence.trim() && !conflict;
-  return {name: row.goalie, sourceStatus: row.status, status: confirmed ? 'confirmed' : 'projected', checkedAt: diagnostic.checkedAt, source: row.source,
+  return {name: row.goalie, playerId: Number(expectedId), sourceStatus: row.status, status: confirmed ? 'confirmed' : 'projected', checkedAt: diagnostic.checkedAt, source: row.source,
     conflict, stale: now - checked > 30 * 60000};
 }
+function officialFanGoalie(game, team, audit) {
+  if (!['OFF', 'FINAL'].includes(game?.gameState) ||
+      audit?.source !== 'official_nhl_final_boxscore') return null;
+  const games = Array.isArray(audit.games) ? audit.games : [];
+  const matches = games.filter(row => row?.gameId === game.id && row.gameDate === game.gameDate);
+  if (matches.length !== 1) return null;
+  const row = matches[0];
+  if (row.away?.team !== game.awayTeam?.abbrev || row.home?.team !== game.homeTeam?.abbrev) return null;
+  const side = [row.away, row.home].find(entry => entry.team === team);
+  if (!side?.starterVerified || !Array.isArray(side.participants)) return null;
+  const starters = side.participants.filter(player => player?.starter === true);
+  const player = starters[0];
+  if (starters.length !== 1 || player.playerId !== side.startingGoalieId ||
+      !Number.isSafeInteger(player.playerId) || player.playerId <= 0 ||
+      typeof player.name !== 'string' || !player.name.trim()) return null;
+  return {name: player.name, playerId: player.playerId, status: 'started',
+    source: 'https://www.nhl.com/gamecenter/' + game.id + '/boxscore'};
+}
+
 function fanGoalieText(observation) {
   if (!observation) return 'Žádný ověřitelný údaj zdroje pro tento zápas.';
   const state = observation.stale ? 'Starší údaj (aktuálnost neověřena)' : 'Údaj zdroje';
@@ -78,4 +97,4 @@ async function loadFanGoaliePanel(game, root, read = readFanGoalieFile, now = Da
     root.appendChild(card);
   }
 }
-if (typeof module !== 'undefined') module.exports = {fanGoalieSource, fanGoalieText, loadFanGoaliePanel};
+if (typeof module !== 'undefined') module.exports = {fanGoalieSource, fanGoalieText, loadFanGoaliePanel, officialFanGoalie};

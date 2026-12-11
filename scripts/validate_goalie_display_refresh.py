@@ -11,12 +11,12 @@ def timestamp(value):
     return result
 
 
-def validate(feed, diagnostic, previous, now):
+def validate(feed, diagnostic, previous, now, *, max_check_age=dt.timedelta(minutes=30)):
     updated = timestamp(feed['updatedAt'])
     checked = timestamp(diagnostic['checkedAt'])
     if not timestamp(previous['updatedAt']) < updated <= now:
         raise ValueError('non-monotonic or future export')
-    if not timestamp(previous['updatedAt']) < checked <= updated or not now - dt.timedelta(minutes=30) <= checked:
+    if not timestamp(previous['updatedAt']) < checked <= updated or now - checked > max_check_age or updated - checked > dt.timedelta(minutes=30):
         raise ValueError('stale or future source check')
     rows = feed['games']
     candidates, matched = diagnostic['candidateCount'], diagnostic['matchedCount']

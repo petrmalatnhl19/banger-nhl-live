@@ -23,6 +23,7 @@ jobs:
           trap 'kill "$server"' EXIT
           for n in {1..20}; do curl -fsS http://127.0.0.1:8765/ -o /dev/null && break; sleep 1; done
           node .github/scripts/browser-fan-baseline.cjs
+          node .github/scripts/browser-native-performance.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -1,8 +1,10 @@
 """Read-only Actions health monitor. No dispatch or database credentials."""
 import datetime as dt
 import json
+import http.client
 import os
 import statistics
+import time
 import urllib.request
 import urllib.parse
 import zipfile
@@ -90,6 +92,18 @@ def followup_latency(imports, diagnostics):
         if next_start is not None: values.append(seconds(next_start,end))
     return stats(values)
 
+def read_history_page(req):
+    """Retry a truncated or interrupted read, never accept partial JSON."""
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=20) as response:
+                return json.load(response)
+        except (http.client.IncompleteRead, TimeoutError, ConnectionResetError):
+            if attempt == 2:
+                raise
+            time.sleep(2**attempt)
+
+
 def fetch_runs(repo, workflow, since, now, token):
     # Split into daily windows to stay below GitHub's 1000-result search cap.
     rows = []
@@ -101,8 +115,7 @@ def fetch_runs(repo, workflow, since, now, token):
             query = urllib.parse.urlencode({'branch':'main','created':f'{cursor.isoformat()}..{end.isoformat()}', 'per_page':100,'page':page})
             url = f'https://api.github.com/repos/{repo}/actions/workflows/{workflow}/runs?{query}'
             req = urllib.request.Request(url, headers={'Authorization': 'Bearer '+token,'Accept':'application/vnd.github+json'})
-            with urllib.request.urlopen(req, timeout=20) as response:
-                result = json.load(response)
+            result = read_history_page(req)
             batch = result['workflow_runs']
             collected.extend(batch)
             if len(batch)<100: break
@@ -123,13 +136,13 @@ def main():
             rows, complete = fetch_runs(os.environ['GITHUB_REPOSITORY'], workflow, since, now, os.environ['GH_TOKEN'])
             if complete: histories[workflow] = rows
             result['components'][workflow] = inspect(rows, now, since, interval, offset, complete, workflow)
-        except (OSError, ValueError, KeyError) as exc:
+        except (OSError, ValueError, KeyError, http.client.IncompleteRead) as exc:
             result['components'][workflow] = {'state':'history_unavailable', 'error_type':type(exc).__name__, 'history_complete':False}
     result['observed_followup_seconds'] = {name: followup_latency(histories['core43-starter-feed.yml'], histories[name])
         for name in histories if name in ('core43-pregame-readiness.yml','core43-v2-automatic-dryrun.yml') and 'core43-starter-feed.yml' in histories}
     try:
         result['source_freshness'] = read_receipt(os.environ['GITHUB_REPOSITORY'], histories.get('core43-rotowire-observations.yml', []), now, os.environ['GH_TOKEN'])
-    except (OSError, ValueError, KeyError, TypeError, zipfile.BadZipFile) as exc:
+    except (OSError, ValueError, KeyError, TypeError, zipfile.BadZipFile, http.client.IncompleteRead) as exc:
         result['source_freshness'] = {'state':'not_measured','reason':'receipt_unavailable','error_type':type(exc).__name__,'age_seconds':None}
     result['source_freshness']['observation_workflow_success_age_seconds'] = result['components']['core43-rotowire-observations.yml'].get('success_age_seconds')
     print(json.dumps(result, indent=2))

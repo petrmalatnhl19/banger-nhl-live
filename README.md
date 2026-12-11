@@ -1,36 +1,42 @@
 # BANGER NHL LIVE
 
-Webová aplikace pro sledování NHL: zápasy, statistiky, detail utkání, reporty a český komentář.
+Neoficiální fanouškovská aplikace pro sledování NHL, výsledků, statistik, sestav, brankářů a klubové historie.
 
-**Živá aplikace:** https://petrmalatnhl19.github.io/banger-nhl-live/
+**[Živá aplikace](https://petrmalatnhl19.github.io/banger-nhl-live/)** · [GitHub](https://github.com/petrmalatnhl19/banger-nhl-live)
 
-## Audit – plán úprav mimo predikční CORE
+## Současná architektura
 
-Predikční modely CORE 3.x–4.3 jsou mimo rozsah následujících úprav. Neměnit jejich váhy, výpočty ani historické predikce.
+Hlavní vstup je `index.html` s grafikou Volume 2 a osmi nativními sekcemi: Aréna, Domů, Zápasy, Statistiky, Sestavy, Analytika, Brankáři, Novinky. Původní `classic.html` zůstává kompatibilním vstupem pro dosud nepřevedené nástroje; nesmí být odstraněn bez inventáře jeho funkcí a závislostí.
 
-### 1. Spolehlivost a testy (nejvyšší priorita)
-- [ ] Opravit zastaralé automatické testy, které předpokládají jediný inline skript v `index.html`.
-- [ ] Ověřit úspěšný build a nasazení GitHub Pages.
-- [ ] Zkontrolovat stav načítání při přechodu z detailu zápasu zpět na úvodní stránku.
-- [ ] Ošetřit chyby API a závody starších/novějších odpovědí při rychlém přepínání.
-- [ ] Otestovat mobilní navigaci, detail zápasu a prázdné/chybové stavy.
+- `arena.js`, `arena.css`, `art.css`: hlavní fanouškovské rozhraní.
+- `match-center.js`, `match-center.css`: detail utkání.
+- `analyst-*.js`, `core-performance.js`, `expanded-stats.js`: existující analytické a statistické zobrazení; výpočetní logika je mimo rozsah konsolidace.
+- `styles/unified-shell.css`: společný vzhled; `styles/vol2-theme.css`: kompatibilní klasické rozhraní.
+- `data/`: publikované veřejné NHL snímky; kořenové JSON soubory: sestavy, soupisky, brankáři a novinky.
+- `scripts/`, `.github/workflows/`, `tests/`: importy, validace, testy a chráněná publikace.
+- `scheduler/public-nhl/`: oddělený plánovač veřejných dat. Provozní konfiguraci ověřovat nezávisle na zdrojovém kódu.
 
-### 2. Uživatelské rozhraní
-- [ ] Zjednodušit hierarchii hlavních záložek a jasně oddělit Statistiky od Analytiky.
-- [ ] Odstranit duplicitní informace a panely v detailu zápasu.
-- [ ] Zpřehlednit podrobný report a vysvětlivky metrik.
-- [ ] Zachovat kompaktní, čitelné mobilní karty a stávající vizuální styl.
+## Dokumentace a provoz
 
-### 3. Technický úklid
-- [ ] Rozdělit velký `index.html` do modulů po malých bezpečných změnách.
-- [ ] Postupně sjednotit CSS a omezit překrývající se `!important`.
-- [ ] Prověřit opakované požadavky a bezpečné vykreslování dynamického HTML.
-- [ ] Po každé změně provést regresní kontrolu.
+- [Aktuální mapa architektury a provozu](docs/PRODUCTION_ARCHITECTURE.md)
+- [Inventář otevřených PR – 13B](docs/CONSOLIDATION_PR_INVENTORY.md)
+- [Technické poznámky plánovače veřejných dat](scheduler/public-nhl/README.md) (historický vývoj, ne potvrzení aktuálních provozních přepínačů)
+- [Historický předintegrační release checklist](docs/UNIFICATION_RELEASE_CHECKLIST.md)
 
-## Pravidla bezpečného vývoje
+## Lokální kontrola
 
-1. Před změnou ověřit aktuální stav v repozitáři.
-2. Každou úpravu držet co nejmenší a nesouvisející části neměnit.
-3. Odlišovat **uloženo do GitHubu**, **nasazeno** a **ověřeno v prohlížeči**.
-4. Neoznačovat úkol za dokončený bez odpovídajícího testu.
-5. Zachovat aktuální chování CORE a jejich archivovaných predikcí.
+Pro statický náhled z kořene repozitáře: `python3 -m http.server 8000`, poté otevřít `http://localhost:8000/`. Prohlížeč může potřebovat dostupnost veřejných datových a obrazových zdrojů; tento náhled není produkční test.
+
+Základní kontrola po instalaci odpovídajících verzí Node/Python:
+
+```sh
+node scripts/test_canonical_assets.cjs
+node --test tests/nhl-snapshot.test.mjs tests/player-stats.test.mjs
+python3 -m unittest scripts.test_public_nhl_merge_policy scripts.test_public_nhl_review scripts.test_public_nhl_metadata
+```
+
+Úplné požadavky a prohlížečové testy jsou v [frontend-smoke.yml](.github/workflows/frontend-smoke.yml) a [fan-baseline.yml](.github/workflows/fan-baseline.yml).
+
+## Bezpečný vývoj
+
+Chránit aktuální data, dostupnost aplikace a uživatelské preference. Každý PR má mít omezený rozsah, ověřený head, úspěšné relevantní CI a kontrolu souběžné publikace. Odlišovat uloženo, otestováno, sloučeno, nasazeno a produkčně ověřeno. Neměnit existující výpočetní logiku, historické záznamy, výzkumné větve, databázové schéma, klíče ani plánovač bez samostatného schválení a prokázané potřeby. Nepoužívat force push na main.

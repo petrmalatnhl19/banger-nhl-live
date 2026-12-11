@@ -1,7 +1,11 @@
 import datetime as dt
+import contextlib
+import http.client
+import io
+import json
 import unittest
 from unittest.mock import patch
-from scripts.core43_scheduler_watchdog import inspect, stamp, followup_latency, fetch_runs, expected_slots
+from scripts.core43_scheduler_watchdog import inspect, stamp, followup_latency, fetch_runs, expected_slots, main
 
 NOW = stamp('2026-12-01T10:00:00Z')
 SINCE = NOW-dt.timedelta(hours=1)
@@ -75,6 +79,59 @@ class WatchdogTests(unittest.TestCase):
         with patch('urllib.request.urlopen', side_effect=PermissionError):
             with self.assertRaises(PermissionError):
                 fetch_runs('owner/repo','workflow.yml',SINCE,NOW,'placeholder')
+
+    def test_truncated_page_retried_without_duplicate_rows(self):
+        class Truncated(io.BytesIO):
+            def read(self, *args):
+                raise http.client.IncompleteRead(b'', 26693)
+        valid = io.BytesIO(json.dumps({'workflow_runs':[run()], 'total_count':1}).encode())
+        with patch('urllib.request.urlopen', side_effect=[Truncated(), valid]) as request, \
+                patch('scripts.core43_scheduler_watchdog.time.sleep') as delay:
+            rows, complete = fetch_runs('owner/repo','workflow.yml',SINCE,NOW,'placeholder')
+        self.assertTrue(complete)
+        self.assertEqual(rows,[run()])
+        self.assertEqual(request.call_count,2)
+        self.assertEqual(request.call_args_list[0],request.call_args_list[1])
+        delay.assert_called_once_with(1)
+
+    def test_truncated_page_exhausts_three_attempts(self):
+        with patch('urllib.request.urlopen', side_effect=http.client.IncompleteRead(b'', 9)) as request, \
+                patch('scripts.core43_scheduler_watchdog.time.sleep') as delay:
+            with self.assertRaises(http.client.IncompleteRead):
+                fetch_runs('owner/repo','workflow.yml',SINCE,NOW,'placeholder')
+        self.assertEqual(request.call_count,3)
+        self.assertEqual([call.args for call in delay.call_args_list],[(1,),(2,)])
+
+    def test_timeout_retried(self):
+        valid = io.BytesIO(b'{"workflow_runs":[],"total_count":0}')
+        with patch('urllib.request.urlopen', side_effect=[TimeoutError(),valid]) as request, \
+                patch('scripts.core43_scheduler_watchdog.time.sleep'):
+            self.assertEqual(fetch_runs('owner/repo','workflow.yml',SINCE,NOW,'placeholder'),([],True))
+        self.assertEqual(request.call_count,2)
+
+    def test_permission_error_is_not_retried(self):
+        with patch('urllib.request.urlopen', side_effect=PermissionError) as request, \
+                patch('scripts.core43_scheduler_watchdog.time.sleep') as delay:
+            with self.assertRaises(PermissionError):
+                fetch_runs('owner/repo','workflow.yml',SINCE,NOW,'placeholder')
+        self.assertEqual(request.call_count,1)
+        delay.assert_not_called()
+
+    def test_unavailable_history_is_reported_without_dispatch(self):
+        output=io.StringIO()
+        with patch.dict('os.environ',{'GITHUB_REPOSITORY':'owner/repo','GH_TOKEN':'placeholder'}), \
+                patch('scripts.core43_scheduler_watchdog.fetch_runs', side_effect=http.client.IncompleteRead(b'',9)), \
+                patch('scripts.core43_scheduler_watchdog.read_receipt', side_effect=http.client.IncompleteRead(b'',9)), \
+                contextlib.redirect_stdout(output):
+            main()
+        report=json.loads(output.getvalue())
+        self.assertEqual(report['mode'],'monitor_only')
+        self.assertFalse(report['automatic_dispatch'])
+        self.assertFalse(report['archive_writes'])
+        self.assertTrue(all(not c['history_complete'] and c['state']=='history_unavailable'
+                            for c in report['components'].values()))
+        self.assertEqual(report['source_freshness']['state'],'not_measured')
+        self.assertEqual(report['source_freshness']['error_type'],'IncompleteRead')
 
     def test_candidate_blocked_by_active_run(self):
         self.assertFalse(self.check([run(status='queued',conclusion=None)])['fallback']['candidate'])
