@@ -164,14 +164,37 @@ function bangerGetPlayByPlay(id){
 }
 let czTimer=null,czToken=0;
 function startCzechCommentary(id){czToken++;if(czTimer)clearInterval(czTimer);const token=czToken;let loading=false,lastSignature='',lastErrorTime=0;const load=async()=>{if(loading)return;loading=true;const root=$('commentaryFeed');if(!root||token!==czToken)return;try{const d=await bangerGetPlayByPlay(id);if(token!==czToken||!$('commentaryFeed'))return;
+const arenaState=document.querySelector('#arenaBody .arena-state');
 const arenaClock=document.querySelector('#arenaBody .arena-clock');
-const arenaPeriod=document.querySelector('#arenaBody .arena-status>span:nth-child(2)');
+const arenaPeriod=document.querySelector('#arenaBody .arena-status>span:nth-child(2):not(.arena-clock)');
 const feedClock=d.clock?.timeRemaining;
 const feedPeriod=d.periodDescriptor?.number;
-if(arenaClock&&typeof feedClock==='string'&&/^\d{1,2}:\d{2}$/.test(feedClock))arenaClock.textContent='⏱ '+feedClock;
-if(arenaPeriod&&Number.isInteger(feedPeriod)&&feedPeriod>0){
- const periodType=d.periodDescriptor?.periodType;
- arenaPeriod.textContent=periodType==='OT'?'Prodloužení':periodType==='SO'?'Nájezdy':feedPeriod+'. třetina';
+const feedState=String(d.gameState||'');
+const liveHeader=arenaState?.classList.contains('arena-state-live');
+// Reuse the official play-by-play polling; never overwrite a finished or planned
+// landing with a stale live response, or accept a response for another game.
+const validLiveFeed=liveHeader&&String(d.id)===String(id)&&['LIVE','CRIT','FINAL','OFF'].includes(feedState);
+if(validLiveFeed){
+ const score=document.querySelector('#arenaBody .arenanum');
+ const awayScore=d.awayTeam?.score,homeScore=d.homeTeam?.score;
+ if(score&&Number.isInteger(awayScore)&&awayScore>=0&&Number.isInteger(homeScore)&&homeScore>=0){
+  score.textContent=awayScore+' : '+homeScore;
+ }
+ if(['FINAL','OFF'].includes(feedState)){
+  arenaState.classList.remove('arena-state-live');
+  arenaState.textContent=d.periodDescriptor?.periodType==='OT'?'KONEC PO PRODLOUŽENÍ':d.periodDescriptor?.periodType==='SO'?'KONEC PO NÁJEZDECH':'KONEC';
+  arenaPeriod?.remove();
+  arenaClock?.remove();
+ }else{
+  if(arenaClock&&typeof feedClock==='string'&&/^\d{1,2}:\d{2}$/.test(feedClock))arenaClock.textContent='⏱ '+feedClock;
+  if(arenaPeriod&&Number.isInteger(feedPeriod)&&feedPeriod>0){
+   const periodType=d.periodDescriptor?.periodType;
+   arenaPeriod.textContent=periodType==='OT'?'Prodloužení':periodType==='SO'?'Nájezdy':feedPeriod+'. třetina';
+  }
+ }
+ const shots=document.querySelector('#arenaBody .ux-match-fact:nth-child(2) strong');
+ const awayShots=d.awayTeam?.sog,homeShots=d.homeTeam?.sog;
+ if(shots&&Number.isInteger(awayShots)&&awayShots>=0&&Number.isInteger(homeShots)&&homeShots>=0)shots.textContent=awayShots+' : '+homeShots;
 }
 const signature=JSON.stringify([d.gameState,d.periodDescriptor,d.awayTeam?.score,d.homeTeam?.score,d.awayTeam?.sog,d.homeTeam?.sog,d.rosterSpots,d.plays]);const sameFeed=signature===lastSignature&&root.querySelector('.bv-panel');
 const fullTeamNames={"ANA":"Anaheim Ducks","BOS":"Boston Bruins","BUF":"Buffalo Sabres","CAR":"Carolina Hurricanes","CBJ":"Columbus Blue Jackets","CGY":"Calgary Flames","CHI":"Chicago Blackhawks","COL":"Colorado Avalanche","DAL":"Dallas Stars","DET":"Detroit Red Wings","EDM":"Edmonton Oilers","FLA":"Florida Panthers","LAK":"Los Angeles Kings","LA":"Los Angeles Kings","MIN":"Minnesota Wild","MTL":"Montreal Canadiens","NJD":"New Jersey Devils","NSH":"Nashville Predators","NYI":"New York Islanders","NYR":"New York Rangers","OTT":"Ottawa Senators","PHI":"Philadelphia Flyers","PIT":"Pittsburgh Penguins","SEA":"Seattle Kraken","SJS":"San Jose Sharks","SJ":"San Jose Sharks","STL":"St. Louis Blues","TBL":"Tampa Bay Lightning","TB":"Tampa Bay Lightning","TOR":"Toronto Maple Leafs","UTA":"Utah Mammoth","UTAH":"Utah Mammoth","VAN":"Vancouver Canucks","VGK":"Vegas Golden Knights","WPG":"Winnipeg Jets","WSH":"Washington Capitals","WAS":"Washington Capitals"};const teamFull=t=>{const code=String(t?.abbrev||'').toUpperCase();const place=t?.placeName?.default||t?.placeName||'';const common=t?.commonName?.default||t?.commonName||'';const apiName=t?.name?.default||t?.name||'';return fullTeamNames[code]||String(apiName||[place,common].filter(Boolean).join(' ')||code||'Neznámý tým')};const rules=window.BangerCommentaryFacts;
