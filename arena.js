@@ -28,7 +28,7 @@ function toggleFavorite(){
  try{if(favorite)localStorage.setItem(FAVORITE_KEY,favorite);else localStorage.removeItem(FAVORITE_KEY)}catch{}
  setLogo();show();
 }
-window.addEventListener('storage',e=>{if(e.key===FAVORITE_KEY||e.key===null){favorite=readClub(FAVORITE_KEY);setLogo();if(tab==='arena'||tab==='stats')show()}});
+window.addEventListener('storage',e=>{if(e.key===FAVORITE_KEY||e.key===null){favorite=readClub(FAVORITE_KEY);setLogo();if(tab==='arena'||tab==='stats')show();else if(tab==='advanced')window.BangerExpandedStats?.refreshFavorite()}});
 
 // RELIABILITY 01: monotonic validated snapshots; share overlapping requests.
 let dataPending=null,dataFailed=false,dataSource=null;
@@ -542,7 +542,7 @@ function analystMatches(d){
  const dates=[today(),shift(today(),1)];
  const items=dates.flatMap(day=>(d.scores[day]||[]).map(g=>({...g,analysisDate:day})));
  const list=items.length?BangerAnalystListView.matches(items,esc,code=>'https://assets.nhle.com/logos/nhl/svg/'+encodeURIComponent(code)+'_dark.svg'):BangerAnalystListView.empty();
- return section('Analýza zápasů NHL','<p class="section-sub">Dnes a zítra · vlastní publikovaný rozpis</p><div class="fan-analyst-view">'+list+'</div>')+'<div id="fan-core-performance"></div>'+section('Statistické nástroje','<p class="section-sub">Rozbor zápasu i přehled výkonnosti jsou přímo v aplikaci. Další původní nástroje zůstávají dostupné během sjednocování.</p><button type="button" data-legacy-analytics>Otevřít původní analytické nástroje</button>');
+ return section('Analýza zápasů NHL','<p class="section-sub">Dnes a zítra · vlastní publikovaný rozpis</p><div class="fan-analyst-view">'+list+'</div>')+'<div id="fan-core-performance"></div>'+section('Statistické nástroje','<p class="section-sub">Rozbor zápasu i přehled výkonnosti jsou přímo v aplikaci. Další původní nástroje zůstávají dostupné během sjednocování.</p><button type="button" data-tab="advanced">Rozšířené statistiky NHL</button> <button type="button" data-legacy-analytics>Otevřít původní analytické nástroje</button>');
 }
 async function show(force=false,quiet=false){
   const id=++seq,view=tab;viewBusy=id;
@@ -557,6 +557,7 @@ async function show(force=false,quiet=false){
     else if(view==='stats'){d=await data(force);const [full,r]=await Promise.all([seasonData(force),rosterData().catch(()=>null)]);html=stats(d,full,r)}
     else if(view==='arena'){d=await data(force);html=await arena(d,force)}
     else if(view==='lineups'){d=await data(force);html=await rosterPage(d,force)}
+    else if(view==='advanced')html='<button type="button" data-tab="analyst">← Analytika</button><div id="fan-expanded-status" class="section-sub" role="status"></div><section id="fan-expanded-stats" class="section"></section>';
     else if(view==='analyst'){d=await data(force);html=analystMatches(d)}
     else{d=await data(force);html=await ({home,games,stats,arena,lineups:rosterPage}[view]||home)(d)}
     if(id===seq){
@@ -564,6 +565,7 @@ async function show(force=false,quiet=false){
       const scroll=window.scrollY;
       const retainedCore=quiet&&view==='analyst'?panel.querySelector('#corePerformancePanel'):null;
       panel.innerHTML=html;renderedStamp=d?.updatedAt||'';renderedDay=today();
+      if(view==='advanced')BangerExpandedStats.mount($('#fan-expanded-stats'),{status:$('#fan-expanded-status'),active:()=>tab==='advanced',favorite:()=>favorite});
       if(view==='analyst'){
         const target=$('#fan-core-performance');
         if(retainedCore&&target)target.appendChild(retainedCore);
@@ -613,8 +615,8 @@ async function openNativeAnalysis(id,opener){
   console.warn('Analyst view unavailable',error);
  }
 }
-const fanRoutes=new Set(['arena','home','games','stats','standings','lineups','analyst','goalies','news']);
-function nav(t,recordHistory=true){if(!fanRoutes.has(t))return;BangerAnalystReport.close();const route=t;if(recordHistory&&location.hash!=='#'+route)history.pushState(null,'','#'+route);if(t==='standings'){stat='standings';t='stats'}else if(t==='stats')stat='players';tab=t;document.querySelectorAll('#nav button').forEach(b=>{const active=b.dataset.tab===tab;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo(0,0);show()}
+const fanRoutes=new Set(['arena','home','games','stats','standings','lineups','analyst','advanced','goalies','news']);
+function nav(t,recordHistory=true){if(!fanRoutes.has(t))return;BangerAnalystReport.close();const route=t;if(recordHistory&&location.hash!=='#'+route)history.pushState(null,'','#'+route);if(t==='standings'){stat='standings';t='stats'}else if(t==='stats')stat='players';tab=t;document.querySelectorAll('#nav button').forEach(b=>{const active=b.dataset.tab===(tab==='advanced'?'analyst':tab);b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo(0,0);show()}
 
 window.addEventListener('hashchange',()=>{const route=location.hash.slice(1)||'home';if(fanRoutes.has(route))nav(route,false)});
 
