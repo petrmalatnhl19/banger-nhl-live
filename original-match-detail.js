@@ -163,7 +163,7 @@ function bangerGetPlayByPlay(id){
  return request;
 }
 let czTimer=null,czToken=0;
-function startCzechCommentary(id){czToken++;if(czTimer)clearInterval(czTimer);const token=czToken;let loading=false,lastSignature='',lastErrorTime=0;const load=async()=>{if(loading)return;loading=true;const root=$('commentaryFeed');if(!root||token!==czToken)return;try{const d=await bangerGetPlayByPlay(id);if(token!==czToken||!bangerIsCurrentDetail(id,'commentaryFeed',root)||String(d.id)!==String(id))return;
+function startCzechCommentary(id){czToken++;if(czTimer)clearInterval(czTimer);const token=czToken;let loading=false,lastSignature='',lastErrorTime=0;const load=async()=>{if(loading)return;loading=true;const root=$('commentaryFeed');if(!root||token!==czToken)return;try{const d=await bangerGetPlayByPlay(id);if(token!==czToken||!$('commentaryFeed'))return;if(!bangerIsCurrentDetail(id,'commentaryFeed',root)||String(d.id)!==String(id))return;
 const arenaState=document.querySelector('#arenaBody .arena-state');
 const arenaClock=document.querySelector('#arenaBody .arena-clock');
 const arenaPeriod=document.querySelector('#arenaBody .arena-status>span:nth-child(2):not(.arena-clock)');
