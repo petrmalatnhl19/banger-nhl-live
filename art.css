@@ -669,8 +669,8 @@ body{
 .stat-person{display:flex;align-items:center;gap:6px;text-align:left;white-space:normal;min-width:115px;max-width:155px}
 .stat-person img{width:38px;height:38px;flex:none;object-fit:contain;object-position:center bottom}
 .stats-more{width:100%;margin-top:8px;font-size:13px}
-@media(min-width:700px){.stat-podium-face,.stat-podium-face img{height:130px}.stat-podium strong{font-size:16px}.stat-podium-value{font-size:30px}}
-@media(forced-colors:active){.stat-podium{background:Canvas;border:1px solid CanvasText}.stat-podium-value{color:CanvasText}}
+@media(min-width:700px){.stat-podium-face,.stat-podium-face img{height:130px}}
+@media(forced-colors:active){.stat-podium{background:Canvas;border:1px solid CanvasText}}
 
 /* ART 36R1 — compact broadcast statistics. Keep data, navigation and mobile
    performance unchanged; only the statistics screen receives these rules. */
@@ -898,7 +898,7 @@ body{
 .club-arena-page .arena-history-link{display:block;color:#9be2ef;font-size:11px;font-weight:750;margin:5px 0;text-decoration:none}
 .club-arena-page .arena-record-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
 .club-arena-page .arena-record-links .arena-history-link{margin:0;padding:8px;border:1px solid #456e82;border-radius:8px;background:#10293b;line-height:1.3}
-@media(min-width:700px){.club-arena-page .section{padding:14px}.club-arena-page .club-hero>.mini-logo{width:160px;height:160px}.club-arena-page .arena-metrics{grid-template-columns:repeat(5,minmax(0,1fr))}.club-arena-page .arena-player-grid .stat-podium-face{height:130px}.club-arena-page .arena-player-grid .stat-podium strong{font-size:15px}}
+@media(min-width:700px){.club-arena-page .section{padding:14px}.club-arena-page .club-hero>.mini-logo{width:160px;height:160px}.club-arena-page .arena-player-grid .stat-podium-face{height:130px}.club-arena-page .arena-player-grid .stat-podium strong{font-size:15px}}
 @media(max-width:350px){.club-arena-page .club-hero>.mini-logo{width:100px;height:100px}.club-arena-page .arena-player-grid .stat-podium-face{height:68px}.club-arena-page .arena-player-grid .stat-podium strong{font-size:10px}}
 @media(forced-colors:active){.club-arena-page .club-hero,.club-arena-page .arena-metric,.club-arena-page .arena-actions button,.club-arena-page .arena-cup,.club-arena-page .arena-cup-years span,.club-arena-page .arena-award,.club-arena-page .arena-record-links .arena-history-link{background:Canvas;color:CanvasText;border:1px solid CanvasText;box-shadow:none}.club-arena-page .arena-metric strong,.club-arena-page .arena-cup strong,.club-arena-page .arena-cup span,.club-arena-page .arena-award-year{color:CanvasText}}
 
@@ -976,7 +976,6 @@ body{
 .club-arena-page .arena-jersey-back{display:block;width:100%;max-width:138px;height:auto;aspect-ratio:144/128;overflow:visible}
 .club-arena-page .arena-retired>span{font-size:11px;line-height:1.2;overflow-wrap:anywhere;min-width:0}
 @media(min-width:700px){.club-arena-page .arena-jersey-back{max-width:164px}}
-@media(max-width:350px){.club-arena-page .arena-retired>span{font-size:10px}}
 
 /* ART 38R6 — premium fabric and original trophy, compact source panel. */
 .club-arena-page .arena-retired{padding:4px 3px 6px;grid-template-rows:auto minmax(1.3em,auto);gap:1px;align-content:start;background:radial-gradient(ellipse at 50% 30%,#214657,#0a2031 80%)}
@@ -995,7 +994,7 @@ body{
 .club-arena-page .arena-history-sources summary{cursor:pointer;font-size:11px;font-weight:700;color:#a8c9da}
 .club-arena-page .arena-history-sources .arena-history-link{font-size:11px;margin:8px 0}
 @media(min-width:700px){.club-arena-page .arena-jersey-back{max-width:180px}.club-arena-page .arena-record-leaders{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:350px){.club-arena-page .arena-record-leader .arena-legacy-face{width:28px;height:35px}.club-arena-page .arena-retired>span{font-size:10px}}
+@media(max-width:350px){.club-arena-page .arena-record-leader .arena-legacy-face{width:28px;height:35px}}
 
 /* ART 38R7 — deduplicated historical leaders and original award illustrations. */
 .club-arena-page .arena-record-leaders{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
