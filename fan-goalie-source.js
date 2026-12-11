@@ -92,6 +92,49 @@ async function loadFanGoaliePanel(game, root, read = readFanGoalieFile, now = Da
     const card = root.ownerDocument.createElement('div');
     card.className = 'fan-goalie-card';
     card.style.cssText = 'padding:12px;border:1px solid #306a8c;border-radius:12px;background:#0b1b35;overflow-wrap:anywhere';
+    // Premium presentation only in the native pregame panel. The observation
+    // remains the same validated object used by the original text renderer.
+    if (root.id === 'matchPregameGoalies' && root.ownerDocument.body.classList.contains('fan-native')) {
+      const doc = root.ownerDocument;
+      const add = (tag, cls, text, parent = card) => {
+        const node = doc.createElement(tag); node.className = cls;
+        if (text != null) node.textContent = text; parent.appendChild(node); return node;
+      };
+      card.classList.add('pregame-goalie-profile');
+      card.dataset.team = team;
+      const header = add('div', 'pregame-goalie-heading');
+      const code = /^[A-Z]{2,4}$/.test(team) ? team : '';
+      if (code) {
+        const mark = add('img', 'pregame-goalie-logo', null, header);
+        mark.alt = ''; mark.src = 'https://assets.nhle.com/logos/nhl/svg/' + code + '_dark.svg';
+        mark.onerror = () => { mark.hidden = true; };
+      }
+      add('b', 'pregame-goalie-team', team, header);
+      if (!observation) {
+        add('p', 'pregame-goalie-empty', fanGoalieText(null));
+        root.appendChild(card); continue;
+      }
+      const season = String(game.season || '');
+      if (code && /^\d{8}$/.test(season) && Number.isSafeInteger(observation.playerId) && observation.playerId > 0) {
+        const face = add('img', 'pregame-goalie-face');
+        face.alt = ''; face.width = 100; face.height = 100;
+        face.loading = 'lazy'; face.decoding = 'async';
+        face.onerror = () => { face.hidden = true; };
+        face.src = 'https://assets.nhle.com/mugs/nhl/' + season + '/' + code + '/' + observation.playerId + '.png';
+      }
+      add('strong', 'pregame-goalie-name', observation.name);
+      const confirmed = observation.status === 'confirmed' && !observation.stale && !observation.conflict;
+      const label = observation.conflict ? 'Rozpor zdrojů' : observation.stale ? 'Starší údaj' :
+        confirmed ? 'Potvrzen podle RotoWire' : 'Očekávaný podle RotoWire';
+      card.dataset.observation = confirmed ? 'confirmed' : observation.conflict ? 'conflict' : observation.stale ? 'stale' : 'projected';
+      add('span', 'pregame-goalie-badge', label);
+      if (!confirmed) add('small', 'pregame-goalie-caution', observation.stale || observation.conflict || observation.sourceStatus === 'confirmed' ? 'Aktuální start není ověřen' : 'Start není potvrzen');
+      if (observation.sourceStatus === 'confirmed' && !confirmed) add('small', 'pregame-goalie-caution', 'Zdroj uvádí potvrzení');
+      add('small', 'pregame-goalie-checked', 'Kontrola: ' + new Date(observation.checkedAt).toLocaleString('cs-CZ', {timeZone:'Europe/Prague'}));
+      const link = add('a', 'pregame-goalie-source', 'RotoWire ↗');
+      link.href = observation.source; link.target = '_blank'; link.rel = 'noopener noreferrer';
+      root.appendChild(card); continue;
+    }
     const title = root.ownerDocument.createElement('b'); title.textContent = team; card.appendChild(title);
     const p = root.ownerDocument.createElement('p'); p.textContent = fanGoalieText(observation); card.appendChild(p);
     if (observation) {
