@@ -5,6 +5,7 @@ on:
     paths:
       - index.html
       - classic.html
+      - analyst-shared.js
       - scripts/test_nhl_feed_inflight_dedup.cjs
       - scripts/test_stable_game_refresh.cjs
       - scripts/test_incremental_game_cards.cjs
