@@ -94,9 +94,9 @@ function mergeLiveGame(base, incoming){
   const clock=incoming.clock?.timeRemaining;
   return {...base,gameState:incoming.gameState,awayTeam:{...base.awayTeam,score:liveRank(incoming)>0?incoming.awayTeam.score:null},homeTeam:{...base.homeTeam,score:liveRank(incoming)>0?incoming.homeTeam.score:null},period:Number.isInteger(period)&&period>0?period:null,periodType:incoming.periodDescriptor?.periodType??null,clock:typeof clock==='string'&&/^\d{1,2}:\d{2}$/.test(clock)?clock:null,intermission:incoming.clock?.inIntermission===true};
 }
-function liveStatus(g){
+function liveStatus(g,compact=false){
   if(!playing(g))return state(g);
-  const p=g.periodType==='SO'?'NÁJEZDY':g.periodType==='OT'?'PRODL.':g.period?g.period+'. tř.':'';
+  const p=g.periodType==='SO'?'NÁJEZDY':g.periodType==='OT'?'PRODL.':g.period?g.period+(compact?'. tř.':'. třetina'):'';
   const clock=typeof g.clock==='string'?g.clock:g.clock?.timeRemaining;
   return ['ŽIVĚ',p,g.intermission?'PŘESTÁVKA':clock].filter(Boolean).join(' · ');
 }
@@ -163,7 +163,7 @@ async function refreshLiveScores(){
     if(id===seq&&view===tab&&!viewBusy&&!refreshBlocked()&&liveKey()!==renderedLiveKey)await show(false,true);
   }finally{liveBusy=false}
 }
-function miniGame(g,d){return `<button class="match-row" data-winner="${matchWinner(g)}" data-live="${playing(g)}" ${gameStyle(g)} data-match-id="${esc(g.id)}"><span class="status-pill">${settled(g)?'✓ KONEC':playing(g)?esc(liveStatus(g)):esc(time(g))}</span><span class="club">${logo(g.awayTeam.abbrev)} ${esc(g.awayTeam.abbrev)}</span><b class="score-box">${esc(score(g))}</b><span class="club">${esc(g.homeTeam.abbrev)} ${logo(g.homeTeam.abbrev)}</span><span class="chevron">›</span></button>`}
+function miniGame(g,d){return `<button class="match-row" data-winner="${matchWinner(g)}" data-live="${playing(g)}" ${gameStyle(g)} data-match-id="${esc(g.id)}"><span class="status-pill">${settled(g)?'✓ KONEC':playing(g)?esc(liveStatus(g,true)):esc(time(g))}</span><span class="club">${logo(g.awayTeam.abbrev)} ${esc(g.awayTeam.abbrev)}</span><b class="score-box">${esc(score(g))}</b><span class="club">${esc(g.homeTeam.abbrev)} ${logo(g.homeTeam.abbrev)}</span><span class="chevron">›</span></button>`}
 function fullGame(g){return `<article class="game-card compact-scoreboard" data-winner="${matchWinner(g)}" data-live="${playing(g)}" ${gameStyle(g)}><div class="game-top"><div class="game-team game-away">${logo(g.awayTeam.abbrev)}<span aria-hidden="true">${esc(g.awayTeam.abbrev)}</span></div><div class="game-result"><div class="big-score">${score(g)==='VS'?esc(time(g)):esc(score(g))}</div><p class="match-info">${esc(liveStatus(g))}</p></div><div class="game-team game-home">${logo(g.homeTeam.abbrev)}<span aria-hidden="true">${esc(g.homeTeam.abbrev)}</span></div></div><button type="button" class="mc-open" data-match-id="${esc(g.id)}" aria-label="Detail zápasu ${esc(g.awayTeam.abbrev)} – ${esc(g.homeTeam.abbrev)}">Detail zápasu <span aria-hidden="true">›</span></button></article>`}
 function headshot(p,roster){const group=Object.values(roster?.teams||{}).find(t=>t.abbrev===p.team);const id=group?.playerIds?.[p.name];const year=new Date().getFullYear()-(new Date().getMonth()<7?1:0);return Number.isInteger(id)?`<img class="player-face" src="https://assets.nhle.com/mugs/nhl/${year}${year+1}/${esc(p.team)}/${id}.png" loading="lazy" decoding="async" alt="">`:logo(p.team,'player-face player-face--fallback')}
 const leader=(p,i,r)=>`<div class="leader-row" data-rank="${i+1}" style="--club:${color(p.team)}"><span class="rank">${i+1}</span><span class="leader-portrait"><img class="leader-watermark" alt="" aria-hidden="true" loading="lazy" src="https://assets.nhle.com/logos/nhl/svg/${esc(p.team)}_dark.svg">${headshot(p,r)}</span><span class="leader-player"><span class="player-name">${esc(p.name)}</span>${logo(p.team)}</span><span class="value">${esc(p.value)} <small class="point-unit">B</small></span></div>`;
