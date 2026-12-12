@@ -4,6 +4,7 @@ import {JOBS} from './policy.mjs';
 import {DispatchLedger} from './dispatch-ledger.mjs';
 import {controlledTick} from './controlled-tick.mjs';
 import {dispatchRequest} from './dispatch-pilot.mjs';
+import {observeLineupFreshness} from './lineup-freshness.mjs';
 
 const internalURL='https://public-nhl-coordinator.invalid/tick';
 const observationURL='https://public-nhl-coordinator.invalid/observe';
@@ -132,6 +133,11 @@ function safeRuntimeReason(error){
   return 'runtime_unclassified';
 }
 export default {fetch:shadow.fetch,scheduled(event,env,ctx){
+  if(env.MODE!=='disabled'&&env.LINEUP_FRESHNESS_MODE==='shadow'&&tickValid(event.scheduledTime,Date.now())){
+    ctx.waitUntil(observeLineupFreshness(event.scheduledTime).then(record=>console.log(JSON.stringify(record))).catch(()=>{
+      console.error(JSON.stringify({kind:'LINEUP_FRESHNESS_SHADOW_ERROR'}));
+    }));
+  }
   ctx.waitUntil(integratedTick(env,event.scheduledTime).catch(error=>{
     console.error(JSON.stringify({kind:'PUBLIC_NHL_TICK_ERROR',reason:safeRuntimeReason(error)}));
     throw new Error('public_nhl_tick_failed');

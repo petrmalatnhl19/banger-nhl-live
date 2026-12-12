@@ -10,6 +10,7 @@ import {fileURLToPath} from 'node:url';
 import {REPO,JOBS} from './policy.mjs';
 import {metadataFixture} from './metadata-fixture.mjs';
 import {metadataPath} from './worker.mjs';
+import {observeLineupFreshness} from './lineup-freshness.mjs';
 
 const root=dirname(fileURLToPath(import.meta.url));
 const require=createRequire(new URL('../../failover/core43/package.json',import.meta.url));
@@ -208,4 +209,50 @@ test('real workerd: reuses verified metadata for stale PRs and falls back on a h
       assert.deepEqual(candidateReads.map(c=>c.path),invalidCandidateMetadata?['/repos/'+REPO+'/contents/'+JOBS.basic.path]:[]);
     });
   }
+});
+
+test('lineup observer distinguishes current publication, due refresh and stale goalie evidence', async () => {
+  const now = Date.parse('2026-12-12T18:00:00Z');
+  const feeds = {
+    'lineups.json': { fetchedAt: '2026-12-12T17:59:59Z', rosterValidated: true, teams: {} },
+    'starting_goalies.json': { updatedAt: '2026-12-12T17:40:00Z', teams: {}, status: 'partial' },
+    'rotowire_goalies_diagnostic.json': { checkedAt: '2026-12-12T17:30:00Z', matches: [] },
+  };
+  const fetcher = async (target, options) => {
+    const url = new URL(target);
+    assert.equal(url.origin, 'https://petrmalatnhl19.github.io');
+    assert.equal(url.searchParams.get('lineup_freshness_slot'), String(Math.floor(now / (5 * MIN))));
+    assert.equal(options.method, 'GET');
+    assert.equal(options.redirect, 'manual');
+    return Response.json(feeds[url.pathname.split('/').pop()]);
+  };
+  const report = await observeLineupFreshness(now, { fetcher, clock: () => now });
+  assert.equal(report.state, 'stale');
+  assert.deepEqual(Object.values(report.feeds).map(feed => feed.state), ['current', 'refresh_due', 'stale']);
+
+  feeds['rotowire_goalies_diagnostic.json'].checkedAt = '2026-12-12T18:00:01Z';
+  feeds['lineups.json'].rosterValidated = false;
+  const invalid = await observeLineupFreshness(now, { fetcher, clock: () => now });
+  assert.equal(invalid.state, 'unavailable');
+  assert.equal(invalid.feeds.goalieCheck.error, 'future_timestamp');
+  assert.equal(invalid.feeds.lineups.error, 'invalid_snapshot');
+});
+
+test('real workerd: lineup shadow reads only public files and preserves the existing dispatch path', async t => {
+  const f = fixture();
+  const publicCalls = [];
+  const previousOutbound = f.outbound;
+  f.outbound = async req => {
+    const url = new URL(req.url);
+    if (url.origin !== 'https://petrmalatnhl19.github.io') return previousOutbound(req);
+    publicCalls.push(url.pathname.split('/').pop());
+    assert.equal(req.method, 'GET');
+    assert.equal(req.headers.has('authorization'), false);
+    return new Response(null, { status: 503 });
+  };
+  await isolated(t, f, { ...inputs, LINEUP_FRESHNESS_MODE: 'shadow' }, async ({ tick }) => {
+    assert.equal((await tick()).outcome, 'ok');
+    assert.deepEqual(publicCalls.sort(), ['lineups.json', 'rotowire_goalies_diagnostic.json', 'starting_goalies.json']);
+    assert.equal(f.posts(), 1);
+  });
 });
