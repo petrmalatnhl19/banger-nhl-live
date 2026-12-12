@@ -14,3 +14,9 @@ jobs:
           persist-credentials: false
       - run: python3 -m unittest discover -v -s factor_lab -t .
       - run: node scripts/check_app.js
+      - name: Validate frozen research archive monitor offline
+        run: |
+          scratch="$(mktemp -d)"
+          python3 -m factor_lab.shadow_collection monitor --root "$scratch" > "$scratch/monitor.json"
+          python3 -c 'import json,sys; p=json.load(open(sys.argv[1])); assert p["phase"] == "not_started" and not p["comparisons"]' "$scratch/monitor.json"
+          bash -n scripts/factor_lab_shadow_tick.sh
