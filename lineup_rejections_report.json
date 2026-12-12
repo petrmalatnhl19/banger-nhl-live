@@ -1,13 +1,13 @@
 {
-  "teamsWithRejectedLines": 9,
+  "teamsWithRejectedLines": 7,
   "teams": {
     "avalanche": {
       "team": "COL",
-      "rosterUpdatedAt": "2026-12-12T17:26:38.107221+00:00",
+      "rosterUpdatedAt": "2026-12-12T22:33:01.452534+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
-      "validatedForwardLines": 2,
+      "validatedForwardLines": 3,
       "validatedDefensePairs": 3,
       "rejected": [
         {
@@ -15,35 +15,12 @@
           "sourceLineNumber": 3,
           "sourceLine": [
             "Jaden Schwartz",
-            "Nicholas Roy",
-            "Adam Beckman"
+            "Fedor Svechkov",
+            "Nicholas Roy"
           ],
           "unverifiedPlayers": [
             {
               "name": "Nicholas Roy",
-              "reason": "not_in_current_roster",
-              "inLocalCurrentRoster": false,
-              "requiresIndependentGameEvidence": true
-            },
-            {
-              "name": "Adam Beckman",
-              "reason": "not_in_current_roster",
-              "inLocalCurrentRoster": false,
-              "requiresIndependentGameEvidence": true
-            }
-          ]
-        },
-        {
-          "group": "forwards",
-          "sourceLineNumber": 4,
-          "sourceLine": [
-            "Taylor Makar",
-            "Parker Kelly",
-            "Logan O'Connor"
-          ],
-          "unverifiedPlayers": [
-            {
-              "name": "Taylor Makar",
               "reason": "not_in_current_roster",
               "inLocalCurrentRoster": false,
               "requiresIndependentGameEvidence": true
@@ -54,12 +31,12 @@
     },
     "canucks": {
       "team": "VAN",
-      "rosterUpdatedAt": "2026-12-12T17:26:43.138377+00:00",
+      "rosterUpdatedAt": "2026-12-12T22:33:04.105396+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "validatedForwardLines": 3,
-      "validatedDefensePairs": 3,
+      "validatedDefensePairs": 2,
       "rejected": [
         {
           "group": "forwards",
@@ -77,12 +54,28 @@
               "requiresIndependentGameEvidence": true
             }
           ]
+        },
+        {
+          "group": "defense",
+          "sourceLineNumber": 3,
+          "sourceLine": [
+            "Kirill Kudryatsev",
+            "Luke Schenn"
+          ],
+          "unverifiedPlayers": [
+            {
+              "name": "Kirill Kudryatsev",
+              "reason": "not_in_current_roster",
+              "inLocalCurrentRoster": false,
+              "requiresIndependentGameEvidence": true
+            }
+          ]
         }
       ]
     },
     "flames": {
       "team": "CGY",
-      "rosterUpdatedAt": "2026-12-12T17:26:37.609668+00:00",
+      "rosterUpdatedAt": "2026-12-12T22:33:01.264737+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -110,7 +103,7 @@
     },
     "jets": {
       "team": "WPG",
-      "rosterUpdatedAt": "2026-12-12T17:26:43.245343+00:00",
+      "rosterUpdatedAt": "2026-12-12T22:33:04.334922+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -138,7 +131,7 @@
     },
     "kraken": {
       "team": "SEA",
-      "rosterUpdatedAt": "2026-12-12T17:26:41.656192+00:00",
+      "rosterUpdatedAt": "2026-12-12T22:33:03.508187+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -147,15 +140,15 @@
       "rejected": [
         {
           "group": "forwards",
-          "sourceLineNumber": 2,
+          "sourceLineNumber": 4,
           "sourceLine": [
-            "Chandler Stephenson",
-            "Freddy Gaudreau",
-            "Jordan Eberle"
+            "Ben Meyers",
+            "Oscar Fisker Mølgaard",
+            "Jacob Melanson"
           ],
           "unverifiedPlayers": [
             {
-              "name": "Freddy Gaudreau",
+              "name": "Oscar Fisker Mølgaard",
               "reason": "not_in_current_roster",
               "inLocalCurrentRoster": false,
               "requiresIndependentGameEvidence": true
@@ -166,7 +159,7 @@
     },
     "lightning": {
       "team": "TBL",
-      "rosterUpdatedAt": "2026-12-12T17:26:42.393554+00:00",
+      "rosterUpdatedAt": "2026-12-12T22:33:03.836594+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 3,
       "candidateDefensePairs": 4,
@@ -214,42 +207,9 @@
         }
       ]
     },
-    "panthers": {
-      "team": "FLA",
-      "rosterUpdatedAt": "2026-12-12T17:26:39.122532+00:00",
-      "rosterSnapshotPresent": true,
-      "candidateForwardLines": 3,
-      "candidateDefensePairs": 4,
-      "validatedForwardLines": 3,
-      "validatedDefensePairs": 3,
-      "rejected": [
-        {
-          "group": "defense",
-          "sourceLineNumber": 1,
-          "sourceLine": [
-            "Bokondji Imama",
-            "Sandis Vilmanis"
-          ],
-          "unverifiedPlayers": [
-            {
-              "name": "Bokondji Imama",
-              "reason": "other_position_group",
-              "inLocalCurrentRoster": true,
-              "requiresIndependentGameEvidence": true
-            },
-            {
-              "name": "Sandis Vilmanis",
-              "reason": "other_position_group",
-              "inLocalCurrentRoster": true,
-              "requiresIndependentGameEvidence": true
-            }
-          ]
-        }
-      ]
-    },
     "red wings": {
       "team": "DET",
-      "rosterUpdatedAt": "2026-12-12T17:26:38.606085+00:00",
+      "rosterUpdatedAt": "2026-12-12T22:33:01.796450+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 3,
       "candidateDefensePairs": 4,
@@ -274,34 +234,6 @@
               "name": "Keegan Kolesar",
               "reason": "other_position_group",
               "inLocalCurrentRoster": true,
-              "requiresIndependentGameEvidence": true
-            }
-          ]
-        }
-      ]
-    },
-    "sabres": {
-      "team": "BUF",
-      "rosterUpdatedAt": "2026-12-12T17:26:36.847587+00:00",
-      "rosterSnapshotPresent": true,
-      "candidateForwardLines": 4,
-      "candidateDefensePairs": 3,
-      "validatedForwardLines": 3,
-      "validatedDefensePairs": 3,
-      "rejected": [
-        {
-          "group": "forwards",
-          "sourceLineNumber": 2,
-          "sourceLine": [
-            "Jason Zucker",
-            "Ryan McLeod",
-            "Jack Quinn"
-          ],
-          "unverifiedPlayers": [
-            {
-              "name": "Ryan McLeod",
-              "reason": "not_in_current_roster",
-              "inLocalCurrentRoster": false,
               "requiresIndependentGameEvidence": true
             }
           ]

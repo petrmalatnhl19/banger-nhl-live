@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-12T17:27:30.202182+00:00",
-  "rostersUpdatedAt": "2026-12-12T17:26:43.496489+00:00",
+  "updatedAt": "2026-12-12T22:33:27.520222+00:00",
+  "rostersUpdatedAt": "2026-12-12T22:33:04.458171+00:00",
   "projectionDate": "2026-12-12",
   "teamCount": 32,
   "goalieCount": 73,
@@ -18,9 +18,9 @@
       "team": "COL",
       "teamKey": "avalanche",
       "playerId": 8484996,
-      "starterStatus": "projected",
+      "starterStatus": "confirmed",
       "starterGameDate": "2026-12-12",
-      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "starterSource": "https://www.rotowire.com/hockey/headlines/ilya-nabokov-news-making-third-consecutive-start-603345"
     },
     {
       "name": "Scott Wedgewood",
@@ -60,9 +60,8 @@
       "team": "CBJ",
       "teamKey": "blue jackets",
       "playerId": 8475660,
-      "starterStatus": "projected",
-      "starterGameDate": "2026-12-12",
-      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Jordan Binnington",
@@ -94,18 +93,16 @@
       "team": "BOS",
       "teamKey": "bruins",
       "playerId": 8480280,
-      "starterStatus": "confirmed",
-      "starterGameDate": "2026-12-12",
-      "starterSource": "https://www.rotowire.com/hockey/headlines/jeremy-swayman-news-battling-new-jersey-603331"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Jakub Dobes",
       "team": "MTL",
       "teamKey": "canadiens",
       "playerId": 8482487,
-      "starterStatus": "confirmed",
-      "starterGameDate": "2026-12-12",
-      "starterSource": "https://www.rotowire.com/hockey/headlines/jakub-dobes-news-defending-road-crease-saturday-603220"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Jacob Fowler",
@@ -136,9 +133,8 @@
       "team": "VAN",
       "teamKey": "canucks",
       "playerId": 8482447,
-      "starterStatus": "projected",
-      "starterGameDate": "2026-12-12",
-      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Charlie Lindgren",
@@ -178,9 +174,8 @@
       "team": "NJD",
       "teamKey": "devils",
       "playerId": 8476945,
-      "starterStatus": "confirmed",
-      "starterGameDate": "2026-12-12",
-      "starterSource": "https://www.rotowire.com/hockey/headlines/connor-hellebuyck-news-starting-in-boston-603320"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Lukas Dostal",
@@ -243,9 +238,8 @@
       "team": "VGK",
       "teamKey": "golden knights",
       "playerId": 8479394,
-      "starterStatus": "projected",
-      "starterGameDate": "2026-12-12",
-      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Adin Hill",
@@ -348,9 +342,8 @@
       "team": "TBL",
       "teamKey": "lightning",
       "playerId": 8476883,
-      "starterStatus": "projected",
-      "starterGameDate": "2026-12-12",
-      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Sebastian Cossa",
@@ -602,9 +595,8 @@
       "team": "MIN",
       "teamKey": "wild",
       "playerId": 8482661,
-      "starterStatus": "projected",
-      "starterGameDate": "2026-12-12",
-      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     }
   ]
 }
