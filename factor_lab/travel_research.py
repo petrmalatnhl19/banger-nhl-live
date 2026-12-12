@@ -12,8 +12,8 @@ from .venue_intelligence import VenueCatalog, canonical_zone, great_circle_km, t
 
 BASE=("rating","rest","b2b_home","b2b_away")
 GROUPS={"distance":("distance",), "time_zones":("zones",), "road_sequence":("away_run","return_home"),
-        "travel_short_rest":("distance_short_rest",)}
-TRAVEL=tuple(k for group in GROUPS.values() for k in group)
+        "away_run":("away_run",), "return_home":("return_home",), "travel_short_rest":("distance_short_rest",)}
+TRAVEL=tuple(dict.fromkeys(k for group in GROUPS.values() for k in group))
 
 
 def metadata(paths):

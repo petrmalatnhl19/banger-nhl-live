@@ -23,7 +23,7 @@
     },
     "parsimonious_08": {
       "path": "parsimonious_research_2026-12-12.json",
-      "sha256": "b54dc0cbf22ef07d7001470d79c1b7bd71d3b183145bf6c3fc85209eb0568101"
+      "sha256": "203a3c3eb25e85e2b95cded5f3c4fcdda0a1b7323b6a68130037a13527d6ad57"
     }
   },
   "results": [
@@ -696,6 +696,58 @@
       "source": "parsimonious_08",
       "evidence_status": "insufficient_data",
       "status_basis": "No independently logged itineraries or travel timestamps."
+    },
+    {
+      "factor": "08C_away_run",
+      "source": "parsimonious_08",
+      "evidence_status": "unconfirmed",
+      "status_basis": "Retrospective scheduling proxy evaluated separately on the same games.",
+      "margin_mae_delta": [
+        {
+          "n": 1246,
+          "weeks": 25,
+          "mean": -0.0005924289528479502,
+          "ci95": [
+            -0.004537245545720166,
+            0.003577860354779459
+          ]
+        },
+        {
+          "n": 429,
+          "weeks": 10,
+          "mean": -0.00021025655577629378,
+          "ci95": [
+            -0.001878491082392326,
+            0.0018519377287173197
+          ]
+        }
+      ]
+    },
+    {
+      "factor": "08C_return_home",
+      "source": "parsimonious_08",
+      "evidence_status": "unconfirmed",
+      "status_basis": "Retrospective scheduling proxy evaluated separately on the same games.",
+      "margin_mae_delta": [
+        {
+          "n": 1246,
+          "weeks": 25,
+          "mean": -0.00010434884140169352,
+          "ci95": [
+            -0.00025089116156082726,
+            4.6873625382808016e-05
+          ]
+        },
+        {
+          "n": 429,
+          "weeks": 10,
+          "mean": 0.0011421998564171937,
+          "ci95": [
+            -0.00041707322976656765,
+            0.002766191515008153
+          ]
+        }
+      ]
     }
   ],
   "evidence_status_codes": [

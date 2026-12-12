@@ -29,6 +29,8 @@ Pro budoucí pilot ukládej konkrétní Game ID, NHL ID 18 bruslařů, zdroj, č
 | Přímá vzdálenost mezi arénami | −0,0003 | +0,0026 |
 | Rozdíl pásem při stejném UTC okamžiku | −0,0020 | +0,0012 |
 | Délka venkovní série a návrat | −0,0008 | +0,0009 |
+| Délka venkovní série samostatně | −0,0006 | −0,0002 |
+| Návrat samostatně | −0,0001 | +0,0011 |
 | Vzdálenost při krátkém odpočinku | −0,0004 | +0,0001 |
 | Celý blok | −0,0005 [−0,0074, +0,0070] | +0,0008 [−0,0085, +0,0097] |
 
