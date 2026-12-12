@@ -544,7 +544,7 @@ for key in sorted(selected):
  entry["retainedPrevious"]=decisions[key]!="accepted"
  entry["publishedSourceTimestamp"]=selected[key].get("publishedAt")
 # Independent NHL injury evidence audit (shadow only; never edits a formation).
-from lineup_injury_evidence import audit_report
+from lineup_injury_evidence import audit_report, has_injury_evidence
 injury_now=datetime.datetime.now(datetime.timezone.utc)
 injury_titles={key:slug.replace("-"," ").title() for key,slug in SLUGS.items()}
 injury_audit={"mode":"shadow_only","checkedAt":injury_now.isoformat(),"sources":[]}
@@ -569,7 +569,7 @@ for offset in (0,1):
 with open("lineups_source_diagnostics.json","w",encoding="utf-8") as diagnostic_file:
  json.dump({"generatedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"teams":source_diagnostics,"injuryAudit":injury_audit},diagnostic_file,ensure_ascii=False,indent=2)
 print("SOURCE DIAGNOSTICS:",json.dumps(source_diagnostics,ensure_ascii=False))
-if len(teams)<1 and not special_changed:raise SystemExit("No new accepted projections or verified special-unit changes; retaining previous data")
+if len(teams)<1 and not special_changed and not has_injury_evidence(source_diagnostics):raise SystemExit("No new accepted projections, verified special-unit changes or newer injury evidence; retaining previous data")
 # Keep a dated archive of validated projections for teams not featured today.
 # Historical records remain explicitly labelled and are never promoted to today's projection.
 ARCHIVE_FILE="lineups_archive.json"
