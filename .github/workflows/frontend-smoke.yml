@@ -380,6 +380,34 @@ jobs:
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/banger-server.log 2>&1 &
           echo $! > /tmp/banger-server.pid
+      - name: Native home mobile live scoreboard lifecycle
+        run: node .github/scripts/browser-native-live-score.cjs
+      - name: LIVE SCORE 01 real proxy observation (informational)
+        if: github.event_name == 'pull_request' && github.head_ref == 'fix/live-score-01-native-scoreboard'
+        continue-on-error: true
+        run: |
+          node - <<'JS'
+          const fs=require('node:fs');
+          const src=fs.readFileSync('analyst-shared.js','utf8');
+          const key=src.match(/"apikey":"(sb_publishable_[^"]+)"/)?.[1];
+          if(!key)throw Error('Missing published API key');
+          const day=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Prague'});
+          const official='https://api-web.nhle.com/v1/score/'+day;
+          const proxy='https://xxwqeiuyislnoxsmjuul.supabase.co/functions/v1/nhl-feed?kind=score&date='+day;
+          (async()=>{
+            const read=async(url,headers={})=>{
+              const r=await fetch(url,{headers,signal:AbortSignal.timeout(15000)});
+              if(!r.ok)throw Error('HTTP '+r.status);
+              const d=await r.json();
+              if(!Array.isArray(d.games))throw Error('Invalid games');
+              return {cache:r.headers.get('cache-control'),games:d.games.map(g=>({id:g.id,state:g.gameState,away:g.awayTeam?.score,home:g.homeTeam?.score,period:g.periodDescriptor?.number,clock:g.clock?.timeRemaining}))};
+            };
+            const [a,b]=await Promise.all([read(official),read(proxy,{apikey:key})]);
+            console.log('LIVE_SCORE_SOURCE_OBSERVATION',JSON.stringify({day,at:new Date().toISOString(),official:a,proxy:b}));
+            if(!a.games.some(g=>['LIVE','CRIT'].includes(g.state)))throw Error('No live NHL games observed');
+            if(!b.games.some(g=>['LIVE','CRIT'].includes(g.state)&&Number.isInteger(g.away)&&Number.isInteger(g.home)&&a.games.some(x=>x.id===g.id&&['LIVE','CRIT'].includes(x.state))))throw Error('No corresponding live proxy score');
+          })().catch(e=>{console.error(e.message);process.exitCode=1});
+          JS
       - name: Test STAB-05.14 LIVE monitoring with deterministic API fixture
         run: node .github/scripts/test-live-monitor.cjs
       - name: VIDEO-13 Android-sized Chromium official goal links
