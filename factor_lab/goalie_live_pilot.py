@@ -75,6 +75,33 @@ def acquire_live(game_id, coverage):
     received = iso(datetime.now(timezone.utc))
     bundle = json.loads(process.stdout)
     bundle["components_observed_at"] = received
+    return attach_coverage(bundle, coverage)
+
+
+def supabase_select(game_id):
+    """Emit the same pure SELECT for a read-only Supabase connector."""
+    require(re.fullmatch(r"[0-9]{10}", game_id), "invalid_nhl_game_id")
+    sql = Path(__file__).with_name("goalie_live_pilot_export.sql").read_text(encoding="utf-8")
+    stripped = [line for line in sql.splitlines()
+                if line.strip() not in {"begin read only;", "commit;"} and not line.startswith("--")]
+    return "\n".join(stripped).replace(":'game_id'", "'" + game_id + "'")
+
+
+def acquire_supabase_export(path, game_id, coverage, now):
+    """Consume the exact SELECT result immediately after a trusted connector read."""
+    rows = json.loads(path.read_bytes())
+    require(isinstance(rows, list) and len(rows) == 1, "invalid_supabase_export_shape")
+    bundle = rows[0]["pilot_export"]
+    require(str(bundle["target_game_id"]) == game_id, "supabase_export_game_mismatch")
+    received = utc(bundle["database_observed_at"])
+    require(0 <= (now-received).total_seconds() <= 120, "supabase_export_stale_or_future")
+    # statement_timestamp bounds the MVCC read. The live cutoff still comes
+    # from the real wall clock after source collection, not the export file.
+    bundle["components_observed_at"] = iso(received)
+    return attach_coverage(bundle, coverage)
+
+
+def attach_coverage(bundle, coverage):
     proof_by_id = {str(item["id"]): item for item in coverage}
     require(len(proof_by_id) == len(coverage), "duplicate_coverage_evidence")
     for row in bundle["goalies"]:
@@ -85,14 +112,15 @@ def acquire_live(game_id, coverage):
     return bundle
 
 
-def run_live(game_id, coverage):
+def run_live(game_id, coverage, supabase_export=None):
     try:
         receipt = game_receipt(game_id)
         schedule = official_pregame(game_id, receipt)
         lead = (utc(schedule["kickoff_at"]) - utc(receipt["observed_at"])).total_seconds() / 60
         if not LEAD_MINUTES[0] <= lead <= LEAD_MINUTES[1]:
             return live_refusal(game_id, "core41_outside_pregame_window", schedule)
-        bundle = acquire_live(game_id, coverage)
+        bundle = (acquire_supabase_export(supabase_export, game_id, coverage, datetime.now(timezone.utc))
+                  if supabase_export else acquire_live(game_id, coverage))
         archived = latest(
             [x for x in bundle["schedules"] if str(x["game_id"]) == game_id
              and x["source"] == "official_nhl_schedule"
@@ -140,7 +168,16 @@ def main():
     parser.add_argument("--cutoff")
     parser.add_argument("--mode", choices=["SIMULATED", "RECONSTRUCTED", "LIVE_PILOT"])
     parser.add_argument("--audit-archived", action="store_true")
+    parser.add_argument("--print-supabase-select", action="store_true")
+    parser.add_argument("--supabase-export", type=Path)
     args = parser.parse_args()
+    if args.print_supabase_select:
+        if not args.game:
+            parser.error("--print-supabase-select requires --game")
+        print(supabase_select(args.game))
+        return
+    if args.supabase_export and args.mode != "LIVE_PILOT":
+        parser.error("--supabase-export requires LIVE_PILOT")
     bundle = json.loads(args.bundle.read_text(encoding="utf-8")) if args.bundle else None
     if args.audit_archived:
         if bundle is None:
@@ -153,7 +190,7 @@ def main():
         if args.cutoff or args.bundle:
             parser.error("live pilot obtains its own time and read-only database receipt")
         coverage = json.loads(args.coverage.read_text(encoding="utf-8")) if args.coverage else []
-        envelope = run_live(args.game, coverage)
+        envelope = run_live(args.game, coverage, args.supabase_export)
     else:
         if bundle is None:
             parser.error("replay requires --bundle")
