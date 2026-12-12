@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T22:33:12.876110+00:00",
+  "generatedAt": "2026-12-12T22:56:16.553852+00:00",
   "checked": 16,
   "articlesFound": 8,
   "errors": [],
@@ -26,18 +26,6 @@
       "date": "2026-12-12",
       "away": "PIT",
       "home": "TBL",
-      "priority": true
-    },
-    {
-      "date": "2026-12-12",
-      "away": "STL",
-      "home": "DAL",
-      "priority": true
-    },
-    {
-      "date": "2026-12-12",
-      "away": "UTA",
-      "home": "CHI",
       "priority": true
     },
     {
@@ -78,6 +66,18 @@
     },
     {
       "date": "2026-12-12",
+      "away": "STL",
+      "home": "DAL",
+      "priority": false
+    },
+    {
+      "date": "2026-12-12",
+      "away": "UTA",
+      "home": "CHI",
+      "priority": false
+    },
+    {
+      "date": "2026-12-12",
       "away": "WPG",
       "home": "MIN",
       "priority": false
@@ -114,6 +114,12 @@
     },
     {
       "date": "2026-12-14",
+      "away": "FLA",
+      "home": "PHI",
+      "priority": true
+    },
+    {
+      "date": "2026-12-14",
       "away": "UTA",
       "home": "COL",
       "priority": true
@@ -128,12 +134,6 @@
       "date": "2026-12-14",
       "away": "EDM",
       "home": "MTL",
-      "priority": false
-    },
-    {
-      "date": "2026-12-14",
-      "away": "FLA",
-      "home": "PHI",
       "priority": false
     }
   ],
@@ -175,24 +175,6 @@
       "coversBothTeams": true
     },
     {
-      "url": "https://www.nhl.com/news/st-louis-blues-dallas-stars-game-preview-december-12-2026",
-      "result": "parsed",
-      "teams": [
-        "blues",
-        "stars"
-      ],
-      "coversBothTeams": true
-    },
-    {
-      "url": "https://www.nhl.com/news/utah-mammoth-chicago-blackhawks-game-preview-december-12-2026",
-      "result": "parsed",
-      "teams": [
-        "mammoth",
-        "blackhawks"
-      ],
-      "coversBothTeams": true
-    },
-    {
       "url": "https://www.nhl.com/news/vancouver-canucks-los-angeles-kings-game-preview-december-12-2026",
       "result": "parsed",
       "teams": [
@@ -212,33 +194,22 @@
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/columbus-blue-jackets-new-york-rangers-game-preview-december-13-2026",
+      "url": "https://www.nhl.com/news/washington-capitals-colorado-avalanche-game-preview-december-12-2026",
       "result": "parsed",
       "teams": [
-        "blue jackets",
-        "rangers"
+        "capitals",
+        "avalanche"
       ],
       "coversBothTeams": true
     },
     {
-      "url": "https://www.nhl.com/news/buffalo-sabres-ottawa-senators-game-preview-december-14-2026",
-      "result": "no_complete_projection",
-      "teams": []
-    },
-    {
-      "url": "https://www.nhl.com/news/ottawa-senators-buffalo-sabres-game-preview-december-14-2026",
-      "result": "no_complete_projection",
-      "teams": []
-    },
-    {
-      "url": "https://www.nhl.com/news/utah-mammoth-colorado-avalanche-game-preview-december-14-2026",
-      "result": "no_complete_projection",
-      "teams": []
-    },
-    {
-      "url": "https://www.nhl.com/news/colorado-avalanche-utah-mammoth-game-preview-december-14-2026",
-      "result": "no_complete_projection",
-      "teams": []
+      "url": "https://www.nhl.com/news/anaheim-ducks-buffalo-sabres-game-preview-december-12-2026",
+      "result": "parsed",
+      "teams": [
+        "ducks",
+        "sabres"
+      ],
+      "coversBothTeams": true
     },
     {
       "url": "https://www.nhl.com/news/vancouver-canucks-san-jose-sharks-game-preview-december-14-2026",
@@ -249,17 +220,46 @@
       "url": "https://www.nhl.com/news/san-jose-sharks-vancouver-canucks-game-preview-december-14-2026",
       "result": "no_complete_projection",
       "teams": []
+    },
+    {
+      "url": "https://www.nhl.com/news/edmonton-oilers-montreal-canadiens-game-preview-december-14-2026",
+      "result": "no_complete_projection",
+      "teams": []
+    },
+    {
+      "url": "https://www.nhl.com/news/montreal-canadiens-edmonton-oilers-game-preview-december-14-2026",
+      "result": "no_complete_projection",
+      "teams": []
+    },
+    {
+      "url": "https://www.nhl.com/news/florida-panthers-detroit-red-wings-game-preview-december-12-2026",
+      "result": "parsed",
+      "teams": [
+        "panthers",
+        "red wings"
+      ],
+      "coversBothTeams": true
+    },
+    {
+      "url": "https://www.nhl.com/news/montreal-canadiens-columbus-blue-jackets-game-preview-december-12-2026",
+      "result": "no_complete_projection",
+      "teams": []
+    },
+    {
+      "url": "https://www.nhl.com/news/columbus-blue-jackets-montreal-canadiens-game-preview-december-12-2026",
+      "result": "no_complete_projection",
+      "teams": []
     }
   ],
   "note": "Upcoming games today through two days ahead; prioritize older sources and nearest games. A fixture is not proof a preview article exists.",
   "fixturesSelected": 12,
   "fixturesDeferred": 10,
   "rotation": {
-    "window": 1996794,
+    "window": 1996795,
     "fixed": 8,
     "rotating": 4,
     "remainingPool": 14,
-    "rotationStart": 8
+    "rotationStart": 12
   },
   "selectedFixtures": [
     {
@@ -284,16 +284,6 @@
     },
     {
       "date": "2026-12-12",
-      "away": "STL",
-      "home": "DAL"
-    },
-    {
-      "date": "2026-12-12",
-      "away": "UTA",
-      "home": "CHI"
-    },
-    {
-      "date": "2026-12-12",
       "away": "VAN",
       "home": "LAK"
     },
@@ -303,24 +293,34 @@
       "home": "TOR"
     },
     {
-      "date": "2026-12-13",
-      "away": "CBJ",
-      "home": "NYR"
-    },
-    {
-      "date": "2026-12-14",
-      "away": "BUF",
-      "home": "OTT"
-    },
-    {
-      "date": "2026-12-14",
-      "away": "UTA",
+      "date": "2026-12-12",
+      "away": "WSH",
       "home": "COL"
+    },
+    {
+      "date": "2026-12-12",
+      "away": "ANA",
+      "home": "BUF"
     },
     {
       "date": "2026-12-14",
       "away": "VAN",
       "home": "SJS"
+    },
+    {
+      "date": "2026-12-14",
+      "away": "EDM",
+      "home": "MTL"
+    },
+    {
+      "date": "2026-12-12",
+      "away": "FLA",
+      "home": "DET"
+    },
+    {
+      "date": "2026-12-12",
+      "away": "MTL",
+      "home": "CBJ"
     }
   ]
 }
