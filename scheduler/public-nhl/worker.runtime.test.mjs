@@ -11,6 +11,7 @@ import {REPO,JOBS} from './policy.mjs';
 import {metadataFixture} from './metadata-fixture.mjs';
 import {metadataPath} from './worker.mjs';
 import {observeLineupFreshness} from './lineup-freshness.mjs';
+import {lineupRefreshTick} from './lineup-refresh.mjs';
 
 const root=dirname(fileURLToPath(import.meta.url));
 const require=createRequire(new URL('../../failover/core43/package.json',import.meta.url));
@@ -254,5 +255,113 @@ test('real workerd: lineup shadow reads only public files and preserves the exis
     assert.equal((await tick()).outcome, 'ok');
     assert.deepEqual(publicCalls.sort(), ['lineups.json', 'rotowire_goalies_diagnostic.json', 'starting_goalies.json']);
     assert.equal(f.posts(), 1);
+  });
+});
+
+test('lineup refresh reserves once and waits for one merged PR and three newer public timestamps', async () => {
+  const started = Date.parse('2026-12-12T18:00:00Z');
+  let now = started, stored, posts = 0, merged = false, active = true;
+  const stamp = time => new Date(time).toISOString();
+  const observationAt = (time, fresh = time) => ({
+    state: 'refresh_due',
+    checkedAt: stamp(time),
+    feeds: Object.fromEntries(['lineups', 'starters', 'goalieCheck'].map(
+      key => [key, { timestamp: stamp(fresh - 25 * MIN) }],
+    )),
+  });
+  const pr = { number: 705, body: 'Source workflow run: 1234',
+    head: { ref: 'automation/refresh-nhl-lineups', repo: { full_name: REPO } },
+    base: { ref: 'main', repo: { full_name: REPO } }, state: 'open' };
+  const read = async path => {
+    if (path.includes('/workflows/lineups.yml/runs')) {
+      return { total_count: +active, workflow_runs: active ? [{}] : [] };
+    }
+    if (path.startsWith('/pulls?')) return path.includes('state=open') ? [] : [pr];
+    if (path === '/actions/runs/1234') {
+      return { id: 1234, event: 'workflow_dispatch', run_attempt: 1, head_branch: 'main',
+        path: '.github/workflows/lineups.yml', actor: { id: ACTOR }, triggering_actor: { id: ACTOR },
+        repository: { full_name: REPO }, head_repository: { full_name: REPO }, created_at: stamp(started),
+        status: 'completed', conclusion: 'success' };
+    }
+    assert.equal(path, '/pulls/705');
+    return { ...pr, state: merged ? 'closed' : 'open', merged,
+      merged_at: merged ? stamp(started + MIN) : null };
+  };
+  const storage = {
+    get: async () => structuredClone(stored),
+    put: async (_, value) => { stored = structuredClone(value); },
+  };
+  const send = async request => {
+    assert.equal(stored.pending.runId, null);
+    assert.deepEqual(request, { path: '/actions/workflows/lineups.yml/dispatches',
+      body: { ref: 'main', inputs: { cloudflare: true } } });
+    posts++;
+    return Response.json({ workflow_run_id: 1234 });
+  };
+  const tick = (observation = observationAt(now)) => lineupRefreshTick({
+    observation, read, send, storage, actorId: ACTOR, clock: () => now,
+  });
+
+  assert.equal((await tick()).reason, 'lineup_run_active');
+  active = false;
+  assert.equal((await tick()).status, 'acknowledged');
+  now += 5 * MIN;
+  const allNew = observationAt(now, now + 23 * MIN);
+  assert.equal((await tick(allNew)).status, 'awaiting_publication');
+  merged = true;
+  const oneOld = structuredClone(allNew);
+  oneOld.feeds.starters.timestamp = stamp(started - 25 * MIN);
+  assert.equal((await tick(oneOld)).status, 'awaiting_publication');
+  assert.equal((await tick(allNew)).status, 'published');
+  assert.equal((await tick()).reason, 'lineup_cooldown');
+  assert.equal(posts, 1);
+});
+
+test('lineup refresh keeps an ambiguous dispatch locked across ticks', async () => {
+  let stored, writes = 0;
+  let now = Date.parse('2026-12-12T18:00:00Z');
+  const storage = { get: async () => stored, put: async (_, row) => { stored = structuredClone(row); } };
+  const read = async path => path.startsWith('/pulls?') ? [] : { total_count: 0, workflow_runs: [] };
+  const send = async () => { writes++; return new Response(null, { status: 204 }); };
+  const tick = () => lineupRefreshTick({ storage, read, send, clock: () => now, actorId: ACTOR,
+    observation: { state: 'stale', checkedAt: new Date(now).toISOString(), feeds: Object.fromEntries(
+      ['lineups', 'starters', 'goalieCheck'].map(key => [key, { timestamp: new Date(now - 40 * MIN).toISOString() }]),
+    ) } });
+  assert.equal((await tick()).reason, 'lineup_run_id_missing');
+  now += 60 * MIN;
+  assert.equal((await tick()).reason, 'dispatch_not_acknowledged');
+  assert.equal(writes, 1);
+});
+
+test('real workerd: lineup dispatch is gated separately and shares no public-job reservation', async t => {
+  const f = fixture();
+  const previousOutbound = f.outbound;
+  const lineupPosts = [];
+  f.outbound = async req => {
+    const url = new URL(req.url);
+    if (url.origin === 'https://petrmalatnhl19.github.io') {
+      const file = url.pathname.split('/').pop();
+      const stamp = when(30);
+      const data = file === 'lineups.json' ? { fetchedAt: stamp, rosterValidated: true, teams: {} } :
+        file === 'starting_goalies.json' ? { updatedAt: stamp, teams: {} } : { checkedAt: stamp, matches: [] };
+      return Response.json(data);
+    }
+    if (url.pathname.endsWith('/lineups.yml/dispatches')) {
+      assert.equal(req.method, 'POST');
+      assert.equal(req.headers.get('authorization'), 'Bearer write-fixture');
+      lineupPosts.push(await req.json());
+      return Response.json({ workflow_run_id: 2345 });
+    }
+    return previousOutbound(req);
+  };
+  const control = { ...inputs, LINEUP_FRESHNESS_MODE: 'controlled' };
+  await isolated(t, f, control, async ({ tick, start, mf }) => {
+    assert.equal((await tick()).outcome, 'ok');
+    assert.equal(lineupPosts.length, 0);
+    await start({ ...control, LINEUP_NATIVE_SCHEDULES_DISABLED: 'yes' });
+    assert.equal((await tick()).outcome, 'ok');
+    assert.deepEqual(lineupPosts, [{ ref: 'main', inputs: { cloudflare: true } }]);
+    assert.equal(f.posts(), 1);
+    assert.equal((await mf().dispatchFetch('https://public-nhl-coordinator.invalid/lineup-refresh',{method:'POST'})).status,404);
   });
 });
