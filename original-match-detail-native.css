@@ -177,4 +177,19 @@ body.fan-native #arenaBody .native-timeline-event[data-event-kind="goal"] .nativ
 body.fan-native #arenaBody .native-timeline-event[data-event-kind="penalty"] .native-timeline-label,body.fan-native #arenaBody .native-timeline-event[data-event-kind="penalty"] .native-timeline-time b{color:#ffb1b8}
 body.fan-native #arenaBody .native-timeline-event[data-event-kind="period"]{background:#102e42;border-left-color:#61cadd}
 @media(max-width:360px){body.fan-native #arenaBody .native-timeline-event{grid-template-columns:38px minmax(0,1fr) auto;gap:5px;padding:6px}body.fan-native #arenaBody .native-timeline-score{font-size:16px}}
+/* GAME CENTER 08B — subtle club tint fading from the left, like match cards. */
+@media(forced-colors:none){
+ body.fan-native #arenaBody .native-timeline-event:not([data-event-kind="period"]){
+  background:linear-gradient(90deg,color-mix(in srgb,var(--timeline-club,#477f9b) 24%,#0d2639) 0%,color-mix(in srgb,var(--timeline-club,#477f9b) 14%,#0d2639) 18%,color-mix(in srgb,var(--timeline-club,#477f9b) 7%,#0d2639) 38%,#0d2639 62%,#0b2031 100%);
+ }
+ body.fan-native #arenaBody .native-timeline-event[data-event-kind="shot-on-goal"],body.fan-native #arenaBody .native-timeline-event[data-event-kind="shot"]{
+  background:linear-gradient(90deg,color-mix(in srgb,var(--timeline-club,#477f9b) 16%,#0d2639) 0%,color-mix(in srgb,var(--timeline-club,#477f9b) 8%,#0d2639) 24%,#0d2639 62%,#0b2031 100%);
+ }
+ body.fan-native #arenaBody .native-timeline-event[data-event-kind="penalty"]{
+  background:linear-gradient(90deg,color-mix(in srgb,var(--timeline-club,#477f9b) 20%,#132739) 0%,color-mix(in srgb,var(--timeline-club,#477f9b) 10%,#132739) 28%,#0d2639 62%,#0b2031 100%);
+ }
+ body.fan-native #arenaBody .native-timeline-event[data-event-kind="goal"]{
+  background:linear-gradient(90deg,color-mix(in srgb,var(--timeline-club,#477f9b) 38%,#1a2732) 0%,color-mix(in srgb,var(--timeline-club,#477f9b) 24%,#15293a) 22%,color-mix(in srgb,var(--timeline-club,#477f9b) 12%,#102434) 48%,#0b2031 100%);
+ }
+}
 @media(forced-colors:active){body.fan-native #arenaBody .native-timeline-event{border:1px solid CanvasText;background:Canvas;color:CanvasText}}
