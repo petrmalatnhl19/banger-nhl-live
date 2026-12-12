@@ -1,137 +1,8 @@
 {
-  "generatedAt": "2026-12-12T04:36:28.709126+00:00",
+  "generatedAt": "2026-12-12T09:42:38.509059+00:00",
   "source": "official_nhl_final_boxscore",
   "historicalPredictionMutation": false,
   "games": [
-    {
-      "gameId": 2026020445,
-      "gameDate": "2026-12-02",
-      "away": {
-        "team": "TBL",
-        "participants": [
-          {
-            "playerId": 8483710,
-            "name": "D. Hildeby",
-            "starter": false,
-            "toi": "00:00"
-          },
-          {
-            "playerId": 8476883,
-            "name": "A. Vasilevskiy",
-            "starter": true,
-            "toi": "59:48"
-          }
-        ],
-        "startingGoalieId": 8476883,
-        "starterVerified": true
-      },
-      "home": {
-        "team": "MTL",
-        "participants": [
-          {
-            "playerId": 8484170,
-            "name": "J. Fowler",
-            "starter": true,
-            "toi": "58:08"
-          },
-          {
-            "playerId": 8482487,
-            "name": "J. Dobes",
-            "starter": false,
-            "toi": "00:00"
-          }
-        ],
-        "startingGoalieId": 8484170,
-        "starterVerified": true
-      },
-      "sourceUrl": "https://www.nhl.com/gamecenter/2026020445/boxscore"
-    },
-    {
-      "gameId": 2026020446,
-      "gameDate": "2026-12-02",
-      "away": {
-        "team": "PIT",
-        "participants": [
-          {
-            "playerId": 8483703,
-            "name": "S. Murashov",
-            "starter": false,
-            "toi": "00:00"
-          },
-          {
-            "playerId": 8481668,
-            "name": "A. Silovs",
-            "starter": true,
-            "toi": "60:00"
-          }
-        ],
-        "startingGoalieId": 8481668,
-        "starterVerified": true
-      },
-      "home": {
-        "team": "STL",
-        "participants": [
-          {
-            "playerId": 8480981,
-            "name": "J. Hofer",
-            "starter": true,
-            "toi": "58:22"
-          },
-          {
-            "playerId": 8476412,
-            "name": "J. Binnington",
-            "starter": false,
-            "toi": "00:00"
-          }
-        ],
-        "startingGoalieId": 8480981,
-        "starterVerified": true
-      },
-      "sourceUrl": "https://www.nhl.com/gamecenter/2026020446/boxscore"
-    },
-    {
-      "gameId": 2026020447,
-      "gameDate": "2026-12-02",
-      "away": {
-        "team": "WPG",
-        "participants": [
-          {
-            "playerId": 8482076,
-            "name": "N. Daws",
-            "starter": false,
-            "toi": "00:00"
-          },
-          {
-            "playerId": 8479973,
-            "name": "S. Skinner",
-            "starter": true,
-            "toi": "64:52"
-          }
-        ],
-        "startingGoalieId": 8479973,
-        "starterVerified": true
-      },
-      "home": {
-        "team": "UTA",
-        "participants": [
-          {
-            "playerId": 8482657,
-            "name": "S. Cossa",
-            "starter": false,
-            "toi": "00:00"
-          },
-          {
-            "playerId": 8478872,
-            "name": "K. Vejmelka",
-            "starter": true,
-            "toi": "64:32"
-          }
-        ],
-        "startingGoalieId": 8478872,
-        "starterVerified": true
-      },
-      "sourceUrl": "https://www.nhl.com/gamecenter/2026020447/boxscore"
-    },
     {
       "gameId": 2026020448,
       "gameDate": "2026-12-03",
@@ -2926,13 +2797,56 @@
         "starterVerified": true
       },
       "sourceUrl": "https://www.nhl.com/gamecenter/2026020512/boxscore"
+    },
+    {
+      "gameId": 2026020513,
+      "gameDate": "2026-12-11",
+      "away": {
+        "team": "LAK",
+        "participants": [
+          {
+            "playerId": 8476341,
+            "name": "A. Forsberg",
+            "starter": false,
+            "toi": "00:00"
+          },
+          {
+            "playerId": 8475311,
+            "name": "D. Kuemper",
+            "starter": true,
+            "toi": "58:39"
+          }
+        ],
+        "startingGoalieId": 8475311,
+        "starterVerified": true
+      },
+      "home": {
+        "team": "SJS",
+        "participants": [
+          {
+            "playerId": 8482137,
+            "name": "Y. Askarov",
+            "starter": false,
+            "toi": "00:00"
+          },
+          {
+            "playerId": 8477968,
+            "name": "A. Nedeljkovic",
+            "starter": true,
+            "toi": "59:45"
+          }
+        ],
+        "startingGoalieId": 8477968,
+        "starterVerified": true
+      },
+      "sourceUrl": "https://www.nhl.com/gamecenter/2026020513/boxscore"
     }
   ],
   "failures": [],
   "summary": {
-    "finalGames": 68,
-    "withBothVerifiedStarters": 68,
-    "withBothGoalieParticipants": 68,
+    "finalGames": 66,
+    "withBothVerifiedStarters": 66,
+    "withBothGoalieParticipants": 66,
     "fetchFailures": 0
   }
 }
