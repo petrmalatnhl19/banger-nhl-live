@@ -3,9 +3,10 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from .core41_replay import audit_archived, replay
-from .goalie_live_pilot import pilot
+from .goalie_live_pilot import fetch_roster, pilot
 from .goalie_pilot_statistics import planning_estimate
 from .multifactor_research import load_schedule, season_rows
 from .planner import utc
@@ -77,6 +78,18 @@ class LiveReplayTests(unittest.TestCase):
         item = dict(core["prediction"],inputs=core["inputs"])
         self.assertEqual(audit_archived([item])["matched"],1)
         self.assertEqual(audit_archived([item,item])["matched"],1)
+
+    @patch("factor_lab.goalie_live_pilot.urlopen")
+    def test_roster_redirect_must_preserve_team_and_season(self, urlopen):
+        response = urlopen.return_value.__enter__.return_value
+        response.read.return_value = b'{"goalies":[]}'
+        response.geturl.return_value = "https://api-web.nhle.com/v1/roster/DAL/20262027"
+        self.assertEqual(fetch_roster("DAL", GAME)["effective_url"], response.geturl.return_value)
+        for link in ("https://api-web.nhle.com/v1/roster/WPG/20262027",
+                     "https://api-web.nhle.com/v1/roster/DAL/20252026"):
+            response.geturl.return_value = link
+            with self.assertRaisesRegex(ValueError, "official_roster_redirect"):
+                fetch_roster("DAL", GAME)
 
     def test_pilot_statistics_require_weeks_and_unique_pilot_games(self):
         self.assertIsNone(planning_estimate([])["final_validation_n"])

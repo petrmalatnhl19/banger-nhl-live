@@ -46,16 +46,20 @@ def pilot(bundle, game_id, cutoff, mode):
     return dict(result=result, sha256=digest(result))
 
 
-def fetch_roster(team):
+def fetch_roster(team, game_id):
     require(re.fullmatch(r"[A-Z]{3}", team), "invalid_nhl_team")
+    require(re.fullmatch(r"[0-9]{10}", game_id), "invalid_nhl_game_id")
+    year = int(game_id[:4])
     url = f"https://api-web.nhle.com/v1/roster/{team}/current"
+    season_url = f"https://api-web.nhle.com/v1/roster/{team}/{year}{year+1}"
     with urlopen(Request(url, headers={"Accept":"application/json", "User-Agent":"BangerNHL/1.0"}),
                  timeout=15) as response:
-        require(response.geturl() == url, "official_roster_redirect")
+        effective_url = response.geturl()
+        require(effective_url in {url, season_url}, "official_roster_redirect")
         raw = response.read()
     fetched = iso(datetime.now(timezone.utc))
     require(isinstance(json.loads(raw).get("goalies"), list), "invalid_official_roster")
-    return dict(team_code=team, source_url=url, response_body=raw.decode(),
+    return dict(team_code=team, source_url=url, effective_url=effective_url, response_body=raw.decode(),
                 fetched_at=fetched, verified_at=iso(datetime.now(timezone.utc)),
                 source_sha256=hashlib.sha256(raw).hexdigest())
 
@@ -110,7 +114,7 @@ def main():
                           lambda row: (utc(row["kickoff_at"]), row["home_team"], row["away_team"]),
                           "conflicting_schedule")
         if schedule and LEAD_MINUTES[0] <= (utc(schedule["kickoff_at"]) - now).total_seconds()/60 <= LEAD_MINUTES[1]:
-            bundle["official_rosters"] = [fetch_roster(schedule[side + "_team"]) for side in ("home", "away")]
+            bundle["official_rosters"] = [fetch_roster(schedule[side + "_team"], args.game) for side in ("home", "away")]
         args.cutoff = iso(datetime.now(timezone.utc))
     elif bundle is None:
         parser.error("replay requires --bundle")
