@@ -30,3 +30,8 @@ class AsOfTests(unittest.TestCase):
     def test_late_prediction(self):
         with self.assertRaises(ValueError):
             select_samples([],"DAL",self.kickoff,self.kickoff)
+    def test_conflict_in_superseded_snapshot(self):
+        rows = [self.row(), self.row(id=2), self.row(goals_against=11)]
+        for order in (rows, rows[::-1], [rows[1], rows[0], rows[2]]):
+            with self.assertRaises(ValueError):
+                self.select(order)
