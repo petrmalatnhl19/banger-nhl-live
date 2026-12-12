@@ -32,7 +32,11 @@ const base='http://127.0.0.1:8765';
    {star:2,playerId:20,teamAbbrev:'BOS',firstName:{default:'Pavel'},lastName:{default:'Zacha'},position:'C',goals:1}
   ];
   const fixture={id,season:20262027,gameType:2,gameState:'FINAL',gameDate:day,startTimeUTC:fixed.toISOString(),awayTeam:away,homeTeam:home,periodDescriptor:{number:3,periodType:'REG'},clock:{timeRemaining:'00:00'},summary:{threeStars,scoring:[{periodDescriptor:{number:1,periodType:'REG'},goals:[{eventId:208,playerId:10,name:{default:'J. Robertson'},teamAbbrev:'DAL',timeInPeriod:'02:10',awayScore:1,homeScore:0,strength:'pp',assists:[{playerId:11,name:{default:'T. Seguin'}}],highlightClip:111,highlightClipSharingUrl:'https://www.nhl.com/video/native-preview-test'}]}]}};
-  const pbp=game([play(208,'goal','02:10',{eventOwnerTeamId:1,scoringPlayerId:10,awayScore:1,homeScore:0})],{gameState:'FINAL',awayTeam:away,homeTeam:home});
+  const pbp=game([
+    play(208,'goal','02:10',{eventOwnerTeamId:1,scoringPlayerId:10,awayScore:1,homeScore:0}),
+    play(210,'shot-on-goal','05:12',{eventOwnerTeamId:2,shootingPlayerId:20},{number:2}),
+    play(211,'penalty','06:15',{eventOwnerTeamId:2,duration:2,descKey:'too-many-men-on-the-ice'},{number:2})
+  ],{gameState:'FINAL',awayTeam:away,homeTeam:home});
   pbp.rosterSpots.push({playerId:11,teamId:1,firstName:{default:'Tyler'},lastName:{default:'Seguin'}});
   const box={...fixture,playerByGameStats:{awayTeam:{forwards:[{playerId:10,name:{default:'Jason Robertson'},position:'L',goals:1,points:1,sog:4,toi:'18:20'}],defense:[],goalies:[]},homeTeam:{forwards:[{playerId:20,name:{default:'Pavel Zacha'},position:'C',goals:1,points:1,sog:2,toi:'17:10'}],defense:[],goalies:[{playerId:30,name:{default:'Jeremy Swayman'},position:'G',starter:true,saves:22,shotsAgainst:24,goalsAgainst:2,toi:'60:00'}]}}};
   await fs.mkdir('original-game-center-screenshots',{recursive:true});
@@ -222,6 +226,24 @@ const base='http://127.0.0.1:8765';
      assert.equal(await tab.getAttribute('aria-selected'),'true');
      await modal.locator('[data-match-pane="'+name+'"]').waitFor({state:'visible'});
      assert.equal(await modal.locator('#arenaBody').evaluate(el=>el.scrollWidth<=el.clientWidth+2),true,'overflow in '+name+' at '+width+'px');
+     if(name==='timeline'){
+      const timeline=modal.locator('#bangerGameTimeline');
+      const periods=timeline.locator('.native-timeline-period');
+      await periods.first().waitFor();
+      assert.equal(await periods.count(),2);
+      assert.match(await periods.first().locator('h4').innerText(),/2\. třetina/);
+      assert.match(await periods.last().locator('h4').innerText(),/1\. třetina/);
+      assert.equal(await timeline.locator('.native-timeline-score').innerText(),'1 : 0');
+      assert.match(await timeline.locator('[data-event-kind="penalty"]').innerText(),/Trest hráčské lavice/);
+      for(const [filter,kinds] of [['goal',['goal']],['penalty',['penalty']],['shot',['shot-on-goal']],['key',['penalty','goal']]]){
+       await timeline.locator('[data-timeline-filter="'+filter+'"]').click();
+       assert.deepEqual(await timeline.locator('.native-timeline-event').evaluateAll(nodes=>nodes.map(el=>el.dataset.eventKind)),kinds);
+       assert.equal(await timeline.locator('[data-timeline-filter="'+filter+'"]').getAttribute('aria-pressed'),'true');
+      }
+      await timeline.locator('[data-timeline-filter="all"]').click();
+      assert.equal(await timeline.locator('.native-timeline-event').count(),3);
+      assert.ok(await timeline.locator('.native-timeline-event').evaluateAll(nodes=>nodes.every(el=>el.scrollWidth<=el.clientWidth+1)),'event cards fit '+width+'px');
+     }
      await page.screenshot({path:'original-game-center-screenshots/'+name+'-'+width+'.png'});
     }
     await modal.locator('#matchMoreToggle').click();
