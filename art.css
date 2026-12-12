@@ -1259,3 +1259,13 @@ body.fan-native #arenaBody .pregame-goalie-source{padding:2px 0}
   body.fan-native #arenaBody .pregame-goalie-logo{width:22px;height:22px}
   body.fan-native #arenaBody .match-footnote{margin:5px 0 0}
 }
+
+/* LIVE SCORE 02 — keep compact live status within its fixed grid track. */
+.match-row[data-live="true"] .status-pill{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:1px;min-width:0;box-sizing:border-box;line-height:1.05;padding:3px 1px;
+  white-space:normal;
+}
+.match-row[data-live="true"] .status-pill>span{display:block;max-width:100%;white-space:nowrap;line-height:1.1}
+.match-row .live-pill-label{font-weight:850}
+.match-row .live-pill-period,.match-row .live-pill-clock{font-size:.92em;font-variant-numeric:tabular-nums}
