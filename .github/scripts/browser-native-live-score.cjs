@@ -29,8 +29,20 @@ const {chromium}=require('playwright');
   const row=page.locator('.match-row[data-match-id="'+id+'"]');
   await row.waitFor();
   await page.waitForFunction(id=>document.querySelector('.match-row[data-match-id="'+id+'"] .score-box')?.textContent==='0 : 1',id);
-  assert.match(await row.locator('.status-pill').innerText(),/ŽIVĚ.*14:02/);
+  assert.match(await row.locator('.status-pill').innerText(),/ŽIVĚ[\s\S]*14:02/);
   assert.equal(await row.getAttribute('data-live'),'true');
+  const assertContained=async()=>{
+    const bounds=await row.locator('.status-pill').evaluate(pill=>{
+      const r=pill.getBoundingClientRect(),club=pill.nextElementSibling.getBoundingClientRect();
+      return {within:[...pill.children].every(c=>{const b=c.getBoundingClientRect();return b.left>=r.left-1&&b.right<=r.right+1&&b.top>=r.top-1&&b.bottom<=r.bottom+1&&c.scrollWidth<=c.clientWidth+1}),separate:r.right<=club.left+1};
+    });
+    assert.ok(bounds.within&&bounds.separate,'live status must fit before club logo');
+  };
+  for(const width of [320,360,390,430]){
+    await page.setViewportSize({width,height:844});
+    await assertContained();
+  }
+  await page.setViewportSize({width:390,height:844});
   assert.equal(await page.evaluate(day=>snapshot.scores[day][0].gameState,day),'PRE');
   const tick=async seconds=>{await page.clock.setFixedTime(new Date(+fixed+seconds*1000));await page.evaluate(()=>refreshLiveScores())};
   fail=true;await tick(31);
