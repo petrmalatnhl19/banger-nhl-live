@@ -143,3 +143,11 @@ body.fan-native #arenaBody .native-goal-card .goal-video-link a,body.fan-native 
 body.fan-native #arenaBody [data-match-pane="goals"] .game-recap-links{padding:10px;border:1px solid #477f9b;border-radius:12px;background:var(--game-ice-surface,#0b2031)}
 body.fan-native #arenaBody .native-goal-card a:focus-visible,body.fan-native #arenaBody .game-recap-links a:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media(max-width:360px){body.fan-native #arenaBody .native-goal-main{grid-template-columns:38px minmax(0,1fr) auto;gap:6px}body.fan-native #arenaBody .native-goal-face{width:38px;height:38px}body.fan-native #arenaBody .native-goal-score{font-size:16px}}
+
+/* GAME CENTER 07B — source goal types and verified game winner. */
+body.fan-native #arenaBody .native-goal-tags{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px;min-width:0}
+body.fan-native #arenaBody .native-goal-meta>span{white-space:nowrap;flex-shrink:0}
+body.fan-native #arenaBody .native-goal-tag{padding:2px 6px;border:1px solid #6b8fa3;border-radius:5px;font-size:10px;font-weight:800;color:#d7eaf6;background:#102e43;white-space:nowrap}
+body.fan-native #arenaBody #matchGoalEvents .native-goal-winner{border-top-color:#c5a35b;border-right-color:#c5a35b;border-bottom-color:#c5a35b}
+body.fan-native #arenaBody .native-goal-winner .native-goal-tag[title^="Určeno"]{color:#f3d683;border-color:#c5a35b;background:#3e3421}
+body.fan-native #arenaBody .native-goal-person small span{display:inline;font:inherit;color:inherit;margin:0}
