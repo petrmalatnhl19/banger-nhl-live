@@ -233,3 +233,34 @@ body.fan-native #arenaBody #actualLineups .native-lineup-clock-list{display:flex
 body.fan-native #arenaBody #actualLineups summary:focus-visible,body.fan-native #arenaBody .actual-lineup-tab:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media(min-width:850px){body.fan-native #arenaBody #actualLineups .native-lineup-rosters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(forced-colors:none){body.fan-native #arenaBody #actualLineups .native-lineup-player{background:linear-gradient(100deg,color-mix(in srgb,var(--lineup-club,#477f9b) 18%,#102e43),#102e43 70%)}}
+
+/* GAME CENTER 10 — native projected lineups; never change source semantics. */
+body.fan-native #arenaBody #lineupProjection .native-projection-warning{border:1px solid #8e744d;border-radius:10px;padding:10px;background:#282c2d;color:#e5d3b1;font-size:12px;line-height:1.5;margin:8px 0}
+body.fan-native #arenaBody #lineupProjection .lineup-switch{gap:7px;margin:9px 0 12px}
+body.fan-native #arenaBody #lineupProjection .lineup-switch button{min-height:44px;border-radius:10px;background:#102e43;border:1px solid #477f9b;font-size:13px}
+body.fan-native #arenaBody #lineupProjection .lineup-switch button[aria-pressed=true]{background:#185770;border-color:#76dfef;box-shadow:none}
+body.fan-native #arenaBody #lineupProjection>details{background:var(--game-ice-surface,#0d2639)!important;border-color:#477f9b!important;border-radius:13px!important}
+body.fan-native #arenaBody #lineupProjection>details>summary{color:#d5eff9!important;min-height:44px;line-height:1.35;box-sizing:border-box}
+body.fan-native #arenaBody #lineupProjection .native-projection-team h3{display:flex;align-items:center;gap:7px;font-size:17px;margin:8px 0}
+body.fan-native #arenaBody #lineupProjection .native-projection-logo{width:28px;height:28px;object-fit:contain;flex-shrink:0}
+body.fan-native #arenaBody #lineupProjection .native-projection-logo[hidden]{display:none}
+body.fan-native #arenaBody #lineupProjection .native-projection-status{display:block;color:#ecd5a2;font-size:11px;font-weight:700;margin-bottom:5px}
+body.fan-native #arenaBody #lineupProjection .native-projection-provenance{display:block;font-size:11px;line-height:1.5;color:#b1ccdc;overflow-wrap:anywhere}
+body.fan-native #arenaBody #lineupProjection .native-projection-team h4{font-size:14px;color:#bce9f5!important;margin:13px 0 7px!important}
+body.fan-native #arenaBody #lineupProjection .native-projection-team .lineup-formation{border-left:3px solid var(--projection-club,#477f9b);border-radius:10px;min-width:0}
+body.fan-native #arenaBody #lineupProjection .native-projection-team .lineup-formation>summary{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:5px;padding:9px 8px;align-items:center}
+body.fan-native #arenaBody #lineupProjection .native-projection-team .lineup-formation>summary:before{grid-column:1;grid-row:1}
+body.fan-native #arenaBody #lineupProjection .native-projection-team .lineup-formation-label{grid-column:2;min-width:0;font-size:12px;color:#b9e5f3}
+body.fan-native #arenaBody #lineupProjection .native-projection-team .lineup-formation-hint{grid-column:3;grid-row:1;color:#acc4d5}
+body.fan-native #arenaBody #lineupProjection .native-projection-team .lineup-formation-names{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,72px),1fr));gap:4px;min-width:0;font-size:12px}
+body.fan-native #arenaBody #lineupProjection .native-projection-name{min-width:0;display:block;text-align:center;padding:6px 3px;border:1px solid #35586d;border-radius:6px;background:#0b2031;overflow-wrap:anywhere;line-height:1.35;color:#eef8ff}
+body.fan-native #arenaBody #lineupProjection .native-projection-name .lineup-injury-marker{display:block}
+body.fan-native #arenaBody #lineupProjection .native-projection-info,body.fan-native #arenaBody #lineupProjection .native-projection-special{min-width:0;border-left:3px solid var(--projection-club,#477f9b)!important;border-radius:10px;background:#102e43!important;overflow-wrap:anywhere}
+body.fan-native #arenaBody #lineupProjection .native-projection-info{padding:10px!important}
+body.fan-native #arenaBody #lineupProjection .native-projection-info p{font-size:12px!important;line-height:1.45}
+body.fan-native #arenaBody #lineupProjection .native-projection-change{font-size:13px;line-height:1.4;padding:7px 0!important}
+body.fan-native #arenaBody #lineupProjection .native-projection-change small{display:block;padding-left:13px;font-size:11px}
+body.fan-native #arenaBody #lineupProjection .native-projection-special{padding:8px!important;margin:5px 0;font-size:12px;line-height:1.4;border:1px solid #35586d}
+body.fan-native #arenaBody #lineupProjection .native-projection-special small{display:block;font-weight:700;color:#b9e5f3}
+body.fan-native #arenaBody #lineupProjection summary:focus-visible,body.fan-native #arenaBody #lineupProjection button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(forced-colors:none){body.fan-native #arenaBody #lineupProjection .native-projection-team .lineup-formation,body.fan-native #arenaBody #lineupProjection .native-projection-info{background:linear-gradient(90deg,color-mix(in srgb,var(--projection-club,#477f9b) 18%,#102e43),#102e43 70%)!important}}

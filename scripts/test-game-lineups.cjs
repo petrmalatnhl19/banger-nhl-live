@@ -72,6 +72,7 @@ module.exports = async function testGameLineups(page, assert) {
     window.fetch = async url => ({ok:true,json:async()=>String(url).includes('./lineups.json?')?{fetchedAt:new Date().toISOString(),rosterValidated:true,teams}:String(url).includes('./lineup_core_report.json?')?{teams:evidence}:String(url).includes('./lineups_source_diagnostics.json?')?injuryDiagnostics:{}});
     try {
       const results=[];
+      const native=document.body.classList.contains('fan-native');
       for(const [away,home] of [['CHI','WPG'],['CGY','NJD']]){
         await bangerOriginalMatchDetail.loadLineupProjection({gameState:'FUT',awayTeam:{abbrev:away},homeTeam:{abbrev:home}});
         results.push({text:root.innerText,overflow:root.scrollWidth>root.clientWidth+2});
@@ -84,6 +85,16 @@ module.exports = async function testGameLineups(page, assert) {
       delete evidence.jets;
       await bangerOriginalMatchDetail.loadLineupProjection({gameState:'FUT',awayTeam:{abbrev:'CHI'},homeTeam:{abbrev:'WPG'}});
       results.push({text:root.innerText,overflow:root.scrollWidth>root.clientWidth+2});
+      if(native){
+        // Native design must not present current team projections as historical match records.
+        document.body.append(Object.assign(document.createElement('div'),{id:'actualGameGoalies'}));
+        try{
+          teams.blackhawks.penaltykill=[['A One','D Four','J Ten','K Eleven']];
+          await bangerOriginalMatchDetail.loadLineupProjection({gameState:'FUT',awayTeam:{abbrev:'CHI'},homeTeam:{abbrev:'NJD'}});
+          const formation=root.querySelector('details.lineup-formation');
+          results.push({names:formation?.querySelectorAll('.native-projection-name').length,pk:root.textContent.includes('PK1'),dateOnly:root.textContent.includes('čas vydání neznámý'),warning:!!root.querySelector('.native-projection-warning'),hints:!!formation?.querySelector('.match-lineup-rink')});
+        }finally{document.getElementById('actualGameGoalies')?.remove()}
+      }
       return results;
     } finally {window.fetch=oldFetch;root.remove();arena.classList.toggle('hidden',wasHidden);}
   });
@@ -105,4 +116,5 @@ module.exports = async function testGameLineups(page, assert) {
   assert.match(projections[2].text,/Zachovaná předchozí projekce/);
   assert.doesNotMatch(projections[3].text,/Tyrel Bauer/);
   assert.equal(projections.some(x=>x.overflow),false);
+  if(projections[4]){assert.equal(projections[4].names,3);assert.equal(projections[4].pk,true);assert.equal(projections[4].dateOnly,true);assert.equal(projections[4].warning,false);assert.equal(projections[4].hints,true);}
 };
