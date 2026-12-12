@@ -60,7 +60,7 @@ module.exports = async function testGameLineups(page, assert) {
     arena.classList.remove('hidden');
     const f = [['A One','B Two','C Three'],['D Four','E Five','F Six'],['G Seven','H Eight','I Nine']];
     const d = [['J Ten','K Eleven'],['L Twelve','M Thirteen'],['N Fourteen','O Fifteen']];
-    const base = {publishedAt:new Date().toISOString(),forwards:f,defense:d,goalies:[]};
+    const base = {publishedAt:new Date(Date.now()-7200000).toISOString(),forwards:f,defense:d,goalies:[]};
     const teams = {
       blackhawks:{...base,forwards:[...f,['P Sixteen','Q Seventeen','R Eighteen']]},
       jets:{...base,projectedAlignment:{forwards:11,defense:7,extraForwardUnit:['Cole Koepke','Morgan Barron'],extraDefenders:['Tyrel Bauer']}},
@@ -68,7 +68,8 @@ module.exports = async function testGameLineups(page, assert) {
       devils:{...base,forwards:[...f,['P Sixteen','Q Seventeen','R Eighteen']],defense:d.slice(0,2),partialFormations:[{group:'defense',verifiedPlayers:['Declan Chisholm']}]}
     };
     const evidence=Object.fromEntries(Object.entries(teams).map(([key,t])=>[key,{publishedAt:t.publishedAt,publicationProvenance:'validated_this_import',rosterValidatedThisImport:true}]));
-    window.fetch = async url => ({ok:true,json:async()=>String(url).includes('./lineups.json?')?{fetchedAt:new Date().toISOString(),rosterValidated:true,teams}:String(url).includes('./lineup_core_report.json?')?{teams:evidence}:{}});
+    const injuryDiagnostics={injuryAudit:{checkedAt:new Date().toISOString()},teams:{blackhawks:{team:'CHI',publishedSourceTimestamp:base.publishedAt,injuryEvidence:[{player:'B Two',status:'questionable',source:'https://www.nhl.com/news/example',publishedAt:new Date(Date.now()-3600000).toISOString()},{player:'C Three',status:'reported_out',source:'https://www.nhl.com/news/example',publishedAt:new Date(Date.now()-10800000).toISOString()}]}}};
+    window.fetch = async url => ({ok:true,json:async()=>String(url).includes('./lineups.json?')?{fetchedAt:new Date().toISOString(),rosterValidated:true,teams}:String(url).includes('./lineup_core_report.json?')?{teams:evidence}:String(url).includes('./lineups_source_diagnostics.json?')?injuryDiagnostics:{}});
     try {
       const results=[];
       for(const [away,home] of [['CHI','WPG'],['CGY','NJD']]){
@@ -79,6 +80,7 @@ module.exports = async function testGameLineups(page, assert) {
       evidence.jets.rosterValidatedThisImport=false;
       await bangerOriginalMatchDetail.loadLineupProjection({gameState:'FUT',awayTeam:{abbrev:'CHI'},homeTeam:{abbrev:'WPG'}});
       results.push({text:root.innerText,overflow:root.scrollWidth>root.clientWidth+2});
+      injuryDiagnostics.teams.blackhawks.publishedSourceTimestamp=new Date(Date.now()-10800000).toISOString();
       delete evidence.jets;
       await bangerOriginalMatchDetail.loadLineupProjection({gameState:'FUT',awayTeam:{abbrev:'CHI'},homeTeam:{abbrev:'WPG'}});
       results.push({text:root.innerText,overflow:root.scrollWidth>root.clientWidth+2});
@@ -86,6 +88,11 @@ module.exports = async function testGameLineups(page, assert) {
     } finally {window.fetch=oldFetch;root.remove();arena.classList.toggle('hidden',wasHidden);}
   });
   assert.match(projections[0].text,/Projekce 11\+7/);
+  assert.match(projections[0].text,/Novější informace o zranění/);
+  assert.match(projections[0].text,/B Two\s+⚠ Nejistý start/);
+  assert.doesNotMatch(projections[0].text,/C Three\s+⚠/);
+  assert.doesNotMatch(projections[1].text,/Novější informace o zranění/);
+  assert.doesNotMatch(projections[3].text,/Novější informace o zranění/);
   assert.match(projections[0].text,/Tyrel Bauer/);
   assert.match(projections[0].text,/Cole Koepke/);
   assert.doesNotMatch(projections[0].text,/Neúplná projekce/);

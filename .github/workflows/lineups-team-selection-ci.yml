@@ -5,6 +5,8 @@ on:
       - 'scripts/update_lineups.py'
       - 'scripts/lineups_team_selection.py'
       - 'scripts/test_lineups_team_selection.py'
+      - 'scripts/lineup_injury_evidence.py'
+      - 'scripts/test_lineup_injury_evidence.py'
       - '.github/workflows/lineups-team-selection-ci.yml'
 permissions:
   contents: read
@@ -17,4 +19,4 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m py_compile scripts/update_lineups.py scripts/lineups_team_selection.py
-      - run: python -m unittest -v scripts.test_lineups_team_selection scripts.test_lineups_reliability
+      - run: python -m unittest -v scripts.test_lineups_team_selection scripts.test_lineups_reliability scripts.test_lineup_injury_evidence
