@@ -1,0 +1,318 @@
+{
+  "mode": "retrospective_audit_only",
+  "sources_sha256": {
+    "8480022": {
+      "moneypuck": "529871a6ff9750772af637e0c69da490f82fcf0a940f3ddc86abe2547325dee2",
+      "nhl": "0c424af7836699c44d8f279c40260f310ba44b6414c1ebde3a147d9bc481462c"
+    },
+    "8480280": {
+      "moneypuck": "f9a50d624948f5b37f428e507a8f8aa1b0690b932b77b996675fd2437f02c902",
+      "nhl": "865ef5d8785fdec6a009448632b4715a5c696d2bc32733cc98223ed1d3204165"
+    },
+    "8475660": {
+      "moneypuck": "017cc3d5ce28d64783ea40678c75a89c6778d1bb31690c96bb63e3a6ad086b40",
+      "nhl": "71c135ffefed81726a474d57a3b1a60668909449bbfae1c8c17820a0be5e8be0"
+    },
+    "8482982": {
+      "moneypuck": "26662cc127a18132ec64827ab06440d9862e1a185a38c4d17a224f1401f05a20",
+      "nhl": "e4cfdbe94c2519d87cd45cac5526e8971d6d9b497829f04fb934c8bb21443da8"
+    },
+    "8482487": {
+      "moneypuck": "93f126bb0495c3f494f8267ff93a4a0d6ff403349f6a85a1c016a0ae90be5c97",
+      "nhl": "42e5192b09511725d90758c47653fc27aa8870e2eaffb43bf9f9c3abb1f48a8e"
+    },
+    "8484170": {
+      "moneypuck": "92c001b747991ddd487b2c10b8d7bf807b7630f55fbc786eb0a20394f52c7773",
+      "nhl": "10a81af6cf6a84a84d2f3e2f922d8942b9d6b5852cb5402cd9327c29d30c2b1b"
+    },
+    "8474596": {
+      "moneypuck": "f086dab3f85bec843bb2b6ec8204445a2628d9839b0d8a92782c67781820d819",
+      "nhl": "7c4accfd70dbb0918575021193fcacd0190191a4b0a6243b3a28d3c11c9579c5"
+    },
+    "8476945": {
+      "moneypuck": "266cb60f9409a827122b33f3f75cf4707b1ec50e26961757eaee9cc92b3c2a4a",
+      "nhl": "d83d2b3eb137faff9b4545aa887d08e248c21a41b3e0032cd022459dfa9925d8"
+    }
+  },
+  "snapshot_export_sha256": "b39cc616f428e25aa206ba8c19a08094024b50632720f75dc4ecc3bec5c0b482",
+  "schedule_sha256": {
+    "schedule-2026-09-24.json": "b5170846c481822892b93d622c9a36bfba212cbed2ca29fbf8edb840173fcf29",
+    "schedule-2026-10-01.json": "9135d64586391910ee8d274955613c18585941a90d87169a9322a8e7ac64ca8a",
+    "schedule-2026-10-08.json": "59b516092de7db36db7f321208da795fede9249867859fb2decce7a68ddd4282",
+    "schedule-2026-10-15.json": "0a0680ddc78a10f2126c1a581e3f8e737190d42eaf6d7af7bdbdd1e372ed197f",
+    "schedule-2026-10-22.json": "6f7a4c32c6ad41782295d75c6ec34c423fd76c74d14de75e9933907c260040e1",
+    "schedule-2026-10-29.json": "559fac1b2235bff313edab8cf47a5c0985f7104fdb3adda4695c05d2e08adb8b",
+    "schedule-2026-11-05.json": "b186c695f5647cb6536a0dcbe284445c390f1d2a1b7503f10edd840120108912",
+    "schedule-2026-11-12.json": "61bfb5c5f4afcd2a61bebe6925bcd054101a5cee6d822ff36f7406e0680e9b9d",
+    "schedule-2026-11-19.json": "42040f58a6dedf23d028afda3981121d5934e34811190738ad77de976d4b72e6",
+    "schedule-2026-11-26.json": "5712d0811634bbd7bdb045206672e6c51a57e84a6135b0c8dd5394ddcac4bb4e",
+    "schedule-2026-12-03.json": "5099dc4598e1ad234588c22e49bcc6743ea93c3e1f9e7b3a037b77984a55ef85",
+    "schedule-2026-12-10.json": "72fc5bbe68bee9cdde31b209069240d77eb4e99f4a13bdea38ed3b1bf974fac2"
+  },
+  "audits": [
+    {
+      "snapshot_id": 2654,
+      "snapshot_source_sha256": "5b85319bddfdb79a172f1fee666cc791c19b213031fd989cc45e36415f13e4fd",
+      "goalie_id": "8480022",
+      "team": "BOS",
+      "fetched_at": "2026-12-12 01:42:42.284689+00",
+      "cumulative": [
+        240,
+        18
+      ],
+      "moneypuck_total": [
+        240,
+        18
+      ],
+      "nhl_total": [
+        240,
+        18
+      ],
+      "moneypuck_matches": true,
+      "nhl_matches": true,
+      "game_counts": {
+        "moneypuck": 9,
+        "nhl": 9
+      },
+      "moneypuck_only": [],
+      "nhl_only": [],
+      "outside_or_unverified_schedule": [],
+      "game_differences": [],
+      "coverage_manifest_issued": false
+    },
+    {
+      "snapshot_id": 2650,
+      "snapshot_source_sha256": "5b85319bddfdb79a172f1fee666cc791c19b213031fd989cc45e36415f13e4fd",
+      "goalie_id": "8480280",
+      "team": "BOS",
+      "fetched_at": "2026-12-12 01:42:42.284689+00",
+      "cumulative": [
+        603,
+        64
+      ],
+      "moneypuck_total": [
+        603,
+        64
+      ],
+      "nhl_total": [
+        603,
+        64
+      ],
+      "moneypuck_matches": true,
+      "nhl_matches": true,
+      "game_counts": {
+        "moneypuck": 22,
+        "nhl": 22
+      },
+      "moneypuck_only": [],
+      "nhl_only": [],
+      "outside_or_unverified_schedule": [],
+      "game_differences": [],
+      "coverage_manifest_issued": false
+    },
+    {
+      "snapshot_id": 2682,
+      "snapshot_source_sha256": "5b85319bddfdb79a172f1fee666cc791c19b213031fd989cc45e36415f13e4fd",
+      "goalie_id": "8475660",
+      "team": "CBJ",
+      "fetched_at": "2026-12-12 01:42:42.284689+00",
+      "cumulative": [
+        425,
+        39
+      ],
+      "moneypuck_total": [
+        425,
+        39
+      ],
+      "nhl_total": [
+        425,
+        39
+      ],
+      "moneypuck_matches": true,
+      "nhl_matches": true,
+      "game_counts": {
+        "moneypuck": 16,
+        "nhl": 16
+      },
+      "moneypuck_only": [],
+      "nhl_only": [],
+      "outside_or_unverified_schedule": [],
+      "game_differences": [],
+      "coverage_manifest_issued": false
+    },
+    {
+      "snapshot_id": 2655,
+      "snapshot_source_sha256": "5b85319bddfdb79a172f1fee666cc791c19b213031fd989cc45e36415f13e4fd",
+      "goalie_id": "8482982",
+      "team": "CBJ",
+      "fetched_at": "2026-12-12 01:42:42.284689+00",
+      "cumulative": [
+        400,
+        43
+      ],
+      "moneypuck_total": [
+        400,
+        43
+      ],
+      "nhl_total": [
+        401,
+        43
+      ],
+      "moneypuck_matches": true,
+      "nhl_matches": false,
+      "game_counts": {
+        "moneypuck": 15,
+        "nhl": 15
+      },
+      "moneypuck_only": [],
+      "nhl_only": [],
+      "outside_or_unverified_schedule": [],
+      "game_differences": [
+        {
+          "game_id": "2026020505",
+          "moneypuck": [
+            36,
+            4
+          ],
+          "nhl": [
+            37,
+            4
+          ]
+        }
+      ],
+      "coverage_manifest_issued": false
+    },
+    {
+      "snapshot_id": 2657,
+      "snapshot_source_sha256": "5b85319bddfdb79a172f1fee666cc791c19b213031fd989cc45e36415f13e4fd",
+      "goalie_id": "8482487",
+      "team": "MTL",
+      "fetched_at": "2026-12-12 01:42:42.284689+00",
+      "cumulative": [
+        295,
+        41
+      ],
+      "moneypuck_total": [
+        295,
+        41
+      ],
+      "nhl_total": [
+        295,
+        41
+      ],
+      "moneypuck_matches": true,
+      "nhl_matches": true,
+      "game_counts": {
+        "moneypuck": 12,
+        "nhl": 12
+      },
+      "moneypuck_only": [],
+      "nhl_only": [],
+      "outside_or_unverified_schedule": [],
+      "game_differences": [],
+      "coverage_manifest_issued": false
+    },
+    {
+      "snapshot_id": 2704,
+      "snapshot_source_sha256": "5b85319bddfdb79a172f1fee666cc791c19b213031fd989cc45e36415f13e4fd",
+      "goalie_id": "8484170",
+      "team": "MTL",
+      "fetched_at": "2026-12-12 01:42:42.284689+00",
+      "cumulative": [
+        579,
+        54
+      ],
+      "moneypuck_total": [
+        579,
+        54
+      ],
+      "nhl_total": [
+        579,
+        54
+      ],
+      "moneypuck_matches": true,
+      "nhl_matches": true,
+      "game_counts": {
+        "moneypuck": 21,
+        "nhl": 21
+      },
+      "moneypuck_only": [],
+      "nhl_only": [],
+      "outside_or_unverified_schedule": [],
+      "game_differences": [],
+      "coverage_manifest_issued": false
+    },
+    {
+      "snapshot_id": 2679,
+      "snapshot_source_sha256": "5b85319bddfdb79a172f1fee666cc791c19b213031fd989cc45e36415f13e4fd",
+      "goalie_id": "8474596",
+      "team": "NJD",
+      "fetched_at": "2026-12-12 01:42:42.284689+00",
+      "cumulative": [
+        346,
+        43
+      ],
+      "moneypuck_total": [
+        346,
+        43
+      ],
+      "nhl_total": [
+        346,
+        43
+      ],
+      "moneypuck_matches": true,
+      "nhl_matches": true,
+      "game_counts": {
+        "moneypuck": 13,
+        "nhl": 13
+      },
+      "moneypuck_only": [],
+      "nhl_only": [],
+      "outside_or_unverified_schedule": [],
+      "game_differences": [],
+      "coverage_manifest_issued": false
+    },
+    {
+      "snapshot_id": 2651,
+      "snapshot_source_sha256": "5b85319bddfdb79a172f1fee666cc791c19b213031fd989cc45e36415f13e4fd",
+      "goalie_id": "8476945",
+      "team": "NJD",
+      "fetched_at": "2026-12-12 01:42:42.284689+00",
+      "cumulative": [
+        398,
+        34
+      ],
+      "moneypuck_total": [
+        398,
+        34
+      ],
+      "nhl_total": [
+        397,
+        34
+      ],
+      "moneypuck_matches": true,
+      "nhl_matches": false,
+      "game_counts": {
+        "moneypuck": 16,
+        "nhl": 16
+      },
+      "moneypuck_only": [],
+      "nhl_only": [],
+      "outside_or_unverified_schedule": [],
+      "game_differences": [
+        {
+          "game_id": "2026020496",
+          "moneypuck": [
+            26,
+            1
+          ],
+          "nhl": [
+            25,
+            1
+          ]
+        }
+      ],
+      "coverage_manifest_issued": false
+    }
+  ]
+}
