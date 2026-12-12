@@ -1,0 +1,158 @@
+{
+  "category": "live_pilot_previews_excluded_from_validation",
+  "campaign_active": false,
+  "freeze_sha256": "08d6c3a10b321dce8c929de626b6042f2369d64eef3145681a1b758b6cc02f24",
+  "feature_cache_sha256": "025fa9b4868d55ca00316704e4796c2469ee4a507a2534488a0fb02c7fc7c89b",
+  "source_receipts": {
+    "moneypuck": {
+      "observed_at": "2026-12-12T16:41:36.696109Z",
+      "sha256": "69b8d2364478cf3598e7ccd714bb77eaf86a740012caa332f77cb2f5ac6fb7b2",
+      "url": "https://moneypuck.com/moneypuck/playerData/careers/gameByGame/all_teams.csv"
+    },
+    "nhl": [
+      {
+        "observed_at": "2026-12-12T16:40:57.219727Z",
+        "sha256": "b2b050940a9b9c850c3c1d5528557d21b35eed13d9b8357fecc104b99fa9c09d",
+        "url": "https://api-web.nhle.com/v1/schedule/2026-09-29"
+      },
+      {
+        "observed_at": "2026-12-12T16:41:00.267792Z",
+        "sha256": "c5927ee4e145a47bbbe033a914699ce823ecd97cea4666a906c47e1dfd06c33a",
+        "url": "https://api-web.nhle.com/v1/schedule/2026-10-06"
+      },
+      {
+        "observed_at": "2026-12-12T16:41:02.955794Z",
+        "sha256": "f4c9aafa223a721b31e44ace52adbf7fc91cd70d7206018737edb8410b6b8a59",
+        "url": "https://api-web.nhle.com/v1/schedule/2026-10-13"
+      },
+      {
+        "observed_at": "2026-12-12T16:41:07.511872Z",
+        "sha256": "be3914d94679cc5bdae287c463be73127289cc1927bc7071e3e84cdbaed31dc6",
+        "url": "https://api-web.nhle.com/v1/schedule/2026-10-20"
+      },
+      {
+        "observed_at": "2026-12-12T16:41:10.875754Z",
+        "sha256": "801aa1449ceab87b65b7b90e0414e23fd788cb3949466d3f0a370250249d3675",
+        "url": "https://api-web.nhle.com/v1/schedule/2026-10-27"
+      },
+      {
+        "observed_at": "2026-12-12T16:41:14.315777Z",
+        "sha256": "e9a647b28f812edb8a11aa2219ec1e3c02bb00cf41637e7db05eb603fea49b97",
+        "url": "https://api-web.nhle.com/v1/schedule/2026-11-03"
+      },
+      {
+        "observed_at": "2026-12-12T16:41:17.307677Z",
+        "sha256": "d8253b0e413cef443d8c7ad54eeab5aae12224eb1b539de64ad49923bf88f93c",
+        "url": "https://api-web.nhle.com/v1/schedule/2026-11-10"
+      },
+      {
+        "observed_at": "2026-12-12T16:41:20.151814Z",
+        "sha256": "abedff70e37a437dfaa7a0bbac0a6e2870bd4e2b68166992abb79143fcfa028f",
+        "url": "https://api-web.nhle.com/v1/schedule/2026-11-17"
+      },
+      {
+        "observed_at": "2026-12-12T16:41:23.651863Z",
+        "sha256": "5626e640ca11981a48f4589a7c3e2518f15479861b294c5903c45f9c5396e38d",
+        "url": "https://api-web.nhle.com/v1/schedule/2026-11-24"
+      },
+      {
+        "observed_at": "2026-12-12T16:41:26.923728Z",
+        "sha256": "76ea2851bec792e5e495ab86b91b2561324f0c1c1132716e2d1e9bcc9d9e654c",
+        "url": "https://api-web.nhle.com/v1/schedule/2026-12-01"
+      },
+      {
+        "observed_at": "2026-12-12T16:41:31.311662Z",
+        "sha256": "099f7cde88bc298a6de2c98d8405c93bd7b82500391ff040ea185fbb85aeed7b",
+        "url": "https://api-web.nhle.com/v1/schedule/2026-12-08"
+      }
+    ]
+  },
+  "inputs": {
+    "scheduled_games": 535,
+    "money_puck_rows": 1026,
+    "official_final_states": 513
+  },
+  "games": [
+    {
+      "game_id": "2026020514",
+      "shadow_cutoff": "2026-12-12T16:45:13.615773Z",
+      "score_order": [
+        "home",
+        "away"
+      ],
+      "shadows": {
+        "M0": [
+          3.136853448275862,
+          3.136853448275862
+        ],
+        "M1": [
+          2.9255515817258098,
+          3.3365294774544307
+        ],
+        "M2": [
+          2.952179643270284,
+          3.436260961823178
+        ],
+        "M3": [
+          2.901924711570511,
+          3.511343999138512
+        ]
+      },
+      "core41_cutoff": "2026-12-12T16:45:29.808580Z",
+      "core41_score": [
+        3.20807260753446,
+        3.497290785082889
+      ],
+      "core42_archived_at": "2026-12-12T06:15:10.025Z",
+      "core42_comparable": false,
+      "goalie_pilot_sha256": "941b45313e9f9da29b332bad3de063b92fed89ea8132cb429400dd06ce045883",
+      "goalie_status": "rejected",
+      "goalie_rejection": "missing_pregame_starter_observation",
+      "starter_status": {
+        "away": "unknown",
+        "home": "unknown"
+      }
+    },
+    {
+      "game_id": "2026020515",
+      "shadow_cutoff": "2026-12-12T16:45:13.615773Z",
+      "score_order": [
+        "home",
+        "away"
+      ],
+      "shadows": {
+        "M0": [
+          3.136853448275862,
+          3.136853448275862
+        ],
+        "M1": [
+          3.3432349129272145,
+          2.9260307751219035
+        ],
+        "M2": [
+          3.0136290440188036,
+          3.171824766840882
+        ],
+        "M3": [
+          3.0076367357916314,
+          3.1807775340023934
+        ]
+      },
+      "core41_cutoff": "2026-12-12T16:45:36.168053Z",
+      "core41_score": [
+        2.736947939614137,
+        2.7504442975063212
+      ],
+      "core42_archived_at": "2026-12-12T06:15:15.133Z",
+      "core42_comparable": false,
+      "goalie_pilot_sha256": "253679bb1c555c870d96eaa697627b64422a756090ac8da163a7ac9b95d9a426",
+      "goalie_status": "rejected",
+      "goalie_rejection": "missing_pregame_starter_observation",
+      "starter_status": {
+        "away": "unknown",
+        "home": "unknown"
+      }
+    }
+  ],
+  "report_sha256": "03f75c08dc3870de354e96d849763527c36b098ac12ee34c05b0b77e381d0d1e"
+}
