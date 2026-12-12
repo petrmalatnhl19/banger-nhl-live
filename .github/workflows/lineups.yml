@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
+    inputs:
+      cloudflare:
+        description: Automated request from the Cloudflare lineup scheduler
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ['data/nhl.json']
@@ -14,7 +19,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   due:
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' && vars.LINEUP_CLOUDFLARE_OWNS_IMPORT != 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions:
@@ -41,7 +46,11 @@ jobs:
           PYTHON
   refresh:
     needs: due
-    if: always() && !cancelled() && (github.event_name != 'push' || needs.due.outputs.refresh == 'true')
+    if: >-
+      always() && !cancelled() &&
+      ((github.event_name == 'workflow_dispatch' && (inputs.cloudflare != true || vars.LINEUP_CLOUDFLARE_OWNS_IMPORT == 'yes')) ||
+       (github.event_name == 'schedule' && vars.LINEUP_CLOUDFLARE_OWNS_IMPORT != 'yes') ||
+       (github.event_name == 'push' && needs.due.outputs.refresh == 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -249,6 +258,7 @@ jobs:
             Automated lineup and goalie data refresh.
             Changes must pass required checks before merge into protected main.
             Review generated files and source timestamps before merging.
+            Source workflow run: ${{ github.run_id }}
           add-paths: |
             nhl_news.json
             lineups.json

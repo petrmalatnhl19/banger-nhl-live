@@ -5,9 +5,11 @@ import {DispatchLedger} from './dispatch-ledger.mjs';
 import {controlledTick} from './controlled-tick.mjs';
 import {dispatchRequest} from './dispatch-pilot.mjs';
 import {observeLineupFreshness} from './lineup-freshness.mjs';
+import {lineupRefreshTick} from './lineup-refresh.mjs';
 
 const internalURL='https://public-nhl-coordinator.invalid/tick';
 const observationURL='https://public-nhl-coordinator.invalid/observe';
+const lineupURL='https://public-nhl-coordinator.invalid/lineup-refresh';
 const unavailable=reason=>({status:'blocked',reason});
 function authorization(env){
   return {mode:env.MODE,enabled:env.PUBLIC_NHL_DISPATCH_ENABLED==='yes',
@@ -24,6 +26,9 @@ function authorized(env){
     env.GITHUB_DISPATCH_TOKEN!==env.GITHUB_READ_TOKEN&&
     typeof env.GITHUB_PUBLIC_CHECKS_TOKEN==='string'&&env.GITHUB_PUBLIC_CHECKS_TOKEN.trim().length>0&&
     env.GITHUB_PUBLIC_CHECKS_TOKEN!==env.GITHUB_DISPATCH_TOKEN&&env.GITHUB_PUBLIC_CHECKS_TOKEN!==env.GITHUB_READ_TOKEN;
+}
+function lineupAuthorized(env){
+  return env.LINEUP_FRESHNESS_MODE==='controlled'&&env.LINEUP_NATIVE_SCHEDULES_DISABLED==='yes'&&authorized(env);
 }
 function tickValid(time,now){
   return Number.isFinite(time)&&Number.isFinite(now)&&time<=now+120_000&&now-time<=600_000;
@@ -82,6 +87,7 @@ export async function integratedTick(env,scheduledTime,{clock=Date.now,log=conso
 export class PublicNHLCoordinator {
   constructor(ctx,env){this.env=env;this.storage=ctx.storage;this.busy=false;}
   async fetch(request){
+    if(request.url===lineupURL&&request.method==='POST')return this.refreshLineups(request);
     if(request.url===observationURL&&request.method==='POST')return this.readObservation(request);
     if(request.url!==internalURL||request.method!=='POST')return new Response('Not found',{status:404});
     if(!authorized(this.env))return Response.json(unavailable('authorization_required'));
@@ -102,6 +108,26 @@ export class PublicNHLCoordinator {
       // Do not leak credentials, remote response bodies or reservation details.
       console.error(JSON.stringify({kind:'PUBLIC_NHL_COORDINATOR_ERROR'}));
       return Response.json({status:'uncertain',reason:'coordinator_error'},{status:503});
+    }finally{this.busy=false;}
+  }
+  async refreshLineups(request){
+    if(!lineupAuthorized(this.env))return Response.json(unavailable('lineup_authorization_required'));
+    if(this.busy)return Response.json(unavailable('lineup_coordinator_busy'));
+    this.busy=true;
+    try{
+      const {scheduledTime,observation}=await request.json();
+      if(!tickValid(scheduledTime,Date.now()))return Response.json(unavailable('invalid_or_delayed_tick'));
+      const read=createReader(this.env.GITHUB_READ_TOKEN);
+      const send=({path,body})=>fetch(API+path,{
+        method:'POST',redirect:'manual',signal:AbortSignal.timeout(10_000),
+        headers:{Authorization:'Bearer '+this.env.GITHUB_DISPATCH_TOKEN,Accept:'application/vnd.github+json',
+          'Content-Type':'application/json','X-GitHub-Api-Version':'2026-03-10','User-Agent':'banger-public-nhl-scheduler'},
+        body:JSON.stringify(body),
+      });
+      return Response.json(await lineupRefreshTick({observation,read,send,storage:this.storage,
+        actorId:authorization(this.env).actorId}));
+    }catch(error){
+      return Response.json(unavailable(observationReason(error)??'lineup_coordinator_error'));
     }finally{this.busy=false;}
   }
   async readObservation(request){
@@ -133,8 +159,18 @@ function safeRuntimeReason(error){
   return 'runtime_unclassified';
 }
 export default {fetch:shadow.fetch,scheduled(event,env,ctx){
-  if(env.MODE!=='disabled'&&env.LINEUP_FRESHNESS_MODE==='shadow'&&tickValid(event.scheduledTime,Date.now())){
-    ctx.waitUntil(observeLineupFreshness(event.scheduledTime).then(record=>console.log(JSON.stringify(record))).catch(()=>{
+  if(env.MODE!=='disabled'&&['shadow','controlled'].includes(env.LINEUP_FRESHNESS_MODE)&&tickValid(event.scheduledTime,Date.now())){
+    ctx.waitUntil(observeLineupFreshness(event.scheduledTime).then(async observation=>{
+      console.log(JSON.stringify(observation));
+      if(!lineupAuthorized(env))return;
+      if(!env.PUBLIC_NHL_COORDINATOR)throw new Error('missing_coordinator');
+      const stub=env.PUBLIC_NHL_COORDINATOR.get(env.PUBLIC_NHL_COORDINATOR.idFromName('lineup-refresh-v1'));
+      const response=await stub.fetch(lineupURL,{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({scheduledTime:event.scheduledTime,observation})});
+      if(!response.ok)throw new Error('lineup_coordinator_failed');
+      console.log(JSON.stringify({kind:'LINEUP_REFRESH_CONTROLLED_TICK',checkedAt:new Date().toISOString(),
+        result:await response.json()}));
+    }).catch(()=>{
       console.error(JSON.stringify({kind:'LINEUP_FRESHNESS_SHADOW_ERROR'}));
     }));
   }
