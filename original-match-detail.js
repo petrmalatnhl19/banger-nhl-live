@@ -6,8 +6,34 @@ let bangerVideoRefresh=null;
 let bangerDetailRequestId=0;
 let bangerActiveDetailGameId=null;
 function bangerIsCurrentDetail(gameId,rootId,root){return String(bangerActiveDetailGameId)===String(gameId)&&!$('liveArena').classList.contains('hidden')&&(!rootId||$(rootId)===root)}
+// GAME CENTER 07 — official goal data, presentation only.
+function nativeGoalCount(n){return n===1?'1 gól':n>=2&&n<=4?n+' góly':n+' gólů'}
+function nativeGoalPortrait(g,d,team){
+ const id=g?.playerId,season=d?.season;
+ if(!Number.isSafeInteger(id)||id<=0||!Number.isSafeInteger(season)||!/^\d{8}$/.test(String(season))||!['awayTeam','homeTeam'].some(k=>d[k]?.abbrev===team)||!/^[A-Z]{3}$/.test(team))return '';
+ const url='https://assets.nhle.com/mugs/nhl/'+season+'/'+team+'/'+id+'.png';
+ return '<img src="'+safe(url)+'" alt="" width="50" height="50" loading="lazy" decoding="async" data-goal-portrait>';
+}
+function nativeGoalCard(g,d,scorer,assists,videoLink,team){
+ const validTeam=['awayTeam','homeTeam'].some(k=>d[k]?.abbrev===team)&&/^[A-Z]{3}$/.test(team);
+ const color=validTeam?dashClubColor(team):'#477f9b';
+ const a=g.awayScore,b=g.homeScore,hasScore=Number.isSafeInteger(a)&&a>=0&&Number.isSafeInteger(b)&&b>=0;
+ return '<article class="event goal-event native-goal-card" style="--goal-club:'+safe(color)+'"><div class="native-goal-meta"><span>'+safe(g.timeInPeriod||'—')+'</span><span class="native-goal-team">'+safe(team||'NHL')+'</span></div><div class="native-goal-main"><div class="native-goal-face"><span aria-hidden="true">●</span>'+nativeGoalPortrait(g,d,team)+'</div><div class="native-goal-person"><b>'+safe(scorer)+'</b><small>'+safe('Asistence: '+(assists.join(', ')||'bez asistence'))+'</small></div><strong class="native-goal-score" aria-label="Skóre po gólu">'+(hasScore?safe(a+' : '+b):'—')+'</strong></div>'+videoLink+'</article>';
+}
+function bindNativeGoalPortraits(){
+ if(!document.body.classList.contains('fan-native'))return;
+ const root=$('matchGoalEvents');
+ if(!root)return;
+ for(const img of root.querySelectorAll('img[data-goal-portrait]')){
+  if(img.dataset.goalBound)continue;
+  img.dataset.goalBound='true';
+  const fallback=()=>{img.hidden=true};
+  img.addEventListener('error',fallback,{once:true});
+  if(img.complete&&!img.naturalWidth)fallback();
+ }
+}
 function matchGoalSummary(id,d){
-const periods=d.summary?.scoring||[];const personName=n=>{if(typeof n==='string')return n;if(!n||typeof n!=='object')return '';return n.default||[n.firstName?.default||n.firstName,n.lastName?.default||n.lastName].filter(x=>typeof x==='string').join(' ')||''};const periodLabel=p=>p.periodDescriptor?.periodType==='OT'?'Prodloužení':p.periodDescriptor?.periodType==='SO'?'Nájezdy':(p.periodDescriptor?.number||1)+'. třetina';const gameRecapLinks=window.BangerGameRecaps?.collect(d)||[];const gameRecapsHtml=gameRecapLinks.length?'<section class="game-recap-links" aria-label="Sestřih zápasu"><h3>🎬 Sestřih zápasu</h3>'+gameRecapLinks.map(v=>'<a href="'+safe(v.url)+'" target="_blank" rel="noopener noreferrer">'+safe(v.label)+' na NHL.com</a>').join(' · ')+'</section>':'';const videoClips=window.BangerLiveHighlights?.collect(id,d)||[];const videoPeriods=window.BangerGoalVideoMap?.mapGoals(id,d,videoClips)||[];const events=periods.length?periods.map((p,i)=>{const goals=p.goals||[];const title=p.periodDescriptor?.periodType==='OT'?'Prodloužení':p.periodDescriptor?.periodType==='SO'?'Nájezdy':(p.periodDescriptor?.number||i+1)+'. třetina';return '<section class="periodgoals"><h4 class="periodtitle">'+safe(title)+' <span>'+goals.length+' gólů</span></h4>'+(goals.length?goals.map(g=>{const scorer=personName(g.name)||[personName(g.firstName),personName(g.lastName)].filter(Boolean).join(' ')||'Střelec';const assists=(g.assists||[]).map(x=>personName(x.name)||[personName(x.firstName),personName(x.lastName)].filter(Boolean).join(' ')).filter(Boolean);const eventIndex=(p.goals||[]).indexOf(g);const clip=videoPeriods[i]?.goals?.[eventIndex]?.video;const officialVideo=clip&&window.BangerLiveHighlights?.safeUrl(clip.officialUrl);const videoId=g.eventId??g.eventID;const videoLink=Number.isSafeInteger(Number(videoId))?'<div class="goal-video-link" data-video-event="'+safe(videoId)+'">'+(officialVideo?'<a href="'+safe(officialVideo)+'" target="_blank" rel="noopener noreferrer" aria-label="Přehrát oficiální video gólu na NHL.com">▶ Přehrát gól na NHL.com</a>':'')+'</div>':'';return '<div class="event goal-event"><span class="event-marker" aria-hidden="true">●</span><small>'+safe(g.timeInPeriod||'—')+' · '+safe(personName(g.teamAbbrev)||g.teamAbbrev||'')+'</small><div>🥅 <b>'+safe(scorer)+'</b> '+safe(g.awayScore??'')+' : '+safe(g.homeScore??'')+'</div><small>Asistence: '+safe(assists.join(', ')||'bez asistence')+'</small>'+videoLink+'</div>'}).join(''):'<p class="nogols">Bez gólu</p>')+'</section>'}).join(''):'<p>Zatím nejsou dostupné záznamy gólů.</p>';
+const native=document.body.classList.contains('fan-native');const periods=d.summary?.scoring||[];const personName=n=>{if(typeof n==='string')return n;if(!n||typeof n!=='object')return '';return n.default||[n.firstName?.default||n.firstName,n.lastName?.default||n.lastName].filter(x=>typeof x==='string').join(' ')||''};const periodLabel=p=>p.periodDescriptor?.periodType==='OT'?'Prodloužení':p.periodDescriptor?.periodType==='SO'?'Nájezdy':(p.periodDescriptor?.number||1)+'. třetina';const gameRecapLinks=window.BangerGameRecaps?.collect(d)||[];const gameRecapsHtml=gameRecapLinks.length?'<section class="game-recap-links" aria-label="Sestřih zápasu"><h3>🎬 Sestřih zápasu</h3>'+gameRecapLinks.map(v=>'<a href="'+safe(v.url)+'" target="_blank" rel="noopener noreferrer">'+safe(v.label)+' na NHL.com</a>').join(native?'':' · ')+'</section>':'';const videoClips=window.BangerLiveHighlights?.collect(id,d)||[];const videoPeriods=window.BangerGoalVideoMap?.mapGoals(id,d,videoClips)||[];const events=periods.length?periods.map((p,i)=>{const goals=p.goals||[];const title=p.periodDescriptor?.periodType==='OT'?'Prodloužení':p.periodDescriptor?.periodType==='SO'?'Nájezdy':(p.periodDescriptor?.number||i+1)+'. třetina';return '<section class="periodgoals"><h4 class="periodtitle">'+safe(title)+' <span>'+safe(native?nativeGoalCount(goals.length):goals.length+' gólů')+'</span></h4>'+(goals.length?goals.map(g=>{const scorer=personName(g.name)||[personName(g.firstName),personName(g.lastName)].filter(Boolean).join(' ')||'Střelec';const assists=(g.assists||[]).map(x=>personName(x.name)||[personName(x.firstName),personName(x.lastName)].filter(Boolean).join(' ')).filter(Boolean);const eventIndex=(p.goals||[]).indexOf(g);const clip=videoPeriods[i]?.goals?.[eventIndex]?.video;const officialVideo=clip&&window.BangerLiveHighlights?.safeUrl(clip.officialUrl);const videoId=g.eventId??g.eventID;const videoLink=Number.isSafeInteger(Number(videoId))?'<div class="goal-video-link" data-video-event="'+safe(videoId)+'">'+(officialVideo?'<a href="'+safe(officialVideo)+'" target="_blank" rel="noopener noreferrer" aria-label="Přehrát oficiální video gólu na NHL.com">▶ Přehrát gól na NHL.com</a>':'')+'</div>':'';if(native)return nativeGoalCard(g,d,scorer,assists,videoLink,personName(g.teamAbbrev)||'');return '<div class="event goal-event"><span class="event-marker" aria-hidden="true">●</span><small>'+safe(g.timeInPeriod||'—')+' · '+safe(personName(g.teamAbbrev)||g.teamAbbrev||'')+'</small><div>🥅 <b>'+safe(scorer)+'</b> '+safe(g.awayScore??'')+' : '+safe(g.homeScore??'')+'</div><small>Asistence: '+safe(assists.join(', ')||'bez asistence')+'</small>'+videoLink+'</div>'}).join(''):'<p class="nogols">Bez gólu</p>')+'</section>'}).join(''):'<p>Zatím nejsou dostupné záznamy gólů.</p>';
  return {events,gameRecapsHtml,gameRecapLinks};
 }
 // GAME CENTER 04: only official NHL star selections, never inferred rankings.
@@ -167,7 +193,7 @@ $('arenaBody').innerHTML='<div class="arenatop"><div class="tag">BANGER NHL · L
   crest.addEventListener('error',recover);
   if(crest.complete&&!crest.naturalWidth)recover();
  }
- initMatchTabs();$('arenaBody').style.setProperty('--overview-away',dashClubColor(away.abbrev));$('arenaBody').style.setProperty('--overview-home',dashClubColor(home.abbrev));styleNativeGameCenter(d.gameState);showOfficialStars(d);const pregameButton=$('matchPregameProjection');if(pregameButton)pregameButton.onclick=()=>{$('arenaBody').querySelector('[data-match-tab="lineups"]')?.click()};const goalCenterButton=$('goalCenterOpenGoals');if(goalCenterButton)goalCenterButton.onclick=()=>{$('arenaBody').querySelector('[data-match-tab="goals"]')?.click();$('arenaBody').querySelector('.match-tabs')?.scrollIntoView({block:'start',behavior:'smooth'})};
+ bindNativeGoalPortraits();initMatchTabs();$('arenaBody').style.setProperty('--overview-away',dashClubColor(away.abbrev));$('arenaBody').style.setProperty('--overview-home',dashClubColor(home.abbrev));styleNativeGameCenter(d.gameState);showOfficialStars(d);const pregameButton=$('matchPregameProjection');if(pregameButton)pregameButton.onclick=()=>{$('arenaBody').querySelector('[data-match-tab="lineups"]')?.click()};const goalCenterButton=$('goalCenterOpenGoals');if(goalCenterButton)goalCenterButton.onclick=()=>{$('arenaBody').querySelector('[data-match-tab="goals"]')?.click();$('arenaBody').querySelector('.match-tabs')?.scrollIntoView({block:'start',behavior:'smooth'})};
 // VIDEO-25: score endpoint supplies recap links on games where landing omits them.
 if(!gameRecapLinks.length&&window.BangerGameRecaps&&/^\d{4}-\d{2}-\d{2}$/.test(String(d.gameDate||''))){
  const recapRequestId=detailRequestId;
@@ -204,6 +230,7 @@ if(window.BangerVideoRefresh&&window.BangerLiveHighlights&&!uxFinal){
    const {events,gameRecapsHtml,gameRecapLinks}=matchGoalSummary(id,landing);
    if(newGoals){
     $('matchGoalEvents').innerHTML=events;
+    bindNativeGoalPortraits();
     scoring=nextScoring;
     const scores=$('matchPeriodScores');
     if(scores)scores.innerHTML='<h3 class="periodscoretitle">Výsledky třetin</h3>'+matchPeriodScores(landing);

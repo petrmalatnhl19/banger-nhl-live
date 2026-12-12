@@ -19,7 +19,7 @@ const base='http://127.0.0.1:8765';
    {star:1,playerId:10,teamAbbrev:'DAL',name:{default:'J. Robertson'},position:'L',goals:1,assists:1,points:2},
    {star:2,playerId:20,teamAbbrev:'BOS',firstName:{default:'Pavel'},lastName:{default:'Zacha'},position:'C',goals:1}
   ];
-  const fixture={id,season:20262027,gameType:2,gameState:'FINAL',gameDate:day,startTimeUTC:fixed.toISOString(),awayTeam:away,homeTeam:home,periodDescriptor:{number:3,periodType:'REG'},clock:{timeRemaining:'00:00'},summary:{threeStars,scoring:[{periodDescriptor:{number:1,periodType:'REG'},goals:[{eventId:208,name:{default:'Jason Robertson'},teamAbbrev:'DAL',timeInPeriod:'02:10',highlightClip:111,highlightClipSharingUrl:'https://www.nhl.com/video/native-preview-test'}]}]}};
+  const fixture={id,season:20262027,gameType:2,gameState:'FINAL',gameDate:day,startTimeUTC:fixed.toISOString(),awayTeam:away,homeTeam:home,periodDescriptor:{number:3,periodType:'REG'},clock:{timeRemaining:'00:00'},summary:{threeStars,scoring:[{periodDescriptor:{number:1,periodType:'REG'},goals:[{eventId:208,playerId:10,name:{default:'Jason Robertson'},teamAbbrev:'DAL',timeInPeriod:'02:10',awayScore:1,homeScore:0,highlightClip:111,highlightClipSharingUrl:'https://www.nhl.com/video/native-preview-test'}]}]}};
   const pbp=game([play(208,'goal','02:10',{eventOwnerTeamId:1,scoringPlayerId:10,awayScore:1,homeScore:0})],{gameState:'FINAL',awayTeam:away,homeTeam:home});
   const box={...fixture,playerByGameStats:{awayTeam:{forwards:[{playerId:10,name:{default:'Jason Robertson'},position:'L',goals:1,points:1,sog:4,toi:'18:20'}],defense:[],goalies:[]},homeTeam:{forwards:[{playerId:20,name:{default:'Pavel Zacha'},position:'C',goals:1,points:1,sog:2,toi:'17:10'}],defense:[],goalies:[{playerId:30,name:{default:'Jeremy Swayman'},position:'G',starter:true,saves:22,shotsAgainst:24,goalsAgainst:2,toi:'60:00'}]}}};
   await fs.mkdir('original-game-center-screenshots',{recursive:true});
@@ -48,6 +48,9 @@ const base='http://127.0.0.1:8765';
     });
     await page.route('https://**/*',r=>{
      const u=new URL(r.request().url());
+     if(u.hostname==='assets.nhle.com'&&u.pathname==='/mugs/nhl/20262027/DAL/10.png'){
+      return r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50"><circle cx="25" cy="25" r="20" fill="white"/></svg>'});
+     }
      if(u.hostname==='assets.nhle.com'&&/^\/logos\/nhl\/svg\/[A-Z]{3}_(dark|light)\.svg$/.test(u.pathname)){
       return r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><circle cx="50" cy="50" r="35" fill="white"/></svg>'});
      }
@@ -219,6 +222,29 @@ const base='http://127.0.0.1:8765';
     const link=modal.locator('[data-match-pane="goals"] .goal-video-link a');
     assert.equal(await link.count(),1);
     assert.equal(await link.getAttribute('href'),'https://www.nhl.com/video/native-preview-test');
+    {
+    const goal=modal.locator('#matchGoalEvents .native-goal-card');
+    assert.equal(await goal.count(),1);
+    assert.equal(await goal.locator('.native-goal-score').innerText(),'1 : 0');
+    assert.equal(await goal.locator('.native-goal-person b').innerText(),'Jason Robertson');
+    assert.equal(await goal.locator('.native-goal-team').innerText(),'DAL');
+    assert.equal(await goal.locator('.native-goal-person small').innerText(),'Asistence: bez asistence');
+    assert.match(await modal.locator('#matchGoalEvents .periodtitle').innerText(),/1 gól$/);
+    const photo=goal.locator('img[data-goal-portrait]');
+    assert.equal(await photo.getAttribute('src'),'https://assets.nhle.com/mugs/nhl/20262027/DAL/10.png');
+    await photo.scrollIntoViewIfNeeded();
+    await page.waitForFunction(()=>document.querySelector('#matchGoalEvents img[data-goal-portrait]')?.naturalWidth>0);
+    const goalGeometry=await goal.evaluate(el=>{
+      const [face,person,score]=[...el.querySelector('.native-goal-main').children].map(n=>n.getBoundingClientRect());
+      const btn=el.querySelector('.goal-video-link a').getBoundingClientRect();
+      return face.right<=person.left+1&&person.right<=score.left+1&&btn.height>=44&&el.scrollWidth<=el.clientWidth+1;
+    });
+    assert.ok(goalGeometry,'goal card fits '+width+'px');
+    await goal.screenshot({path:'original-game-center-screenshots/'+width+'-goal-card.png'});
+    await photo.dispatchEvent('error');
+    assert.equal(await photo.isVisible(),false,'failed portrait has neutral fallback');
+    assert.equal(await link.getAttribute('href'),'https://www.nhl.com/video/native-preview-test');
+    }
     assert.equal(await modal.locator('#arenaBody').evaluate(el=>el.scrollWidth<=el.clientWidth+2),true,'detail must fit its viewport');
     assert.ok(requests.includes('game')&&requests.includes('boxscore')&&requests.includes('playbyplay'),'all original data paths must be exercised');
     await page.screenshot({path:'original-game-center-screenshots/detail-'+width+'.png'});
