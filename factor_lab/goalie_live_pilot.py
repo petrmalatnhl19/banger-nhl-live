@@ -12,6 +12,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 from .core41_replay import audit_archived, replay
+from .goalie_pilot_receipts import game_receipt, money_puck_proofs, official_pregame
 from .planner import digest, iso, utc
 from .team_relative_goalie_capture import LEAD_MINUTES, capture
 from .team_relative_goalie_identity import latest, require
@@ -84,6 +85,52 @@ def acquire_live(game_id, coverage):
     return bundle
 
 
+def run_live(game_id, coverage):
+    try:
+        receipt = game_receipt(game_id)
+        schedule = official_pregame(game_id, receipt)
+        lead = (utc(schedule["kickoff_at"]) - utc(receipt["observed_at"])).total_seconds() / 60
+        if not LEAD_MINUTES[0] <= lead <= LEAD_MINUTES[1]:
+            return live_refusal(game_id, "core41_outside_pregame_window", schedule)
+        bundle = acquire_live(game_id, coverage)
+        archived = latest(
+            [x for x in bundle["schedules"] if str(x["game_id"]) == game_id
+             and x["source"] == "official_nhl_schedule"
+             and utc(x["fetched_at"]) <= utc(bundle["components_observed_at"])],
+            lambda row: utc(row["fetched_at"]),
+            lambda row: (utc(row["kickoff_at"]), row["home_team"], row["away_team"]),
+            "conflicting_schedule")
+        require(archived is not None and utc(archived["kickoff_at"]) == utc(schedule["kickoff_at"])
+                and all(archived[k] == schedule[k] for k in ("home_team", "away_team")),
+                "official_schedule_archive_mismatch")
+        bundle["official_rosters"] = [fetch_roster(schedule[side + "_team"], game_id)
+                                      for side in ("home", "away")]
+        proof_audit = money_puck_proofs(bundle, game_id)
+        # Recheck the live schedule after collecting potentially slow sources.
+        confirmation = game_receipt(game_id)
+        current = official_pregame(game_id, confirmation)
+        require(all(current[k] == schedule[k] for k in ("kickoff_at", "home_team", "away_team")),
+                "nhl_schedule_changed_during_receipt")
+        bundle["schedules"].append(current)
+        result = pilot(bundle, game_id, iso(datetime.now(timezone.utc)), "LIVE_PILOT")["result"]
+        result["source_receipts"] = dict(initial_game=receipt, final_game=confirmation,
+                                         goalies=proof_audit)
+        return dict(result=result, sha256=digest(result))
+    except FileNotFoundError:
+        return live_refusal(game_id, "read_only_psql_missing")
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+        return live_refusal(game_id, "read_only_database_export_failed")
+    except (ValueError, KeyError, TypeError, OSError) as exc:
+        return live_refusal(game_id, str(exc))
+
+
+def live_refusal(game_id, reason, schedule=None):
+    result = dict(game_id=game_id, pilot_mode="LIVE_PILOT", prediction_at=None,
+                  excluded_from_prospective=True, baseline=None, goalie=None,
+                  rejection_reason=reason, schedule=schedule)
+    return dict(result=result, sha256=digest(result))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bundle", type=Path)
@@ -106,19 +153,12 @@ def main():
         if args.cutoff or args.bundle:
             parser.error("live pilot obtains its own time and read-only database receipt")
         coverage = json.loads(args.coverage.read_text(encoding="utf-8")) if args.coverage else []
-        bundle = acquire_live(args.game, coverage)
-        now = datetime.now(timezone.utc)
-        schedules = [row for row in bundle["schedules"] if str(row["game_id"]) == args.game
-                     and row["source"] == "official_nhl_schedule" and utc(row["fetched_at"]) <= now]
-        schedule = latest(schedules, lambda row: utc(row["fetched_at"]),
-                          lambda row: (utc(row["kickoff_at"]), row["home_team"], row["away_team"]),
-                          "conflicting_schedule")
-        if schedule and LEAD_MINUTES[0] <= (utc(schedule["kickoff_at"]) - now).total_seconds()/60 <= LEAD_MINUTES[1]:
-            bundle["official_rosters"] = [fetch_roster(schedule[side + "_team"], args.game) for side in ("home", "away")]
-        args.cutoff = iso(datetime.now(timezone.utc))
-    elif bundle is None:
-        parser.error("replay requires --bundle")
-    result = json.dumps(pilot(bundle, args.game, args.cutoff, args.mode), sort_keys=True, allow_nan=False)
+        envelope = run_live(args.game, coverage)
+    else:
+        if bundle is None:
+            parser.error("replay requires --bundle")
+        envelope = pilot(bundle, args.game, args.cutoff, args.mode)
+    result = json.dumps(envelope, sort_keys=True, allow_nan=False)
     if args.output:
         with NamedTemporaryFile(dir=args.output.parent) as output:
             output.write((result + "\n").encode())

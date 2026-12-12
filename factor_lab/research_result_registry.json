@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "home": {
+      "path": "home_advantage_replication_2026-12-12.json",
+      "sha256": "d0545fe23f93e1ecb9f6063e3f6319c40dce60d7f792e93fc689f33cd5b2389b"
+    },
+    "factors": {
+      "path": "factor_lab_07_exploratory_2026-12-12.json",
+      "sha256": "9d3b684c0c47b3d83db2b795f4d49397e5d767e6e0a973425764e0a7c36ffda3"
+    },
+    "goalie": {
+      "path": "goalie_ledger_audit_2026-12-12.json",
+      "sha256": "8cf37bebf992f3cd63ce0779807ef828a04e937cbd4f895c61a23a84d0785446"
+    },
+    "rest": {
+      "path": "rest_replication_2026-12-12.json",
+      "sha256": "9b45f9de0d331036f34543603ecc860fe5b397877b36066d635e1a09f3810465"
+    }
+  },
+  "results": [
+    {
+      "factor": "home_advantage",
+      "status": "retrospective_held_out_season",
+      "source": "home",
+      "metric": "paired goal-margin MAE delta",
+      "comparator": "chronological Elo",
+      "holdout": {
+        "n": 1308,
+        "weeks": 26,
+        "mean": -0.012511471126884829,
+        "ci95": [
+          -0.028265025954786735,
+          0.001614875717702067
+        ]
+      },
+      "sensitivity": {
+        "n": 502,
+        "weeks": 11,
+        "mean": -0.010344986453844823,
+        "ci95": [
+          -0.03286332189467346,
+          0.015904331991836704
+        ]
+      },
+      "standard_home_games": [
+        1308,
+        502
+      ]
+    },
+    {
+      "factor": "rest_workload",
+      "status": "retrospective_held_out_season",
+      "source": "rest",
+      "metric": "paired goal-margin MAE delta",
+      "comparator": "Elo and home",
+      "holdout": {
+        "n": 1252,
+        "weeks": 25,
+        "mean": -0.014591337162516314,
+        "ci95": [
+          -0.02978256102377576,
+          -0.0011978434120705297
+        ]
+      },
+      "sensitivity": {
+        "n": 455,
+        "weeks": 10,
+        "mean": -0.0013405950062440161,
+        "ci95": [
+          -0.012130251490942264,
+          0.01074817116782112
+        ]
+      },
+      "standard_home_games": [
+        1308,
+        510
+      ]
+    },
+    {
+      "factor": "back_to_back",
+      "status": "retrospective_held_out_season",
+      "source": "rest",
+      "metric": "paired goal-margin MAE delta",
+      "comparator": "Elo, home and rest",
+      "holdout": {
+        "n": 1252,
+        "weeks": 25,
+        "mean": -0.0007145321949790821,
+        "ci95": [
+          -0.010624079111770933,
+          0.009074764036363725
+        ]
+      },
+      "sensitivity": {
+        "n": 455,
+        "weeks": 10,
+        "mean": -0.009245428214966277,
+        "ci95": [
+          -0.018471772705192957,
+          0.0005999981133226466
+        ]
+      },
+      "standard_home_games": [
+        1308,
+        510
+      ]
+    },
+    {
+      "factor": "offensive_defensive_strength",
+      "status": "exploratory_rolling_weeks",
+      "source": "factors",
+      "metric": "paired goal-margin MAE delta",
+      "holdout": {
+        "n": 280,
+        "weeks": 6,
+        "mean": 0.04829940867437339,
+        "ci95": [
+          -0.07478073144458147,
+          0.18545907802143935
+        ]
+      },
+      "complete_cases": 408
+    },
+    {
+      "factor": "opponent_strength",
+      "status": "exploratory_rolling_weeks",
+      "source": "factors",
+      "metric": "paired goal-margin MAE delta",
+      "holdout": {
+        "n": 280,
+        "weeks": 6,
+        "mean": 0.01651338258188894,
+        "ci95": [
+          0.010662137417916502,
+          0.02124064037014536
+        ]
+      },
+      "complete_cases": 417
+    },
+    {
+      "factor": "team_relative_goalie_v0",
+      "status": "pilot_pending",
+      "source": "goalie",
+      "coefficient": 0.025,
+      "prospective_active": false,
+      "matched_source_snapshots": 8,
+      "matched_official_NHL_snapshots": 6
+    }
+  ]
+}
