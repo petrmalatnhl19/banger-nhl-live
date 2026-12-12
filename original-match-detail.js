@@ -18,7 +18,7 @@ function nativeGoalCard(g,d,scorer,assists,videoLink,team){
  const validTeam=['awayTeam','homeTeam'].some(k=>d[k]?.abbrev===team)&&/^[A-Z]{3}$/.test(team);
  const color=validTeam?dashClubColor(team):'#477f9b';
  const a=g.awayScore,b=g.homeScore,hasScore=Number.isSafeInteger(a)&&a>=0&&Number.isSafeInteger(b)&&b>=0;
- return '<article class="event goal-event native-goal-card" style="--goal-club:'+safe(color)+'"><div class="native-goal-meta"><span>'+safe(g.timeInPeriod||'—')+'</span><span class="native-goal-team">'+safe(team||'NHL')+'</span></div><div class="native-goal-main"><div class="native-goal-face"><span aria-hidden="true">★</span>'+nativeGoalPortrait(g,d,team)+'</div><div class="native-goal-person"><b>'+safe(scorer)+'</b><small>'+safe('Asistence: '+(assists.join(', ')||'bez asistence'))+'</small></div><strong class="native-goal-score" aria-label="Skóre po gólu">'+(hasScore?safe(a+' : '+b):'—')+'</strong></div>'+videoLink+'</article>';
+ return '<article class="event goal-event native-goal-card" style="--goal-club:'+safe(color)+'"><div class="native-goal-meta"><span>'+safe(g.timeInPeriod||'—')+'</span><span class="native-goal-team">'+safe(team||'NHL')+'</span></div><div class="native-goal-main"><div class="native-goal-face"><span aria-hidden="true">●</span>'+nativeGoalPortrait(g,d,team)+'</div><div class="native-goal-person"><b>'+safe(scorer)+'</b><small>'+safe('Asistence: '+(assists.join(', ')||'bez asistence'))+'</small></div><strong class="native-goal-score" aria-label="Skóre po gólu">'+(hasScore?safe(a+' : '+b):'—')+'</strong></div>'+videoLink+'</article>';
 }
 function bindNativeGoalPortraits(){
  if(!document.body.classList.contains('fan-native'))return;
