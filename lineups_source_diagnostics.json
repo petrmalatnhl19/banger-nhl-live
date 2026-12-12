@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T15:07:16.620266+00:00",
+  "generatedAt": "2026-12-12T16:34:20.411039+00:00",
   "teams": {
     "golden knights": {
       "team": "VGK",
@@ -18,7 +18,21 @@
       "publishedRosterVerification": "previous_import",
       "publicationDecision": "candidate_older",
       "retainedPrevious": true,
-      "publishedSourceTimestamp": "2026-12-10T20:07:00+00:00"
+      "publishedSourceTimestamp": "2026-12-10T20:07:00+00:00",
+      "injuryEvidence": [
+        {
+          "player": "Tomas Hertl",
+          "status": "questionable",
+          "source": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-12-2026",
+          "publishedAt": "2026-12-12T15:30:33.855000+00:00"
+        },
+        {
+          "player": "Tomas Hertl",
+          "status": "injury_reported_availability_unknown",
+          "source": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-11-2026",
+          "publishedAt": "2026-12-11T16:29:59.943000+00:00"
+        }
+      ]
     },
     "bruins": {
       "team": "BOS",
@@ -221,7 +235,15 @@
       "publishedRosterVerification": "previous_import",
       "publicationDecision": "candidate_older",
       "retainedPrevious": true,
-      "publishedSourceTimestamp": "2026-12-10T20:07:00+00:00"
+      "publishedSourceTimestamp": "2026-12-10T20:07:00+00:00",
+      "injuryEvidence": [
+        {
+          "player": "Tyler Bertuzzi",
+          "status": "injury_reported_availability_unknown",
+          "source": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-11-2026",
+          "publishedAt": "2026-12-11T16:29:59.943000+00:00"
+        }
+      ]
     },
     "flames": {
       "team": "CGY",
@@ -449,7 +471,15 @@
       "publishedRosterVerification": "current_import",
       "publicationDecision": "accepted",
       "retainedPrevious": false,
-      "publishedSourceTimestamp": "2026-12-12T13:00:00+00:00"
+      "publishedSourceTimestamp": "2026-12-12T13:00:00+00:00",
+      "injuryEvidence": [
+        {
+          "player": "Anthony Mantha",
+          "status": "reported_return",
+          "source": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-12-2026",
+          "publishedAt": "2026-12-12T15:30:33.855000+00:00"
+        }
+      ]
     },
     "hurricanes": {
       "team": "CAR",
@@ -728,7 +758,15 @@
       "publishedRosterVerification": "previous_import",
       "publicationDecision": "candidate_coverage_regression",
       "retainedPrevious": true,
-      "publishedSourceTimestamp": "2026-12-04T21:38:00+00:00"
+      "publishedSourceTimestamp": "2026-12-04T21:38:00+00:00",
+      "injuryEvidence": [
+        {
+          "player": "Mackie Samoskevich",
+          "status": "week_to_week",
+          "source": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-11-2026",
+          "publishedAt": "2026-12-11T16:29:59.943000+00:00"
+        }
+      ]
     },
     "wild": {
       "team": "MIN",
@@ -766,7 +804,15 @@
       "publishedRosterVerification": "previous_import",
       "publicationDecision": "candidate_older",
       "retainedPrevious": true,
-      "publishedSourceTimestamp": "2026-12-10T20:07:00+00:00"
+      "publishedSourceTimestamp": "2026-12-10T20:07:00+00:00",
+      "injuryEvidence": [
+        {
+          "player": "Robert Thomas",
+          "status": "injury_reported_availability_unknown",
+          "source": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-11-2026",
+          "publishedAt": "2026-12-11T16:29:59.943000+00:00"
+        }
+      ]
     },
     "predators": {
       "team": "NSH",
@@ -863,5 +909,23 @@
       "retainedPrevious": false,
       "publishedSourceTimestamp": "2026-12-12T13:00:00+00:00"
     }
+  },
+  "injuryAudit": {
+    "mode": "shadow_only",
+    "checkedAt": "2026-12-12T16:34:20.104781+00:00",
+    "sources": [
+      {
+        "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-12-2026",
+        "status": "checked",
+        "publishedAt": "2026-12-12T15:30:33.855000+00:00",
+        "teamsWithEvidence": 2
+      },
+      {
+        "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-11-2026",
+        "status": "checked",
+        "publishedAt": "2026-12-11T16:29:59.943000+00:00",
+        "teamsWithEvidence": 4
+      }
+    ]
   }
 }
