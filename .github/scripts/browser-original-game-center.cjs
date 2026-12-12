@@ -48,6 +48,9 @@ const base='http://127.0.0.1:8765';
     });
     await page.route('https://**/*',r=>{
      const u=new URL(r.request().url());
+     if(u.hostname==='assets.nhle.com'&&/^\/logos\/nhl\/svg\/[A-Z]{3}_(dark|light)\.svg$/.test(u.pathname)){
+      return r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><circle cx="50" cy="50" r="35" fill="white"/></svg>'});
+     }
      if(u.pathname.endsWith('/functions/v1/nhl-feed')){
       const kind=u.searchParams.get('kind');requests.push(kind);
       const scenario=stateFixtures.get(Number(u.searchParams.get('id')));
@@ -136,6 +139,7 @@ const base='http://127.0.0.1:8765';
     await card.click();
     const modal=page.locator('#liveArena');
     await modal.locator('.match-broadcast-score').waitFor({timeout:15000});
+    assert.deepEqual(await modal.locator('.match-broadcast-score .arenateam img').evaluateAll(els=>els.map(el=>el.getAttribute('src'))),['https://assets.nhle.com/logos/nhl/svg/DAL_dark.svg','https://assets.nhle.com/logos/nhl/svg/BOS_dark.svg']);
     console.log('GAME CENTER open measurement',JSON.stringify({width,mode:width===390?'retry':'cold',ms:Math.round(performance.now()-firstStarted),feedRequestsUntilScore:requests.length-firstRequests}));
     if(width===360)assert.ok(overlappingAssets,'independent script requests must overlap');
     for(const selector of ['#arenaBody','.match-broadcast-score','.ux-goal-center-action','.ux-goal-center-recaps','#matchTeamStats']){
@@ -349,6 +353,27 @@ const base='http://127.0.0.1:8765';
      }
      assert.equal(await page.evaluate(()=>window.matchIntervals.size),0,'closing the detail must stop both match intervals');
      console.log('Original native game state scenarios PASS: FUT, PRE to LIVE, intermission, live timeline, CRIT, FINAL OT, OFF SO and timer cleanup');
+     // The official landing can carry a dark-blue TBL light-background asset.
+     const crestId=id+31;
+     const crestAway={...away,abbrev:'PIT',logo:'https://assets.nhle.com/logos/nhl/svg/PIT_light.svg'};
+     const crestHome={...home,abbrev:'TBL',logo:'https://assets.nhle.com/logos/nhl/svg/TBL_light.svg'};
+     const crestLanding={...fixture,id:crestId,gameState:'FUT',awayTeam:crestAway,homeTeam:crestHome,summary:{}};
+     stateFixtures.set(crestId,{landing:crestLanding,box:{...box,...crestLanding},pbp:{...pbp,...crestLanding}});
+     await page.evaluate(id=>window.BangerNativeOriginalDetail.open(id),crestId);
+     const tampa=modal.locator('.match-broadcast-score .arenateam img').nth(1);
+     await tampa.waitFor({state:'visible'});
+     assert.equal(await tampa.getAttribute('src'),'https://assets.nhle.com/logos/nhl/svg/TBL_dark.svg');
+     await page.waitForFunction(()=>document.querySelectorAll('.match-broadcast-score .arenateam img')[1]?.naturalWidth>0);
+     await tampa.dispatchEvent('error');
+     assert.equal(await tampa.getAttribute('src'),'https://assets.nhle.com/logos/nhl/svg/TBL_light.svg');
+     assert.ok((await tampa.evaluate(el=>getComputedStyle(el).filter)).includes('drop-shadow'));
+     await page.waitForFunction(()=>document.querySelectorAll('.match-broadcast-score .arenateam img')[1]?.naturalWidth>0);
+     await tampa.dispatchEvent('error');
+     assert.equal(await tampa.isVisible(),false,'unavailable logo must not obscure club abbreviation');
+     assert.match(await modal.locator('.match-broadcast-score').innerText(),/TBL/);
+     await modal.locator('#closeArena').click();
+     await modal.waitFor({state:'hidden'});
+     await page.waitForFunction(()=>!history.state?.bangerModal);
      const closedId=id+19;
      const closedURL=u=>u.pathname.endsWith('/functions/v1/nhl-feed')&&u.searchParams.get('kind')==='game'&&u.searchParams.get('id')===String(closedId);
      let releaseLanding, observeLanding;
