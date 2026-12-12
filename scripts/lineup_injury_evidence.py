@@ -14,6 +14,15 @@ def fold(value):
                    if not unicodedata.combining(c))
 
 
+def team_key(value):
+    return re.sub(r"[^a-z0-9]", "", fold(value))
+
+
+def has_injury_evidence(diagnostics):
+    """Only explicit evidence can authorize a diagnostic-only refresh."""
+    return any(entry.get("injuryEvidence") for entry in diagnostics.values())
+
+
 class ReportParser(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -40,7 +49,7 @@ class ReportParser(HTMLParser):
             return
         text = " ".join("".join(self.parts).split())
         if tag in ("h2", "h3", "h4"):
-            self.team = fold(text)
+            self.team = team_key(text)
         elif self.team and text:
             self.rows.append((self.team, text))
         self.tag, self.parts = None, []
@@ -66,7 +75,7 @@ def audit_report(raw, selected, team_titles, source, published_at, now):
         for field in ("forwards", "defense", "powerplay", "penaltykill", "goalies"):
             for row in record.get(field, []):
                 players.update(row if isinstance(row, list) else [row])
-        title = fold(team_titles[key])
+        title = team_key(team_titles[key])
         for team, paragraph in parser.rows:
             if team != title:
                 continue
@@ -87,6 +96,8 @@ def audit_report(raw, selected, team_titles, source, published_at, now):
                         status = "week_to_week"
                     elif re.match(r"(?:will be out|will miss|is out|is expected to miss|is expected to remain out)\b", tail):
                         status = "reported_out"
+                    elif re.match(r"(?:will return (?:for|against|to the lineup)|will (?:also )?play|is expected to play)\b", tail):
+                        status = "reported_return"
                     elif re.match(r"(?:was placed on|has been placed on|is on)\s+injured reserve\b", tail):
                         status = "reported_ir"
                     elif re.match(r"(?:sustained|suffered|left)\b", tail) and (
