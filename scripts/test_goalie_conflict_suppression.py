@@ -76,6 +76,25 @@ class GoalieConflictSuppressionTests(unittest.TestCase):
         self.assertEqual(output["teams"]["DAL"]["name"], "Goalie A")
         self.assertEqual(output["teams"]["DAL"]["status"], "confirmed")
 
+    def test_retained_rotowire_confirmation_expires_after_puck_drop(self):
+        existing = {
+            "status": "confirmed", "sourceLabel": "RotoWire",
+            "source": "https://www.rotowire.com/hockey/headlines/goalie-123",
+            "gameId": 2026020001, "confirmationBasis": "explicit_pregame_report",
+            "confirmationEvidence": "Goalie A will start",
+        }
+        incoming = {"goalie": "Goalie A", "confirmationBasis": "explicit_pregame_report",
+                    "confirmationEvidence": "Goalie A will start"}
+        before, future = self.run_case(existing, incoming, return_both=True)
+        self.assertEqual(before["teams"]["DAL"]["status"], "confirmed")
+        self.assertEqual(future["games"][0]["gameId"], 2026020001)
+
+        kickoff = datetime.datetime(2026, 11, 30, 3, 0, tzinfo=datetime.timezone.utc)
+        after, future = self.run_case(existing, incoming, now=kickoff, return_both=True)
+        self.assertNotIn("DAL", after["teams"])
+        self.assertEqual(future["games"], [])
+
+
 
 if __name__ == "__main__":
     unittest.main()

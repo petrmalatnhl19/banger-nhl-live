@@ -168,6 +168,17 @@ def main():
                              "confirmationEvidence": item["confirmationEvidence"]}
                             if item["status"] == "confirmed" and item.get("confirmationEvidence")
                             and item.get("confirmationBasis") == "explicit_pregame_report" else {})}
+    # The published source contains upcoming games only. A retained RotoWire
+    # confirmation can otherwise outlive its source row after puck drop and
+    # prevent the entire lineup and goalie update from passing publication CI.
+    source_keys = {(item["team"], item["date"], str(item["gameId"]), item["goalie"].casefold())
+                   for item in valid if item["date"] == today}
+    for team, entry in list(entries.items()):
+        is_rotowire = (entry.get("sourceLabel") == "RotoWire" or
+                       str(entry.get("source", "")).startswith("https://www.rotowire.com/hockey/"))
+        key = (team, entry.get("date"), str(entry.get("gameId")), str(entry.get("name", "")).casefold())
+        if is_rotowire and key not in source_keys:
+            del entries[team]
     confirmed_teams = {(item["team"], item["gameId"], item["date"]) for item in valid if item["date"] == today
                        and item["status"] == "confirmed"
                        and item.get("confirmationBasis") == "explicit_pregame_report"
