@@ -1,0 +1,57 @@
+name: Factor Lab transport probe
+on:
+  workflow_dispatch:
+    inputs:
+      packet:
+        description: Timing packet from the Factor Lab pilot Worker
+        required: true
+        type: string
+permissions: {}
+jobs:
+  measure:
+    if: github.repository != 'petrmalatnhl19/banger-nhl-live'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Record first runner step
+        env:
+          PILOT_PACKET: ${{ inputs.packet }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import time
+          from pathlib import Path
+
+          received_at = time.time_ns() // 1_000_000
+          packet = json.loads(os.environ["PILOT_PACKET"])
+          scheduled = packet["scheduledAt"]
+          dispatched = packet["dispatchedAt"]
+          assert type(scheduled) is int and scheduled > 0 and scheduled % 300_000 == 0
+          assert type(dispatched) is int and scheduled <= dispatched < scheduled + 300_000
+          assert isinstance(packet["games"], list) and 1 <= len(packet["games"]) <= 32
+          games = {}
+          for game_id, kickoff in packet["games"]:
+              assert re.fullmatch(r"[0-9]{10}", game_id)
+              assert type(kickoff) is int and kickoff > dispatched and game_id not in games
+              games[game_id] = 45 * 60_000 <= kickoff - received_at <= 75 * 60_000
+          result = {
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "scheduled_at_ms": scheduled,
+              "dispatched_at_ms": dispatched,
+              "first_runner_step_at_ms": received_at,
+              "schedule_to_runner_ms": received_at - scheduled,
+              "dispatch_to_runner_ms": received_at - dispatched,
+              "timing_valid": received_at >= dispatched,
+              "games_in_window": games,
+          }
+          Path("factor-lab-transport.json").write_text(json.dumps(result, sort_keys=True) + "\n")
+          PY
+      - name: Upload timing receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: factor-lab-transport-${{ github.run_id }}-${{ github.run_attempt }}
+          path: factor-lab-transport.json
+          if-no-files-found: error
+          retention-days: 14
