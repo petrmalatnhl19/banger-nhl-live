@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "status": "pilot_only_prospective_disabled",
+  "prior_freeze_manifest_commit": "ac2ea928c8c35474eb4bec6d49a933e29575f716",
+  "candidate": "team_relative_goalie_v0",
+  "coefficient": 0.025,
+  "core41_deployed_reference_version": 28,
+  "target_lead_minutes": 60,
+  "valid_lead_minutes_inclusive": [
+    45,
+    75
+  ],
+  "pilot": {
+    "prospective_eligible": false,
+    "min_games": 160,
+    "min_distinct_weeks": 12
+  },
+  "freeze_at": null,
+  "prospective_start": null,
+  "final_validation_n": null,
+  "sha256": {
+    "core41_replay.py": "0c83d757503dba9a7bc0e0f72c14588b27ed3f949fda4a5a7a21c1a7ea6df0b5",
+    "goalie_live_pilot.py": "6110ff7e653034bfef557ca10bd3b2d47d3b621baadf62f194237a09002e5ddd",
+    "goalie_live_pilot_export.sql": "328c5517de438e58c4438d07c5ae8f6c9432685dbad7d9f47a7a8a0eb9b93934",
+    "goalie_pilot_statistics.py": "a8b9dcaa9d3bf66b044c2df18fe569bb5fe3598ace680fb42e2e6c86e8bda74e",
+    "goalie_live_pilot_protocol.md": "9ee3dd5211f5761c1f3b11c1f978ec96aa25d00ebf33cdb359552a93337875c1",
+    "team_relative_goalie_freeze_v0.json": "80142bb1635afa564ed8d480ba4985c0f971912f0439bd7010c8134ec23ea4e5"
+  }
+}
