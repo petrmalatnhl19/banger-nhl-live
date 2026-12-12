@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-11T20:46:58.129502+00:00",
+  "checkedAt": "2026-12-12T05:07:05.828422+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
   "candidateCount": 98,
-  "matchedCount": 98,
+  "matchedCount": 90,
   "gameIdentityIssues": [],
   "matches": [
     {
@@ -117,17 +117,6 @@
     },
     {
       "team": "CAR",
-      "goalie": "Brandon Bussi",
-      "opponent": "NYI",
-      "venue": "home",
-      "status": "projected",
-      "date": "2026-12-11",
-      "gameId": 2026020512,
-      "startTimeUTC": "2026-12-12T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
-    },
-    {
-      "team": "CAR",
       "goalie": "Pyotr Kochetkov",
       "opponent": "BOS",
       "venue": "home",
@@ -201,17 +190,6 @@
       "date": "2026-12-17",
       "gameId": 2026020556,
       "startTimeUTC": "2026-12-18T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
-    },
-    {
-      "team": "CGY",
-      "goalie": "Devin Cooley",
-      "opponent": "PHI",
-      "venue": "away",
-      "status": "confirmed",
-      "date": "2026-12-11",
-      "gameId": 2026020511,
-      "startTimeUTC": "2026-12-12T00:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
@@ -315,17 +293,6 @@
     },
     {
       "team": "DET",
-      "goalie": "Daniil Tarasov",
-      "opponent": "NYR",
-      "venue": "home",
-      "status": "confirmed",
-      "date": "2026-12-11",
-      "gameId": 2026020510,
-      "startTimeUTC": "2026-12-12T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
-    },
-    {
-      "team": "DET",
       "goalie": "John Gibson",
       "opponent": "FLA",
       "venue": "home",
@@ -421,17 +388,6 @@
       "date": "2026-12-15",
       "gameId": 2026020536,
       "startTimeUTC": "2026-12-16T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
-    },
-    {
-      "team": "LAK",
-      "goalie": "Darcy Kuemper",
-      "opponent": "SJS",
-      "venue": "away",
-      "status": "confirmed",
-      "date": "2026-12-11",
-      "gameId": 2026020513,
-      "startTimeUTC": "2026-12-12T03:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
@@ -571,17 +527,6 @@
     },
     {
       "team": "NYI",
-      "goalie": "Semyon Varlamov",
-      "opponent": "CAR",
-      "venue": "away",
-      "status": "confirmed",
-      "date": "2026-12-11",
-      "gameId": 2026020512,
-      "startTimeUTC": "2026-12-12T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
-    },
-    {
-      "team": "NYI",
       "goalie": "Ilya Sorokin",
       "opponent": "UTA",
       "venue": "away",
@@ -600,17 +545,6 @@
       "date": "2026-12-16",
       "gameId": 2026020548,
       "startTimeUTC": "2026-12-17T02:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
-    },
-    {
-      "team": "NYR",
-      "goalie": "Joonas Korpisalo",
-      "opponent": "DET",
-      "venue": "away",
-      "status": "confirmed",
-      "date": "2026-12-11",
-      "gameId": 2026020510,
-      "startTimeUTC": "2026-12-12T00:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
@@ -671,17 +605,6 @@
     {
       "team": "PHI",
       "goalie": "Joseph Woll",
-      "opponent": "CGY",
-      "venue": "home",
-      "status": "confirmed",
-      "date": "2026-12-11",
-      "gameId": 2026020511,
-      "startTimeUTC": "2026-12-12T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
-    },
-    {
-      "team": "PHI",
-      "goalie": "Joseph Woll",
       "opponent": "FLA",
       "venue": "home",
       "status": "projected",
@@ -736,7 +659,7 @@
     },
     {
       "team": "SEA",
-      "goalie": "Joey Daccord",
+      "goalie": "Philipp Grubauer",
       "opponent": "NSH",
       "venue": "home",
       "status": "projected",
@@ -747,7 +670,7 @@
     },
     {
       "team": "SEA",
-      "goalie": "Joey Daccord",
+      "goalie": "Philipp Grubauer",
       "opponent": "NSH",
       "venue": "away",
       "status": "projected",
@@ -758,24 +681,13 @@
     },
     {
       "team": "SEA",
-      "goalie": "Joey Daccord",
+      "goalie": "Philipp Grubauer",
       "opponent": "CBJ",
       "venue": "away",
       "status": "projected",
       "date": "2026-12-17",
       "gameId": 2026020556,
       "startTimeUTC": "2026-12-18T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
-    },
-    {
-      "team": "SJS",
-      "goalie": "Alex Nedeljkovic",
-      "opponent": "LAK",
-      "venue": "home",
-      "status": "confirmed",
-      "date": "2026-12-11",
-      "gameId": 2026020513,
-      "startTimeUTC": "2026-12-12T03:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
@@ -1087,5 +999,62 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     }
   ],
-  "unmatched": []
+  "unmatched": [
+    {
+      "team": "CAR",
+      "goalie": "Brandon Bussi",
+      "opponent": "NYI",
+      "venue": "home",
+      "status": "confirmed"
+    },
+    {
+      "team": "CGY",
+      "goalie": "Devin Cooley",
+      "opponent": "PHI",
+      "venue": "away",
+      "status": "confirmed"
+    },
+    {
+      "team": "DET",
+      "goalie": "Daniil Tarasov",
+      "opponent": "NYR",
+      "venue": "home",
+      "status": "confirmed"
+    },
+    {
+      "team": "LAK",
+      "goalie": "Darcy Kuemper",
+      "opponent": "SJS",
+      "venue": "away",
+      "status": "confirmed"
+    },
+    {
+      "team": "NYI",
+      "goalie": "Semyon Varlamov",
+      "opponent": "CAR",
+      "venue": "away",
+      "status": "confirmed"
+    },
+    {
+      "team": "NYR",
+      "goalie": "Joonas Korpisalo",
+      "opponent": "DET",
+      "venue": "away",
+      "status": "confirmed"
+    },
+    {
+      "team": "PHI",
+      "goalie": "Joseph Woll",
+      "opponent": "CGY",
+      "venue": "home",
+      "status": "confirmed"
+    },
+    {
+      "team": "SJS",
+      "goalie": "Alex Nedeljkovic",
+      "opponent": "LAK",
+      "venue": "home",
+      "status": "confirmed"
+    }
+  ]
 }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T16:05:54.101513+00:00",
+  "generatedAt": "2026-12-12T04:36:28.709126+00:00",
   "source": "official_nhl_final_boxscore",
   "historicalPredictionMutation": false,
   "games": [
@@ -2797,13 +2797,142 @@
         "starterVerified": true
       },
       "sourceUrl": "https://www.nhl.com/gamecenter/2026020509/boxscore"
+    },
+    {
+      "gameId": 2026020510,
+      "gameDate": "2026-12-11",
+      "away": {
+        "team": "NYR",
+        "participants": [
+          {
+            "playerId": 8482193,
+            "name": "D. Garand",
+            "starter": false,
+            "toi": "00:00"
+          },
+          {
+            "playerId": 8476914,
+            "name": "J. Korpisalo",
+            "starter": true,
+            "toi": "61:25"
+          }
+        ],
+        "startingGoalieId": 8476914,
+        "starterVerified": true
+      },
+      "home": {
+        "team": "DET",
+        "participants": [
+          {
+            "playerId": 8476434,
+            "name": "J. Gibson",
+            "starter": false,
+            "toi": "00:00"
+          },
+          {
+            "playerId": 8480193,
+            "name": "D. Tarasov",
+            "starter": true,
+            "toi": "59:44"
+          }
+        ],
+        "startingGoalieId": 8480193,
+        "starterVerified": true
+      },
+      "sourceUrl": "https://www.nhl.com/gamecenter/2026020510/boxscore"
+    },
+    {
+      "gameId": 2026020511,
+      "gameDate": "2026-12-11",
+      "away": {
+        "team": "CGY",
+        "participants": [
+          {
+            "playerId": 8482445,
+            "name": "D. Cooley",
+            "starter": true,
+            "toi": "60:00"
+          },
+          {
+            "playerId": 8481692,
+            "name": "D. Wolf",
+            "starter": false,
+            "toi": "00:00"
+          }
+        ],
+        "startingGoalieId": 8482445,
+        "starterVerified": true
+      },
+      "home": {
+        "team": "PHI",
+        "participants": [
+          {
+            "playerId": 8482783,
+            "name": "A. Kolosov",
+            "starter": false,
+            "toi": "00:00"
+          },
+          {
+            "playerId": 8479361,
+            "name": "J. Woll",
+            "starter": true,
+            "toi": "60:00"
+          }
+        ],
+        "startingGoalieId": 8479361,
+        "starterVerified": true
+      },
+      "sourceUrl": "https://www.nhl.com/gamecenter/2026020511/boxscore"
+    },
+    {
+      "gameId": 2026020512,
+      "gameDate": "2026-12-11",
+      "away": {
+        "team": "NYI",
+        "participants": [
+          {
+            "playerId": 8478009,
+            "name": "I. Sorokin",
+            "starter": false,
+            "toi": "00:00"
+          },
+          {
+            "playerId": 8473575,
+            "name": "S. Varlamov",
+            "starter": true,
+            "toi": "60:29"
+          }
+        ],
+        "startingGoalieId": 8473575,
+        "starterVerified": true
+      },
+      "home": {
+        "team": "CAR",
+        "participants": [
+          {
+            "playerId": 8483548,
+            "name": "B. Bussi",
+            "starter": true,
+            "toi": "60:56"
+          },
+          {
+            "playerId": 8481611,
+            "name": "P. Kochetkov",
+            "starter": false,
+            "toi": "00:00"
+          }
+        ],
+        "startingGoalieId": 8483548,
+        "starterVerified": true
+      },
+      "sourceUrl": "https://www.nhl.com/gamecenter/2026020512/boxscore"
     }
   ],
   "failures": [],
   "summary": {
-    "finalGames": 65,
-    "withBothVerifiedStarters": 65,
-    "withBothGoalieParticipants": 65,
+    "finalGames": 68,
+    "withBothVerifiedStarters": 68,
+    "withBothGoalieParticipants": 68,
     "fetchFailures": 0
   }
 }
