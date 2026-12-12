@@ -20,6 +20,10 @@
     "advanced_team": {
       "path": "advanced_team_research_2026-12-12.json",
       "sha256": "a3b4c6d92a32ae905b71efb6c615f361e262a115fd6c4eff85475ec5583c976f"
+    },
+    "parsimonious_08": {
+      "path": "parsimonious_research_2026-12-12.json",
+      "sha256": "b54dc0cbf22ef07d7001470d79c1b7bd71d3b183145bf6c3fc85209eb0568101"
     }
   },
   "results": [
@@ -50,7 +54,9 @@
       "standard_home_games": [
         1308,
         502
-      ]
+      ],
+      "evidence_status": "promising",
+      "status_basis": "Cross-season benefit small and intervals include zero."
     },
     {
       "factor": "rest_workload",
@@ -79,7 +85,9 @@
       "standard_home_games": [
         1308,
         510
-      ]
+      ],
+      "evidence_status": "unstable",
+      "status_basis": "Benefit in long holdout weakened in newer sensitivity."
     },
     {
       "factor": "back_to_back",
@@ -108,7 +116,9 @@
       "standard_home_games": [
         1308,
         510
-      ]
+      ],
+      "evidence_status": "unconfirmed",
+      "status_basis": "No clear independent effect after rest."
     },
     {
       "factor": "offensive_defensive_strength",
@@ -124,7 +134,9 @@
           0.18545907802143935
         ]
       },
-      "complete_cases": 408
+      "complete_cases": 408,
+      "evidence_status": "unconfirmed",
+      "status_basis": "Full group failed in the rolling 07 comparison."
     },
     {
       "factor": "opponent_strength",
@@ -140,7 +152,9 @@
           0.02124064037014536
         ]
       },
-      "complete_cases": 417
+      "complete_cases": 417,
+      "evidence_status": "unconfirmed",
+      "status_basis": "No gain on tested baseline."
     },
     {
       "factor": "team_relative_goalie_v0",
@@ -149,7 +163,9 @@
       "coefficient": 0.025,
       "prospective_active": false,
       "matched_source_snapshots": 8,
-      "matched_official_NHL_snapshots": 6
+      "matched_official_NHL_snapshots": 6,
+      "evidence_status": "insufficient_data",
+      "status_basis": "Only 61/116 time-supported outcomes; no live pair."
     },
     {
       "factor": "07D_goals",
@@ -182,7 +198,9 @@
       "possible_games": [
         1308,
         510
-      ]
+      ],
+      "evidence_status": "promising",
+      "status_basis": "Modest retrospective strength signal."
     },
     {
       "factor": "07D_shots",
@@ -215,7 +233,9 @@
       "possible_games": [
         1308,
         510
-      ]
+      ],
+      "evidence_status": "redundant",
+      "status_basis": "High correlation with xGF and no improvement over M3."
     },
     {
       "factor": "07D_xg5v5",
@@ -248,7 +268,9 @@
       "possible_games": [
         1308,
         510
-      ]
+      ],
+      "evidence_status": "promising",
+      "status_basis": "M2 improved goal-margin MAE twice; score level benefit was mixed."
     },
     {
       "factor": "07D_goals5v5",
@@ -281,7 +303,9 @@
       "possible_games": [
         1308,
         510
-      ]
+      ],
+      "evidence_status": "redundant",
+      "status_basis": "Actual goals, expected goals and finishing delta are linearly dependent."
     },
     {
       "factor": "07D_finishing_defense",
@@ -314,7 +338,9 @@
       "possible_games": [
         1308,
         510
-      ]
+      ],
+      "evidence_status": "redundant",
+      "status_basis": "Computed from overlapping 5v5 goals and xG."
     },
     {
       "factor": "07E_schedule_adjustment",
@@ -347,7 +373,9 @@
       "possible_games": [
         1308,
         510
-      ]
+      ],
+      "evidence_status": "unconfirmed",
+      "status_basis": "No clear gain after Elo and GF/GA."
     },
     {
       "factor": "07F_short_form",
@@ -380,7 +408,9 @@
       "possible_games": [
         1308,
         510
-      ]
+      ],
+      "evidence_status": "unstable",
+      "status_basis": "Short, long and weighted definitions disagreed; high overlap."
     },
     {
       "factor": "07G_special_teams",
@@ -413,7 +443,285 @@
       "possible_games": [
         1308,
         510
+      ],
+      "evidence_status": "unconfirmed",
+      "status_basis": "Neither season isolated stable predictive value."
+    },
+    {
+      "factor": "08A_m2",
+      "source": "parsimonious_08",
+      "evidence_status": "awaiting_independent_validation",
+      "status_basis": "Goal margin improved in both reused periods; side-score error was mixed.",
+      "score_mae_delta": [
+        {
+          "n": 928,
+          "weeks": 20,
+          "mean": -0.008346327597236351,
+          "ci95": [
+            -0.012712070773671166,
+            -0.003565913286281416
+          ]
+        },
+        {
+          "n": 173,
+          "weeks": 5,
+          "mean": 0.00993327872694592,
+          "ci95": [
+            -0.0006338815575858759,
+            0.026260567788272102
+          ]
+        }
+      ],
+      "margin_mae_delta": [
+        {
+          "n": 928,
+          "weeks": 20,
+          "mean": -0.025085669294660936,
+          "ci95": [
+            -0.036649591025356996,
+            -0.012412787820205785
+          ]
+        },
+        {
+          "n": 173,
+          "weeks": 5,
+          "mean": -0.08817074998192984,
+          "ci95": [
+            -0.13215496848041627,
+            -0.007983535196503164
+          ]
+        }
       ]
+    },
+    {
+      "factor": "08A_m3_rest",
+      "source": "parsimonious_08",
+      "evidence_status": "unstable",
+      "status_basis": "Dependent on period; did not consistently improve score error.",
+      "score_mae_delta": [
+        {
+          "n": 928,
+          "weeks": 20,
+          "mean": -0.004784170954592238,
+          "ci95": [
+            -0.011933263863456764,
+            -0.00018226284414039662
+          ]
+        },
+        {
+          "n": 173,
+          "weeks": 5,
+          "mean": 0.0025282492447958028,
+          "ci95": [
+            -0.0038123772250392533,
+            0.015005220555242615
+          ]
+        }
+      ]
+    },
+    {
+      "factor": "08A_m4_shots",
+      "source": "parsimonious_08",
+      "evidence_status": "redundant",
+      "status_basis": "No gain after M3; xG and shot adjustment coefficients became unstable.",
+      "score_mae_delta": [
+        {
+          "n": 928,
+          "weeks": 20,
+          "mean": 0.00299805960371974,
+          "ci95": [
+            -0.002632190387447582,
+            0.009268362734543076
+          ]
+        },
+        {
+          "n": 173,
+          "weeks": 5,
+          "mean": 0.029299818499177496,
+          "ci95": [
+            -0.0007504787021921931,
+            0.049325709727865964
+          ]
+        }
+      ]
+    },
+    {
+      "factor": "08B_key_absences",
+      "source": "parsimonious_08",
+      "evidence_status": "insufficient_data",
+      "status_basis": "Scanned archives lack reviewed game-specific complete NHL IDs and contemporaneous evidence.",
+      "eligible_game_specific_candidates": 0
+    },
+    {
+      "factor": "08B_forward_lines",
+      "source": "parsimonious_08",
+      "evidence_status": "insufficient_data",
+      "status_basis": "Scanned archives lack reviewed game-specific complete NHL IDs and contemporaneous evidence.",
+      "eligible_game_specific_candidates": 0
+    },
+    {
+      "factor": "08B_defensive_pairs",
+      "source": "parsimonious_08",
+      "evidence_status": "insufficient_data",
+      "status_basis": "Scanned archives lack reviewed game-specific complete NHL IDs and contemporaneous evidence.",
+      "eligible_game_specific_candidates": 0
+    },
+    {
+      "factor": "08B_lineup_stability",
+      "source": "parsimonious_08",
+      "evidence_status": "insufficient_data",
+      "status_basis": "Scanned archives lack reviewed game-specific complete NHL IDs and contemporaneous evidence.",
+      "eligible_game_specific_candidates": 0
+    },
+    {
+      "factor": "08B_injury_replacement",
+      "source": "parsimonious_08",
+      "evidence_status": "insufficient_data",
+      "status_basis": "Scanned archives lack reviewed game-specific complete NHL IDs and contemporaneous evidence.",
+      "eligible_game_specific_candidates": 0
+    },
+    {
+      "factor": "08B_power_play_units",
+      "source": "parsimonious_08",
+      "evidence_status": "insufficient_data",
+      "status_basis": "Scanned archives lack reviewed game-specific complete NHL IDs and contemporaneous evidence.",
+      "eligible_game_specific_candidates": 0
+    },
+    {
+      "factor": "08C_distance",
+      "source": "parsimonious_08",
+      "evidence_status": "unconfirmed",
+      "status_basis": "Retrospective geographic or scheduling proxy; no stable incremental margin accuracy.",
+      "margin_mae_delta": [
+        {
+          "n": 1246,
+          "weeks": 25,
+          "mean": -0.00032726536585642033,
+          "ci95": [
+            -0.005091518761222721,
+            0.00430829722650191
+          ]
+        },
+        {
+          "n": 429,
+          "weeks": 10,
+          "mean": 0.0025622383499452144,
+          "ci95": [
+            -0.0005969204690384008,
+            0.00526547573897681
+          ]
+        }
+      ]
+    },
+    {
+      "factor": "08C_time_zones",
+      "source": "parsimonious_08",
+      "evidence_status": "unconfirmed",
+      "status_basis": "Retrospective geographic or scheduling proxy; no stable incremental margin accuracy.",
+      "margin_mae_delta": [
+        {
+          "n": 1246,
+          "weeks": 25,
+          "mean": -0.001996419852089829,
+          "ci95": [
+            -0.008052449756606385,
+            0.004336018968062623
+          ]
+        },
+        {
+          "n": 429,
+          "weeks": 10,
+          "mean": 0.0012268259870146085,
+          "ci95": [
+            -0.00028135681356790713,
+            0.002649440046089252
+          ]
+        }
+      ]
+    },
+    {
+      "factor": "08C_road_sequence",
+      "source": "parsimonious_08",
+      "evidence_status": "unconfirmed",
+      "status_basis": "Retrospective geographic or scheduling proxy; no stable incremental margin accuracy.",
+      "margin_mae_delta": [
+        {
+          "n": 1246,
+          "weeks": 25,
+          "mean": -0.0007825026334912314,
+          "ci95": [
+            -0.004742939779647617,
+            0.00326129913635571
+          ]
+        },
+        {
+          "n": 429,
+          "weeks": 10,
+          "mean": 0.0008608771088713951,
+          "ci95": [
+            -0.0015187984385507994,
+            0.003710146633664367
+          ]
+        }
+      ]
+    },
+    {
+      "factor": "08C_travel_short_rest",
+      "source": "parsimonious_08",
+      "evidence_status": "unconfirmed",
+      "status_basis": "Retrospective geographic or scheduling proxy; no stable incremental margin accuracy.",
+      "margin_mae_delta": [
+        {
+          "n": 1246,
+          "weeks": 25,
+          "mean": -0.0003532107035590246,
+          "ci95": [
+            -0.0008901098232762948,
+            0.00018920110778763066
+          ]
+        },
+        {
+          "n": 429,
+          "weeks": 10,
+          "mean": 7.144996425657246e-05,
+          "ci95": [
+            -0.0024988738816143765,
+            0.002558061804936303
+          ]
+        }
+      ]
+    },
+    {
+      "factor": "08C_actual_travel",
+      "source": "parsimonious_08",
+      "evidence_status": "insufficient_data",
+      "status_basis": "No independently logged itineraries or travel timestamps."
     }
-  ]
+  ],
+  "evidence_status_codes": [
+    "confirmed",
+    "promising",
+    "unconfirmed",
+    "redundant",
+    "unstable",
+    "insufficient_data",
+    "awaiting_independent_validation"
+  ],
+  "validation_plan": {
+    "candidate": "M2",
+    "comparator": "M1",
+    "diagnostic": "M0",
+    "status": "planning_only",
+    "scheduled_horizon_minutes": [
+      45,
+      75
+    ],
+    "prospective_start": null,
+    "scheduled_weeks": 16,
+    "min_eligible_games": 400,
+    "min_observed_week_blocks": 12,
+    "minimum_margin_mae_gain_goals": 0.02,
+    "maximum_score_mae_harm_goals": 0.01,
+    "outcome_criteria": "same prospective game cohort and weekly block intervals"
+  }
 }
