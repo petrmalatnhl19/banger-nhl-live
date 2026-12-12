@@ -430,6 +430,31 @@ jobs:
         run: node .github/scripts/browser-video-15-navigation.cjs
       - name: VIDEO-17 actual match modal official goal links
         run: node .github/scripts/browser-video-17-real-match.cjs
+      - name: GAME CENTER 04 real official NHL star source observation
+        if: github.event_name == 'pull_request' && github.head_ref == 'feature/game-center-04-official-stars'
+        run: |
+          node - <<'JS'
+          const fs=require('node:fs');
+          const src=fs.readFileSync('original-match-detail.js','utf8');
+          const parse=new Function(src.slice(src.indexOf('function officialStars(game)'),src.indexOf('function showOfficialStars('))+';return officialStars')();
+          const key=fs.readFileSync('analyst-shared.js','utf8').match(/"apikey":"(sb_publishable_[^"]+)"/)?.[1];
+          if(!key)throw Error('Missing published key');
+          const snapshot=JSON.parse(fs.readFileSync('data/nhl.json','utf8'));
+          const ids=[...new Set(Object.values(snapshot.scores).flat().filter(g=>['FINAL','OFF'].includes(g.gameState)).reverse().map(g=>g.id))].slice(0,4);
+          (async()=>{
+            let valid=0;
+            for(const id of ids){
+              const read=async(url,headers={})=>{const r=await fetch(url,{headers,signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('HTTP '+r.status);return r.json()};
+              const [official,proxy]=await Promise.all([read('https://api-web.nhle.com/v1/gamecenter/'+id+'/landing'),read('https://xxwqeiuyislnoxsmjuul.supabase.co/functions/v1/nhl-feed?kind=game&id='+id,{apikey:key})]);
+              if(String(official.id)!==String(id)||String(proxy.id)!==String(id))throw Error('Game identity mismatch');
+              const a=parse(official),b=parse(proxy);
+              console.log('OFFICIAL_STAR_OBSERVATION',JSON.stringify({id,state:official.gameState,raw:official.summary?.threeStars,parsed:a,proxy:b}));
+              if(a.length===3&&b.length===3&&JSON.stringify(a)===JSON.stringify(b))valid++;
+            }
+            if(!valid)throw Error('No matching official three-star selection parsed');
+            console.log('Official NHL star source PASS: '+valid+' games');
+          })().catch(e=>{console.error(e.message);process.exitCode=1});
+          JS
       - name: GAME CENTER native original-detail default-route regression
         run: node .github/scripts/browser-original-game-center.cjs
       - name: Retain native original-detail screenshots
