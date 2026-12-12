@@ -70,3 +70,18 @@ body.fan-native #arenaBody .statcompare-home{background:linear-gradient(90deg,#d
 body.fan-native #arenaBody #matchTeamStats>small{display:block;font-size:11px;line-height:1.45;margin-top:10px}
 @media(max-width:360px){body.fan-native #arenaBody .periodscore{padding:8px}body.fan-native #arenaBody .periodscoreline{gap:2px;font-size:12px}body.fan-native #arenaBody .periodscorehead{font-size:10px}body.fan-native #arenaBody #matchTeamStats{padding:9px}body.fan-native #arenaBody .statcompare-head>strong{font-size:17px}}
 @media(forced-colors:active){body.fan-native #arenaBody .statcompare-away{background:Highlight;forced-color-adjust:none}body.fan-native #arenaBody .statcompare-home{background:GrayText;forced-color-adjust:none}}
+
+/* GAME CENTER 04 — official three-star awards. */
+body.fan-native #arenaBody .official-stars{margin:12px 0;padding:12px;border:1px solid #477f9b;border-radius:14px;background:linear-gradient(145deg,#102c43,#081a2b)}
+body.fan-native #arenaBody .official-stars header{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+body.fan-native #arenaBody .official-stars h3{margin:0!important;font-size:16px;color:#eaf7ff}
+body.fan-native #arenaBody .official-stars header small{font-size:9px;color:#a6c4d5;letter-spacing:.6px}
+body.fan-native #arenaBody .official-stars-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+body.fan-native #arenaBody .official-star{--star-tone:#caa17c;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;min-width:0;padding:8px 4px;border:1px solid var(--star-tone);border-radius:11px;background:linear-gradient(165deg,#19374b,#0b2031)}
+body.fan-native #arenaBody .official-star[data-star-rank="1"]{--star-tone:#e9c66c}
+body.fan-native #arenaBody .official-star[data-star-rank="2"]{--star-tone:#bdcedc}
+body.fan-native #arenaBody .official-star-rank{color:var(--star-tone);font-weight:850;font-size:13px}
+body.fan-native #arenaBody .official-star-photo{width:min(100%,76px);aspect-ratio:1;display:grid;place-items:center;color:var(--star-tone);font-size:28px}
+body.fan-native #arenaBody .official-star-photo img{width:100%;height:100%;object-fit:contain}
+body.fan-native #arenaBody .official-star strong{font-size:12px;color:#f0f8ff;line-height:1.3;overflow-wrap:anywhere;max-width:100%}
+body.fan-native #arenaBody .official-star-team,body.fan-native #arenaBody .official-star small,body.fan-native #arenaBody .official-stars p{font-size:11px;color:#b1ccdc;line-height:1.35;overflow-wrap:anywhere}
