@@ -5,7 +5,7 @@ const colors={ANA:'#8d431c',BOS:'#74601d',BUF:'#103d83',CAR:'#751d30',CBJ:'#132e
 const logo=(code,cls='mini-logo')=>`<img class="${cls}" loading="lazy" decoding="async" src="https://assets.nhle.com/logos/nhl/svg/${esc(code)}_dark.svg" alt="${esc(code)}">`;
 const color=code=>colors[code]||'#23435e', gameStyle=g=>`style="--away:${color(g.awayTeam.abbrev)};--home:${color(g.homeTeam.abbrev)}"`, chip=(name,attr,active=false)=>`<button ${attr} class="${active?'active':''}">${esc(name)}</button>`;
 const settled=g=>['FINAL','OFF'].includes(g.gameState), playing=g=>['LIVE','CRIT'].includes(g.gameState), score=g=>g.awayTeam.score!=null&&g.homeTeam.score!=null?`${g.awayTeam.score} : ${g.homeTeam.score}`:'VS', state=g=>settled(g)?'UKONČENO':playing(g)?'ŽIVĚ':'NAPLÁNOVÁNO';
-// Own published snapshots are the only fan data source. Keep the old URL flag
+// Own published snapshots remain the base data source; scoreboard display has a separate read-only feed. Keep the old URL flag
 // for compatibility with links through the shared classic shell.
 const localDataOnly=new URLSearchParams(location.search).get('data')==='local';
 async function readPublishedData(path,validate,previous){
@@ -92,7 +92,7 @@ function mergeLiveGame(base, incoming){
   if(liveRank(incoming)>0&&![incoming.awayTeam.score,incoming.homeTeam.score].every(n=>Number.isSafeInteger(n)&&n>=0))return base;
   const period=incoming.periodDescriptor?.number??incoming.period;
   const clock=incoming.clock?.timeRemaining;
-  return {...base,gameState:incoming.gameState,awayTeam:{...base.awayTeam,score:incoming.awayTeam.score??null},homeTeam:{...base.homeTeam,score:incoming.homeTeam.score??null},period:Number.isInteger(period)&&period>0?period:null,periodType:incoming.periodDescriptor?.periodType??null,clock:typeof clock==='string'&&/^\d{1,2}:\d{2}$/.test(clock)?clock:null,intermission:incoming.clock?.inIntermission===true};
+  return {...base,gameState:incoming.gameState,awayTeam:{...base.awayTeam,score:liveRank(incoming)>0?incoming.awayTeam.score:null},homeTeam:{...base.homeTeam,score:liveRank(incoming)>0?incoming.homeTeam.score:null},period:Number.isInteger(period)&&period>0?period:null,periodType:incoming.periodDescriptor?.periodType??null,clock:typeof clock==='string'&&/^\d{1,2}:\d{2}$/.test(clock)?clock:null,intermission:incoming.clock?.inIntermission===true};
 }
 function liveStatus(g){
   if(!playing(g))return state(g);
