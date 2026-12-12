@@ -121,3 +121,25 @@ body.fan-native #arenaBody .match-broadcast-score .arenateam img.match-crest-fal
  filter:drop-shadow(1px 0 0 #e5f4ff) drop-shadow(-1px 0 0 #e5f4ff) drop-shadow(0 1px 0 #e5f4ff) drop-shadow(0 -1px 0 #e5f4ff) drop-shadow(0 2px 3px #0009)
 }
 body.fan-native #arenaBody .match-broadcast-score .arenateam img[hidden]{display:none!important}
+
+/* GAME CENTER 07 — compact broadcast goal timeline, scoped to native goals. */
+body.fan-native #arenaBody #matchGoalEvents .periodgoals{padding:9px;border:1px solid #477f9b;border-radius:13px;margin:12px 0;min-width:0}
+body.fan-native #arenaBody #matchGoalEvents .periodtitle{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:2px 3px 9px;margin:0;font-size:15px;color:#eaf8ff}
+body.fan-native #arenaBody #matchGoalEvents .periodtitle span{font-size:11px;color:#b1ccdc;background:#0b2031;border:1px solid #41657b;border-radius:999px;padding:3px 7px;white-space:nowrap}
+body.fan-native #arenaBody #matchGoalEvents .native-goal-card{display:block;position:relative;min-width:0;padding:9px;margin:0 0 7px;border:1px solid #41657b;border-left:3px solid var(--goal-club,#477f9b);border-radius:11px;background:linear-gradient(125deg,#18374bcc,#081c2be8),var(--ice-photo,none) center/cover no-repeat}
+body.fan-native #arenaBody #matchGoalEvents .native-goal-card:last-child{margin-bottom:0}
+body.fan-native #arenaBody .native-goal-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#b5cddd;font-size:11px;margin-bottom:6px;font-variant-numeric:tabular-nums}
+body.fan-native #arenaBody .native-goal-team{padding:2px 7px;border:1px solid #6b8fa3;border-radius:5px;font-weight:800;color:#eef8ff;background:color-mix(in srgb,var(--goal-club) 35%,#0a1a2a)}
+body.fan-native #arenaBody .native-goal-main{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:8px;align-items:center}
+body.fan-native #arenaBody .native-goal-face{width:46px;height:46px;border-radius:8px;position:relative;display:grid;place-items:center;overflow:hidden;background:color-mix(in srgb,var(--goal-club) 42%,#0a1a2a);color:#c6dce9;font-size:20px}
+body.fan-native #arenaBody .native-goal-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:color-mix(in srgb,var(--goal-club) 42%,#0a1a2a)}
+body.fan-native #arenaBody .native-goal-face img[hidden]{display:none}
+body.fan-native #arenaBody .native-goal-person{min-width:0;overflow-wrap:anywhere}
+body.fan-native #arenaBody .native-goal-person b{display:block;font-size:14px;line-height:1.3;color:#f0f8ff}
+body.fan-native #arenaBody .native-goal-person small{display:block;font-size:11px;line-height:1.4;margin-top:3px;color:#b1ccdc}
+body.fan-native #arenaBody .native-goal-score{font-size:19px;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap;color:#f0f8ff}
+body.fan-native #arenaBody .native-goal-card .goal-video-link:empty{display:none}
+body.fan-native #arenaBody .native-goal-card .goal-video-link a,body.fan-native #arenaBody [data-match-pane="goals"] .game-recap-links a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:5px 8px;border:1px solid #4b8199;border-radius:8px;margin-top:8px;background:#102e43;color:#b9ecfc;font-size:12px;font-weight:700;text-decoration:none;text-align:center;overflow-wrap:anywhere}
+body.fan-native #arenaBody [data-match-pane="goals"] .game-recap-links{padding:10px;border:1px solid #477f9b;border-radius:12px;background:var(--game-ice-surface,#0b2031)}
+body.fan-native #arenaBody .native-goal-card a:focus-visible,body.fan-native #arenaBody .game-recap-links a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:360px){body.fan-native #arenaBody .native-goal-main{grid-template-columns:38px minmax(0,1fr) auto;gap:6px}body.fan-native #arenaBody .native-goal-face{width:38px;height:38px}body.fan-native #arenaBody .native-goal-score{font-size:16px}}
