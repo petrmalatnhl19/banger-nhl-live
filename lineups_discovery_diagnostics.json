@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T06:37:04.345192+00:00",
+  "generatedAt": "2026-12-12T07:36:48.759337+00:00",
   "checked": 23,
   "articlesFound": 1,
   "errors": [],
@@ -218,26 +218,6 @@
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/winnipeg-jets-minnesota-wild-game-preview-december-12-2026",
-      "result": "no_complete_projection",
-      "teams": []
-    },
-    {
-      "url": "https://www.nhl.com/news/minnesota-wild-winnipeg-jets-game-preview-december-12-2026",
-      "result": "no_complete_projection",
-      "teams": []
-    },
-    {
-      "url": "https://www.nhl.com/news/anaheim-ducks-toronto-maple-leafs-game-preview-december-13-2026",
-      "result": "no_complete_projection",
-      "teams": []
-    },
-    {
-      "url": "https://www.nhl.com/news/toronto-maple-leafs-anaheim-ducks-game-preview-december-13-2026",
-      "result": "no_complete_projection",
-      "teams": []
-    },
-    {
       "url": "https://www.nhl.com/news/boston-bruins-carolina-hurricanes-game-preview-december-13-2026",
       "result": "no_complete_projection",
       "teams": []
@@ -256,17 +236,37 @@
       "url": "https://www.nhl.com/news/st-louis-blues-tampa-bay-lightning-game-preview-december-13-2026",
       "result": "no_complete_projection",
       "teams": []
+    },
+    {
+      "url": "https://www.nhl.com/news/columbus-blue-jackets-new-york-rangers-game-preview-december-13-2026",
+      "result": "no_complete_projection",
+      "teams": []
+    },
+    {
+      "url": "https://www.nhl.com/news/new-york-rangers-columbus-blue-jackets-game-preview-december-13-2026",
+      "result": "no_complete_projection",
+      "teams": []
+    },
+    {
+      "url": "https://www.nhl.com/news/buffalo-sabres-ottawa-senators-game-preview-december-14-2026",
+      "result": "no_complete_projection",
+      "teams": []
+    },
+    {
+      "url": "https://www.nhl.com/news/ottawa-senators-buffalo-sabres-game-preview-december-14-2026",
+      "result": "no_complete_projection",
+      "teams": []
     }
   ],
   "note": "Upcoming games today through two days ahead; prioritize older sources and nearest games. A fixture is not proof a preview article exists.",
   "fixturesSelected": 12,
   "fixturesDeferred": 10,
   "rotation": {
-    "window": 1996730,
+    "window": 1996734,
     "fixed": 8,
     "rotating": 4,
     "remainingPool": 14,
-    "rotationStart": 4
+    "rotationStart": 6
   },
   "selectedFixtures": [
     {
@@ -310,16 +310,6 @@
       "home": "TOR"
     },
     {
-      "date": "2026-12-12",
-      "away": "WPG",
-      "home": "MIN"
-    },
-    {
-      "date": "2026-12-13",
-      "away": "ANA",
-      "home": "TOR"
-    },
-    {
       "date": "2026-12-13",
       "away": "BOS",
       "home": "CAR"
@@ -328,6 +318,16 @@
       "date": "2026-12-13",
       "away": "TBL",
       "home": "STL"
+    },
+    {
+      "date": "2026-12-13",
+      "away": "CBJ",
+      "home": "NYR"
+    },
+    {
+      "date": "2026-12-14",
+      "away": "BUF",
+      "home": "OTT"
     }
   ]
 }
