@@ -1,0 +1,16 @@
+name: FACTOR LAB 01 CI
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  factor-lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v factor_lab.test_factor_lab factor_lab.test_goalie_intelligence factor_lab.test_team_intelligence factor_lab.test_lineup_intelligence factor_lab.test_local_archive factor_lab.test_readiness factor_lab.test_statistical_quality factor_lab.test_feed_freshness
+      - run: node scripts/check_app.js
