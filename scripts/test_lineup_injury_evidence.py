@@ -1,0 +1,39 @@
+import datetime as dt
+import unittest
+from scripts.lineup_injury_evidence import audit_report
+
+NOW = dt.datetime(2026, 12, 12, 16, tzinfo=dt.timezone.utc)
+STAMP = NOW - dt.timedelta(days=1)
+TEAMS = {"golden knights": "Vegas Golden Knights"}
+SELECTED = {"golden knights": {"publishedAt": "2026-12-10T20:07:00+00:00",
+    "forwards": [["Brett Howden", "Tomáš Hertl", "Victor Olofsson"]]}}
+REPORT = "<h2>Vegas Golden Knights</h2><p><a>Tomas Hertl</a> (undisclosed) left the game. There was no update.</p>"
+
+class InjuryEvidenceTests(unittest.TestCase):
+    def audit(self, report=REPORT, selected=SELECTED, stamp=STAMP):
+        return audit_report(report, selected, TEAMS, "https://www.nhl.com/news/example", stamp, NOW)
+
+    def test_hertl_retained_projection(self):
+        item = self.audit()["golden knights"][0]
+        self.assertEqual(item["player"], "Tomáš Hertl")
+        self.assertEqual(item["status"], "injury_reported_availability_unknown")
+        self.assertEqual(SELECTED["golden knights"]["forwards"][0][1], "Tomáš Hertl")
+
+    def test_wrong_team(self):
+        self.assertEqual(self.audit(REPORT.replace("Vegas Golden Knights", "Toronto Maple Leafs")), {})
+
+    def test_other_player(self):
+        self.assertEqual(self.audit(REPORT.replace("Tomas Hertl", "Jack Eichel")), {})
+
+    def test_newer_projection(self):
+        self.assertEqual(self.audit(selected={"golden knights": dict(SELECTED["golden knights"],
+            publishedAt=NOW.isoformat())}), {})
+
+    def test_stale_report(self):
+        self.assertEqual(self.audit(stamp=NOW-dt.timedelta(days=4)), {})
+
+    def test_not_injury(self):
+        self.assertEqual(self.audit(REPORT.replace("(undisclosed) left the game", "returned to practice")), {})
+
+    def test_explicit_injury(self):
+        self.assertTrue(self.audit(REPORT.replace("(undisclosed) left the game", "sustained a lower-body injury")))
