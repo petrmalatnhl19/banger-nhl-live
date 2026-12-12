@@ -140,6 +140,23 @@ const base='http://127.0.0.1:8765';
     assert.equal(await modal.locator('.match-tab svg').count(),9,'each existing navigation control gets a vector icon');
     assert.equal(await modal.locator('.arenatop').evaluate(el=>getComputedStyle(el).position),'sticky');
     assert.ok(await modal.locator('#premiumFinalPlayers').isVisible());
+    // GAME CENTER 03: verify real overview markup after asynchronous boxscore rendering.
+    const comparison=modal.locator('#matchTeamStats .statcompare').first();
+    await comparison.waitFor({state:'visible',timeout:15000});
+    const statsGeometry=await comparison.evaluate(el=>{
+      const head=el.querySelector('.statcompare-head'),track=el.querySelector('.statcompare-track');
+      const [a,label,b]=[...head.children].map(c=>c.getBoundingClientRect());
+      const t=track.getBoundingClientRect();
+      return {grid:getComputedStyle(head).display,aligned:a.right<=label.left+1&&label.right<=b.left+1,
+        trackHeight:t.height,trackWidth:t.width,barWidth:[...track.children].reduce((n,c)=>n+c.getBoundingClientRect().width,0)};
+    });
+    assert.equal(statsGeometry.grid,'grid');
+    assert.ok(statsGeometry.aligned,'team values must not overlap labels at '+width+'px');
+    assert.ok(statsGeometry.trackHeight>=6&&statsGeometry.trackWidth>100&&statsGeometry.barWidth>0,'comparison bars visible at '+width+'px');
+    const period=modal.locator('#matchPeriodScores .periodscoreline').first();
+    await period.waitFor({state:'visible'});
+    assert.ok(await period.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length===el.children.length),'period table must not contain a phantom column');
+    await modal.locator('#matchTeamStats').screenshot({path:'original-game-center-screenshots/'+width+'-overview-team-stats.png',animations:'disabled'});
     await modal.locator('#arenaBody').evaluate(el=>{el.scrollTop=el.scrollHeight});
     assert.ok(await modal.locator('#closeArena').evaluate(el=>{const box=el.getBoundingClientRect();const host=document.getElementById('arenaBody').getBoundingClientRect();return box.top>=host.top-1&&box.bottom<=host.bottom+1}),'close remains visible on scroll');
     await modal.locator('#arenaBody').evaluate(el=>{el.scrollTop=0});
