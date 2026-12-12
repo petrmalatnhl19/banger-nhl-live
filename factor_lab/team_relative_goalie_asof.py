@@ -13,6 +13,7 @@ def select_samples(rows, team, prediction_at, kickoff_at):
     if cutoff >= utc(kickoff_at):
         raise ValueError("prediction not pregame")
     chosen = {}
+    seen = {}
     for row in rows:
         if row["team_code"] != team or row["situation"] != "all":
             continue
@@ -25,9 +26,11 @@ def select_samples(rows, team, prediction_at, kickoff_at):
         sample = (row["goals_against"], row["shots_against"])
         adjusted_sv(*sample)
         key = (stamp, int(row["id"]))
-        old = chosen.get(gid)
-        if old is not None and key == old[0] and sample != old[1]:
+        identity = (gid, key)
+        if identity in seen and seen[identity] != sample:
             raise ValueError("conflicting snapshot")
+        seen[identity] = sample
+        old = chosen.get(gid)
         if old is None or key > old[0]:
             chosen[gid] = (key, sample)
     return {gid: value[1] for gid, value in chosen.items()}
