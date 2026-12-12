@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-12T15:07:21.385739+00:00",
-  "rostersUpdatedAt": "2026-12-12T15:06:46.439180+00:00",
+  "updatedAt": "2026-12-12T16:34:25.497802+00:00",
+  "rostersUpdatedAt": "2026-12-12T16:33:41.919177+00:00",
   "projectionDate": "2026-12-12",
   "teamCount": 32,
-  "goalieCount": 72,
+  "goalieCount": 73,
   "goalies": [
     {
       "name": "Mackenzie Blackwood",
@@ -178,9 +178,9 @@
       "team": "NJD",
       "teamKey": "devils",
       "playerId": 8476945,
-      "starterStatus": "projected",
+      "starterStatus": "confirmed",
       "starterGameDate": "2026-12-12",
-      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "starterSource": "https://www.rotowire.com/hockey/headlines/connor-hellebuyck-news-starting-in-boston-603320"
     },
     {
       "name": "Lukas Dostal",
@@ -496,6 +496,14 @@
       "team": "DET",
       "teamKey": "red wings",
       "playerId": 8478470,
+      "starterStatus": "unknown",
+      "starterGameDate": null
+    },
+    {
+      "name": "Michal Postava",
+      "team": "DET",
+      "teamKey": "red wings",
+      "playerId": 8485545,
       "starterStatus": "unknown",
       "starterGameDate": null
     },
