@@ -119,6 +119,8 @@ jobs:
 
       - name: ANALYTICS-01 expanded statistics chart regression
         run: node .github/scripts/expanded-stats-chart.test.cjs
+      - name: Native live scoreboard regression
+        run: node --test tests/native-live-score-01.cjs
       - name: Validate local scripts and HTML entrypoint
         shell: bash
         run: |
