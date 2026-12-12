@@ -10,8 +10,8 @@ function loadAsset(path,css=false){
  return new Promise((resolve,reject)=>{
   const node=document.createElement(css?'link':'script');
   node.onload=()=>{loadedAssets.add(path);resolve()};node.onerror=()=>{node.remove();reject(Error('Nelze načíst '+path))};
-  if(css){node.rel='stylesheet';node.href=path+'?v=game-center-01e';document.head.append(node)}
-  else{node.src=path+'?v='+(path==='original-match-detail.js'?'game-center-compact-02b':'game-center-01e');document.head.append(node)}
+  if(css){node.rel='stylesheet';node.href=path+'?v='+(path==='original-match-detail-native.css'?'game-center-lineups-09':'game-center-01e');document.head.append(node)}
+  else{node.src=path+'?v='+(path==='original-match-detail.js'?'game-center-events-08':path==='game-lineups.js'?'game-center-lineups-09':'game-center-01e');document.head.append(node)}
  });
 }
 async function initialize(){

@@ -1,0 +1,16 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const src=fs.readFileSync(path.join(__dirname,'..','arena.js'),'utf8');
+const block=src.slice(src.indexOf('const liveDays='),src.indexOf('function liveScope('));
+const settled=g=>['FINAL','OFF'].includes(g.gameState),playing=g=>['LIVE','CRIT'].includes(g.gameState);
+const {mergeLiveGame,liveStatus}=new Function('settled','playing','state',block+';return {mergeLiveGame,liveStatus};')(settled,playing,g=>g.gameState);
+const pre={id:1,gameState:'PRE',awayTeam:{abbrev:'NJD',score:null},homeTeam:{abbrev:'BOS',score:null}};
+const live={id:1,gameState:'LIVE',awayTeam:{abbrev:'NJD',score:0},homeTeam:{abbrev:'BOS',score:1},periodDescriptor:{number:1,periodType:'REG'},clock:{timeRemaining:'14:02'}};
+test('native script parses',()=>assert.doesNotThrow(()=>new Function(src)));
+test('PRE to LIVE shows zero score, clock and period; base unchanged',()=>{const out=mergeLiveGame(pre,live);assert.equal(out.gameState,'LIVE');assert.equal(out.awayTeam.score,0);assert.equal(out.homeTeam.score,1);assert.match(liveStatus(out),/14:02/);assert.equal(out.period,1);assert.equal(pre.gameState,'PRE');assert.equal(pre.awayTeam.score,null)});
+test('pregame remains VS even if feed supplies zeros',()=>{const out=mergeLiveGame(pre,{...live,gameState:'PRE'});assert.equal(out.awayTeam.score,null);assert.equal(out.homeTeam.score,null)});
+test('invalid game identity or missing live score is rejected',()=>{assert.equal(mergeLiveGame(pre,{...live,id:2}),pre);assert.equal(mergeLiveGame(pre,{...live,homeTeam:{abbrev:'DAL',score:1}}),pre);assert.equal(mergeLiveGame(pre,{...live,homeTeam:{abbrev:'BOS',score:null}}),pre)});
+test('LIVE to FINAL; delayed PRE or LIVE cannot revert result',()=>{const running=mergeLiveGame(pre,live);const final=mergeLiveGame(running,{...live,gameState:'FINAL'});assert.equal(final.gameState,'FINAL');assert.equal(mergeLiveGame(running,pre),running);assert.equal(mergeLiveGame(final,live),final)});
+test('intermission is explicit',()=>assert.match(liveStatus(mergeLiveGame(pre,{...live,clock:{inIntermission:true,timeRemaining:'00:00'}})),/PŘESTÁVKA/));

@@ -45,3 +45,191 @@ body.fan-native #liveArena .ux-goal-center-recaps a{color:#a6f2ff;font-size:13px
 body.fan-native #liveArena .ux-goal-center-unavailable{font-size:12px;color:#b3d3e5}
 body.fan-native #liveArena .ux-goal-center-action:focus-visible,body.fan-native #liveArena .ux-goal-center-recaps a:focus-visible{outline:2px solid white;outline-offset:3px}
 @media(max-width:520px){body.fan-native #liveArena .ux-goal-center{gap:6px}body.fan-native #liveArena .ux-goal-center-action,body.fan-native #liveArena .ux-goal-center-recaps{padding:10px 8px}body.fan-native #liveArena .ux-goal-center-action strong,body.fan-native #liveArena .ux-goal-center-recaps a{font-size:12px}}
+
+/* GAME CENTER 03 — restore native overview period and team comparison layout. */
+body.fan-native #arenaBody .periodscore{padding:10px 12px;overflow-x:auto}
+body.fan-native #arenaBody .periodscoregrid{min-width:0;display:grid;gap:0}
+body.fan-native #arenaBody .periodscoreline{grid-template-columns:minmax(58px,1.15fr) repeat(var(--periods,3),minmax(34px,1fr));gap:4px;align-items:center;padding:8px 0;font-size:14px;font-variant-numeric:tabular-nums}
+body.fan-native #arenaBody .periodscoreline+ .periodscoreline{border-top:1px solid #6aa2b42b}
+body.fan-native #arenaBody .periodscoreline>b{text-align:left;font-weight:800}
+body.fan-native #arenaBody .periodscorehead{color:#a7c7d9;font-size:11px;font-weight:700;letter-spacing:.15px}
+body.fan-native #arenaBody .periodscoreline:not(.periodscorehead)>span{font-weight:750;color:#eaf8ff}
+body.fan-native #arenaBody #matchTeamStats{padding:12px;min-width:0;box-sizing:border-box}
+body.fan-native #arenaBody .statcompare-teams,body.fan-native #arenaBody .statcompare-head{display:grid;grid-template-columns:minmax(35px,1fr) minmax(0,2.4fr) minmax(35px,1fr);align-items:center;gap:6px;text-align:center}
+body.fan-native #arenaBody .statcompare-teams{padding:0 0 10px;border-bottom:1px solid #6aa2b43b;color:#e4f6ff;font-size:14px;font-weight:850}
+body.fan-native #arenaBody .statcompare-teams>span:nth-child(2){font-size:10px;color:#a6c4d5;letter-spacing:.3px;font-weight:700}
+body.fan-native #arenaBody .statcompare{padding:10px 0;border-bottom:1px solid #6aa2b425}
+body.fan-native #arenaBody .statcompare-head{margin-bottom:6px}
+body.fan-native #arenaBody .statcompare-head>strong{font-size:19px;color:#9be5ff;font-variant-numeric:tabular-nums;line-height:1.2}
+body.fan-native #arenaBody .statcompare-head>strong:last-child{color:#e5c4a0}
+body.fan-native #arenaBody .statcompare-head>span{font-size:12px;line-height:1.25;color:#c7deea;overflow-wrap:anywhere}
+body.fan-native #arenaBody .statcompare-track{display:flex;height:7px;gap:0;overflow:hidden;border-radius:5px;background:#071725;box-shadow:inset 0 1px 3px #0006}
+body.fan-native #arenaBody .statcompare-away,body.fan-native #arenaBody .statcompare-home{height:100%;min-width:0;flex-shrink:1}
+body.fan-native #arenaBody .statcompare-away{background:linear-gradient(90deg,#397d9c,#91d5ed)}
+body.fan-native #arenaBody .statcompare-home{background:linear-gradient(90deg,#d9ba94,#96734e)}
+body.fan-native #arenaBody #matchTeamStats>small{display:block;font-size:11px;line-height:1.45;margin-top:10px}
+@media(max-width:360px){body.fan-native #arenaBody .periodscore{padding:8px}body.fan-native #arenaBody .periodscoreline{gap:2px;font-size:12px}body.fan-native #arenaBody .periodscorehead{font-size:10px}body.fan-native #arenaBody #matchTeamStats{padding:9px}body.fan-native #arenaBody .statcompare-head>strong{font-size:17px}}
+@media(forced-colors:active){body.fan-native #arenaBody .statcompare-away{background:Highlight;forced-color-adjust:none}body.fan-native #arenaBody .statcompare-home{background:GrayText;forced-color-adjust:none}}
+
+/* GAME CENTER 04 — official three-star awards. */
+body.fan-native #arenaBody .official-stars{margin:12px 0;padding:12px;border:1px solid #477f9b;border-radius:14px;background:linear-gradient(145deg,#102c43,#081a2b)}
+body.fan-native #arenaBody .official-stars header{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+body.fan-native #arenaBody .official-stars h3{margin:0!important;font-size:16px;color:#eaf7ff}
+body.fan-native #arenaBody .official-stars header small{font-size:9px;color:#a6c4d5;letter-spacing:.6px}
+body.fan-native #arenaBody .official-stars-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+body.fan-native #arenaBody .official-star{--star-tone:#caa17c;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;min-width:0;padding:8px 4px;border:1px solid var(--star-tone);border-radius:11px;background:linear-gradient(165deg,#19374b,#0b2031)}
+body.fan-native #arenaBody .official-star[data-star-rank="1"]{--star-tone:#e9c66c}
+body.fan-native #arenaBody .official-star[data-star-rank="2"]{--star-tone:#bdcedc}
+body.fan-native #arenaBody .official-star-rank{color:var(--star-tone);font-weight:850;font-size:13px}
+body.fan-native #arenaBody .official-star-photo{width:min(100%,76px);aspect-ratio:1;display:grid;place-items:center;color:var(--star-tone);font-size:28px}
+body.fan-native #arenaBody .official-star-photo img{width:100%;height:100%;object-fit:contain}
+body.fan-native #arenaBody .official-star strong{font-size:12px;color:#f0f8ff;line-height:1.3;overflow-wrap:anywhere;max-width:100%}
+body.fan-native #arenaBody .official-star-team,body.fan-native #arenaBody .official-star small,body.fan-native #arenaBody .official-stars p{font-size:11px;color:#b1ccdc;line-height:1.35;overflow-wrap:anywhere}
+
+/* GAME CENTER 05 — compact final overview, team identity and consistent ice. */
+body.fan-native #arenaBody .final-goalie-grid{gap:9px}
+body.fan-native #arenaBody .final-goalie-team{padding:10px;border-radius:13px}
+body.fan-native #arenaBody .final-goalie-team-title{padding-bottom:6px}
+body.fan-native #arenaBody .final-goalie-club{gap:6px;font-size:14px}
+body.fan-native #arenaBody .final-goalie-club-logo{width:28px;height:28px}
+body.fan-native #arenaBody .final-goalie-player{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:8px;padding:8px 0 0}
+body.fan-native #arenaBody .final-goalie-player+.final-goalie-player{margin-top:8px}
+body.fan-native #arenaBody .final-goalie-portrait{width:52px;height:52px;border-radius:10px}
+body.fan-native #arenaBody .final-goalie-portrait[hidden]+.final-goalie-info{grid-column:1/-1}
+body.fan-native #arenaBody .final-goalie-info strong{font-size:14px;line-height:1.2}
+body.fan-native #arenaBody .final-goalie-role{margin:3px 0 5px;padding:2px 6px;font-size:10px}
+body.fan-native #arenaBody .final-goalie-metrics{gap:3px}
+body.fan-native #arenaBody .final-goalie-metrics span{padding:4px 2px}
+body.fan-native #arenaBody .final-goalie-metrics small{font-size:9px}
+body.fan-native #arenaBody .final-goalie-metrics b{font-size:12px}
+body.fan-native #arenaBody .official-stars{background:var(--game-ice-surface,linear-gradient(145deg,#102c43,#081a2b));box-shadow:inset 0 1px 0 #bddcf326}
+body.fan-native #arenaBody .official-star{background:linear-gradient(165deg,#19374bcb,#0b2031ed),var(--ice-photo,none) center/cover no-repeat}
+body.fan-native #arenaBody .official-star strong{min-height:2.6em;display:grid;place-items:center}
+@media(forced-colors:none){
+ body.fan-native #arenaBody .statcompare-head>strong{color:color-mix(in srgb,var(--overview-away,#397d9c) 42%,#edf7ff)}
+ body.fan-native #arenaBody .statcompare-head>strong:last-child{color:color-mix(in srgb,var(--overview-home,#96734e) 42%,#edf7ff)}
+ body.fan-native #arenaBody .statcompare-away{background:linear-gradient(90deg,color-mix(in srgb,var(--overview-away,#397d9c) 72%,#426477),color-mix(in srgb,var(--overview-away,#397d9c) 54%,#b4d7e5))}
+ body.fan-native #arenaBody .statcompare-home{background:linear-gradient(90deg,color-mix(in srgb,var(--overview-home,#96734e) 54%,#b4d7e5),color-mix(in srgb,var(--overview-home,#96734e) 72%,#426477))}
+ body.fan-native #arenaBody .statcompare-home:not(:first-child){border-left:1px solid #d5e7ee80}
+}
+@media(forced-colors:active){body.fan-native #arenaBody .official-stars,body.fan-native #arenaBody .official-star{background:Canvas;color:CanvasText;border-color:CanvasText}}
+
+/* GAME CENTER 06 — preserve the official crest on a dark scoreboard.
+   If the dark-background asset fails, give its official light-background fallback
+   a subtle high-contrast edge; never recolor or distort the primary logo. */
+body.fan-native #arenaBody .match-broadcast-score .arenateam img.match-crest-fallback{
+ filter:drop-shadow(1px 0 0 #e5f4ff) drop-shadow(-1px 0 0 #e5f4ff) drop-shadow(0 1px 0 #e5f4ff) drop-shadow(0 -1px 0 #e5f4ff) drop-shadow(0 2px 3px #0009)
+}
+body.fan-native #arenaBody .match-broadcast-score .arenateam img[hidden]{display:none!important}
+
+/* GAME CENTER 07 — compact broadcast goal timeline, scoped to native goals. */
+body.fan-native #arenaBody #matchGoalEvents .periodgoals{padding:9px;border:1px solid #477f9b;border-radius:13px;margin:12px 0;min-width:0}
+body.fan-native #arenaBody #matchGoalEvents .periodtitle{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:2px 3px 9px;margin:0;font-size:15px;color:#eaf8ff}
+body.fan-native #arenaBody #matchGoalEvents .periodtitle span{font-size:11px;color:#b1ccdc;background:#0b2031;border:1px solid #41657b;border-radius:999px;padding:3px 7px;white-space:nowrap}
+body.fan-native #arenaBody #matchGoalEvents .native-goal-card{display:block;position:relative;min-width:0;padding:9px;margin:0 0 7px;border:1px solid #41657b;border-left:3px solid var(--goal-club,#477f9b);border-radius:11px;background:linear-gradient(125deg,#18374bcc,#081c2be8),var(--ice-photo,none) center/cover no-repeat}
+body.fan-native #arenaBody #matchGoalEvents .native-goal-card:last-child{margin-bottom:0}
+body.fan-native #arenaBody .native-goal-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#b5cddd;font-size:11px;margin-bottom:6px;font-variant-numeric:tabular-nums}
+body.fan-native #arenaBody .native-goal-team{padding:2px 7px;border:1px solid #6b8fa3;border-radius:5px;font-weight:800;color:#eef8ff;background:color-mix(in srgb,var(--goal-club) 35%,#0a1a2a)}
+body.fan-native #arenaBody .native-goal-main{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:8px;align-items:center}
+body.fan-native #arenaBody .native-goal-face{width:46px;height:46px;border-radius:8px;position:relative;display:grid;place-items:center;overflow:hidden;background:color-mix(in srgb,var(--goal-club) 42%,#0a1a2a);color:#c6dce9;font-size:20px}
+body.fan-native #arenaBody .native-goal-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:color-mix(in srgb,var(--goal-club) 42%,#0a1a2a)}
+body.fan-native #arenaBody .native-goal-face img[hidden]{display:none}
+body.fan-native #arenaBody .native-goal-person{min-width:0;overflow-wrap:anywhere}
+body.fan-native #arenaBody .native-goal-person b{display:block;font-size:14px;line-height:1.3;color:#f0f8ff}
+body.fan-native #arenaBody .native-goal-person small{display:block;font-size:11px;line-height:1.4;margin-top:3px;color:#b1ccdc}
+body.fan-native #arenaBody .native-goal-score{font-size:19px;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap;color:#f0f8ff}
+body.fan-native #arenaBody .native-goal-card .goal-video-link:empty{display:none}
+body.fan-native #arenaBody .native-goal-card .goal-video-link a,body.fan-native #arenaBody [data-match-pane="goals"] .game-recap-links a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:5px 8px;border:1px solid #4b8199;border-radius:8px;margin-top:8px;background:#102e43;color:#b9ecfc;font-size:12px;font-weight:700;text-decoration:none;text-align:center;overflow-wrap:anywhere}
+body.fan-native #arenaBody [data-match-pane="goals"] .game-recap-links{padding:10px;border:1px solid #477f9b;border-radius:12px;background:var(--game-ice-surface,#0b2031)}
+body.fan-native #arenaBody .native-goal-card a:focus-visible,body.fan-native #arenaBody .game-recap-links a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:360px){body.fan-native #arenaBody .native-goal-main{grid-template-columns:38px minmax(0,1fr) auto;gap:6px}body.fan-native #arenaBody .native-goal-face{width:38px;height:38px}body.fan-native #arenaBody .native-goal-score{font-size:16px}}
+
+/* GAME CENTER 07B — source goal types and verified game winner. */
+body.fan-native #arenaBody .native-goal-tags{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px;min-width:0}
+body.fan-native #arenaBody .native-goal-meta>span{white-space:nowrap;flex-shrink:0}
+body.fan-native #arenaBody .native-goal-tag{padding:2px 6px;border:1px solid #6b8fa3;border-radius:5px;font-size:10px;font-weight:800;color:#d7eaf6;background:#102e43;white-space:nowrap}
+body.fan-native #arenaBody #matchGoalEvents .native-goal-winner{border-top-color:#c5a35b;border-right-color:#c5a35b;border-bottom-color:#c5a35b}
+body.fan-native #arenaBody .native-goal-winner .native-goal-tag[title^="Určeno"]{color:#f3d683;border-color:#c5a35b;background:#3e3421}
+body.fan-native #arenaBody .native-goal-person small span{display:inline;font:inherit;color:inherit;margin:0}
+
+/* GAME CENTER 08 — native event timeline. */
+body.fan-native #arenaBody #bangerGameTimeline .timeline-stat-strip{background:var(--game-ice-surface,#0b2031)!important;border-color:#477f9b!important;padding:12px 6px!important}
+body.fan-native #arenaBody #bangerGameTimeline .timeline-filter-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+body.fan-native #arenaBody #bangerGameTimeline .timeline-filter-grid button{grid-column:span 2;min-height:44px!important;font-size:12px!important}
+body.fan-native #arenaBody #bangerGameTimeline .timeline-filter-grid button:nth-child(n+4){grid-column:span 3}
+body.fan-native #arenaBody #bangerGameTimeline .timeline-filter-grid button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+body.fan-native #arenaBody .native-timeline-period{border:1px solid #477f9b;border-radius:13px;padding:8px;margin:12px 0;background:var(--game-ice-surface,#0b2031);min-width:0}
+body.fan-native #arenaBody .native-timeline-period h4{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0;padding:4px 3px 10px;font-size:15px;color:#eaf8ff}
+body.fan-native #arenaBody .native-timeline-period h4 small{font-size:11px;color:#b1ccdc;font-weight:500;white-space:nowrap}
+body.fan-native #arenaBody .native-timeline-event{display:grid;grid-template-columns:43px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px;margin:0 0 6px;border:1px solid #3a5e72;border-left:3px solid var(--timeline-club);border-radius:9px;min-width:0;background:#0d2639d9}
+body.fan-native #arenaBody .native-timeline-event:last-child{margin-bottom:0}
+body.fan-native #arenaBody .native-timeline-time{font-variant-numeric:tabular-nums;color:#afcbdc;line-height:1.35}
+body.fan-native #arenaBody .native-timeline-time small{display:block;font-size:10px}
+body.fan-native #arenaBody .native-timeline-time b{font-size:13px;color:#e4f4ff}
+body.fan-native #arenaBody .native-timeline-content{min-width:0;overflow-wrap:anywhere}
+body.fan-native #arenaBody .native-timeline-label{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:9px;font-weight:800;letter-spacing:.25px;color:#b4cddd;margin-bottom:3px}
+body.fan-native #arenaBody .native-timeline-club{border-radius:4px;padding:2px 5px;background:color-mix(in srgb,var(--timeline-club) 35%,#102638);border:1px solid #6b8fa3;color:#f0f8ff}
+body.fan-native #arenaBody .native-timeline-title{font-size:13px;font-weight:750;color:#f0f8ff;line-height:1.3}
+body.fan-native #arenaBody .native-timeline-detail{font-size:11px;line-height:1.4;margin-top:3px;color:#b4cddd}
+body.fan-native #arenaBody .native-timeline-score{font-size:19px;color:#ffe1a0;font-variant-numeric:tabular-nums;white-space:nowrap}
+body.fan-native #arenaBody .native-timeline-event[data-event-kind="goal"]{background:linear-gradient(115deg,color-mix(in srgb,var(--timeline-club) 28%,#153044),#0b2031);border-top-color:#a28b56;border-right-color:#a28b56;border-bottom-color:#a28b56}
+body.fan-native #arenaBody .native-timeline-event[data-event-kind="goal"] .native-timeline-label{color:#f2d18a}
+body.fan-native #arenaBody .native-timeline-event[data-event-kind="penalty"] .native-timeline-label,body.fan-native #arenaBody .native-timeline-event[data-event-kind="penalty"] .native-timeline-time b{color:#ffb1b8}
+body.fan-native #arenaBody .native-timeline-event[data-event-kind="period"]{background:#102e42;border-left-color:#61cadd}
+@media(max-width:360px){body.fan-native #arenaBody .native-timeline-event{grid-template-columns:38px minmax(0,1fr) auto;gap:5px;padding:6px}body.fan-native #arenaBody .native-timeline-score{font-size:16px}}
+/* GAME CENTER 08B — subtle club tint fading from the left, like match cards. */
+@media(forced-colors:none){
+ body.fan-native #arenaBody .native-timeline-event:not([data-event-kind="period"]){
+  background:linear-gradient(90deg,color-mix(in srgb,var(--timeline-club,#477f9b) 24%,#0d2639) 0%,color-mix(in srgb,var(--timeline-club,#477f9b) 14%,#0d2639) 18%,color-mix(in srgb,var(--timeline-club,#477f9b) 7%,#0d2639) 38%,#0d2639 62%,#0b2031 100%);
+ }
+ body.fan-native #arenaBody .native-timeline-event[data-event-kind="shot-on-goal"],body.fan-native #arenaBody .native-timeline-event[data-event-kind="shot"]{
+  background:linear-gradient(90deg,color-mix(in srgb,var(--timeline-club,#477f9b) 16%,#0d2639) 0%,color-mix(in srgb,var(--timeline-club,#477f9b) 8%,#0d2639) 24%,#0d2639 62%,#0b2031 100%);
+ }
+ body.fan-native #arenaBody .native-timeline-event[data-event-kind="penalty"]{
+  background:linear-gradient(90deg,color-mix(in srgb,var(--timeline-club,#477f9b) 20%,#132739) 0%,color-mix(in srgb,var(--timeline-club,#477f9b) 10%,#132739) 28%,#0d2639 62%,#0b2031 100%);
+ }
+ body.fan-native #arenaBody .native-timeline-event[data-event-kind="goal"]{
+  background:linear-gradient(90deg,color-mix(in srgb,var(--timeline-club,#477f9b) 38%,#1a2732) 0%,color-mix(in srgb,var(--timeline-club,#477f9b) 24%,#15293a) 22%,color-mix(in srgb,var(--timeline-club,#477f9b) 12%,#102434) 48%,#0b2031 100%);
+ }
+}
+@media(forced-colors:active){body.fan-native #arenaBody .native-timeline-event{border:1px solid CanvasText;background:Canvas;color:CanvasText}}
+
+/* GAME CENTER 09 — official roster and observed combinations, native host only. */
+body.fan-native #arenaBody [data-match-pane="actual-lineups"] .actual-lineup-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:10px 0}
+body.fan-native #arenaBody [data-match-pane="actual-lineups"] .actual-lineup-tab{min-width:0;min-height:44px;padding:7px 3px;border:1px solid #477f9b;border-radius:10px;font-size:12px;line-height:1.2;color:#c5dbe8;background:#102e43;cursor:pointer}
+body.fan-native #arenaBody [data-match-pane="actual-lineups"] .actual-lineup-tab[aria-pressed="true"]{background:#185770;border-color:#76dfef;color:#fff}
+body.fan-native #arenaBody #actualLineups .native-lineup-heading{font-size:16px;margin:12px 0 6px;color:#eaf8ff}
+body.fan-native #arenaBody #actualLineups .actual-lineup-note{font-size:12px;color:#b1ccdc;line-height:1.45;margin:5px 0 10px}
+body.fan-native #arenaBody #actualLineups .native-lineup-rosters{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+body.fan-native #arenaBody #actualLineups .native-lineup-rosters>.native-lineup-heading,body.fan-native #arenaBody #actualLineups .native-lineup-rosters>.actual-lineup-note{grid-column:1/-1;margin:0}
+body.fan-native #arenaBody #actualLineups .native-lineup-roster,body.fan-native #arenaBody #actualLineups .native-lineup-fold{min-width:0;padding:10px;margin:5px 0;border:1px solid #477f9b;border-left:3px solid var(--lineup-club,#477f9b);border-radius:13px;background:var(--game-ice-surface,#0d2639)}
+body.fan-native #arenaBody #actualLineups .native-lineup-team-title{display:flex;align-items:center;gap:8px;min-width:0;color:#eaf8ff;font-size:15px}
+body.fan-native #arenaBody #actualLineups .native-lineup-team-title small{font-size:11px;color:#b1ccdc;font-weight:400;margin-left:auto}
+body.fan-native #arenaBody #actualLineups .native-lineup-logo{width:28px;height:28px;object-fit:contain;flex-shrink:0}
+body.fan-native #arenaBody #actualLineups .native-lineup-logo[hidden],body.fan-native #arenaBody #actualLineups .native-lineup-face img[hidden]{display:none}
+body.fan-native #arenaBody #actualLineups .native-lineup-role h5{font-size:12px;margin:10px 0 5px;color:#b6d6e5}
+body.fan-native #arenaBody #actualLineups .native-lineup-players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+body.fan-native #arenaBody #actualLineups .native-lineup-player{min-width:0;display:grid;grid-template-columns:34px minmax(0,1fr);gap:5px;align-items:center;padding:5px;border:1px solid #35586d;border-radius:8px;background:#102e43}
+body.fan-native #arenaBody #actualLineups .native-lineup-face{position:relative;display:grid;place-items:center;width:34px;height:34px;overflow:hidden;border-radius:5px;color:#a8c6d6;background:#1a3b50}
+body.fan-native #arenaBody #actualLineups .native-lineup-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#18384b}
+body.fan-native #arenaBody #actualLineups .native-lineup-person{min-width:0;overflow-wrap:anywhere;line-height:1.25}
+body.fan-native #arenaBody #actualLineups .native-lineup-person b{display:block;font-size:12px;color:#f0f8ff}
+body.fan-native #arenaBody #actualLineups .native-lineup-person small{display:block;font-size:10px;color:#b1ccdc;margin-top:3px}
+body.fan-native #arenaBody #actualLineups .native-lineup-fold>summary{cursor:pointer;min-height:44px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px;list-style:none}
+body.fan-native #arenaBody #actualLineups .native-lineup-fold>summary::-webkit-details-marker{display:none}
+body.fan-native #arenaBody #actualLineups .native-lineup-fold>summary:after{content:'▸';color:#8cdeec;grid-column:2;grid-row:1/3}
+body.fan-native #arenaBody #actualLineups .native-lineup-fold[open]>summary:after{content:'▾'}
+body.fan-native #arenaBody #actualLineups .native-lineup-count{font-size:11px;color:#b1ccdc;padding-left:36px}
+body.fan-native #arenaBody #actualLineups .native-lineup-combination{border:1px solid #35586d;border-radius:9px;padding:8px;margin:8px 0 0;background:#102e43}
+body.fan-native #arenaBody #actualLineups .native-lineup-combo-head{display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px;color:#eef8ff}
+body.fan-native #arenaBody #actualLineups .native-lineup-combo-head small{color:#b4d3e2;font-size:11px}
+body.fan-native #arenaBody #actualLineups .native-lineup-combo-role{margin-top:7px}
+body.fan-native #arenaBody #actualLineups .native-lineup-combo-role>small{font-size:10px;color:#b1ccdc}
+body.fan-native #arenaBody #actualLineups .native-lineup-combo-names{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+body.fan-native #arenaBody #actualLineups .native-lineup-combo-names span,body.fan-native #arenaBody #actualLineups .native-lineup-clock-list span{font-size:11px;padding:4px 6px;border-radius:5px;background:#0b2031;border:1px solid #35586d;color:#eef8ff;overflow-wrap:anywhere}
+body.fan-native #arenaBody #actualLineups .native-lineup-times{margin-top:7px;font-size:11px;color:#a9d9e8}
+body.fan-native #arenaBody #actualLineups .native-lineup-times summary{cursor:pointer;padding:7px 0}
+body.fan-native #arenaBody #actualLineups .native-lineup-clock-list{display:flex;flex-wrap:wrap;gap:4px}
+body.fan-native #arenaBody #actualLineups summary:focus-visible,body.fan-native #arenaBody .actual-lineup-tab:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(min-width:850px){body.fan-native #arenaBody #actualLineups .native-lineup-rosters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(forced-colors:none){body.fan-native #arenaBody #actualLineups .native-lineup-player{background:linear-gradient(100deg,color-mix(in srgb,var(--lineup-club,#477f9b) 18%,#102e43),#102e43 70%)}}
