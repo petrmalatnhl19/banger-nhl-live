@@ -42,3 +42,11 @@ jobs:
         run: bash scripts/sql/test_core43_v2_concurrent.sh
       - name: Verify V2 diagnostic regressions
         run: node --test scripts/core43_v2_automatic_dryrun.test.cjs
+      - name: Verify starter as-of regression fixtures (zero mismatches)
+        run: |
+          result="$(psql -X -At -v ON_ERROR_STOP=1 -f research/sql/core43_starter_readiness_regression.sql)"
+          if [ -n "$result" ]; then
+            printf 'Starter regression mismatches:\n%s\n' "$result"
+            exit 1
+          fi
+          echo 'Starter as-of regression fixtures: PASS (zero mismatches)'
