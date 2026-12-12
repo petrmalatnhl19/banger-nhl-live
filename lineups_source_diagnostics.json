@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T14:02:25.199536+00:00",
+  "generatedAt": "2026-12-12T15:07:16.620266+00:00",
   "teams": {
     "golden knights": {
       "team": "VGK",
@@ -473,8 +473,8 @@
     "lightning": {
       "team": "TBL",
       "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/boston-bruins-tampa-bay-lightning-game-preview-december-10-2026",
-      "candidatePublishedAt": "2026-12-10T18:21:00+00:00",
+      "candidateSource": "https://www.nhl.com/news/pittsburgh-penguins-tampa-bay-lightning-game-preview-december-12-2026",
+      "candidatePublishedAt": "2026-12-12T14:40:11.903000+00:00",
       "candidateForwardLines": 3,
       "candidateDefensePairs": 4,
       "rosterValidation": "insufficient_position_matched_lines",
@@ -600,8 +600,8 @@
     "penguins": {
       "team": "PIT",
       "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/pittsburgh-penguins-florida-panthers-game-preview-december-10-2026",
-      "candidatePublishedAt": "2026-12-10T20:06:00+00:00",
+      "candidateSource": "https://www.nhl.com/news/pittsburgh-penguins-tampa-bay-lightning-game-preview-december-12-2026",
+      "candidatePublishedAt": "2026-12-12T14:40:11.903000+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -610,11 +610,11 @@
       "rejectedPlayerReasons": [],
       "validatedForwardLines": 4,
       "validatedDefensePairs": 3,
-      "accepted": false,
-      "publishedRosterVerification": "previous_import",
-      "publicationDecision": "candidate_older",
-      "retainedPrevious": true,
-      "publishedSourceTimestamp": "2026-12-10T20:07:00+00:00"
+      "accepted": true,
+      "publishedRosterVerification": "current_import",
+      "publicationDecision": "accepted",
+      "retainedPrevious": false,
+      "publishedSourceTimestamp": "2026-12-12T14:40:11.903000+00:00"
     },
     "flyers": {
       "team": "PHI",
