@@ -54,6 +54,26 @@ const base='http://127.0.0.1:8765';
     await page.goto(base+'/index.html#games');
     const card=page.locator('[data-match-id="'+id+'"]').first();
     await card.waitFor({timeout:15000});
+    // UI 01A: final scoreboard layout, filters and full-card hit area.
+    const scoreboard=card.locator('..');
+    assert.equal(await scoreboard.locator('.game-team').count(),2);
+    assert.equal(await scoreboard.locator('.big-score').innerText(),'2 : 1');
+    assert.equal(await scoreboard.locator('.match-info').innerText(),'UKONČENO');
+    const geometry=await scoreboard.evaluate(el=>{
+      const r=el.getBoundingClientRect(), left=el.querySelector('.game-away').getBoundingClientRect(), middle=el.querySelector('.game-result').getBoundingClientRect(), right=el.querySelector('.game-home').getBoundingClientRect();
+      return {height:r.height,aligned:left.right<=middle.left+1&&middle.right<=right.left+1,overflow:document.documentElement.scrollWidth>innerWidth+2,hit:document.elementFromPoint(r.left+r.width/2,r.top+20)?.closest('[data-match-id]')?.dataset.matchId};
+    });
+    assert.ok(geometry.height<=180,'compact scoreboard height: '+geometry.height);
+    assert.ok(geometry.aligned&&!geometry.overflow,'scoreboard must fit three columns without horizontal overflow');
+    assert.equal(geometry.hit,String(id),'upper card must open original detail');
+    assert.ok(await page.locator('.games-calendar input[type=date]').isVisible());
+    await page.locator('.games-calendar [data-filter=wait]').click();
+    await page.locator('.game-list .empty').waitFor();
+    await page.locator('.games-calendar [data-filter=done]').click();
+    await card.waitFor();
+    await page.locator('.games-calendar [data-filter=all]').click();
+    await card.waitFor();
+    await page.screenshot({path:'original-game-center-screenshots/'+width+'-compact-scoreboard.png',animations:'disabled'});
     const label=await card.innerText();
     let overlappingAssets=false;
     if(width===360){
