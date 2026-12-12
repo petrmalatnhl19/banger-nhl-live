@@ -45,3 +45,28 @@ body.fan-native #liveArena .ux-goal-center-recaps a{color:#a6f2ff;font-size:13px
 body.fan-native #liveArena .ux-goal-center-unavailable{font-size:12px;color:#b3d3e5}
 body.fan-native #liveArena .ux-goal-center-action:focus-visible,body.fan-native #liveArena .ux-goal-center-recaps a:focus-visible{outline:2px solid white;outline-offset:3px}
 @media(max-width:520px){body.fan-native #liveArena .ux-goal-center{gap:6px}body.fan-native #liveArena .ux-goal-center-action,body.fan-native #liveArena .ux-goal-center-recaps{padding:10px 8px}body.fan-native #liveArena .ux-goal-center-action strong,body.fan-native #liveArena .ux-goal-center-recaps a{font-size:12px}}
+
+/* GAME CENTER 03 — restore native overview period and team comparison layout. */
+body.fan-native #arenaBody .periodscore{padding:10px 12px;overflow-x:auto}
+body.fan-native #arenaBody .periodscoregrid{min-width:0;display:grid;gap:0}
+body.fan-native #arenaBody .periodscoreline{grid-template-columns:minmax(58px,1.15fr) repeat(var(--periods,3),minmax(34px,1fr));gap:4px;align-items:center;padding:8px 0;font-size:14px;font-variant-numeric:tabular-nums}
+body.fan-native #arenaBody .periodscoreline+ .periodscoreline{border-top:1px solid #6aa2b42b}
+body.fan-native #arenaBody .periodscoreline>b{text-align:left;font-weight:800}
+body.fan-native #arenaBody .periodscorehead{color:#a7c7d9;font-size:11px;font-weight:700;letter-spacing:.15px}
+body.fan-native #arenaBody .periodscoreline:not(.periodscorehead)>span{font-weight:750;color:#eaf8ff}
+body.fan-native #arenaBody #matchTeamStats{padding:12px;min-width:0;box-sizing:border-box}
+body.fan-native #arenaBody .statcompare-teams,body.fan-native #arenaBody .statcompare-head{display:grid;grid-template-columns:minmax(35px,1fr) minmax(0,2.4fr) minmax(35px,1fr);align-items:center;gap:6px;text-align:center}
+body.fan-native #arenaBody .statcompare-teams{padding:0 0 10px;border-bottom:1px solid #6aa2b43b;color:#e4f6ff;font-size:14px;font-weight:850}
+body.fan-native #arenaBody .statcompare-teams>span:nth-child(2){font-size:10px;color:#a6c4d5;letter-spacing:.3px;font-weight:700}
+body.fan-native #arenaBody .statcompare{padding:10px 0;border-bottom:1px solid #6aa2b425}
+body.fan-native #arenaBody .statcompare-head{margin-bottom:6px}
+body.fan-native #arenaBody .statcompare-head>strong{font-size:19px;color:#9be5ff;font-variant-numeric:tabular-nums;line-height:1.2}
+body.fan-native #arenaBody .statcompare-head>strong:last-child{color:#e5c4a0}
+body.fan-native #arenaBody .statcompare-head>span{font-size:12px;line-height:1.25;color:#c7deea;overflow-wrap:anywhere}
+body.fan-native #arenaBody .statcompare-track{display:flex;height:7px;gap:0;overflow:hidden;border-radius:5px;background:#071725;box-shadow:inset 0 1px 3px #0006}
+body.fan-native #arenaBody .statcompare-away,body.fan-native #arenaBody .statcompare-home{height:100%;min-width:0;flex-shrink:1}
+body.fan-native #arenaBody .statcompare-away{background:linear-gradient(90deg,#397d9c,#91d5ed)}
+body.fan-native #arenaBody .statcompare-home{background:linear-gradient(90deg,#d9ba94,#96734e)}
+body.fan-native #arenaBody #matchTeamStats>small{display:block;font-size:11px;line-height:1.45;margin-top:10px}
+@media(max-width:360px){body.fan-native #arenaBody .periodscore{padding:8px}body.fan-native #arenaBody .periodscoreline{gap:2px;font-size:12px}body.fan-native #arenaBody .periodscorehead{font-size:10px}body.fan-native #arenaBody #matchTeamStats{padding:9px}body.fan-native #arenaBody .statcompare-head>strong{font-size:17px}}
+@media(forced-colors:active){body.fan-native #arenaBody .statcompare-away{background:Highlight;forced-color-adjust:none}body.fan-native #arenaBody .statcompare-home{background:GrayText;forced-color-adjust:none}}
