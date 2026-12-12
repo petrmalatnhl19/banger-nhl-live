@@ -81,6 +81,14 @@ const base='http://127.0.0.1:8765';
     });
     const scheduled={...fixture,id:id+1,gameState:'FUT',clock:undefined,awayTeam:{...away,score:null},homeTeam:{...home,score:null}};
     const live={...fixture,id:id+2,gameState:'LIVE',period:2,clock:undefined};
+    const projectionStamp=new Date(fixed.getTime()-7200000).toISOString();
+    const projectionTeam={publishedAt:projectionStamp,forwards:[['Jamie Benn','Roope Hintz','Jason Robertson']],defense:[['Miro Heiskanen','Thomas Harley']],powerplay:[['Jamie Benn','Roope Hintz','Jason Robertson','Miro Heiskanen','Thomas Harley']],penaltykill:[['Jamie Benn','Roope Hintz','Miro Heiskanen','Thomas Harley']],goalies:[],source:'https://www.nhl.com/news/example',scratched:'None'};
+    const projectionTeams={stars:projectionTeam,bruins:{...projectionTeam,forwards:[['Pavel Zacha','Morgan Geekie','Charlie Coyle']]}};
+    const projectionEvidence=Object.fromEntries(Object.keys(projectionTeams).map(k=>[k,{publishedAt:projectionStamp,publicationProvenance:'validated_this_import',rosterValidatedThisImport:true}]));
+    await page.route(/\/(lineups\.json|lineup_core_report\.json|lineups_verified_snapshot\.json|lineups_archive\.json|lineups_source_diagnostics\.json|lineups_changes\.json|nhl_rosters\.json)(\?|$)/,r=>{
+     const file=new URL(r.request().url()).pathname.split('/').pop();
+     return r.fulfill({json:file==='lineups.json'?{fetchedAt:projectionStamp,rosterValidated:true,teams:projectionTeams}:file==='lineup_core_report.json'?{teams:projectionEvidence}:{teams:{}}});
+    });
     await page.route('**/data/nhl.json',r=>r.fulfill({json:{...basic,scores:{[day]:[fixture,scheduled,live]}}}));
     await page.goto(base+'/index.html#games');
     const card=page.locator('[data-match-id="'+id+'"]').first();
@@ -248,6 +256,25 @@ const base='http://127.0.0.1:8765';
        return window.BangerGameLineups.groupObservations([{clock:'1/00:00',skaters:[a,b]},{clock:'2/02:00',skaters:[b,a]},{clock:'3/03:00',skaters:[a,c]}]).map(g=>g.clocks);
       });
       assert.deepEqual(grouped,[['1/00:00','2/02:00'],['3/03:00']]);
+     }
+     if(name==='lineups'){
+      const projection=modal.locator('#lineupProjection');
+      await projection.locator('.native-projection-warning').waitFor();
+      assert.match(await projection.locator('.native-projection-warning').innerText(),/nikoli historicky doložená/);
+      const team=projection.locator('.native-projection-team').filter({has:page.locator('.native-projection-logo[src*="DAL_dark.svg"]')});
+      const formation=team.locator('details.lineup-formation').first();
+      await formation.waitFor();
+      assert.equal(await formation.locator('.native-projection-name').count(),3);
+      assert.equal(await team.locator('.native-projection-special').count(),2);
+      assert.ok(await formation.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'projection fits '+width+'px');
+      await formation.locator('summary').click();
+      assert.equal(await formation.locator('.match-lineup-rink').isVisible(),true);
+      assert.equal(await formation.locator('[data-lineup-player]').count(),3);
+      await formation.locator('summary').click();
+      const history=projection.locator('details').filter({has:page.locator('summary',{hasText:'Historie zdrojů projekcí'})}).first();
+      await history.locator('summary').first().click();
+      assert.match(await history.innerText(),/čas vydání neznámý/);
+      assert.doesNotMatch(await projection.textContent(),/Mimo sestavu: None/);
      }
      if(name==='timeline'){
       const timeline=modal.locator('#bangerGameTimeline');
