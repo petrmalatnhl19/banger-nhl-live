@@ -226,6 +226,29 @@ const base='http://127.0.0.1:8765';
      assert.equal(await tab.getAttribute('aria-selected'),'true');
      await modal.locator('[data-match-pane="'+name+'"]').waitFor({state:'visible'});
      assert.equal(await modal.locator('#arenaBody').evaluate(el=>el.scrollWidth<=el.clientWidth+2),true,'overflow in '+name+' at '+width+'px');
+     if(name==='actual-lineups'){
+      const lineup=modal.locator('#actualLineups');
+      await lineup.locator('.native-lineup-roster').first().waitFor();
+      assert.equal(await lineup.locator('.native-lineup-roster').count(),2);
+      assert.equal(await lineup.locator('.native-lineup-player').count(),3);
+      assert.equal(await lineup.getByText('Jason Robertson',{exact:true}).count(),1);
+      assert.equal(await lineup.locator('.native-lineup-roster').first().evaluate(el=>el.style.getPropertyValue('--lineup-club')),'#006847');
+      assert.ok(await lineup.locator('.native-lineup-player').evaluateAll(nodes=>nodes.every(el=>el.scrollWidth<=el.clientWidth+1)),'roster fits '+width+'px');
+      const modes=modal.locator('[data-lineup-mode]');
+      for(const mode of ['pp','pk']){
+       await modal.locator('[data-lineup-mode="'+mode+'"]').click();
+       assert.equal(await lineup.locator('.native-lineup-roster').count(),0);
+       assert.match(await lineup.innerText(),mode==='pp'?/PP1 \/ PP2 není potvrzené/:/PK1 \/ PK2 není potvrzené/);
+       assert.equal(await modes.filter({hasText:mode==='pp'?'Přesilovky':'Oslabení'}).getAttribute('aria-pressed'),'true');
+      }
+      await modal.locator('[data-lineup-mode="even"]').click();
+      await lineup.locator('.native-lineup-roster').first().waitFor();
+      const grouped=await page.evaluate(()=>{
+       const a={playerId:1},b={playerId:2},c={playerId:3};
+       return window.BangerGameLineups.groupObservations([{clock:'1/00:00',skaters:[a,b]},{clock:'2/02:00',skaters:[b,a]},{clock:'3/03:00',skaters:[a,c]}]).map(g=>g.clocks);
+      });
+      assert.deepEqual(grouped,[['1/00:00','2/02:00'],['3/03:00']]);
+     }
      if(name==='timeline'){
       const timeline=modal.locator('#bangerGameTimeline');
       const periods=timeline.locator('.native-timeline-period');
