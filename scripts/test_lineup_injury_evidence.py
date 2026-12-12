@@ -37,3 +37,25 @@ class InjuryEvidenceTests(unittest.TestCase):
 
     def test_explicit_injury(self):
         self.assertTrue(self.audit(REPORT.replace("(undisclosed) left the game", "sustained a lower-body injury")))
+
+    def test_questionable_hertl(self):
+        item = self.audit(REPORT.replace("(undisclosed) left the game", "(undisclosed) is questionable for Saturday"))["golden knights"][0]
+        self.assertEqual(item["status"], "questionable")
+
+    def test_week_to_week(self):
+        item = self.audit(REPORT.replace("(undisclosed) left the game", "is week to week with an upper-body injury"))["golden knights"][0]
+        self.assertEqual(item["status"], "week_to_week")
+
+    def test_explicit_out(self):
+        item = self.audit(REPORT.replace("(undisclosed) left the game", "will be out at least two months"))["golden knights"][0]
+        self.assertEqual(item["status"], "reported_out")
+
+    def test_return_is_not_out(self):
+        self.assertEqual(self.audit(REPORT.replace("(undisclosed) left the game", "will return after missing games with an injury")), {})
+
+    def test_ir(self):
+        item = self.audit(REPORT.replace("(undisclosed) left the game", "was placed on injured reserve"))["golden knights"][0]
+        self.assertEqual(item["status"], "reported_ir")
+
+    def test_heading_h3(self):
+        self.assertTrue(self.audit(REPORT.replace("h2", "h3")))
