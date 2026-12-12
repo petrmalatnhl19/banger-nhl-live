@@ -56,8 +56,8 @@ const base='http://127.0.0.1:8765';
      }
      return r.abort();
     });
-    const scheduled={...fixture,id:id+1,gameState:'FUT',awayTeam:{...away,score:null},homeTeam:{...home,score:null}};
-    const live={...fixture,id:id+2,gameState:'LIVE',period:2};
+    const scheduled={...fixture,id:id+1,gameState:'FUT',clock:undefined,awayTeam:{...away,score:null},homeTeam:{...home,score:null}};
+    const live={...fixture,id:id+2,gameState:'LIVE',period:2,clock:undefined};
     await page.route('**/data/nhl.json',r=>r.fulfill({json:{...basic,scores:{[day]:[fixture,scheduled,live]}}}));
     await page.goto(base+'/index.html#games');
     const card=page.locator('[data-match-id="'+id+'"]').first();
