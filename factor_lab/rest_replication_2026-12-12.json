@@ -1,0 +1,320 @@
+{
+  "holdout": {
+    "train_year": 2024,
+    "test_year": 2025,
+    "eligible_train": 1262,
+    "eligible_test": 1252,
+    "possible_train": 1306,
+    "possible_test": 1308,
+    "rest_increment": {
+      "n": 1252,
+      "weeks": 25,
+      "mean": -0.014591337162516314,
+      "ci95": [
+        -0.02978256102377576,
+        -0.0011978434120705297
+      ]
+    },
+    "back_to_back_increment": {
+      "n": 1252,
+      "weeks": 25,
+      "mean": -0.0007145321949790821,
+      "ci95": [
+        -0.010624079111770933,
+        0.009074764036363725
+      ]
+    },
+    "margin_residual_after_rest_by_b2b": {
+      "away_only": {
+        "n": 191,
+        "weeks": 25,
+        "mean": -0.08126467398591986,
+        "ci95": [
+          -0.35435148291335383,
+          0.16200754336337236
+        ]
+      },
+      "both": {
+        "n": 70,
+        "weeks": 22,
+        "mean": -0.2121107782117846,
+        "ci95": [
+          -0.6748766563416995,
+          0.27928430432318824
+        ]
+      },
+      "home_only": {
+        "n": 88,
+        "weeks": 24,
+        "mean": 0.18530405060874183,
+        "ci95": [
+          -0.4116118244269639,
+          0.789819461595541
+        ]
+      },
+      "neither": {
+        "n": 903,
+        "weeks": 25,
+        "mean": -0.23746335628053114,
+        "ci95": [
+          -0.3930613844347183,
+          -0.07127774650104697
+        ]
+      }
+    },
+    "feature_overlap": {
+      "rest:b2b_home": {
+        "n": 1252,
+        "r": -0.24067326714274964
+      },
+      "rest:b2b_away": {
+        "n": 1252,
+        "r": -0.34311793764420445
+      },
+      "rest:load3": {
+        "n": 1252,
+        "r": -0.410947668221485
+      },
+      "load5:load7": {
+        "n": 1252,
+        "r": 0.6914244319530108
+      },
+      "b2b_transit:b2b_away": {
+        "n": 1252,
+        "r": 0.8386997795874099
+      },
+      "rating:rest": {
+        "n": 1252,
+        "r": -0.012129077034826933
+      }
+    },
+    "mode": "retrospective_cross_season",
+    "source_sha256": {
+      "schedule-2024-10-01.json": "8f879ea48f1de3d28a7ce39a2d5714d06b8a13547429c102a258b776369aca6b",
+      "schedule-2024-10-08.json": "0db7b845dbacbce626ec76729ce4954a9f668034d6f54b209dac354f7e8390e8",
+      "schedule-2024-10-15.json": "53b405c560f947296b62f1c6d2eaae1a70aa5562472a5593a6be6792ece75070",
+      "schedule-2024-10-22.json": "89f61691a35572297e3fce45a87add50b8870d3b131388d72cf0d2841a7ccfe8",
+      "schedule-2024-10-29.json": "f6db00fedf54f1773009eac14a809eb527ac68019f31b6190fb900ba67af6579",
+      "schedule-2024-11-05.json": "1d667063aeb6a1256bc645a92434b5cde0120bde8d2811997d36dab8846f0c6d",
+      "schedule-2024-11-12.json": "43314c11e72a27a2bdbee1b233313add930e5e4bb2fd5a73a097fc5f89a700e7",
+      "schedule-2024-11-19.json": "c740e039bbb98b8e22aac45d5d13403bde188e4c45bbeb0b57e5b7fef77798b4",
+      "schedule-2024-11-26.json": "c095168f9c05e0f4b7e5f0a1111b3db47d2e39893c33cf99a545d7445b2190c9",
+      "schedule-2024-12-03.json": "b74fca90de1b9f30dd07512aecae14ab5ca1ebf6c820dfc0f68986d804c23e07",
+      "schedule-2024-12-10.json": "babe4ca50a7284e64b43390b8b1b142ddef095e6a4cc2647f277e6c3ce91f786",
+      "schedule-2024-12-17.json": "c30617b7b13f0107459c983388c230866ac07b308c4dc56da5b3e91a17afb351",
+      "schedule-2024-12-24.json": "acbb610ccc02dab34ff2226f92501a7d359a736992cf49a83364b96913bd03d6",
+      "schedule-2024-12-31.json": "6b009b25bc44d9c3f4dd0a75c95d3cda84457b2a8e03c4c448328d3af1620ed9",
+      "schedule-2025-01-07.json": "dc598ae9d64fdcdc94aee0a7b390b5f359d9a857749088ecea5335b491bd8809",
+      "schedule-2025-01-14.json": "31146751aca08b497aceab848f9310658bee519bc8cc9a7e8eb323a6e3b41e84",
+      "schedule-2025-01-21.json": "c33f39c092296ea1b1e6f7bb9ca1765847dcb69e6d90eb5210aa123a43036ca5",
+      "schedule-2025-01-28.json": "2d3d2da15838d2f084d4769e6af31e92498ef77da2690a3d5436b5a4c2f5881f",
+      "schedule-2025-02-04.json": "fb473dd403c20a13e4632dd250bf0f0c6b5f0c79f86203883f916104aa59e4f0",
+      "schedule-2025-02-11.json": "af3def6b09491cc6f23a08e3433ef2b116e5e87833ceacb6ad6b51cbe109e863",
+      "schedule-2025-02-18.json": "e254743979e01a900deb2d291e8a28bdf330e4dab21c6e96a56aa0c85954d023",
+      "schedule-2025-02-25.json": "42c28d4a12ed5d4b623bafe3c70993ab4ce020e2852ba532fd9e0d65c9544dbf",
+      "schedule-2025-03-04.json": "646a67c343ad6adb46853ddb35545a1adda2e7b0d7670a54a7d85c85f2ac6c9f",
+      "schedule-2025-03-11.json": "1bd8342a8313dead0fe5ac75a1bcae1ab9ffcdfd67116305cc8208393a8b41d4",
+      "schedule-2025-03-18.json": "251a260cd381d8d968d7ffccf3ae97e94991c559e83fabef345f02ea9ff089c6",
+      "schedule-2025-03-25.json": "cfeb918ea6f81c099073918c1385f4e118fb533094d90d24f33b2ca2681f3b58",
+      "schedule-2025-04-01.json": "df3e6a7e943d846be0e5f67f7b1b3e45d869661dc83a22a9ceb228de698e1a45",
+      "schedule-2025-04-08.json": "8b1ac6b1ff610e41f863a5050275b277c4d9174fbe853807e608f2e16292d7cb",
+      "schedule-2025-04-15.json": "c134bf712f48f1ec3fefe345def09085abe8ed8ca1e5067194da3cd4f7b447d0",
+      "schedule-2025-04-22.json": "f8004cd6ad2206713876f4f3f4c323e6ab0866f10576759baf8c6df1c448c665",
+      "schedule-2025-10-01.json": "9bd6e232f6cdf75e42fe32e097536a1a734cb2056b80172caf20600b1323a1dd",
+      "schedule-2025-10-08.json": "78b71a53d28a8d1f3d1c421bd06074362c5f8009fb8950cd864d47f308ccd58c",
+      "schedule-2025-10-15.json": "83ffa659489187e6f97859ec1208f4d5d1c998a191af760cd6c870453e9824d7",
+      "schedule-2025-10-22.json": "2bf7365ac5acffef80974294901d3df8a21634269a8a3cc0d91abb0cca02b546",
+      "schedule-2025-10-29.json": "62213f423adb3115d0794324983cfebe2d4e7fb73a347d92d2b4cdc00689a1de",
+      "schedule-2025-11-05.json": "7d7ab1c9a2340d9243c681b9046edb8f93004f443813d685a71004d151b1a8d4",
+      "schedule-2025-11-12.json": "0a3bf3cce2922a1fa2638c54478f5ff3db238d6bdff72bdfcfcf0ab2f482ca4d",
+      "schedule-2025-11-19.json": "604d5e9e19cec43abf58879022256cff7e098a05b90e982ecdfb26ed6406198b",
+      "schedule-2025-11-26.json": "ff6f51e7316416dbf0c2ea27b4da90c858c1de7a09e5eba9b31e2a6f91a09880",
+      "schedule-2025-12-03.json": "a0b79d40371a03a5b5d46e70bdd2210633456fd36c6e2aa19229c89be7e9163d",
+      "schedule-2025-12-10.json": "49237419042d7bfb01fb6af4d819339301614e7a0d9593e9065adeca7f73b3e5",
+      "schedule-2025-12-17.json": "cb5aa34ec110f0572a9747a44afbcc59a563db9b4a0e098880e0abf5bf52a490",
+      "schedule-2025-12-24.json": "ef623adabd1de7a9ca41f2f60ffbf02089d54a614a649c512281c81f303a4a33",
+      "schedule-2025-12-31.json": "2fd496b33d41e03d295134e687426aa4e5b7cd57a38cd1f432f9b5669afece41",
+      "schedule-2026-01-07.json": "fffaf3e08768e06e94f7d6ebcff3a4d437e04fa5c7d4c8d997b989ad2e633af0",
+      "schedule-2026-01-14.json": "2d9e5713c57171aab879811c531fc352c2963479c8ff7957a7d2dcfbd7bd8ab9",
+      "schedule-2026-01-21.json": "9f15d6b5c2f6b290f0c076a87ff7652d714524129c9bb2b628bb30170f9d6f62",
+      "schedule-2026-01-28.json": "2eeaa6cc0b578131b069d46f883d7434390a23ea91ac96c111977bdb33ae0610",
+      "schedule-2026-02-04.json": "4e5af6df40bbc6308a0e3d2d8b85af9127c5eb50958b95b3314895f4e3060841",
+      "schedule-2026-02-11.json": "bb2d460a76234208132800439e63ffe8796102bff2a7ce428d88c88872065ce8",
+      "schedule-2026-02-18.json": "33a29836453eae61896426aedbddd34fcd1e37bf9ee63b563246e24a90590fab",
+      "schedule-2026-02-25.json": "8331047042d9b8f0546851a62ff76a8a7297893171fcb3bda52fa3f6aaeae9ae",
+      "schedule-2026-03-04.json": "9a6e9ce71886f7be0105ca4afc0b8befa05bb14d7c0c66d25de8b6c98dd05946",
+      "schedule-2026-03-11.json": "ac0c95687fb5684534ee72592c76aeebd68a917fc2281b5b9b15fc0ebdb51657",
+      "schedule-2026-03-18.json": "e7d23d90f9804d524603449dd9bfa9741e056a4639615d52bbc50570b471c6f1",
+      "schedule-2026-03-25.json": "ed8e5a8dc12e323dce5eb980d493924e385f8926ac3c38a7d29bf88f23451c6c",
+      "schedule-2026-04-01.json": "05eb1adbe512c8580691e3f7c9408bad6a49b0e419eb673f8b0a2f7ca1e8c6f2",
+      "schedule-2026-04-08.json": "1b9d1f5b6d7689de9d39f7f025882a93efdf5ab4f1aa570e73f5d777837a2fa3",
+      "schedule-2026-04-15.json": "ddb9e2c21805c5c8c4a5c03f7916244fb3826448567b8c99b6ca2e390c76ab56",
+      "schedule-2026-04-22.json": "eb5efed91b9b1588bbcd866d645d80dc09fa3530a66f941629addea3bc5d872c"
+    }
+  },
+  "sensitivity": {
+    "train_year": 2025,
+    "test_year": 2026,
+    "eligible_train": 1252,
+    "eligible_test": 455,
+    "possible_train": 1308,
+    "possible_test": 510,
+    "rest_increment": {
+      "n": 455,
+      "weeks": 10,
+      "mean": -0.0013405950062440161,
+      "ci95": [
+        -0.012130251490942264,
+        0.01074817116782112
+      ]
+    },
+    "back_to_back_increment": {
+      "n": 455,
+      "weeks": 10,
+      "mean": -0.009245428214966277,
+      "ci95": [
+        -0.018471772705192957,
+        0.0005999981133226466
+      ]
+    },
+    "margin_residual_after_rest_by_b2b": {
+      "away_only": {
+        "n": 62,
+        "weeks": 10,
+        "mean": 0.36550414780384904,
+        "ci95": [
+          -0.5524062790493326,
+          1.2164138061093988
+        ]
+      },
+      "both": {
+        "n": 22,
+        "weeks": 7,
+        "mean": -0.32270267846978534,
+        "ci95": [
+          -1.604679964141551,
+          0.17342305701978822
+        ]
+      },
+      "home_only": {
+        "n": 11,
+        "weeks": 8,
+        "mean": 0.21119730935322725,
+        "ci95": [
+          -1.2433595309990157,
+          1.7394919401585607
+        ]
+      },
+      "neither": {
+        "n": 360,
+        "weeks": 10,
+        "mean": -0.15506796515601862,
+        "ci95": [
+          -0.5554939510333776,
+          0.13261787656601406
+        ]
+      }
+    },
+    "feature_overlap": {
+      "rest:b2b_home": {
+        "n": 455,
+        "r": -0.19236603861117121
+      },
+      "rest:b2b_away": {
+        "n": 455,
+        "r": -0.43464758794131225
+      },
+      "rest:load3": {
+        "n": 455,
+        "r": -0.6859316899495292
+      },
+      "load5:load7": {
+        "n": 455,
+        "r": 0.7079090220850803
+      },
+      "b2b_transit:b2b_away": {
+        "n": 455,
+        "r": 0.8609348766116047
+      },
+      "rating:rest": {
+        "n": 455,
+        "r": -0.050615155590896105
+      }
+    },
+    "mode": "retrospective_cross_season",
+    "source_sha256": {
+      "schedule-2024-10-01.json": "8f879ea48f1de3d28a7ce39a2d5714d06b8a13547429c102a258b776369aca6b",
+      "schedule-2024-10-08.json": "0db7b845dbacbce626ec76729ce4954a9f668034d6f54b209dac354f7e8390e8",
+      "schedule-2024-10-15.json": "53b405c560f947296b62f1c6d2eaae1a70aa5562472a5593a6be6792ece75070",
+      "schedule-2024-10-22.json": "89f61691a35572297e3fce45a87add50b8870d3b131388d72cf0d2841a7ccfe8",
+      "schedule-2024-10-29.json": "f6db00fedf54f1773009eac14a809eb527ac68019f31b6190fb900ba67af6579",
+      "schedule-2024-11-05.json": "1d667063aeb6a1256bc645a92434b5cde0120bde8d2811997d36dab8846f0c6d",
+      "schedule-2024-11-12.json": "43314c11e72a27a2bdbee1b233313add930e5e4bb2fd5a73a097fc5f89a700e7",
+      "schedule-2024-11-19.json": "c740e039bbb98b8e22aac45d5d13403bde188e4c45bbeb0b57e5b7fef77798b4",
+      "schedule-2024-11-26.json": "c095168f9c05e0f4b7e5f0a1111b3db47d2e39893c33cf99a545d7445b2190c9",
+      "schedule-2024-12-03.json": "b74fca90de1b9f30dd07512aecae14ab5ca1ebf6c820dfc0f68986d804c23e07",
+      "schedule-2024-12-10.json": "babe4ca50a7284e64b43390b8b1b142ddef095e6a4cc2647f277e6c3ce91f786",
+      "schedule-2024-12-17.json": "c30617b7b13f0107459c983388c230866ac07b308c4dc56da5b3e91a17afb351",
+      "schedule-2024-12-24.json": "acbb610ccc02dab34ff2226f92501a7d359a736992cf49a83364b96913bd03d6",
+      "schedule-2024-12-31.json": "6b009b25bc44d9c3f4dd0a75c95d3cda84457b2a8e03c4c448328d3af1620ed9",
+      "schedule-2025-01-07.json": "dc598ae9d64fdcdc94aee0a7b390b5f359d9a857749088ecea5335b491bd8809",
+      "schedule-2025-01-14.json": "31146751aca08b497aceab848f9310658bee519bc8cc9a7e8eb323a6e3b41e84",
+      "schedule-2025-01-21.json": "c33f39c092296ea1b1e6f7bb9ca1765847dcb69e6d90eb5210aa123a43036ca5",
+      "schedule-2025-01-28.json": "2d3d2da15838d2f084d4769e6af31e92498ef77da2690a3d5436b5a4c2f5881f",
+      "schedule-2025-02-04.json": "fb473dd403c20a13e4632dd250bf0f0c6b5f0c79f86203883f916104aa59e4f0",
+      "schedule-2025-02-11.json": "af3def6b09491cc6f23a08e3433ef2b116e5e87833ceacb6ad6b51cbe109e863",
+      "schedule-2025-02-18.json": "e254743979e01a900deb2d291e8a28bdf330e4dab21c6e96a56aa0c85954d023",
+      "schedule-2025-02-25.json": "42c28d4a12ed5d4b623bafe3c70993ab4ce020e2852ba532fd9e0d65c9544dbf",
+      "schedule-2025-03-04.json": "646a67c343ad6adb46853ddb35545a1adda2e7b0d7670a54a7d85c85f2ac6c9f",
+      "schedule-2025-03-11.json": "1bd8342a8313dead0fe5ac75a1bcae1ab9ffcdfd67116305cc8208393a8b41d4",
+      "schedule-2025-03-18.json": "251a260cd381d8d968d7ffccf3ae97e94991c559e83fabef345f02ea9ff089c6",
+      "schedule-2025-03-25.json": "cfeb918ea6f81c099073918c1385f4e118fb533094d90d24f33b2ca2681f3b58",
+      "schedule-2025-04-01.json": "df3e6a7e943d846be0e5f67f7b1b3e45d869661dc83a22a9ceb228de698e1a45",
+      "schedule-2025-04-08.json": "8b1ac6b1ff610e41f863a5050275b277c4d9174fbe853807e608f2e16292d7cb",
+      "schedule-2025-04-15.json": "c134bf712f48f1ec3fefe345def09085abe8ed8ca1e5067194da3cd4f7b447d0",
+      "schedule-2025-04-22.json": "f8004cd6ad2206713876f4f3f4c323e6ab0866f10576759baf8c6df1c448c665",
+      "schedule-2025-10-01.json": "9bd6e232f6cdf75e42fe32e097536a1a734cb2056b80172caf20600b1323a1dd",
+      "schedule-2025-10-08.json": "78b71a53d28a8d1f3d1c421bd06074362c5f8009fb8950cd864d47f308ccd58c",
+      "schedule-2025-10-15.json": "83ffa659489187e6f97859ec1208f4d5d1c998a191af760cd6c870453e9824d7",
+      "schedule-2025-10-22.json": "2bf7365ac5acffef80974294901d3df8a21634269a8a3cc0d91abb0cca02b546",
+      "schedule-2025-10-29.json": "62213f423adb3115d0794324983cfebe2d4e7fb73a347d92d2b4cdc00689a1de",
+      "schedule-2025-11-05.json": "7d7ab1c9a2340d9243c681b9046edb8f93004f443813d685a71004d151b1a8d4",
+      "schedule-2025-11-12.json": "0a3bf3cce2922a1fa2638c54478f5ff3db238d6bdff72bdfcfcf0ab2f482ca4d",
+      "schedule-2025-11-19.json": "604d5e9e19cec43abf58879022256cff7e098a05b90e982ecdfb26ed6406198b",
+      "schedule-2025-11-26.json": "ff6f51e7316416dbf0c2ea27b4da90c858c1de7a09e5eba9b31e2a6f91a09880",
+      "schedule-2025-12-03.json": "a0b79d40371a03a5b5d46e70bdd2210633456fd36c6e2aa19229c89be7e9163d",
+      "schedule-2025-12-10.json": "49237419042d7bfb01fb6af4d819339301614e7a0d9593e9065adeca7f73b3e5",
+      "schedule-2025-12-17.json": "cb5aa34ec110f0572a9747a44afbcc59a563db9b4a0e098880e0abf5bf52a490",
+      "schedule-2025-12-24.json": "ef623adabd1de7a9ca41f2f60ffbf02089d54a614a649c512281c81f303a4a33",
+      "schedule-2025-12-31.json": "2fd496b33d41e03d295134e687426aa4e5b7cd57a38cd1f432f9b5669afece41",
+      "schedule-2026-01-07.json": "fffaf3e08768e06e94f7d6ebcff3a4d437e04fa5c7d4c8d997b989ad2e633af0",
+      "schedule-2026-01-14.json": "2d9e5713c57171aab879811c531fc352c2963479c8ff7957a7d2dcfbd7bd8ab9",
+      "schedule-2026-01-21.json": "9f15d6b5c2f6b290f0c076a87ff7652d714524129c9bb2b628bb30170f9d6f62",
+      "schedule-2026-01-28.json": "2eeaa6cc0b578131b069d46f883d7434390a23ea91ac96c111977bdb33ae0610",
+      "schedule-2026-02-04.json": "4e5af6df40bbc6308a0e3d2d8b85af9127c5eb50958b95b3314895f4e3060841",
+      "schedule-2026-02-11.json": "bb2d460a76234208132800439e63ffe8796102bff2a7ce428d88c88872065ce8",
+      "schedule-2026-02-18.json": "33a29836453eae61896426aedbddd34fcd1e37bf9ee63b563246e24a90590fab",
+      "schedule-2026-02-25.json": "8331047042d9b8f0546851a62ff76a8a7297893171fcb3bda52fa3f6aaeae9ae",
+      "schedule-2026-03-04.json": "9a6e9ce71886f7be0105ca4afc0b8befa05bb14d7c0c66d25de8b6c98dd05946",
+      "schedule-2026-03-11.json": "ac0c95687fb5684534ee72592c76aeebd68a917fc2281b5b9b15fc0ebdb51657",
+      "schedule-2026-03-18.json": "e7d23d90f9804d524603449dd9bfa9741e056a4639615d52bbc50570b471c6f1",
+      "schedule-2026-03-25.json": "ed8e5a8dc12e323dce5eb980d493924e385f8926ac3c38a7d29bf88f23451c6c",
+      "schedule-2026-04-01.json": "05eb1adbe512c8580691e3f7c9408bad6a49b0e419eb673f8b0a2f7ca1e8c6f2",
+      "schedule-2026-04-08.json": "1b9d1f5b6d7689de9d39f7f025882a93efdf5ab4f1aa570e73f5d777837a2fa3",
+      "schedule-2026-04-15.json": "ddb9e2c21805c5c8c4a5c03f7916244fb3826448567b8c99b6ca2e390c76ab56",
+      "schedule-2026-04-22.json": "eb5efed91b9b1588bbcd866d645d80dc09fa3530a66f941629addea3bc5d872c",
+      "schedule-2026-09-24.json": "b5170846c481822892b93d622c9a36bfba212cbed2ca29fbf8edb840173fcf29",
+      "schedule-2026-10-01.json": "9135d64586391910ee8d274955613c18585941a90d87169a9322a8e7ac64ca8a",
+      "schedule-2026-10-08.json": "59b516092de7db36db7f321208da795fede9249867859fb2decce7a68ddd4282",
+      "schedule-2026-10-15.json": "0a0680ddc78a10f2126c1a581e3f8e737190d42eaf6d7af7bdbdd1e372ed197f",
+      "schedule-2026-10-22.json": "6f7a4c32c6ad41782295d75c6ec34c423fd76c74d14de75e9933907c260040e1",
+      "schedule-2026-10-29.json": "559fac1b2235bff313edab8cf47a5c0985f7104fdb3adda4695c05d2e08adb8b",
+      "schedule-2026-11-05.json": "b186c695f5647cb6536a0dcbe284445c390f1d2a1b7503f10edd840120108912",
+      "schedule-2026-11-12.json": "61bfb5c5f4afcd2a61bebe6925bcd054101a5cee6d822ff36f7406e0680e9b9d",
+      "schedule-2026-11-19.json": "42040f58a6dedf23d028afda3981121d5934e34811190738ad77de976d4b72e6",
+      "schedule-2026-11-26.json": "5712d0811634bbd7bdb045206672e6c51a57e84a6135b0c8dd5394ddcac4bb4e",
+      "schedule-2026-12-03.json": "5099dc4598e1ad234588c22e49bcc6743ea93c3e1f9e7b3a037b77984a55ef85",
+      "schedule-2026-12-10.json": "72fc5bbe68bee9cdde31b209069240d77eb4e99f4a13bdea38ed3b1bf974fac2"
+    }
+  }
+}
