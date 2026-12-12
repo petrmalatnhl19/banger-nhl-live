@@ -342,7 +342,7 @@ if((pregame||['LIVE','CRIT'].includes(phase))&&(live||finished)){
   periods.innerHTML='<h3 class="periodscoretitle">Výsledky třetin</h3>'+matchPeriodScores(landing);
   actual.before(periods);
  }
- if(finished)showOfficialStars({...landing,gameState:feedState},true);
+ if(finished)showOfficialStars(landing,true);
  if(pregame||finished){
   const game={...landing,...d,summary:landing.summary};
   loadBoxscore(id,game);
