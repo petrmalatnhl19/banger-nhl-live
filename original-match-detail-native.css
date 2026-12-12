@@ -113,3 +113,11 @@ body.fan-native #arenaBody .official-star strong{min-height:2.6em;display:grid;p
  body.fan-native #arenaBody .statcompare-home:not(:first-child){border-left:1px solid #d5e7ee80}
 }
 @media(forced-colors:active){body.fan-native #arenaBody .official-stars,body.fan-native #arenaBody .official-star{background:Canvas;color:CanvasText;border-color:CanvasText}}
+
+/* GAME CENTER 06 — preserve the official crest on a dark scoreboard.
+   If the dark-background asset fails, give its official light-background fallback
+   a subtle high-contrast edge; never recolor or distort the primary logo. */
+body.fan-native #arenaBody .match-broadcast-score .arenateam img.match-crest-fallback{
+ filter:drop-shadow(1px 0 0 #e5f4ff) drop-shadow(-1px 0 0 #e5f4ff) drop-shadow(0 1px 0 #e5f4ff) drop-shadow(0 -1px 0 #e5f4ff) drop-shadow(0 2px 3px #0009)
+}
+body.fan-native #arenaBody .match-broadcast-score .arenateam img[hidden]{display:none!important}
