@@ -96,9 +96,9 @@ window.BangerGameLineups = (() => {
   }
   function decorateTeam(el, box, side) {
     const club = box[side]?.abbrev;
-    if (typeof dashClubColor === 'function' && /^[A-Z]{3}$/.test(club)) el.style.setProperty('--lineup-club',dashClubColor(club));
+    if (typeof createBangerDetailPresentationHelpers === 'function' && /^[A-Z]{3}$/.test(club)) el.style.setProperty('--lineup-club',createBangerDetailPresentationHelpers().dashClubColor(club));
   }
-  function nativeRoster(box) {
+  function nativeRoster(box, play) {
     const wrap = node('div','native-lineup-rosters');
     const active = ['LIVE','CRIT','OFF','FINAL'].includes(box.gameState);
     wrap.append(node('h4','native-lineup-heading','Soupisky zápasu'),node('p','actual-lineup-note',active?
@@ -117,7 +117,9 @@ window.BangerGameLineups = (() => {
         const grid = node('div','native-lineup-players');
         for (const p of players) {
           const card = node('div','native-lineup-player');
-          const full = localized(p.fullName) || [localized(p.firstName),localized(p.lastName)].filter(Boolean).join(' ') || localized(p.name) || 'Neznámý hráč';
+          const matches = String(play?.id)===String(box.id)&&Array.isArray(play.rosterSpots)?play.rosterSpots.filter(r=>r.playerId===p.playerId&&r.teamId===box[side]?.id&&r.sweaterNumber===p.sweaterNumber):[];
+          const verified = matches.length===1&&localized(matches[0].firstName)&&localized(matches[0].lastName)?localized(matches[0].firstName)+' '+localized(matches[0].lastName):'';
+          const full = verified || localized(p.fullName) || [localized(p.firstName),localized(p.lastName)].filter(Boolean).join(' ') || localized(p.name) || 'Neznámý hráč';
           const club = box[side]?.abbrev, season = String(box.season);
           const face = node('span','native-lineup-face');
           face.append(node('span','','●'));
@@ -181,12 +183,15 @@ window.BangerGameLineups = (() => {
   function attach(root, box, rosterHtml, getPlay) {
     const buttons = Array.from(root.parentElement.querySelectorAll('[data-lineup-mode]'));
     const native = document.body.classList.contains('fan-native');
-    let mode = 'even';
+    const generation = Symbol('lineup');
+    if(native)root.nativeLineupGeneration=generation;
+    let mode = native ? buttons.find(b=>b.getAttribute('aria-pressed')==='true')?.dataset.lineupMode || 'even' : 'even';
     let request;
-    let observed;
+    let observed, rosterPlay;
     let failed = false;
     const final = ['OFF','FINAL'].includes(box.gameState);
     function render() {
+      if(native&&root.nativeLineupGeneration!==generation)return;
       const panel = document.createElement('div');
       if (native) panel.className='native-lineup-panel';
       const note = document.createElement('p');
@@ -206,7 +211,7 @@ window.BangerGameLineups = (() => {
       }
       if (native) {
         panel.append(nativeObservations(box,rows,mode));
-        root.replaceChildren(...(mode==='even'?[nativeRoster(box)]:[]),panel);
+        root.replaceChildren(...(mode==='even'?[nativeRoster(box,rosterPlay)]:[]),panel);
         return;
       }
       rows?.forEach((team, n) => {
@@ -239,7 +244,7 @@ window.BangerGameLineups = (() => {
         return;
       }
       const url = 'https://www.nhl.com/scores/htmlreports/' + box.season + '/PL' + String(box.id).slice(4) + '.HTM';
-      request = Promise.all([getPlay(box.id), fetch(url, {signal: AbortSignal.timeout(12000)}).then(r => {
+      request = Promise.all([Promise.resolve(getPlay(box.id)).then(play=>{rosterPlay=play;return play}), fetch(url, {signal: AbortSignal.timeout(12000)}).then(r => {
         if (!r.ok) throw Error('Zápis není dostupný');
         return r.text();
       })]).then(([play, html]) => {
@@ -250,6 +255,7 @@ window.BangerGameLineups = (() => {
     }
     buttons.forEach(button => {
       button.disabled = false;
+      if(native)button.setAttribute('aria-pressed',String(button.dataset.lineupMode===mode));
       button.onclick = () => {
         mode = button.dataset.lineupMode;
         buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
