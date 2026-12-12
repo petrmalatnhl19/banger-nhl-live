@@ -26,7 +26,7 @@ class ReportParser(HTMLParser):
     def handle_starttag(self, tag, attrs):
         if tag in ("script", "style"):
             self.skip += 1
-        if not self.skip and tag in ("h2", "p"):
+        if not self.skip and tag in ("h2", "h3", "h4", "p"):
             self.tag, self.parts = tag, []
 
     def handle_data(self, data):
@@ -39,7 +39,7 @@ class ReportParser(HTMLParser):
         if self.skip or tag != self.tag:
             return
         text = " ".join("".join(self.parts).split())
-        if tag == "h2":
+        if tag in ("h2", "h3", "h4"):
             self.team = fold(text)
         elif self.team and text:
             self.rows.append((self.team, text))
@@ -77,13 +77,26 @@ def audit_report(raw, selected, team_titles, source, published_at, now):
                     if not match:
                         continue
                     tail = sentence[match.end():]
-                    # Require direct injury wording or an explicit undisclosed
-                    # injury plus departure; never infer absence or recovery.
-                    injured = re.search(r"\b(?:sustained|suffered|left)\b.{0,180}\binjur(?:y|ed)\b", tail)
-                    undisclosed = re.match(r"\s*\(undisclosed(?: injury)?\)\s+left\b", tail)
-                    if not (injured or undisclosed):
+                    # Match only direct subject predicates; no inference from
+                    # another player's injury or a historical injury on return.
+                    tail = re.sub(r"^\s*\([^)]{1,80}\)", "", tail).strip()
+                    status = None
+                    if re.match(r"(?:is|remains|was listed as)\s+(?:questionable|day[- ]to[- ]day)\b", tail):
+                        status = "questionable"
+                    elif re.match(r"(?:is|remains)\s+week[- ]to[- ]week\b", tail):
+                        status = "week_to_week"
+                    elif re.match(r"(?:will be out|will miss|is out|is expected to miss|is expected to remain out)\b", tail):
+                        status = "reported_out"
+                    elif re.match(r"(?:was placed on|has been placed on|is on)\s+injured reserve\b", tail):
+                        status = "reported_ir"
+                    elif re.match(r"(?:sustained|suffered|left)\b", tail) and (
+                        re.search(r"\binjur(?:y|ed)\b", tail[:180]) or
+                        re.match(r"\s*\(undisclosed(?: injury)?\)\s+left\b", sentence[match.end():])
+                    ):
+                        status = "injury_reported_availability_unknown"
+                    if not status:
                         continue
-                    item = {"player": player, "status": "injury_reported_availability_unknown",
+                    item = {"player": player, "status": status,
                             "source": source, "publishedAt": published_at.isoformat()}
                     items = result.setdefault(key, [])
                     if item not in items:
