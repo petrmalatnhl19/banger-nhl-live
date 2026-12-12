@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T16:34:09.304088+00:00",
+  "generatedAt": "2026-12-12T17:21:57.621843+00:00",
   "checked": 22,
   "articlesFound": 2,
   "errors": [],
@@ -217,6 +217,26 @@
       "teams": []
     },
     {
+      "url": "https://www.nhl.com/news/columbus-blue-jackets-new-york-rangers-game-preview-december-13-2026",
+      "result": "no_complete_projection",
+      "teams": []
+    },
+    {
+      "url": "https://www.nhl.com/news/new-york-rangers-columbus-blue-jackets-game-preview-december-13-2026",
+      "result": "no_complete_projection",
+      "teams": []
+    },
+    {
+      "url": "https://www.nhl.com/news/buffalo-sabres-ottawa-senators-game-preview-december-14-2026",
+      "result": "no_complete_projection",
+      "teams": []
+    },
+    {
+      "url": "https://www.nhl.com/news/ottawa-senators-buffalo-sabres-game-preview-december-14-2026",
+      "result": "no_complete_projection",
+      "teams": []
+    },
+    {
       "url": "https://www.nhl.com/news/utah-mammoth-colorado-avalanche-game-preview-december-14-2026",
       "result": "no_complete_projection",
       "teams": []
@@ -235,37 +255,17 @@
       "url": "https://www.nhl.com/news/san-jose-sharks-vancouver-canucks-game-preview-december-14-2026",
       "result": "no_complete_projection",
       "teams": []
-    },
-    {
-      "url": "https://www.nhl.com/news/edmonton-oilers-montreal-canadiens-game-preview-december-14-2026",
-      "result": "no_complete_projection",
-      "teams": []
-    },
-    {
-      "url": "https://www.nhl.com/news/montreal-canadiens-edmonton-oilers-game-preview-december-14-2026",
-      "result": "no_complete_projection",
-      "teams": []
-    },
-    {
-      "url": "https://www.nhl.com/news/florida-panthers-philadelphia-flyers-game-preview-december-14-2026",
-      "result": "no_complete_projection",
-      "teams": []
-    },
-    {
-      "url": "https://www.nhl.com/news/philadelphia-flyers-florida-panthers-game-preview-december-14-2026",
-      "result": "no_complete_projection",
-      "teams": []
     }
   ],
   "note": "Upcoming games today through two days ahead; prioritize older sources and nearest games. A fixture is not proof a preview article exists.",
   "fixturesSelected": 12,
   "fixturesDeferred": 10,
   "rotation": {
-    "window": 1996770,
+    "window": 1996773,
     "fixed": 8,
     "rotating": 4,
     "remainingPool": 14,
-    "rotationStart": 10
+    "rotationStart": 8
   },
   "selectedFixtures": [
     {
@@ -309,6 +309,16 @@
       "home": "TOR"
     },
     {
+      "date": "2026-12-13",
+      "away": "CBJ",
+      "home": "NYR"
+    },
+    {
+      "date": "2026-12-14",
+      "away": "BUF",
+      "home": "OTT"
+    },
+    {
       "date": "2026-12-14",
       "away": "UTA",
       "home": "COL"
@@ -317,16 +327,6 @@
       "date": "2026-12-14",
       "away": "VAN",
       "home": "SJS"
-    },
-    {
-      "date": "2026-12-14",
-      "away": "EDM",
-      "home": "MTL"
-    },
-    {
-      "date": "2026-12-14",
-      "away": "FLA",
-      "home": "PHI"
     }
   ]
 }
