@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-12T14:02:15.473156+00:00",
-  "checked": 23,
-  "articlesFound": 1,
+  "generatedAt": "2026-12-12T15:07:08.381434+00:00",
+  "checked": 22,
+  "articlesFound": 2,
   "errors": [],
   "fixtures": [
     {
@@ -169,13 +169,12 @@
     },
     {
       "url": "https://www.nhl.com/news/pittsburgh-penguins-tampa-bay-lightning-game-preview-december-12-2026",
-      "result": "no_complete_projection",
-      "teams": []
-    },
-    {
-      "url": "https://www.nhl.com/news/tampa-bay-lightning-pittsburgh-penguins-game-preview-december-12-2026",
-      "result": "no_complete_projection",
-      "teams": []
+      "result": "parsed",
+      "teams": [
+        "penguins",
+        "lightning"
+      ],
+      "coversBothTeams": true
     },
     {
       "url": "https://www.nhl.com/news/st-louis-blues-dallas-stars-game-preview-december-12-2026",
@@ -218,26 +217,6 @@
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/edmonton-oilers-montreal-canadiens-game-preview-december-14-2026",
-      "result": "no_complete_projection",
-      "teams": []
-    },
-    {
-      "url": "https://www.nhl.com/news/montreal-canadiens-edmonton-oilers-game-preview-december-14-2026",
-      "result": "no_complete_projection",
-      "teams": []
-    },
-    {
-      "url": "https://www.nhl.com/news/florida-panthers-philadelphia-flyers-game-preview-december-14-2026",
-      "result": "no_complete_projection",
-      "teams": []
-    },
-    {
-      "url": "https://www.nhl.com/news/philadelphia-flyers-florida-panthers-game-preview-december-14-2026",
-      "result": "no_complete_projection",
-      "teams": []
-    },
-    {
       "url": "https://www.nhl.com/news/washington-capitals-colorado-avalanche-game-preview-december-12-2026",
       "result": "no_complete_projection",
       "teams": []
@@ -256,17 +235,37 @@
       "url": "https://www.nhl.com/news/buffalo-sabres-anaheim-ducks-game-preview-december-12-2026",
       "result": "no_complete_projection",
       "teams": []
+    },
+    {
+      "url": "https://www.nhl.com/news/florida-panthers-detroit-red-wings-game-preview-december-12-2026",
+      "result": "no_complete_projection",
+      "teams": []
+    },
+    {
+      "url": "https://www.nhl.com/news/detroit-red-wings-florida-panthers-game-preview-december-12-2026",
+      "result": "no_complete_projection",
+      "teams": []
+    },
+    {
+      "url": "https://www.nhl.com/news/montreal-canadiens-columbus-blue-jackets-game-preview-december-12-2026",
+      "result": "no_complete_projection",
+      "teams": []
+    },
+    {
+      "url": "https://www.nhl.com/news/columbus-blue-jackets-montreal-canadiens-game-preview-december-12-2026",
+      "result": "no_complete_projection",
+      "teams": []
     }
   ],
   "note": "Upcoming games today through two days ahead; prioritize older sources and nearest games. A fixture is not proof a preview article exists.",
   "fixturesSelected": 12,
   "fixturesDeferred": 10,
   "rotation": {
-    "window": 1996760,
+    "window": 1996764,
     "fixed": 8,
     "rotating": 4,
     "remainingPool": 14,
-    "rotationStart": 12
+    "rotationStart": 0
   },
   "selectedFixtures": [
     {
@@ -310,16 +309,6 @@
       "home": "TOR"
     },
     {
-      "date": "2026-12-14",
-      "away": "EDM",
-      "home": "MTL"
-    },
-    {
-      "date": "2026-12-14",
-      "away": "FLA",
-      "home": "PHI"
-    },
-    {
       "date": "2026-12-12",
       "away": "WSH",
       "home": "COL"
@@ -328,6 +317,16 @@
       "date": "2026-12-12",
       "away": "ANA",
       "home": "BUF"
+    },
+    {
+      "date": "2026-12-12",
+      "away": "FLA",
+      "home": "DET"
+    },
+    {
+      "date": "2026-12-12",
+      "away": "MTL",
+      "home": "CBJ"
     }
   ]
 }
