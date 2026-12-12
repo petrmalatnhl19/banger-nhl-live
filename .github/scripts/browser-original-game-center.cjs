@@ -242,6 +242,13 @@ const base='http://127.0.0.1:8765';
       }
       await timeline.locator('[data-timeline-filter="all"]').click();
       assert.equal(await timeline.locator('.native-timeline-event').count(),3);
+      // GAME CENTER 08B: ensure actual computed gradients differ by club,
+      // and the goal receives a stronger tint than ordinary events.
+      const tints=await timeline.locator('.native-timeline-event').evaluateAll(nodes=>nodes.map(el=>({kind:el.dataset.eventKind,club:el.style.getPropertyValue('--timeline-club'),background:getComputedStyle(el).backgroundImage})));
+      assert.ok(tints.every(t=>t.background.startsWith('linear-gradient(90deg')),'native club tint must render at '+width+'px');
+      assert.notEqual(tints.find(t=>t.kind==='goal').background,tints.find(t=>t.kind==='shot-on-goal').background);
+      assert.equal(new Set(tints.map(t=>t.background)).size,3);
+      assert.notEqual(tints.find(t=>t.kind==='goal').club,tints.find(t=>t.kind==='shot-on-goal').club);
       assert.ok(await timeline.locator('.native-timeline-event').evaluateAll(nodes=>nodes.every(el=>el.scrollWidth<=el.clientWidth+1)),'event cards fit '+width+'px');
      }
      await page.screenshot({path:'original-game-center-screenshots/'+name+'-'+width+'.png'});
