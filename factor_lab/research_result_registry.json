@@ -16,6 +16,10 @@
     "rest": {
       "path": "rest_replication_2026-12-12.json",
       "sha256": "9b45f9de0d331036f34543603ecc860fe5b397877b36066d635e1a09f3810465"
+    },
+    "advanced_team": {
+      "path": "advanced_team_research_2026-12-12.json",
+      "sha256": "a3b4c6d92a32ae905b71efb6c615f361e262a115fd6c4eff85475ec5583c976f"
     }
   },
   "results": [
@@ -146,6 +150,270 @@
       "prospective_active": false,
       "matched_source_snapshots": 8,
       "matched_official_NHL_snapshots": 6
+    },
+    {
+      "factor": "07D_goals",
+      "status": "promising_wide_interval",
+      "source": "advanced_team",
+      "evaluation": "retrospective_cross_season_previously_exposed",
+      "metric": "paired goal-margin MAE delta",
+      "holdout": {
+        "n": 928,
+        "weeks": 20,
+        "mean": -0.006740874854949965,
+        "ci95": [
+          -0.012680532362629867,
+          -0.0006222255291714595
+        ]
+      },
+      "sensitivity": {
+        "n": 173,
+        "weeks": 5,
+        "mean": -0.041748959398384355,
+        "ci95": [
+          -0.10099280305973439,
+          0.02768757467173147
+        ]
+      },
+      "source_coverage": [
+        981,
+        183
+      ],
+      "possible_games": [
+        1308,
+        510
+      ]
+    },
+    {
+      "factor": "07D_shots",
+      "status": "promising_redundant",
+      "source": "advanced_team",
+      "evaluation": "retrospective_cross_season_previously_exposed",
+      "metric": "paired goal-margin MAE delta",
+      "holdout": {
+        "n": 928,
+        "weeks": 20,
+        "mean": -0.018254870021671026,
+        "ci95": [
+          -0.0353142195490233,
+          -0.0005913853208676425
+        ]
+      },
+      "sensitivity": {
+        "n": 173,
+        "weeks": 5,
+        "mean": -0.04035760382768353,
+        "ci95": [
+          -0.06674312811449526,
+          0.008430329412349481
+        ]
+      },
+      "source_coverage": [
+        981,
+        183
+      ],
+      "possible_games": [
+        1308,
+        510
+      ]
+    },
+    {
+      "factor": "07D_xg5v5",
+      "status": "promising_repeated_historical_signal",
+      "source": "advanced_team",
+      "evaluation": "retrospective_cross_season_previously_exposed",
+      "metric": "paired goal-margin MAE delta",
+      "holdout": {
+        "n": 928,
+        "weeks": 20,
+        "mean": -0.02508566929466095,
+        "ci95": [
+          -0.03664959102535701,
+          -0.01241278782020579
+        ]
+      },
+      "sensitivity": {
+        "n": 173,
+        "weeks": 5,
+        "mean": -0.08817074998192982,
+        "ci95": [
+          -0.13215496848041625,
+          -0.007983535196503147
+        ]
+      },
+      "source_coverage": [
+        928,
+        173
+      ],
+      "possible_games": [
+        1308,
+        510
+      ]
+    },
+    {
+      "factor": "07D_goals5v5",
+      "status": "promising_redundant",
+      "source": "advanced_team",
+      "evaluation": "retrospective_cross_season_previously_exposed",
+      "metric": "paired goal-margin MAE delta",
+      "holdout": {
+        "n": 928,
+        "weeks": 20,
+        "mean": -0.007878410740936351,
+        "ci95": [
+          -0.011462383101576951,
+          -0.004542164665432236
+        ]
+      },
+      "sensitivity": {
+        "n": 173,
+        "weeks": 5,
+        "mean": -0.02311403857501652,
+        "ci95": [
+          -0.05847132648666936,
+          0.029880106146193314
+        ]
+      },
+      "source_coverage": [
+        928,
+        173
+      ],
+      "possible_games": [
+        1308,
+        510
+      ]
+    },
+    {
+      "factor": "07D_finishing_defense",
+      "status": "unconfirmed",
+      "source": "advanced_team",
+      "evaluation": "retrospective_cross_season_previously_exposed",
+      "metric": "paired goal-margin MAE delta",
+      "holdout": {
+        "n": 928,
+        "weeks": 20,
+        "mean": -0.009697279212539928,
+        "ci95": [
+          -0.02187450504705672,
+          0.0025598668054226973
+        ]
+      },
+      "sensitivity": {
+        "n": 173,
+        "weeks": 5,
+        "mean": -0.02450698208502208,
+        "ci95": [
+          -0.04448039699607812,
+          0.0030070279316925476
+        ]
+      },
+      "source_coverage": [
+        928,
+        173
+      ],
+      "possible_games": [
+        1308,
+        510
+      ]
+    },
+    {
+      "factor": "07E_schedule_adjustment",
+      "status": "unconfirmed",
+      "source": "advanced_team",
+      "evaluation": "retrospective_cross_season_previously_exposed",
+      "metric": "paired goal-margin MAE delta",
+      "holdout": {
+        "n": 928,
+        "weeks": 20,
+        "mean": 0.023176533057831294,
+        "ci95": [
+          0.011312668487906654,
+          0.0352216274530212
+        ]
+      },
+      "sensitivity": {
+        "n": 173,
+        "weeks": 5,
+        "mean": 0.005393824074208465,
+        "ci95": [
+          -0.008515690119496398,
+          0.01443859628862182
+        ]
+      },
+      "source_coverage": [
+        981,
+        183
+      ],
+      "possible_games": [
+        1308,
+        510
+      ]
+    },
+    {
+      "factor": "07F_short_form",
+      "status": "unconfirmed",
+      "source": "advanced_team",
+      "evaluation": "retrospective_cross_season_previously_exposed",
+      "metric": "paired goal-margin MAE delta",
+      "holdout": {
+        "n": 928,
+        "weeks": 20,
+        "mean": 0.016912207585790713,
+        "ci95": [
+          0.0048663762381142605,
+          0.031176788451794626
+        ]
+      },
+      "sensitivity": {
+        "n": 173,
+        "weeks": 5,
+        "mean": -0.0007417188334396664,
+        "ci95": [
+          -0.02308615036012949,
+          0.028754711752004763
+        ]
+      },
+      "source_coverage": [
+        981,
+        183
+      ],
+      "possible_games": [
+        1308,
+        510
+      ]
+    },
+    {
+      "factor": "07G_special_teams",
+      "status": "unconfirmed",
+      "source": "advanced_team",
+      "evaluation": "retrospective_cross_season_previously_exposed",
+      "metric": "paired goal-margin MAE delta",
+      "holdout": {
+        "n": 928,
+        "weeks": 20,
+        "mean": 0.004510343269841295,
+        "ci95": [
+          -0.00145251991466899,
+          0.010572685746101542
+        ]
+      },
+      "sensitivity": {
+        "n": 173,
+        "weeks": 5,
+        "mean": -0.0034749833181489196,
+        "ci95": [
+          -0.007911173168661204,
+          0.005347822827126892
+        ]
+      },
+      "source_coverage": [
+        981,
+        183
+      ],
+      "possible_games": [
+        1308,
+        510
+      ]
     }
   ]
 }
