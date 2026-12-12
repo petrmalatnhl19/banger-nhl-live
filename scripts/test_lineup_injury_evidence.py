@@ -1,6 +1,6 @@
 import datetime as dt
 import unittest
-from scripts.lineup_injury_evidence import audit_report
+from scripts.lineup_injury_evidence import audit_report, has_injury_evidence
 
 NOW = dt.datetime(2026, 12, 12, 16, tzinfo=dt.timezone.utc)
 STAMP = NOW - dt.timedelta(days=1)
@@ -59,3 +59,22 @@ class InjuryEvidenceTests(unittest.TestCase):
 
     def test_heading_h3(self):
         self.assertTrue(self.audit(REPORT.replace("h2", "h3")))
+
+    def test_return_report(self):
+        item = self.audit(REPORT.replace("(undisclosed) left the game", "will return to the lineup on Saturday"))["golden knights"][0]
+        self.assertEqual(item["status"], "reported_return")
+
+    def test_practice_is_not_game_return(self):
+        self.assertEqual(self.audit(REPORT.replace("(undisclosed) left the game", "will return to practice tomorrow")), {})
+
+    def test_punctuated_team_heading(self):
+        result = audit_report(REPORT.replace("Vegas Golden Knights", "St. Louis Blues"), SELECTED,
+                              {"golden knights": "St Louis Blues"}, "https://www.nhl.com/news/example", STAMP, NOW)
+        self.assertIn("golden knights", result)
+
+    def test_injury_only_refresh_gate(self):
+        self.assertFalse(has_injury_evidence({"golden knights": {"injuryEvidence": []}}))
+        self.assertTrue(has_injury_evidence({"golden knights": {"injuryEvidence": self.audit()["golden knights"]}}))
+        from pathlib import Path
+        importer = (Path(__file__).parent / "update_lineups.py").read_text()
+        self.assertIn("and not has_injury_evidence(source_diagnostics):raise SystemExit", importer)
