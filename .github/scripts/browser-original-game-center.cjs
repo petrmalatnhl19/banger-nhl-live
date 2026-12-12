@@ -7,6 +7,18 @@ const base='http://127.0.0.1:8765';
 (async()=>{
  const browser=await chromium.launch({headless:true});
  try {
+  const source=await fs.readFile('original-match-detail.js','utf8');
+  const {nativeGoalWinner,nativeGoalBadges}=new Function(source.slice(source.indexOf('function nativeGoalWinner('),source.indexOf('function nativeGoalNameAttr('))+';return {nativeGoalWinner,nativeGoalBadges}')();
+  const g1={teamAbbrev:'DAL',awayScore:1,homeScore:0},g2={teamAbbrev:'DAL',awayScore:2,homeScore:0},g3={teamAbbrev:'BOS',awayScore:2,homeScore:1};
+  const decision={gameState:'FINAL',periodDescriptor:{periodType:'REG'},awayTeam:{abbrev:'DAL',score:2},homeTeam:{abbrev:'BOS',score:1},summary:{scoring:[{periodDescriptor:{number:1,periodType:'REG'},goals:[g1,g2,g3]}]}};
+  assert.equal(nativeGoalWinner(decision),g2);
+  assert.equal(nativeGoalWinner({...decision,gameState:'LIVE'}),null);
+  assert.equal(nativeGoalWinner({...decision,periodDescriptor:{periodType:'SO'}}),null);
+  assert.equal(nativeGoalWinner({...decision,summary:{scoring:[{periodDescriptor:{number:1,periodType:'REG'},goals:[g1,g3]}]}}),null);
+  assert.deepEqual(nativeGoalBadges({strength:'pp',goalModifier:'empty-net'},false,true).map(x=>x.label),['PP','EN','VÍTĚZNÝ GÓL']);
+  assert.deepEqual(nativeGoalBadges({strength:'sh'},false,false).map(x=>x.label),['SH']);
+  assert.deepEqual(nativeGoalBadges({},false,false),[]);
+  assert.deepEqual(nativeGoalBadges({strength:'pp'},true,false).map(x=>x.label),['NÁJEZD']);
   const basic=JSON.parse(await fs.readFile('data/nhl.json','utf8'));
   const fixed=new Date(Date.parse(basic.updatedAt)+60000);
   const day=fixed.toLocaleDateString('sv-SE',{timeZone:'Europe/Prague'});
@@ -19,8 +31,9 @@ const base='http://127.0.0.1:8765';
    {star:1,playerId:10,teamAbbrev:'DAL',name:{default:'J. Robertson'},position:'L',goals:1,assists:1,points:2},
    {star:2,playerId:20,teamAbbrev:'BOS',firstName:{default:'Pavel'},lastName:{default:'Zacha'},position:'C',goals:1}
   ];
-  const fixture={id,season:20262027,gameType:2,gameState:'FINAL',gameDate:day,startTimeUTC:fixed.toISOString(),awayTeam:away,homeTeam:home,periodDescriptor:{number:3,periodType:'REG'},clock:{timeRemaining:'00:00'},summary:{threeStars,scoring:[{periodDescriptor:{number:1,periodType:'REG'},goals:[{eventId:208,playerId:10,name:{default:'Jason Robertson'},teamAbbrev:'DAL',timeInPeriod:'02:10',awayScore:1,homeScore:0,highlightClip:111,highlightClipSharingUrl:'https://www.nhl.com/video/native-preview-test'}]}]}};
+  const fixture={id,season:20262027,gameType:2,gameState:'FINAL',gameDate:day,startTimeUTC:fixed.toISOString(),awayTeam:away,homeTeam:home,periodDescriptor:{number:3,periodType:'REG'},clock:{timeRemaining:'00:00'},summary:{threeStars,scoring:[{periodDescriptor:{number:1,periodType:'REG'},goals:[{eventId:208,playerId:10,name:{default:'J. Robertson'},teamAbbrev:'DAL',timeInPeriod:'02:10',awayScore:1,homeScore:0,strength:'pp',assists:[{playerId:11,name:{default:'T. Seguin'}}],highlightClip:111,highlightClipSharingUrl:'https://www.nhl.com/video/native-preview-test'}]}]}};
   const pbp=game([play(208,'goal','02:10',{eventOwnerTeamId:1,scoringPlayerId:10,awayScore:1,homeScore:0})],{gameState:'FINAL',awayTeam:away,homeTeam:home});
+  pbp.rosterSpots.push({playerId:11,teamId:1,firstName:{default:'Tyler'},lastName:{default:'Seguin'}});
   const box={...fixture,playerByGameStats:{awayTeam:{forwards:[{playerId:10,name:{default:'Jason Robertson'},position:'L',goals:1,points:1,sog:4,toi:'18:20'}],defense:[],goalies:[]},homeTeam:{forwards:[{playerId:20,name:{default:'Pavel Zacha'},position:'C',goals:1,points:1,sog:2,toi:'17:10'}],defense:[],goalies:[{playerId:30,name:{default:'Jeremy Swayman'},position:'G',starter:true,saves:22,shotsAgainst:24,goalsAgainst:2,toi:'60:00'}]}}};
   await fs.mkdir('original-game-center-screenshots',{recursive:true});
   for(const width of [360,390,430,768,1280]){
@@ -226,9 +239,13 @@ const base='http://127.0.0.1:8765';
     const goal=modal.locator('#matchGoalEvents .native-goal-card');
     assert.equal(await goal.count(),1);
     assert.equal(await goal.locator('.native-goal-score').innerText(),'1 : 0');
+    await goal.getByText('Jason Robertson',{exact:true}).waitFor();
     assert.equal(await goal.locator('.native-goal-person b').innerText(),'Jason Robertson');
     assert.equal(await goal.locator('.native-goal-team').innerText(),'DAL');
-    assert.equal(await goal.locator('.native-goal-person small').innerText(),'Asistence: bez asistence');
+    await goal.getByText('Tyler Seguin',{exact:true}).waitFor();
+    assert.equal(await goal.locator('.native-goal-person small').innerText(),'Asistence: Tyler Seguin');
+    assert.equal(await goal.locator('.native-goal-tag').innerText(),'PP');
+    assert.equal(await goal.locator('.native-goal-winner').count(),0);
     assert.match(await modal.locator('#matchGoalEvents .periodtitle').innerText(),/1 gól$/);
     const photo=goal.locator('img[data-goal-portrait]');
     assert.equal(await photo.getAttribute('src'),'https://assets.nhle.com/mugs/nhl/20262027/DAL/10.png');
