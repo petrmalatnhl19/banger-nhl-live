@@ -132,12 +132,12 @@ try:
  urls=[]
  for href,label in links.links:
   # NHL headlines use both singular and plural forms, e.g. "Jets at Canadiens projected lineups".
-  if re.search(r"projected\\s+lineups?",label,re.I) or re.search(r"game-preview|projected-lineups?",href,re.I) or (re.search(r"/news/",href,re.I) and re.search(r"islanders|senators|bruins",href+" "+label,re.I)):
+  if re.search(r"projected\s+lineups?",label,re.I) or re.search(r"game-preview|projected-lineups?",href,re.I) or (re.search(r"/news/",href,re.I) and re.search(r"islanders|senators|bruins",href+" "+label,re.I)):
    link=urljoin("https://www.nhl.com",href)
    if link.startswith("https://www.nhl.com/news/") and link not in urls:urls.append(link)
  # Some NHL.com article cards are rendered as JSON instead of ordinary <a> tags.
  # Extract only article paths; the article itself must still pass timestamp and roster checks.
- for path in re.findall(r'(?:https://www\\.nhl\\.com)?(/news/[a-z0-9-]+(?:game-preview|projected-lineups?)[a-z0-9-]*)',preview_index,re.I):
+ for path in re.findall(r'(?:https://www\.nhl\.com)?(/news/[a-z0-9-]+(?:game-preview|projected-lineups?)[a-z0-9-]*)',preview_index,re.I):
   link=urljoin("https://www.nhl.com",path)
   if link not in urls:urls.append(link)
  print("NHL preview candidates:",len(urls))
@@ -543,8 +543,31 @@ for key in sorted(selected):
  entry["publicationDecision"]=decisions[key]
  entry["retainedPrevious"]=decisions[key]!="accepted"
  entry["publishedSourceTimestamp"]=selected[key].get("publishedAt")
+# Independent NHL injury evidence audit (shadow only; never edits a formation).
+from lineup_injury_evidence import audit_report
+injury_now=datetime.datetime.now(datetime.timezone.utc)
+injury_titles={key:slug.replace("-"," ").title() for key,slug in SLUGS.items()}
+injury_audit={"mode":"shadow_only","checkedAt":injury_now.isoformat(),"sources":[]}
+for offset in (0,1):
+ day=injury_now.date()-datetime.timedelta(days=offset)
+ url="https://www.nhl.com/news/nhl-status-report-news-and-notes-"+day.strftime("%B").lower()+"-"+str(day.day)+"-"+str(day.year)
+ try:
+  request=urllib.request.Request(url,headers={"User-Agent":"BangerNHL/1.0"})
+  with urllib.request.urlopen(request,timeout=12) as response:
+   raw=response.read(2_000_000).decode("utf-8","replace")
+  match=re.search(r'"datePublished"\s*:\s*"([^"]+)"',raw)
+  if not match:raise ValueError("publication timestamp missing")
+  stamp=datetime.datetime.fromisoformat(match.group(1).replace("Z","+00:00"))
+  if stamp.tzinfo is None or not datetime.timedelta(0)<=injury_now-stamp<=datetime.timedelta(hours=72):
+   raise ValueError("publication timestamp outside audit window")
+  evidence=audit_report(raw,selected,injury_titles,url,stamp,injury_now)
+  for key,items in evidence.items():
+   source_diagnostics[key].setdefault("injuryEvidence",[]).extend(items)
+  injury_audit["sources"].append({"url":url,"status":"checked","publishedAt":stamp.isoformat(),"teamsWithEvidence":len(evidence)})
+ except Exception as err:
+  injury_audit["sources"].append({"url":url,"status":"unavailable","error":str(err)[:160]})
 with open("lineups_source_diagnostics.json","w",encoding="utf-8") as diagnostic_file:
- json.dump({"generatedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"teams":source_diagnostics},diagnostic_file,ensure_ascii=False,indent=2)
+ json.dump({"generatedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"teams":source_diagnostics,"injuryAudit":injury_audit},diagnostic_file,ensure_ascii=False,indent=2)
 print("SOURCE DIAGNOSTICS:",json.dumps(source_diagnostics,ensure_ascii=False))
 if len(teams)<1 and not special_changed:raise SystemExit("No new accepted projections or verified special-unit changes; retaining previous data")
 # Keep a dated archive of validated projections for teams not featured today.
