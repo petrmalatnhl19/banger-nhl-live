@@ -1,27 +1,7 @@
 {
   "date": "2026-12-13",
-  "updatedAt": "2026-12-13T06:11:45.971838+00:00",
+  "updatedAt": "2026-12-13T06:36:58.138002+00:00",
   "teams": {
-    "ANA": {
-      "name": "Lukas Dostal",
-      "status": "projected",
-      "date": "2026-12-13",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8480843",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-13T06:11:45.555040+00:00",
-      "gameId": 2026020529
-    },
-    "BOS": {
-      "name": "Michael DiPietro",
-      "status": "projected",
-      "date": "2026-12-13",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8480022",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-13T06:11:45.555040+00:00",
-      "gameId": 2026020527
-    },
     "CAR": {
       "name": "Pyotr Kochetkov",
       "status": "projected",
@@ -29,7 +9,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8481611",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-13T06:11:45.555040+00:00",
+      "checkedAt": "2026-12-13T06:36:57.763580+00:00",
       "gameId": 2026020527
     },
     "CBJ": {
@@ -39,7 +19,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8482982",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-13T06:11:45.555040+00:00",
+      "checkedAt": "2026-12-13T06:36:57.763580+00:00",
       "gameId": 2026020528
     },
     "NYR": {
@@ -49,43 +29,52 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8476914",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-13T06:11:45.555040+00:00",
+      "checkedAt": "2026-12-13T06:36:57.763580+00:00",
       "gameId": 2026020528
-    },
-    "STL": {
-      "name": "Jordan Binnington",
-      "status": "projected",
-      "date": "2026-12-13",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8476412",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-13T06:11:45.555040+00:00",
-      "gameId": 2026020530
-    },
-    "TBL": {
-      "name": "Dennis Hildeby",
-      "status": "projected",
-      "date": "2026-12-13",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8483710",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-13T06:11:45.555040+00:00",
-      "gameId": 2026020530
-    },
-    "TOR": {
-      "name": "Sergei Bobrovsky",
-      "status": "projected",
-      "date": "2026-12-13",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8475683",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-13T06:11:45.555040+00:00",
-      "gameId": 2026020529
     }
   },
-  "conflicts": [],
-  "sourceErrors": [
-    "specialist [missing_current_date]: ValueError: Source does not show today's date"
+  "conflicts": [
+    {
+      "date": "2026-12-13",
+      "team": "ANA",
+      "gameId": 2026020529,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Ville Husso",
+      "rotowire": "Lukas Dostal"
+    },
+    {
+      "date": "2026-12-13",
+      "team": "BOS",
+      "gameId": 2026020527,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Jeremy Swayman",
+      "rotowire": "Michael DiPietro"
+    },
+    {
+      "date": "2026-12-13",
+      "team": "STL",
+      "gameId": 2026020530,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Joel Hofer",
+      "rotowire": "Jordan Binnington"
+    },
+    {
+      "date": "2026-12-13",
+      "team": "TBL",
+      "gameId": 2026020530,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Andrei Vasilevskiy",
+      "rotowire": "Dennis Hildeby"
+    },
+    {
+      "date": "2026-12-13",
+      "team": "TOR",
+      "gameId": 2026020529,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Anthony Stolarz",
+      "rotowire": "Sergei Bobrovsky"
+    }
   ],
+  "sourceErrors": [],
   "status": "partial"
 }
