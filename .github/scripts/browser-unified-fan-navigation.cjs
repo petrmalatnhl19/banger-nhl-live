@@ -150,6 +150,7 @@ async function checkNativeAnalyst(browser){
   assert.match(await research.innerText(),/Nejde o živý monitoring/);
   assert.equal(await research.locator('details').count(),5);
   assert.equal(await research.locator('details[open]').count(),0);
+  assert.ok(await research.evaluate(el=>!!(document.querySelector('.analyst-tools-grid').compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)),'expanded stats precede research');
   await research.locator('summary').nth(0).click();
   assert.equal(await research.locator('tbody tr').count(),10);
   assert.match(await research.innerText(),/928 z 1308/);
@@ -208,6 +209,9 @@ async function checkNativeAnalyst(browser){
   const comparison=core.locator('[data-core-comparison]');
   await comparison.locator('svg').waitFor();
   assert.equal(await comparison.locator('.core-compare-legend>div').count(),2);
+  assert.equal(await comparison.locator('[data-core-series="CORE 4.1"]').count(),1);
+  assert.equal(await comparison.locator('[data-core-series="CORE 4.2"]').count(),1);
+  assert.equal(await comparison.locator('.core-compare-line.dashed').count(),1);
   assert.deepEqual(await comparison.locator('.core-compare-legend strong').allTextContents(),['100,0 %','0,0 %']);
   await comparison.locator('[data-compare-control="metric"][data-compare-value="mae"]').click();
   assert.deepEqual(await comparison.locator('.core-compare-legend strong').allTextContents(),['0,000','1,000']);
