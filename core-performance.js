@@ -38,7 +38,7 @@ function renderTrend(panel){
  const models=known.filter(m=>data.some(r=>r.model===m&&valid(r)));
  const unavailable=known.filter(m=>!models.includes(m));
  if(!models.length){box.innerHTML='<p>Graf zatím nemá dostupné vyhodnotitelné zápasy.</p>';return}
- const selected=models.includes(panel.dataset.trendModel)?panel.dataset.trendModel:models[models.length-1];
+ const selected=panel.dataset.trendManual==='true'&&models.includes(panel.dataset.trendModel)?panel.dataset.trendModel:models[models.length-1];
  const rows=data.filter(r=>r.model===selected).sort((a,b)=>Number(a.games)-Number(b.games));
  const series=rows.filter(valid);
  const games=Number(rows[rows.length-1].games);
@@ -49,7 +49,7 @@ function renderTrend(panel){
  const points=values.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ');
  const ticks=[0,25,50,75,100].map(v=>'<line x1="'+left+'" y1="'+y(v)+'" x2="'+(width-right)+'" y2="'+y(v)+'" stroke="#5c9ab5" stroke-opacity=".25"/><text x="'+(left-6)+'" y="'+(y(v)+3)+'" fill="#9dbfd0" font-size="9" text-anchor="end">'+v+'</text>').join('');
  box.innerHTML='<label for="coreTrendModel">Vývoj úspěšnosti vítěze</label><select id="coreTrendModel">'+models.map(m=>'<option value="'+esc(m)+'" '+(m===selected?'selected':'')+'>'+esc(m)+'</option>').join('')+'</select><svg role="img" aria-label="Vývoj přesnosti modelu '+esc(selected)+'" viewBox="0 0 '+width+' '+height+'">'+ticks+'<polyline fill="none" stroke="#5ce6ec" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="'+points+'"/>'+values.map((v,i)=>'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="2.5" fill="#a8fff1"/>').join('')+'<text x="'+left+'" y="'+(height-5)+'" fill="#a6c4d7" font-size="10">1. zápas</text><text x="'+(width-right)+'" y="'+(height-5)+'" fill="#a6c4d7" font-size="10" text-anchor="end">'+games+'. zápas</text></svg><p class="core-chart-meta">'+esc(selected)+' · '+games+' zápasů · aktuálně '+fmt(values[values.length-1])+' %. '+(series[0].verified?'Ověřené předzápasové predikce.':'Historické údaje.')+' Průběžná úspěšnost na vlastním vzorku modelu; nerozhodné predikce se nepočítají do úspěšnosti vítěze. Graf není omezen přepínačem společných zápasů.</p>'+(unavailable.length?'<p class="core-note">Graf zatím nedostupný: '+esc(unavailable.join(', '))+'</p>':'');
- box.querySelector('select').addEventListener('change',e=>{panel.dataset.trendModel=e.target.value;renderTrend(panel)});
+ box.querySelector('select').addEventListener('change',e=>{panel.dataset.trendManual='true';panel.dataset.trendModel=e.target.value;renderTrend(panel)});
 }
 
 async function loadVerified(panel){
