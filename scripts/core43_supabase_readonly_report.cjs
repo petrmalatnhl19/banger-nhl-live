@@ -8,16 +8,24 @@ const TABLES={
  identityMap:["nhl_core43_goalie_identity_map","goalie_id,goalie_name,team_code,observed_at"],
  starterEvidence:["core43_verified_starter_evidence","game_id,team_code,goalie_id,evidence_status,source_url,source_published_at,verified_at"]
 };
+const ORDERS={
+ nhl_prediction_archive:"game_id.asc",
+ nhl_core43_schedule_snapshots:"game_id.asc,fetched_at.asc",
+ nhl_core43_rotowire_observations:"game_id.asc,team_code.asc,observed_at.asc",
+ nhl_core43_goalie_identity_map:"goalie_id.asc,team_code.asc,observed_at.asc",
+ core43_verified_starter_evidence:"id.asc"
+};
 async function fetchRows({url,key,table,select,gameId,fetchImpl=fetch}){
  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url))throw Error("Invalid Supabase project URL");
  const all=[];
  for(let offset=0;offset<100000;offset+=500){
   const params=new URLSearchParams({select,limit:"500",offset:String(offset)});
+  if(ORDERS[table])params.set("order",ORDERS[table]);
   if(gameId&&table!=="nhl_core43_goalie_identity_map")params.set("game_id","eq."+gameId);
   const response=await fetchImpl(url+"/rest/v1/"+table+"?"+params,{method:"GET",headers:{apikey:key,Authorization:"Bearer "+key,Accept:"application/json"}});
   if(!response.ok)throw Error("Supabase read failed: "+table+" HTTP "+response.status);
   const rows=await response.json();
-  if(!Array.isArray(rows))throw Error("Invalid Supabase rows for "+table);
+  if(!Array.isArray(rows)||rows.length>500)throw Error("Invalid Supabase rows for "+table);
   all.push(...rows);
   if(rows.length<500)return all;
  }
