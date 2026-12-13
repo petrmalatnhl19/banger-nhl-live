@@ -1,4 +1,4 @@
-import { ACTIVE, REPO } from './policy.mjs';
+import { ACTIVE, REPO, REQUIRED_CHECKS, validSHA } from './policy.mjs';
 
 const workflow = 'lineups.yml';
 const branch = 'automation/refresh-nhl-lineups';
@@ -40,7 +40,13 @@ function ownPR(pr) {
     pr.base?.ref === 'main' && pr.base?.repo?.full_name === REPO;
 }
 
-async function currentWork(read) {
+function isRecoveryPR(pr, recovery) {
+  return ownPR(pr) && pr.number === recovery.pr && pr.head.sha === recovery.head &&
+    pr.state === 'open' && pr.draft === false &&
+    typeof pr.body === 'string' && pr.body.split(/\r?\n/).includes(recovery.marker);
+}
+
+async function currentWork(read, recovery) {
   const activity = await Promise.all(ACTIVE.map(status => read(runPath + '&status=' + status)));
   for (const result of activity) {
     if (!Number.isSafeInteger(result?.total_count) || result.total_count < 0 ||
@@ -51,7 +57,19 @@ async function currentWork(read) {
   if (activity.some(result => result.total_count > 0)) return 'lineup_run_active';
   const prs = await read(prPath + '&state=open&per_page=2');
   if (!Array.isArray(prs) || prs.some(pr => !ownPR(pr) || pr.state !== 'open')) return 'unknown_lineup_pr';
-  return prs.length ? 'lineup_pr_open' : null;
+  if (!recovery) return prs.length ? 'lineup_pr_open' : null;
+  if (prs.length !== 1 || !isRecoveryPR(prs[0], recovery)) return 'lineup_recovery_pr_changed';
+  const checks = await read('/commits/' + recovery.head + '/check-runs?per_page=100');
+  if (!Array.isArray(checks?.check_runs) || checks.total_count !== checks.check_runs.length ||
+      checks.check_runs.some(check => check.status !== 'completed' ||
+        !['success', 'neutral', 'skipped'].includes(check.conclusion)) ||
+      REQUIRED_CHECKS.some(name => !checks.check_runs.some(check =>
+        check.name === name && check.conclusion === 'success' && check.app?.slug === 'github-actions'))) {
+    return 'lineup_recovery_checks_unverified';
+  }
+  const exact = await read('/pulls/' + recovery.pr);
+  return isRecoveryPR(exact, recovery) && exact.mergeable_state === 'behind'
+    ? null : 'lineup_recovery_pr_changed';
 }
 
 async function reconcile({ pending, observation, now, clock, read, save, actorId }) {
@@ -83,6 +101,11 @@ async function reconcile({ pending, observation, now, clock, read, save, actorId
     await save({ pending: null, closedAt: clock() });
     return { status: 'publication_rejected', runId: id, pr: pr.number };
   }
+  if (now - pending.requestedAt >= 5 * minute && details.merged === false && details.mergeable_state === 'behind' &&
+      details.state === 'open' && details.draft === false && validSHA(details.head.sha) &&
+      pr.head.sha === details.head.sha) {
+    return { recovery: { pr: pr.number, head: details.head.sha, marker, runId: id } };
+  }
   const times = seenFeedTimes(observation, now);
   const mergedAt = Date.parse(details.merged_at);
   if (details.merged !== true || !Number.isFinite(mergedAt) || mergedAt < pending.requestedAt ||
@@ -97,7 +120,12 @@ export async function lineupRefreshTick({ observation, read, send, storage, acto
   const now = clock();
   const state = await storage.get('lineup-refresh-v1') ?? { pending: null, closedAt: null };
   const save = value => storage.put('lineup-refresh-v1', value);
-  if (state.pending) return reconcile({ pending: state.pending, observation, now, clock, read, save, actorId });
+  let recovery;
+  if (state.pending) {
+    const result = await reconcile({ pending: state.pending, observation, now, clock, read, save, actorId });
+    if (!result.recovery) return result;
+    recovery = result.recovery;
+  }
   if (state.closedAt !== null && now - state.closedAt < 10 * minute) return blocked('lineup_cooldown');
   if (!['refresh_due', 'stale'].includes(observation?.state)) return blocked('lineup_not_due');
   const before = seenFeedTimes(observation, now);
@@ -106,7 +134,7 @@ export async function lineupRefreshTick({ observation, read, send, storage, acto
       now - checkedAt > minute || before.every(value => now - value < 20 * minute)) {
     return blocked('invalid_lineup_freshness');
   }
-  const busy = await currentWork(read);
+  const busy = await currentWork(read, recovery);
   if (busy) return blocked(busy);
   const requestedAt = clock();
   if (requestedAt - checkedAt > minute) return blocked('lineup_observation_expired');
@@ -119,7 +147,8 @@ export async function lineupRefreshTick({ observation, read, send, storage, acto
     if (!positive(receipt?.workflow_run_id)) return { status: 'uncertain', reason: 'lineup_run_id_missing' };
     pending.runId = receipt.workflow_run_id;
     await save({ ...state, pending });
-    return { status: 'acknowledged', runId: pending.runId };
+    return { status: 'acknowledged', runId: pending.runId,
+      ...(recovery ? { replacedRunId: recovery.runId, pr: recovery.pr } : {}) };
   } catch {
     return { status: 'uncertain', reason: 'lineup_dispatch_unconfirmed' };
   }
