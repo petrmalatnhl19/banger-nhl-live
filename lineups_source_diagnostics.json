@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T15:21:52.413958+00:00",
+  "generatedAt": "2026-12-13T15:46:36.408141+00:00",
   "teams": {
     "golden knights": {
       "team": "VGK",
@@ -117,7 +117,7 @@
       "candidatePublishedAt": "2026-12-12T19:51:05.231000+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
-      "rosterValidation": "passed",
+      "rosterValidation": "insufficient_position_matched_lines",
       "roleMismatches": [],
       "rejectedLines": [
         {
@@ -131,6 +131,18 @@
             "Fedor Svechkov",
             "Nicholas Roy"
           ]
+        },
+        {
+          "group": "forwards",
+          "line": 4,
+          "players": [
+            "Maros Jedlicka"
+          ],
+          "sourceLine": [
+            "Maros Jedlicka",
+            "Parker Kelly",
+            "Logan O’Connor"
+          ]
         }
       ],
       "rejectedPlayerReasons": [
@@ -138,13 +150,18 @@
           "name": "Nicholas Roy",
           "expectedRole": "forwards",
           "reason": "not_in_current_roster"
+        },
+        {
+          "name": "Maros Jedlicka",
+          "expectedRole": "forwards",
+          "reason": "not_in_current_roster"
         }
       ],
-      "validatedForwardLines": 3,
+      "validatedForwardLines": 2,
       "validatedDefensePairs": 3,
       "accepted": false,
       "publishedRosterVerification": "previous_import",
-      "publicationDecision": "candidate_coverage_regression",
+      "publicationDecision": "candidate_unavailable",
       "retainedPrevious": true,
       "publishedSourceTimestamp": "2026-12-05T23:16:00+00:00"
     },
@@ -664,9 +681,28 @@
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
       "roleMismatches": [],
-      "rejectedLines": [],
-      "rejectedPlayerReasons": [],
-      "validatedForwardLines": 4,
+      "rejectedLines": [
+        {
+          "group": "forwards",
+          "line": 3,
+          "players": [
+            "Tyler Pitlick"
+          ],
+          "sourceLine": [
+            "Tyler Pitlick",
+            "Danila Yurov",
+            "Nico Sturm"
+          ]
+        }
+      ],
+      "rejectedPlayerReasons": [
+        {
+          "name": "Tyler Pitlick",
+          "expectedRole": "forwards",
+          "reason": "not_in_current_roster"
+        }
+      ],
+      "validatedForwardLines": 3,
       "validatedDefensePairs": 3,
       "accepted": false,
       "publishedRosterVerification": "previous_import",
@@ -807,7 +843,7 @@
   },
   "injuryAudit": {
     "mode": "shadow_only",
-    "checkedAt": "2026-12-13T15:21:51.945947+00:00",
+    "checkedAt": "2026-12-13T15:46:35.936168+00:00",
     "sources": [
       {
         "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-13-2026",
