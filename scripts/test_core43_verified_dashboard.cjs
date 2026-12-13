@@ -19,3 +19,17 @@ r=calculate([archive(1,{core41_away:2.5,core41_home:2.5})],[schedule(1)]);
 assert.equal(r.core41.calls,0);
 assert.equal(r.core41.games,1);
 console.log("CORE verified dashboard tests passed");
+
+const chronological=[archive(3,{core41_predicted_at:"2026-11-09T19:00:00Z",core42_predicted_at:"2026-11-09T19:00:00Z"}),archive(1,{core41_away:2.5,core41_home:2.5}),archive(2,{core41_away:1,core41_home:3,core42_predicted_at:null}),archive(4,{core41_predicted_at:"2026-11-09T20:00:00Z",core42_predicted_at:null})];
+const verified=calculate(chronological,[1,2,3,4].map(id=>schedule(id)),{includeTrend:true});
+const trend41=verified.trend.filter(x=>x.model==="CORE 4.1");
+const trend42=verified.trend.filter(x=>x.model==="CORE 4.2");
+assert.deepEqual(trend41.map(x=>x.winner_accuracy_pct),[null,0,50]);
+assert.deepEqual(trend41.map(x=>x.games),[1,2,3]);
+assert.equal(trend41.at(-1).calls,verified.core41.calls);
+assert.equal(trend41.at(-1).correct,verified.core41.correct);
+assert.equal(trend41.at(-1).winner_accuracy_pct,100*verified.core41.correct/verified.core41.calls);
+assert.equal(trend41.at(-1).goal_mae,verified.core41.mae);
+assert.equal(trend42.at(-1).games,verified.core42.games);
+assert.equal(calculate(chronological,[1,2,3,4].map(id=>schedule(id))).trend,undefined);
+console.log("Verified cumulative trends PASS");
