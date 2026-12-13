@@ -33,9 +33,9 @@ test("rejects mismatched digest and legacy V1",async()=>{
 
 const {archiveGate,bindStarterEvidence}=require("./core43_archive_safety_gate.cjs");
 const {insertOnce}=require("./core43_append_only_capture_writer.cjs");
-function fixture(at=now,rows){
- const record={schema:"core43_shadow_capture_v1",serializationVersion:VERSION,gameId:"123",awayTeam:"DAL",homeTeam:"MIN",kickoffAt:"2026-11-27T20:00:00Z",predictedAt:at,frozenAt:at,production:false,persistable:false,experimental:true,calibrated:false,frozenBeforeKickoff:true,goalies:{away:{goalieId:1},home:{goalieId:2}}};
- const evidence=(team,id)=>({game_id:"123",team_code:team,goalie_id:id,evidence_status:"confirmed",source_published_at:at,verified_at:at});
+function fixture(at=now,rows,gameId="123"){
+ const record={schema:"core43_shadow_capture_v1",serializationVersion:VERSION,gameId,awayTeam:"DAL",homeTeam:"MIN",kickoffAt:"2026-11-27T20:00:00Z",predictedAt:at,frozenAt:at,production:false,persistable:false,experimental:true,calibrated:false,frozenBeforeKickoff:true,goalies:{away:{goalieId:1},home:{goalieId:2}}};
+ const evidence=(team,id)=>({game_id:gameId,team_code:team,goalie_id:id,evidence_status:"confirmed",source_published_at:at,verified_at:at});
  return bindStarterEvidence({captured:true,record,sha256:hashRecord(record),provenance:{gsaxArchiveId:"a",baselineModel:"core42"}},rows??[evidence("DAL",1),evidence("MIN",2)]);
 }
 test("inclusive boundaries and outside window",()=>{
@@ -75,7 +75,7 @@ test("writer blocks POST on invalid input and preserves hashed evidence on valid
 });
 
 test("diagnostics distinguish ready, eligible and archived",async()=>{
- const result=await run({key:"test",now,monitorImpl:async()=>({results:[{gameId:"123",ready:true},{gameId:"456",ready:true},{gameId:"789",ready:false,reason:"missing_baseline"}]}),inspectImpl:async({gameId})=>gameId==="123"?fixture():fixture(now,[])});
+ const result=await run({key:"test",now,monitorImpl:async()=>({results:[{gameId:"123",ready:true},{gameId:"456",ready:true},{gameId:"789",ready:false,reason:"missing_baseline"}]}),inspectImpl:async({gameId})=>gameId==="123"?fixture():fixture(now,[],gameId)});
  assert.equal(result.ready,2);assert.equal(result.archiveEligible,1);assert.equal(result.archived,0);
  assert.equal(result.games[0].archiveBlockReason,null);assert.equal(result.games[1].archiveEligible,false);assert.equal(result.games[2].archiveBlockReason,"missing_baseline");assert.ok(result.games.every(g=>g.archived===false));
 });
@@ -158,5 +158,22 @@ test("atomic archive RPC fails closed on unavailable guard or malformed response
   let calls=0;
   await assert.rejects(insertOnce({url:"https://example.supabase.co",key:"test",enabled:true,now,result:fixture(),fetchImpl:async(u,o)=>{calls++;assert.match(u,/rpc\/core43_v2_archive_insert$/);assert.equal(o.method,"POST");return response;}}),/atomic_archive_/);
   assert.equal(calls,1);
+ }
+});
+
+
+test("mismatched capture identity is never ready or eligible even in read-only mode",async()=>{
+ for(const enabled of [false,true]){
+  let writes=0;
+  const result=await run({key:"test",now,enabled,clock:()=>now,
+   monitorImpl:async()=>({results:[{gameId:"999",awayTeam:"DAL",homeTeam:"MIN",ready:true}]}),
+   inspectImpl:async()=>fixture(),
+   writerImpl:async()=>{writes++;throw Error("unexpected writer");}});
+  assert.equal(result.ready,0);
+  assert.equal(result.archiveEligible,0);
+  assert.equal(result.archived,0);
+  assert.equal(result.games[0].reason,"capture_game_mismatch");
+  assert.equal(result.games[0].archiveBlockReason,"capture_game_mismatch");
+  assert.equal(writes,0);
  }
 });

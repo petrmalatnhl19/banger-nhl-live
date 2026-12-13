@@ -14,6 +14,10 @@ async function run({url,key,now=new Date().toISOString(),fetchImpl=fetch,monitor
   const capture=await inspectImpl({url,key,gameId:g.gameId,awayTeam:g.awayTeam,homeTeam:g.homeTeam,asOf:now,now,fetchImpl});
   if(!capture.captured){games.push({gameId:g.gameId,ready:false,archiveEligible:false,archived:false,archiveBlockReason:capture.reason||"capture_unavailable",reason:capture.reason||"capture_unavailable"});continue;}
   if(capture.record?.serializationVersion!==VERSION||capture.sha256!==hashRecord(capture.record))throw Error("v2_integrity_mismatch");
+  // A verified digest is not evidence that the capture belongs to the requested game.
+  if(String(capture.record.gameId)!==String(g.gameId)){
+   games.push({gameId:g.gameId,awayTeam:g.awayTeam,homeTeam:g.homeTeam,ready:false,archiveEligible:false,archived:false,writeReason:"capture_game_mismatch",archiveBlockReason:"capture_game_mismatch",reason:"capture_game_mismatch"});continue;
+  }
   const blocked=archiveGate(capture,now);
   let archived=false,writeReason=blocked||"writes_disabled";
   if(enabled===true&&!blocked){
