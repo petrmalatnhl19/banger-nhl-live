@@ -1,16 +1,19 @@
 {
   "date": "2026-12-13",
-  "updatedAt": "2026-12-13T21:11:48.478950+00:00",
+  "updatedAt": "2026-12-13T21:36:45.448866+00:00",
   "teams": {
     "CBJ": {
       "name": "Jet Greaves",
-      "status": "projected",
+      "status": "confirmed",
       "date": "2026-12-13",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "source": "https://www.rotowire.com/hockey/headlines/jet-greaves-news-between-pipes-sunday-603579",
       "goalieId": "8482982",
+      "sourcePublishedAt": "2026-12-13T21:11:56Z",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-13T21:11:46.746639+00:00",
-      "gameId": 2026020528
+      "checkedAt": "2026-12-13T21:36:43.810426+00:00",
+      "gameId": 2026020528,
+      "confirmationBasis": "explicit_pregame_report",
+      "confirmationEvidence": "Greaves will defend the road net against the Rangers on Sunday, per Dave Maetzold of DMaetz Media."
     }
   },
   "conflicts": [
