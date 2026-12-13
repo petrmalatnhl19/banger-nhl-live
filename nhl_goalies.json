@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-12T22:56:30.854385+00:00",
-  "rostersUpdatedAt": "2026-12-12T22:56:05.915266+00:00",
-  "projectionDate": "2026-12-12",
+  "updatedAt": "2026-12-13T01:46:40.912454+00:00",
+  "rostersUpdatedAt": "2026-12-13T01:46:07.343052+00:00",
+  "projectionDate": "2026-12-13",
   "teamCount": 32,
   "goalieCount": 73,
   "goalies": [
@@ -18,9 +18,8 @@
       "team": "COL",
       "teamKey": "avalanche",
       "playerId": 8484996,
-      "starterStatus": "confirmed",
-      "starterGameDate": "2026-12-12",
-      "starterSource": "https://www.rotowire.com/hockey/headlines/ilya-nabokov-news-making-third-consecutive-start-603345"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Scott Wedgewood",
@@ -43,17 +42,17 @@
       "team": "CHI",
       "teamKey": "blackhawks",
       "playerId": 8481519,
-      "starterStatus": "projected",
-      "starterGameDate": "2026-12-12",
-      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Jet Greaves",
       "team": "CBJ",
       "teamKey": "blue jackets",
       "playerId": 8482982,
-      "starterStatus": "unknown",
-      "starterGameDate": null
+      "starterStatus": "projected",
+      "starterGameDate": "2026-12-13",
+      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
       "name": "Cam Talbot",
@@ -68,25 +67,26 @@
       "team": "STL",
       "teamKey": "blues",
       "playerId": 8476412,
-      "starterStatus": "unknown",
-      "starterGameDate": null
+      "starterStatus": "projected",
+      "starterGameDate": "2026-12-13",
+      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
       "name": "Joel Hofer",
       "team": "STL",
       "teamKey": "blues",
       "playerId": 8480981,
-      "starterStatus": "projected",
-      "starterGameDate": "2026-12-12",
-      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Michael DiPietro",
       "team": "BOS",
       "teamKey": "bruins",
       "playerId": 8480022,
-      "starterStatus": "unknown",
-      "starterGameDate": null
+      "starterStatus": "projected",
+      "starterGameDate": "2026-12-13",
+      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
       "name": "Jeremy Swayman",
@@ -157,9 +157,8 @@
       "team": "WSH",
       "teamKey": "capitals",
       "playerId": 8480313,
-      "starterStatus": "projected",
-      "starterGameDate": "2026-12-12",
-      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Jake Allen",
@@ -182,8 +181,9 @@
       "team": "ANA",
       "teamKey": "ducks",
       "playerId": 8480843,
-      "starterStatus": "unknown",
-      "starterGameDate": null
+      "starterStatus": "projected",
+      "starterGameDate": "2026-12-13",
+      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
       "name": "Ville Husso",
@@ -262,8 +262,9 @@
       "team": "CAR",
       "teamKey": "hurricanes",
       "playerId": 8481611,
-      "starterStatus": "unknown",
-      "starterGameDate": null
+      "starterStatus": "projected",
+      "starterGameDate": "2026-12-13",
+      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
       "name": "Ilya Sorokin",
@@ -334,8 +335,9 @@
       "team": "TBL",
       "teamKey": "lightning",
       "playerId": 8483710,
-      "starterStatus": "unknown",
-      "starterGameDate": null
+      "starterStatus": "projected",
+      "starterGameDate": "2026-12-13",
+      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
       "name": "Andrei Vasilevskiy",
@@ -358,17 +360,17 @@
       "team": "UTA",
       "teamKey": "mammoth",
       "playerId": 8478872,
-      "starterStatus": "projected",
-      "starterGameDate": "2026-12-12",
-      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Sergei Bobrovsky",
       "team": "TOR",
       "teamKey": "maple leafs",
       "playerId": 8475683,
-      "starterStatus": "unknown",
-      "starterGameDate": null
+      "starterStatus": "projected",
+      "starterGameDate": "2026-12-13",
+      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
       "name": "Anthony Stolarz",
@@ -407,9 +409,8 @@
       "team": "FLA",
       "teamKey": "panthers",
       "playerId": 8474593,
-      "starterStatus": "confirmed",
-      "starterGameDate": "2026-12-12",
-      "starterSource": "https://www.rotowire.com/hockey/headlines/jacob-markstrom-news-between-pipes-saturday-603334"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Akira Schmid",
@@ -448,9 +449,8 @@
       "team": "NSH",
       "teamKey": "predators",
       "playerId": 8477424,
-      "starterStatus": "projected",
-      "starterGameDate": "2026-12-12",
-      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Dylan Garand",
@@ -465,8 +465,9 @@
       "team": "NYR",
       "teamKey": "rangers",
       "playerId": 8476914,
-      "starterStatus": "unknown",
-      "starterGameDate": null
+      "starterStatus": "projected",
+      "starterGameDate": "2026-12-13",
+      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
       "name": "Igor Shesterkin",
@@ -545,9 +546,8 @@
       "team": "OTT",
       "teamKey": "senators",
       "playerId": 8476999,
-      "starterStatus": "projected",
-      "starterGameDate": "2026-12-12",
-      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Yaroslav Askarov",
@@ -578,9 +578,8 @@
       "team": "DAL",
       "teamKey": "stars",
       "playerId": 8479979,
-      "starterStatus": "confirmed",
-      "starterGameDate": "2026-12-12",
-      "starterSource": "https://www.rotowire.com/hockey/headlines/jake-oettinger-news-dueling-blues-603328"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Filip Gustavsson",

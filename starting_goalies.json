@@ -1,197 +1,91 @@
 {
-  "date": "2026-12-12",
-  "updatedAt": "2026-12-12T22:56:30.738473+00:00",
+  "date": "2026-12-13",
+  "updatedAt": "2026-12-13T01:46:40.777228+00:00",
   "teams": {
-    "CHI": {
-      "name": "Spencer Knight",
+    "ANA": {
+      "name": "Lukas Dostal",
       "status": "projected",
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8481519",
+      "goalieId": "8480843",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-12T22:56:25.472505+00:00",
-      "gameId": 2026020522
+      "checkedAt": "2026-12-13T01:46:35.813829+00:00",
+      "gameId": 2026020529
     },
-    "COL": {
-      "name": "Ilya Nabokov",
-      "status": "confirmed",
-      "date": "2026-12-12",
-      "source": "https://www.rotowire.com/hockey/headlines/ilya-nabokov-news-making-third-consecutive-start-603345",
-      "goalieId": "8484996",
-      "sourcePublishedAt": "2026-12-12T18:30:28Z",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-12T22:33:22.075977+00:00",
-      "gameId": 2026020524,
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Nabokov will defend the home net in Saturday's clash against the Capitals, per Jesse Montano of Guerilla Sports."
-    },
-    "DAL": {
-      "name": "Jake Oettinger",
-      "status": "confirmed",
-      "date": "2026-12-12",
-      "source": "https://www.rotowire.com/hockey/headlines/jake-oettinger-news-dueling-blues-603328",
-      "goalieId": "8479979",
-      "sourcePublishedAt": "2026-12-12T16:42:40Z",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-12T17:22:05.125401+00:00",
-      "gameId": 2026020523,
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Oettinger will defend the home net in Saturday's clash against the Blues, per Owen Newkirk of DLLS Sports."
-    },
-    "FLA": {
-      "name": "Jacob Markstrom",
-      "status": "confirmed",
-      "date": "2026-12-12",
-      "source": "https://www.rotowire.com/hockey/headlines/jacob-markstrom-news-between-pipes-saturday-603334",
-      "goalieId": "8474593",
-      "sourcePublishedAt": "2026-12-12T17:25:39Z",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-12T17:27:25.411494+00:00",
-      "gameId": 2026020521,
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Markstrom will defend the road net against Detroit on Saturday."
-    },
-    "NSH": {
-      "name": "Juuse Saros",
+    "BOS": {
+      "name": "Michael DiPietro",
       "status": "projected",
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8477424",
+      "goalieId": "8480022",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-12T22:56:25.472505+00:00",
-      "gameId": 2026020526
+      "checkedAt": "2026-12-13T01:46:35.813829+00:00",
+      "gameId": 2026020527
     },
-    "OTT": {
-      "name": "Linus Ullmark",
+    "CAR": {
+      "name": "Pyotr Kochetkov",
       "status": "projected",
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8476999",
+      "goalieId": "8481611",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-12T22:56:25.472505+00:00",
-      "gameId": 2026020520
+      "checkedAt": "2026-12-13T01:46:35.813829+00:00",
+      "gameId": 2026020527
+    },
+    "CBJ": {
+      "name": "Jet Greaves",
+      "status": "projected",
+      "date": "2026-12-13",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8482982",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-13T01:46:35.813829+00:00",
+      "gameId": 2026020528
+    },
+    "NYR": {
+      "name": "Joonas Korpisalo",
+      "status": "projected",
+      "date": "2026-12-13",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8476914",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-13T01:46:35.813829+00:00",
+      "gameId": 2026020528
     },
     "STL": {
-      "name": "Joel Hofer",
+      "name": "Jordan Binnington",
       "status": "projected",
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8480981",
+      "goalieId": "8476412",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-12T22:56:25.472505+00:00",
-      "gameId": 2026020523
+      "checkedAt": "2026-12-13T01:46:35.813829+00:00",
+      "gameId": 2026020530
     },
-    "UTA": {
-      "name": "Karel Vejmelka",
+    "TBL": {
+      "name": "Dennis Hildeby",
       "status": "projected",
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8478872",
+      "goalieId": "8483710",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-12T22:56:25.472505+00:00",
-      "gameId": 2026020522
+      "checkedAt": "2026-12-13T01:46:35.813829+00:00",
+      "gameId": 2026020530
     },
-    "WSH": {
-      "name": "Logan Thompson",
+    "TOR": {
+      "name": "Sergei Bobrovsky",
       "status": "projected",
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8480313",
+      "goalieId": "8475683",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-12T22:56:25.472505+00:00",
-      "gameId": 2026020524
+      "checkedAt": "2026-12-13T01:46:35.813829+00:00",
+      "gameId": 2026020529
     }
   },
-  "conflicts": [
-    {
-      "date": "2026-12-12",
-      "team": "ANA",
-      "gameId": 2026020518,
-      "reason": "cross_source_conflicting_goalies",
-      "previous": "Ville Husso",
-      "rotowire": "Lukas Dostal"
-    },
-    {
-      "date": "2026-12-12",
-      "team": "BUF",
-      "gameId": 2026020518,
-      "reason": "cross_source_conflicting_goalies",
-      "previous": "Colten Ellis",
-      "rotowire": "Ukko-Pekka Luukkonen"
-    },
-    {
-      "date": "2026-12-12",
-      "team": "DET",
-      "gameId": 2026020521,
-      "reason": "cross_source_conflicting_goalies",
-      "previous": "Daniil Tarasov",
-      "rotowire": "John Gibson"
-    },
-    {
-      "date": "2026-12-12",
-      "team": "EDM",
-      "gameId": 2026020520,
-      "reason": "cross_source_conflicting_goalies",
-      "previous": "Tristan Jarry",
-      "rotowire": "Devon Levi"
-    },
-    {
-      "date": "2026-12-12",
-      "team": "LAK",
-      "gameId": 2026020525,
-      "reason": "cross_source_conflicting_goalies",
-      "previous": "Darcy Kuemper",
-      "rotowire": "Anton Forsberg"
-    },
-    {
-      "date": "2026-12-12",
-      "team": "PIT",
-      "gameId": 2026020516,
-      "reason": "cross_source_conflicting_goalies",
-      "previous": "Arturs Silovs",
-      "rotowire": "Sergei Murashov"
-    },
-    {
-      "date": "2026-12-12",
-      "team": "TOR",
-      "gameId": 2026020519,
-      "reason": "cross_source_conflicting_goalies",
-      "previous": "Sergei Bobrovsky",
-      "rotowire": "Anthony Stolarz"
-    },
-    {
-      "date": "2026-12-12",
-      "team": "WPG",
-      "gameId": 2026020517,
-      "reason": "cross_source_conflicting_goalies",
-      "previous": "Nico Daws",
-      "rotowire": "Stuart Skinner"
-    },
-    {
-      "date": "2026-12-12",
-      "team": "SEA",
-      "gameId": 2026020526,
-      "reason": "cross_source_conflicting_goalies",
-      "previous": "Joey Daccord",
-      "rotowire": "Philipp Grubauer"
-    },
-    {
-      "date": "2026-12-12",
-      "team": "VAN",
-      "gameId": 2026020525,
-      "reason": "cross_source_conflicting_goalies",
-      "previous": "Leevi Meriläinen",
-      "rotowire": "Kevin Lankinen"
-    },
-    {
-      "date": "2026-12-12",
-      "team": "VGK",
-      "gameId": 2026020519,
-      "reason": "cross_source_conflicting_goalies",
-      "previous": "Adin Hill",
-      "rotowire": "Carter Hart"
-    }
+  "conflicts": [],
+  "sourceErrors": [
+    "specialist [missing_current_date]: ValueError: Source does not show today's date"
   ],
-  "sourceErrors": [],
   "status": "partial"
 }

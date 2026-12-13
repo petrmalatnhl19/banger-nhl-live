@@ -1,26 +1,36 @@
 {
   "teams": {
     "kings": {
-      "updatedAt": "2026-12-12T22:33:19.505508+00:00",
-      "previousPublishedAt": "2026-12-11T20:22:00+00:00",
-      "publishedAt": "2026-12-12T21:52:00+00:00",
-      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "updatedAt": "2026-12-13T01:46:32.802038+00:00",
+      "previousPublishedAt": "2026-12-12T22:53:00+00:00",
+      "publishedAt": "2026-12-13T01:26:00+00:00",
+      "source": "https://www.nhl.com/news/vancouver-canucks-los-angeles-kings-game-preview-december-12-2026",
       "events": [
         {
-          "type": "moved",
-          "player": "Scott Laughton",
-          "from": "Útok 4",
-          "to": "Útok 2"
-        },
-        {
           "type": "added",
-          "player": "Samuel Helenius",
+          "player": "Corey Perry",
           "to": "Útok 4"
         },
         {
+          "type": "added",
+          "player": "Erik Gustafsson",
+          "to": "Obrana 2"
+        },
+        {
+          "type": "moved",
+          "player": "Brian Dumoulin",
+          "from": "Obrana 2",
+          "to": "Obrana 3"
+        },
+        {
           "type": "removed",
-          "player": "Quinton Byfield",
-          "from": "Útok 2"
+          "player": "Alex Turcotte",
+          "from": "Útok 4"
+        },
+        {
+          "type": "removed",
+          "player": "Cody Ceci",
+          "from": "Obrana 3"
         }
       ],
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
