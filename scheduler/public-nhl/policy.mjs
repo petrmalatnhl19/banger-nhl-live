@@ -1,6 +1,7 @@
 // Public NHL scheduler: deterministic, fail-closed planning. No writes or credentials.
 export const REPO = 'petrmalatnhl19/banger-nhl-live';
 const minute = 60_000;
+const recoveryCooldown = 30 * minute;
 export const JOBS = Object.freeze({
   basic: Object.freeze({file:'public-nhl-data.yml', path:'data/nhl.json', field:'updatedAt', interval:15*minute,
     branch:'automation/refresh-public-nhl-basic', title:'Automated public NHL basic data refresh', input:'publish'}),
@@ -51,14 +52,14 @@ export function decide(obs, now) {
   if(Object.values(obs.active).some(Boolean)) return stop('workflow_active');
   if(!obs.latest || !Object.keys(JOBS).every(k=>Object.hasOwn(obs.latest,k))) return stop('unknown_history');
   // A known run without a reliable timestamp or a nonterminal status is not idle.
-  const recent={};
+  const runAges={};
   for(const key of Object.keys(JOBS)) {
     const run=obs.latest[key];
-    if(run===null) { recent[key]=false; continue; }
+    if(run===null) { runAges[key]=Infinity; continue; }
     if(!run || run.status!=='completed' || !Number.isSafeInteger(run.id) || run.id<=0) return stop('uncertain_run');
     const a=age(run.created_at,now);
     if(a===null) return stop('invalid_run_timestamp');
-    recent[key]=a<JOBS[key].interval;
+    runAges[key]=a;
   }
   if(!Array.isArray(obs.prs)) return stop('unknown_pull_requests');
   let occupied=[];
@@ -93,7 +94,8 @@ export function decide(obs, now) {
         REQUIRED_CHECKS.every(name=>ev.checks.some(c=>c.name===name&&c.app?.slug==='github-actions'));
       if((behind||stale)&&terminal&&typeof pr.mergeable==='boolean'){
         heldCandidates++;
-        if(!recent[key]&&publishedAge>=JOBS[key].interval)
+        // A discarded candidate does not restart the normal collection interval.
+        if(runAges[key]>=Math.min(recoveryCooldown,JOBS[key].interval)&&publishedAge>=JOBS[key].interval)
           refreshable.push({action:key,reason:behind?'candidate_behind_main':'candidate_stale_or_not_newer',
             pr:pr.number,head:pr.head.sha,overdue:publishedAge-JOBS[key].interval});
       }
@@ -101,7 +103,7 @@ export function decide(obs, now) {
     // A verified, current candidate is more valuable than a new collection.
     // Python merge gate still independently reviews all payloads and refs.
     if(reviewable.length){
-      if(recent.review)return stop('review_cooldown');
+      if(runAges.review<JOBS.review.interval)return stop('review_cooldown');
       reviewable.sort((a,b)=>IMPORTS.indexOf(a.key)-IMPORTS.indexOf(b.key));
       const {key,...plan}=reviewable[0];return plan;
     }
@@ -122,7 +124,7 @@ export function decide(obs, now) {
     if(a===null) return stop('invalid_snapshot_timestamp');
     // Rank by time past the deadline. Shorter target intervals should
     // not repeatedly send the same collector ahead of older overdue work.
-    if(!occupied.includes(key)&&a>=JOBS[key].interval&&!recent[key])
+    if(!occupied.includes(key)&&a>=JOBS[key].interval&&runAges[key]>=JOBS[key].interval)
       due.push({action:key,overdue:a-JOBS[key].interval});
   }
   if(due.length)return {action:chooseImport(due,obs.latest).action,reason:'snapshot_due'};
