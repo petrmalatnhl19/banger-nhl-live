@@ -76,10 +76,11 @@ function renderComparison(panel){
  const colors=['#86c6ff','#80e6bc'];
  const groups=models.map((model,i)=>({model,color:colors[i],rows:rows.filter(r=>r.model===model)}));
  const maxGames=Math.max(1,...rows.map(r=>r.games));
+ const minGames=windowSize||1;
  const values=rows.map(r=>r[key]).filter(v=>typeof v==='number'&&Number.isFinite(v)&&v>=0);
  const maxY=metric==='mae'?Math.max(1,Math.ceil(Math.max(0,...values)*2)/2):100;
  const width=330,height=156,left=36,right=10,top=12,bottom=26;
- const x=n=>left+(maxGames===1?0:(n-1)/(maxGames-1)*(width-left-right));
+ const x=n=>left+(maxGames===minGames?0:(n-minGames)/(maxGames-minGames)*(width-left-right));
  const y=v=>top+(maxY-v)/maxY*(height-top-bottom);
  const ticks=Array.from({length:5},(_,i)=>maxY*i/4).map(v=>'<line x1="'+left+'" y1="'+y(v)+'" x2="'+(width-right)+'" y2="'+y(v)+'" stroke="#5c9ab5" stroke-opacity=".25"/><text x="'+(left-6)+'" y="'+(y(v)+3)+'" fill="#9dbfd0" font-size="9" text-anchor="end">'+fmt(v,metric==='mae'?2:0)+'</text>').join('');
  const svg=values.length?'<svg role="img" aria-label="'+esc(label)+' – CORE 4.1 a CORE 4.2" viewBox="0 0 '+width+' '+height+'">'+ticks+groups.map(g=>{
