@@ -8,6 +8,10 @@ const games=discoverUpcomingGames({schedules,predictions,now});
 assert.equal(games.length,1);assert.equal(games[0].baselineReady,true);
 assert.equal(discoverUpcomingGames({schedules,predictions:[],now})[0].baselineReady,false);
 assert.equal(discoverUpcomingGames({schedules:[{...schedules[0],fetched_at:"2026-11-11T12:05:00Z"}],predictions,now}).length,0);
+const changed={...schedules[0],kickoff_at:"2026-11-11T19:00:00Z",fetched_at:"2026-11-11T11:55:00Z"};
+assert.equal(discoverUpcomingGames({schedules:[...schedules,changed],predictions,now}).length,0);
+assert.equal(discoverUpcomingGames({schedules:[...schedules,{...changed,fetched_at:"2026-11-11T12:05:00Z"}],predictions,now}).length,1);
+assert.equal(discoverUpcomingGames({schedules:[...schedules,{...schedules[0],away_team:"BOS"}],predictions,now}).length,0);
 assert.throws(()=>discoverUpcomingGames({schedules,now:"bad"}),/invalid_window/);
 (async()=>{
  const fetchImpl=async(url)=>({ok:true,json:async()=>url.includes("nhl_core43_schedule_snapshots")?schedules:url.includes("nhl_prediction_archive")?predictions:[]});
