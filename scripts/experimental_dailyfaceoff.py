@@ -46,9 +46,9 @@ def parse(html,abbr,url):
  p=Text();p.feed(html)
  lines=[re.sub(r"\s+"," ",s).strip() for s in "".join(p.parts).splitlines()]
  lines=[s for s in lines if s]
- return parse_lines(lines,abbr,url,html)
+ return parse_lines(lines,abbr,url)
 
-def parse_lines(lines,abbr,url,raw=""):
+def parse_lines(lines,abbr,url):
  """Strict offline extraction: only complete position groups; no inferred starter."""
  sections={}
  markers={
@@ -59,6 +59,8 @@ def parse_lines(lines,abbr,url,raw=""):
  current=None
  for value in lines:
   value=value.strip()
+  if value == "Badges:":
+   break
   if value in markers:
    current=markers[value];sections[current]=[];continue
   if value.startswith("Click player jersey") or "Team Cap Summary" in value or value in ("Cap Summary","Projected Cap Hit","Projected Cap Space","Current Cap Space","Active Players","Draft Picks"):
@@ -76,7 +78,7 @@ def parse_lines(lines,abbr,url,raw=""):
  pp=[names(sections.get(k,[]),5) for k in ("pp1","pp2")]
  pk=[names(sections.get(k,[]),4) for k in ("pk1","pk2")]
  goalie_names=names(goalies,2)
- stamp=re.search(r"Last updated:\s*(\d{4}-\d\d-\d\dT[^\s<]+)",raw or "\n".join(lines))
+ stamp=re.search(r"Last updated:\s*(\d{4}-\d\d-\d\dT[^\s<]+)","\n".join(lines))
  updated=stamp.group(1).rstrip('",') if stamp else None
  complete=bool(fw and df and goalie_names and all(fw) and all(df))
  return {"team":abbr,"source":url,"sourceUpdatedAt":updated,
@@ -144,7 +146,7 @@ def main():
  url="https://www.dailyfaceoff.com/teams/"+TEAMS[args.team]+"/line-combinations"
  if args.input_text:
   with open(args.input_text,encoding="utf-8") as f:raw=f.read()
-  result=parse_lines([line.strip() for line in raw.splitlines() if line.strip()],args.team,url,raw)
+  result=parse_lines([line.strip() for line in raw.splitlines() if line.strip()],args.team,url)
  else:
   req=urllib.request.Request(url,headers={"User-Agent":"BangerNHL-Experimental-Importer/0.1","Accept":"text/html"})
   with urllib.request.urlopen(req,timeout=20) as response:
