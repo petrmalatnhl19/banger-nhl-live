@@ -109,18 +109,11 @@ function mount(){
   try{
    const url="https://xxwqeiuyislnoxsmjuul.supabase.co/rest/v1/";
    const headers={apikey:"sb_publishable_SfeHMIvUkYTuD3jCrWub8w_fPIY0B-G"};
-   const fetchRows=async(path)=>{
-    const response=await fetch(url+path,{headers});
-    if(!response.ok)throw Error("HTTP "+response.status);
-    const rows=await response.json();
-    if(!Array.isArray(rows))throw Error("invalid_rows");
-    return rows;
-   };
+   const signal=AbortSignal.timeout(9000);
    const [archive,schedules]=await Promise.all([
-    fetchRows("nhl_prediction_archive?select=game_id,status,away_team,home_team,actual_away,actual_home,core41_away,core41_home,core41_predicted_at,core42_away,core42_home,core42_predicted_at&status=eq.final&limit=1000"),
-    fetchRows("nhl_core43_public_schedule_evidence?select=game_id,away_team,home_team,kickoff_at&limit=1000")
+    bangerFetchCompleteArchive(url+"nhl_prediction_archive?select=game_id,status,away_team,home_team,actual_away,actual_home,core41_away,core41_home,core41_predicted_at,core42_away,core42_home,core42_predicted_at&status=eq.final",{headers,signal,sortKeys:["game_id"]}),
+    bangerFetchCompleteArchive(url+"nhl_core43_public_schedule_evidence?select=game_id,away_team,home_team,kickoff_at",{headers,signal,sortKeys:["game_id","kickoff_at","away_team","home_team"]})
    ]);
-   if(archive.length===1000||schedules.length===1000)throw Error("pagination_required");
    const result=calculate(archive,schedules);
    const render=(label,r)=>'<div style="display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #ffffff20"><span>'+label+'</span><strong>'+(r.calls?(100*r.correct/r.calls).toFixed(1)+' % ('+r.correct+'/'+r.calls+')':'—')+'</strong><span style="color:#a9c7d9">MAE '+(r.mae===null?'—':r.mae.toFixed(3))+'</span></div>';
    status.textContent="Ověřená předzápasová data · modely se mohou lišit počtem zápasů.";
