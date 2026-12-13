@@ -1,13 +1,13 @@
 {
-  "teamsWithRejectedLines": 7,
+  "teamsWithRejectedLines": 8,
   "teams": {
     "avalanche": {
       "team": "COL",
-      "rosterUpdatedAt": "2026-12-13T15:21:12.557106+00:00",
+      "rosterUpdatedAt": "2026-12-13T15:46:05.214832+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
-      "validatedForwardLines": 3,
+      "validatedForwardLines": 2,
       "validatedDefensePairs": 3,
       "rejected": [
         {
@@ -26,12 +26,29 @@
               "requiresIndependentGameEvidence": true
             }
           ]
+        },
+        {
+          "group": "forwards",
+          "sourceLineNumber": 4,
+          "sourceLine": [
+            "Maros Jedlicka",
+            "Parker Kelly",
+            "Logan O’Connor"
+          ],
+          "unverifiedPlayers": [
+            {
+              "name": "Maros Jedlicka",
+              "reason": "not_in_current_roster",
+              "inLocalCurrentRoster": false,
+              "requiresIndependentGameEvidence": true
+            }
+          ]
         }
       ]
     },
     "canucks": {
       "team": "VAN",
-      "rosterUpdatedAt": "2026-12-13T15:21:17.369497+00:00",
+      "rosterUpdatedAt": "2026-12-13T15:46:08.543488+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -75,7 +92,7 @@
     },
     "flames": {
       "team": "CGY",
-      "rosterUpdatedAt": "2026-12-13T15:21:12.218314+00:00",
+      "rosterUpdatedAt": "2026-12-13T15:46:04.909641+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -103,7 +120,7 @@
     },
     "jets": {
       "team": "WPG",
-      "rosterUpdatedAt": "2026-12-13T15:21:17.965028+00:00",
+      "rosterUpdatedAt": "2026-12-13T15:46:08.871395+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -131,7 +148,7 @@
     },
     "kraken": {
       "team": "SEA",
-      "rosterUpdatedAt": "2026-12-13T15:21:15.792991+00:00",
+      "rosterUpdatedAt": "2026-12-13T15:46:07.602033+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -159,7 +176,7 @@
     },
     "lightning": {
       "team": "TBL",
-      "rosterUpdatedAt": "2026-12-13T15:21:16.574226+00:00",
+      "rosterUpdatedAt": "2026-12-13T15:46:08.068427+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 3,
       "candidateDefensePairs": 4,
@@ -209,7 +226,7 @@
     },
     "red wings": {
       "team": "DET",
-      "rosterUpdatedAt": "2026-12-13T15:21:13.055940+00:00",
+      "rosterUpdatedAt": "2026-12-13T15:46:05.528530+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 3,
       "candidateDefensePairs": 4,
@@ -234,6 +251,34 @@
               "name": "Keegan Kolesar",
               "reason": "other_position_group",
               "inLocalCurrentRoster": true,
+              "requiresIndependentGameEvidence": true
+            }
+          ]
+        }
+      ]
+    },
+    "wild": {
+      "team": "MIN",
+      "rosterUpdatedAt": "2026-12-13T15:46:06.149981+00:00",
+      "rosterSnapshotPresent": true,
+      "candidateForwardLines": 4,
+      "candidateDefensePairs": 3,
+      "validatedForwardLines": 3,
+      "validatedDefensePairs": 3,
+      "rejected": [
+        {
+          "group": "forwards",
+          "sourceLineNumber": 3,
+          "sourceLine": [
+            "Tyler Pitlick",
+            "Danila Yurov",
+            "Nico Sturm"
+          ],
+          "unverifiedPlayers": [
+            {
+              "name": "Tyler Pitlick",
+              "reason": "not_in_current_roster",
+              "inLocalCurrentRoster": false,
               "requiresIndependentGameEvidence": true
             }
           ]

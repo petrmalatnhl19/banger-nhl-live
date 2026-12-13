@@ -1,6 +1,6 @@
 {
   "date": "2026-12-13",
-  "updatedAt": "2026-12-13T15:21:55.511112+00:00",
+  "updatedAt": "2026-12-13T15:46:40.247465+00:00",
   "teams": {
     "CAR": {
       "name": "Pyotr Kochetkov",
@@ -9,7 +9,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8481611",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-13T15:21:55.142222+00:00",
+      "checkedAt": "2026-12-13T15:46:39.539312+00:00",
       "gameId": 2026020527
     },
     "CBJ": {
@@ -19,17 +19,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8482982",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-13T15:21:55.142222+00:00",
-      "gameId": 2026020528
-    },
-    "NYR": {
-      "name": "Joonas Korpisalo",
-      "status": "projected",
-      "date": "2026-12-13",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8476914",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-13T15:21:55.142222+00:00",
+      "checkedAt": "2026-12-13T15:46:39.539312+00:00",
       "gameId": 2026020528
     }
   },
@@ -73,6 +63,14 @@
       "reason": "cross_source_conflicting_goalies",
       "previous": "Anthony Stolarz",
       "rotowire": "Sergei Bobrovsky"
+    },
+    {
+      "date": "2026-12-13",
+      "team": "NYR",
+      "gameId": 2026020528,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Joonas Korpisalo",
+      "rotowire": "Dylan Garand"
     }
   ],
   "sourceErrors": [],
