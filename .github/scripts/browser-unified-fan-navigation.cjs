@@ -153,7 +153,7 @@ async function checkNativeAnalyst(browser){
   await core.locator('[data-core-trend] svg').waitFor();
   assert.ok(await core.evaluate(el=>!!(el.compareDocumentPosition(document.querySelector('.analyst-tools-grid'))&Node.DOCUMENT_POSITION_FOLLOWING)));
   assert.ok(await page.locator('.analyst-tools-grid').evaluate(el=>!!(el.compareDocumentPosition(document.querySelector('.fan-analyst-view'))&Node.DOCUMENT_POSITION_FOLLOWING)));
-  assert.equal(await page.locator('.analyst-tools-grid>span').count(),6);
+  assert.equal(await page.locator('.analyst-tools-grid>button[data-analytics-section]').count(),6);
   assert.deepEqual(await core.locator('#coreTrendModel option').evaluateAll(nodes=>nodes.map(el=>el.value)),['CORE 3.0','CORE 3.1','CORE 3.2','CORE 3.3','CORE 4.0','CORE 4.1','CORE 4.2']);
   assert.equal(await core.locator('#coreTrendModel').inputValue(),'CORE 4.2');
   await core.locator('#coreTrendModel').selectOption('CORE 4.0');
@@ -225,9 +225,9 @@ async function checkNativeAnalyst(browser){
   assert.equal(await page.locator('footer [data-classic-compat]').count(),1);
   assert.equal(await page.locator('#panel [data-legacy-analytics]').count(),0);
   console.log('NATIVE ANALYST PASS: same document list and full report, error/retry, focus, history, no classic navigation');
-  await page.locator('#panel [data-tab="advanced"]').click();
-  await page.locator('#fan-expanded-stats [data-adv-section]').first().waitFor();
-  assert.equal(expandedRequests,2,'one failed request, one successful request; re-entry reuses module');
+  await page.locator('#panel [data-analytics-section="defense"]').click();
+  await page.locator('#fan-expanded-stats [data-adv-section="defense"].selected').waitFor();
+  assert.equal(expandedRequests,2,'one failed request, one successful request; direct category entry reuses module');
   await page.locator('#panel [data-tab="analyst"]').click();
   await list.waitFor();
   assert.deepEqual(errors,[]);
