@@ -1,6 +1,6 @@
 {
   "date": "2026-12-13",
-  "updatedAt": "2026-12-13T22:01:24.369692+00:00",
+  "updatedAt": "2026-12-13T22:21:20.668316+00:00",
   "teams": {
     "CBJ": {
       "name": "Jet Greaves",
@@ -14,17 +14,35 @@
       "gameId": 2026020528,
       "confirmationBasis": "explicit_pregame_report",
       "confirmationEvidence": "Greaves will defend the road net against the Rangers on Sunday, per Dave Maetzold of DMaetz Media."
+    },
+    "NYR": {
+      "name": "Dylan Garand",
+      "status": "confirmed",
+      "date": "2026-12-13",
+      "source": "https://www.rotowire.com/hockey/headlines/dylan-garand-news-tending-twine-sunday-603521",
+      "goalieId": "8482193",
+      "sourcePublishedAt": "2026-12-13T15:51:18Z",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-13T22:21:17.441309+00:00",
+      "gameId": 2026020528,
+      "confirmationBasis": "explicit_pregame_report",
+      "confirmationEvidence": "Garand will patrol the home crease against Columbus on Sunday, Peter Baugh of The Athletic reports."
+    },
+    "TOR": {
+      "name": "Sergei Bobrovsky",
+      "status": "confirmed",
+      "date": "2026-12-13",
+      "source": "https://www.rotowire.com/hockey/headlines/sergei-bobrovsky-news-starting-against-anaheim-603580",
+      "goalieId": "8475683",
+      "sourcePublishedAt": "2026-12-13T22:03:59Z",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-13T22:21:17.441309+00:00",
+      "gameId": 2026020529,
+      "confirmationBasis": "explicit_pregame_report",
+      "confirmationEvidence": "Bobrovsky will start Sunday's home game against the Ducks, Tony Ambrogio of TSN Sports reports."
     }
   },
   "conflicts": [
-    {
-      "date": "2026-12-13",
-      "gameId": 2026020529,
-      "team": "TOR",
-      "specialist": "Anthony Stolarz",
-      "nhl": "Sergei Bobrovsky",
-      "nhlSource": "https://www.nhl.com/news/anaheim-ducks-toronto-maple-leafs-game-preview-december-13-2026"
-    },
     {
       "date": "2026-12-13",
       "team": "ANA",
@@ -56,14 +74,6 @@
       "reason": "cross_source_conflicting_goalies",
       "previous": "Andrei Vasilevskiy",
       "rotowire": "Dennis Hildeby"
-    },
-    {
-      "date": "2026-12-13",
-      "team": "NYR",
-      "gameId": 2026020528,
-      "reason": "cross_source_conflicting_goalies",
-      "previous": "Joonas Korpisalo",
-      "rotowire": "Dylan Garand"
     }
   ],
   "sourceErrors": [],
