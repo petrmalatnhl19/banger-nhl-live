@@ -47,14 +47,26 @@ test('a stale season candidate in cooldown leaves slots for due collectors witho
   o.prs=[p];
   o.candidates=[evidence(p,stamp(73),{status:'diverged',behind_by:35})];
   o.snapshots={basic:stamp(103),season:stamp(223),historical:stamp(283)};
-  o.latest.season=run(73);
+  o.latest.season=run(29);
   assert.deepEqual(decide(o,NOW),{action:'basic',reason:'snapshot_due'});
   o.latest.basic=run(6);
   assert.equal(decide(o,NOW).reason,'candidate_refresh_cooldown');
   o.snapshots.historical=stamp(361);
   assert.deepEqual(decide(o,NOW),{action:'historical',reason:'snapshot_due'});
-  o.latest.season=run(120);
+  o.latest.season=run(30);
   assert.deepEqual(decide(o,NOW),{action:'season',reason:'candidate_behind_main',pr:590,head:HEAD});
+});
+test('historical recovery does not wait six hours after a candidate loses ancestry',()=>{
+  const o=obs(),p=pr('historical',591,HEAD,'d'.repeat(40));
+  o.prs=[p];
+  o.candidates=[evidence(p,stamp(31),{status:'diverged',behind_by:1})];
+  o.snapshots={basic:stamp(1),season:stamp(1),historical:stamp(359)};
+  o.latest.historical=run(31);
+  assert.equal(decide(o,NOW).action,null);
+  o.snapshots.historical=stamp(361);
+  assert.deepEqual(decide(o,NOW),{action:'historical',reason:'candidate_behind_main',pr:591,head:HEAD});
+  o.prs=[];o.candidates=[];
+  assert.equal(decide(o,NOW).action,null);
 });
 test('unknown or unfinished candidate evidence still blocks other collectors',()=>{
   for(const variant of ['pending','missing-required','unknown-mergeability','current-failed']){
