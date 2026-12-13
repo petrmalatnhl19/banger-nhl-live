@@ -1,17 +1,7 @@
 "use strict";
 // Scheduled read-only monitoring of frozen CORE 4.1 / CORE 4.2 forecasts.
 // No database writes, no new predictions, no secrets in output.
-const {readTable}=require("./monitor_core43_revisions.cjs");
-async function readAll(url,key,table,query,order,fetchImpl=fetch){
- const all=[];
- for(let offset=0;offset<100000;offset+=500){
-  const rows=await readTable(url,key,table,query+"&order="+order+"&limit=500&offset="+offset,fetchImpl);
-  if(!Array.isArray(rows)||rows.length>500)throw Error("invalid_page_"+table);
-  all.push(...rows);
-  if(rows.length<500)return all;
- }
- throw Error("pagination_limit_"+table);
-}
+const {readAll}=require("./monitor_core43_revisions.cjs");
 function summarize({schedules=[],predictions=[],now}){
  const t=Date.parse(now);if(!Number.isFinite(t))throw Error("invalid_asof");
  const byGame=new Map();
