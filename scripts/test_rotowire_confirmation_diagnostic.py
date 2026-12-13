@@ -1,5 +1,9 @@
 import unittest
 from datetime import datetime
+import json
+from unittest.mock import patch
+from urllib.error import URLError
+from scripts import parse_rotowire_goalies as parser
 from scripts.parse_rotowire_goalies import match_report
 
 class ConfirmationTests(unittest.TestCase):
@@ -47,6 +51,65 @@ class ConfirmationTests(unittest.TestCase):
                 self.assertIsNone(self.check(wording, article=article))
         self.assertIsNone(self.check(wording, row={"status": "projected"}))
         self.assertIsNone(self.check(wording, observed=datetime.fromisoformat("2026-11-27T20:00:00Z")))
+
+    def test_exact_rejection_reasons_without_changing_acceptance(self):
+        wording = "Allen will patrol the home net against Winnipeg on Friday."
+        cases = [
+            ({"datePublished": None}, "missing_or_invalid_publication_time"),
+            ({"datePublished": "2026-11-27T15:00:00"}, "publication_timezone_missing"),
+            ({"datePublished": "2026-11-27T17:00:00Z"}, "publication_after_observation"),
+            ({"dateModified": "invalid"}, "invalid_modification_time"),
+            ({"dateModified": "2026-11-27T15:01:00Z"}, "article_modified_or_timezone_missing"),
+            ({"about": {"name": "Other Allen"}}, "article_player_mismatch"),
+            ({"description": ""}, "missing_article_description"),
+            ({"description": wording.replace("will", "may")}, "unsupported_or_mismatched_start_wording"),
+        ]
+        for override, reason in cases:
+            with self.subTest(reason=reason):
+                reasons = []
+                article = {**self.article, "description": wording, **override}
+                self.assertIsNone(match_report(article, self.row, ["Jets", "Winnipeg"],
+                                               self.observed, rejection=reasons.append))
+                self.assertEqual(reasons, [reason])
+        reasons = []
+        self.assertIsNotNone(match_report({**self.article, "description": wording},
+                                          self.row, ["Jets", "Winnipeg"], self.observed,
+                                          rejection=reasons.append))
+        self.assertEqual(reasons, [])
+
+    def test_headline_diagnostics_distinguish_missing_and_rejected_articles(self):
+        row = {**self.row, "team": "CBJ", "opponent": "WPG", "gameId": 123}
+        schedule = {"gameWeek": [{"games": [{"awayTeam": {"abbrev": "WPG",
+                     "commonName": {"default": "Jets"}, "placeName": {"default": "Winnipeg"}},
+                     "homeTeam": {"abbrev": "CBJ"}}]}]}
+        path = "/hockey/headlines/example-allen-news-123"
+        index = '<a href="' + path + '">Example Allen</a>'
+        with patch.object(parser, "load", side_effect=URLError("offline")):
+            result = parser.attach_reports([row.copy()], schedule, self.observed)
+            self.assertEqual(result[0]["reason"], "news_index_unavailable")
+        with patch.object(parser, "load", return_value=""):
+            result = parser.attach_reports([row.copy()], schedule, self.observed)
+            self.assertEqual(result[0]["reason"], "no_player_headline_link")
+        for page, reason in [
+            ("<html></html>", "no_json_ld"),
+            ('<script type="application/ld+json">{bad}</script>', "invalid_article_json"),
+            ('<script type="application/ld+json">{}</script>', "no_news_article"),
+        ]:
+            with self.subTest(reason=reason), patch.object(parser, "load", side_effect=[index, page]):
+                target = row.copy()
+                result = parser.attach_reports([target], schedule, self.observed)
+                self.assertEqual(result[0]["status"], "rejected")
+                self.assertEqual(result[0]["attempts"][0]["reasons"], [reason])
+                self.assertNotIn("confirmationEvidence", target)
+        article = {**self.article, "@type": "NewsArticle",
+                   "description": "Allen will patrol the home net against Winnipeg on Friday."}
+        page = '<script type="application/ld+json">' + json.dumps(article) + '</script>'
+        with patch.object(parser, "load", side_effect=[index, page]):
+            target = row.copy()
+            result = parser.attach_reports([target], schedule, self.observed)
+            self.assertEqual(result[0]["status"], "accepted")
+            self.assertTrue(result[0]["attempts"][0]["accepted"])
+            self.assertEqual(target["confirmationEvidence"], article["description"])
 
 if __name__ == "__main__":
     unittest.main()

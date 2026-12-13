@@ -120,13 +120,18 @@ NEWS = "https://www.rotowire.com/hockey/news.php?pos=G"
 
 def attach_reports(rows, schedule, observed):
     candidates = [row for row in rows if row["status"] == "confirmed"]
+    diagnostics = [{"gameId": row["gameId"], "team": row["team"],
+                    "goalie": row["goalie"], "status": "rejected", "attempts": []}
+                   for row in candidates]
     if not candidates:
-        return
+        return diagnostics
     try:
         index = load(NEWS)
     except (URLError, TimeoutError) as exc:
         print("RotoWire news index unavailable:", type(exc).__name__)
-        return
+        for entry in diagnostics:
+            entry["reason"] = "news_index_unavailable"
+        return diagnostics
     paths = re.findall(r'href="(/hockey/headlines/[a-z0-9-]+-\d+)"', index)
     opponents = {}
     for day in schedule.get("gameWeek", []):
@@ -135,75 +140,103 @@ def attach_reports(rows, schedule, observed):
                 team = game[side]
                 names = [team.get(field, {}).get("default") for field in ("commonName", "placeName")]
                 opponents[team["abbrev"]] = [name for name in names if name]
-    for row in candidates:
+    for row, entry in zip(candidates, diagnostics):
         slug = "-".join(norm(word) for word in row["goalie"].split())
         prefix = "/hockey/headlines/" + slug + "-"
-        for path in dict.fromkeys(p for p in paths if p.startswith(prefix)):
+        matching_paths = list(dict.fromkeys(p for p in paths if p.startswith(prefix)))
+        if not matching_paths:
+            entry["reason"] = "no_player_headline_link"
+        for path in matching_paths:
             url = "https://www.rotowire.com" + path
+            attempt = {"url": url, "reasons": []}
+            entry["attempts"].append(attempt)
             try:
                 page = load(url)
                 blocks = re.findall(r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', page, re.S | re.I)
+                if not blocks:
+                    attempt["reasons"].append("no_json_ld")
                 for block in blocks:
                     data = json.loads(block)
                     for article in data if isinstance(data, list) else [data]:
                         if not isinstance(article, dict) or article.get("@type") != "NewsArticle":
                             continue
-                        evidence = match_report(article, row, opponents[row["opponent"]], observed)
+                        evidence = match_report(article, row, opponents[row["opponent"]], observed,
+                                                rejection=attempt["reasons"].append)
                         if evidence:
                             row.update(evidence, source=url)
+                            entry.update(status="accepted", reason="explicit_pregame_report")
+                            attempt["accepted"] = True
                             break
                     if "confirmationEvidence" in row:
                         break
             except (URLError, TimeoutError, ValueError) as exc:
+                attempt["reasons"].append("invalid_article_json" if isinstance(exc, ValueError)
+                                          else "article_fetch_unavailable")
                 print("RotoWire report unavailable:", path, type(exc).__name__)
             if "confirmationEvidence" in row:
                 break
+            if not attempt["reasons"]:
+                attempt["reasons"].append("no_news_article")
+        if "reason" not in entry:
+            entry["reason"] = "no_eligible_article"
+    return diagnostics
 
 
-def match_report(article, row, opponent, observed):
+def match_report(article, row, opponent, observed, rejection=None):
+    # Optional diagnostics do not participate in evidence acceptance.
+    def reject(reason):
+        if rejection is not None:
+            rejection(reason)
+        return None
     if row.get("status") != "confirmed":
-        return
+        return reject("source_status_not_confirmed")
     about = article.get("about")
     if not isinstance(about, dict) or about.get("name") != row["goalie"]:
-        return
+        return reject("article_player_mismatch")
     try:
         published = datetime.datetime.fromisoformat(article["datePublished"])
     except (KeyError, TypeError, ValueError):
-        return
+        return reject("missing_or_invalid_publication_time")
     kickoff = datetime.datetime.fromisoformat(row["startTimeUTC"])
-    if published.tzinfo is None or not published <= observed < kickoff:
-        return
+    if published.tzinfo is None:
+        return reject("publication_timezone_missing")
+    if published > observed:
+        return reject("publication_after_observation")
+    if observed >= kickoff:
+        return reject("observation_at_or_after_kickoff")
     # A changed article cannot prove that its current wording existed at publication.
     if article.get("dateModified") is not None:
         try:
             modified = datetime.datetime.fromisoformat(article["dateModified"])
         except (TypeError, ValueError):
-            return
+            return reject("invalid_modification_time")
         if modified.tzinfo is None or modified != published:
-            return
+            return reject("article_modified_or_timezone_missing")
     day = datetime.date.fromisoformat(row["date"])
     published_day = published.astimezone(ZoneInfo("America/New_York")).date()
     if (day - published_day).days not in (0, 1):
-        return
+        return reject("publication_day_outside_game_window")
     # Accept a direct starter announcement for this venue, opponent and weekday.
     # Keep unfamiliar, conditional and retrospective wording unverified.
     text = article.get("description") or ""
     surname = re.escape(row["goalie"].split()[-1])
     if row.get("venue") not in ("home", "away"):
-        return
+        return reject("invalid_game_venue")
     venue = "home" if row["venue"] == "home" else "road"
     weekday = day.strftime("%A")
     if not opponent:
-        return
+        return reject("missing_opponent_names")
     rival = "(?:" + "|".join(re.escape(name) for name in opponent) + ")"
     matchup = rf"(?:against (?:the )?{rival} on {weekday}|in {weekday}'s clash against (?:the )?{rival})"
     credit = r"(?:, (?:[\w’\x27 -]+ of (?:NHL\.com|The Athletic) reports|(?:according to|per) [^.!?]+(?:\.com)?))?"
     crease_report = rf"(?:defend the {venue} net|patrol the {venue} crease|guard the {venue} net|patrol the {venue} net) {matchup}{credit}"
     # A reporter credit may follow the complete, schedule-bound start announcement.
     start_report = rf"start {weekday}'s {venue} game against (?:the )?{rival}(?:, [\w’' -]+ of [\w’' -]+ reports)?"
-    if not isinstance(text, str) or not re.fullmatch(
+    if not isinstance(text, str) or not text.strip():
+        return reject("missing_article_description")
+    if not re.fullmatch(
             rf"{surname} will (?:{crease_report}|{start_report})[.]", text, re.I):
-        return
+        return reject("unsupported_or_mismatched_start_wording")
     return {"confirmationBasis": "explicit_pregame_report", "confirmationEvidence": text,
             "sourcePublishedAt": published.astimezone(datetime.timezone.utc).isoformat().replace("+00:00", "Z")}
 
@@ -223,13 +256,14 @@ def main():
         for game in day.get("games", [])
     ]
     matches, identity_issues = validate_game_claims(schedule_matches, games)
-    attach_reports(matches, schedule, now)
+    confirmation_diagnostics = attach_reports(matches, schedule, now)
     dates = {str(game["gameId"]): game["date"] for game in games}
     for issue in identity_issues:
         issue["date"] = dates.get(str(issue.get("gameId")))
     result = {"checkedAt": now.isoformat(), "source": URL,
               "candidateCount": len(candidates), "matchedCount": len(matches),
               "gameIdentityIssues": identity_issues,
+              "confirmationDiagnostics": confirmation_diagnostics,
               "matches": matches, "unmatched": [c for c in candidates if not any(
                   m["team"] == c["team"] and m["goalie"] == c["goalie"] and
                   m["opponent"] == c["opponent"] and m["venue"] == c["venue"]
