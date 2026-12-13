@@ -30,6 +30,24 @@ END $$;
 
 DO $$ BEGIN IF has_function_privilege('anon','public.core43_v2_archive_guard()','EXECUTE') OR has_function_privilege('authenticated','public.core43_v2_archive_guard()','EXECUTE') THEN RAISE EXCEPTION 'guard exposed'; END IF; END $$;
 
+-- Exercise the migration using the same initial table grants as production.
+GRANT SELECT, INSERT, TRUNCATE ON public.nhl_core43_shadow_capture_archive TO service_role;
+\i supabase/migrations/20261213200223_core43_archive_revoke_truncate.sql
+BEGIN;
+SET LOCAL ROLE service_role;
+LOCK TABLE public.nhl_core43_shadow_capture_archive IN ROW EXCLUSIVE MODE;
+DO $acl_test$
+BEGIN
+ IF public.core43_v2_archive_guard() IS DISTINCT FROM true THEN
+  RAISE EXCEPTION 'service role cannot verify the archive guard';
+ END IF;
+ IF has_table_privilege('public.nhl_core43_shadow_capture_archive', 'TRUNCATE') THEN
+  RAISE EXCEPTION 'service role can still truncate the archive';
+ END IF;
+END;
+$acl_test$;
+ROLLBACK;
+
 DO $rpc_test$
 DECLARE r jsonb;
 BEGIN
