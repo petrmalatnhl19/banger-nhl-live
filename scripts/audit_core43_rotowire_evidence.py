@@ -83,6 +83,19 @@ def main():
     if diagnostic.is_file():
         source = json.loads(diagnostic.read_text(encoding="utf-8"))
         counts["source_labels"] = audit_source_labels(source, data)
+        if "confirmationDiagnostics" in source:
+            rows = source["confirmationDiagnostics"]
+            reason_counts = {}
+            attempt_counts = {}
+            for row in rows:
+                if row["status"] != "rejected":
+                    continue
+                reason = row["reason"]
+                reason_counts[reason] = reason_counts.get(reason, 0) + 1
+                for reason in {r for attempt in row["attempts"] for r in attempt["reasons"]}:
+                    attempt_counts[reason] = attempt_counts.get(reason, 0) + 1
+            counts["confirmation_rejection_reasons"] = reason_counts
+            counts["confirmation_article_rejection_reasons"] = attempt_counts
     print("CORE 4.3 RotoWire evidence provenance: " + json.dumps(counts, sort_keys=True))
     summary = Path(__import__("os").environ.get("GITHUB_STEP_SUMMARY", ""))
     if summary.is_file():
