@@ -365,3 +365,66 @@ test('real workerd: lineup dispatch is gated separately and shares no public-job
     assert.equal((await mf().dispatchFetch('https://public-nhl-coordinator.invalid/lineup-refresh',{method:'POST'})).status,404);
   });
 });
+
+test('lineup refresh regenerates only the exact overdue data PR behind main after green checks', async () => {
+  const started = Date.parse('2026-12-13T00:00:00Z');
+  let now = started, stored, posts = 0, checksReady = false, changeHead = false, active = false;
+  const stamp = time => new Date(time).toISOString();
+  const head = 'c'.repeat(40);
+  const pr = { number: 726, body: 'Source workflow run: 1234',
+    head: { ref: 'automation/refresh-nhl-lineups', repo: { full_name: REPO }, sha: head },
+    base: { ref: 'main', repo: { full_name: REPO } }, state: 'open', draft: false,
+    merged: false, mergeable_state: 'behind' };
+  const read = async path => {
+    if (path.includes('/workflows/lineups.yml/runs')) {
+      return { total_count: +active, workflow_runs: active ? [{}] : [] };
+    }
+    if (path.startsWith('/pulls?')) {
+      if (path.includes('state=open')) {
+        return stored?.pending ? [changeHead ? { ...pr, head: { ...pr.head, sha: 'd'.repeat(40) } } : pr] : [];
+      }
+      return [pr];
+    }
+    if (path === '/actions/runs/1234') {
+      return { id: 1234, event: 'workflow_dispatch', run_attempt: 1, head_branch: 'main',
+        path: '.github/workflows/lineups.yml', actor: { id: ACTOR }, triggering_actor: { id: ACTOR },
+        repository: { full_name: REPO }, head_repository: { full_name: REPO }, created_at: stamp(started),
+        status: 'completed', conclusion: 'success' };
+    }
+    if (path === '/commits/' + head + '/check-runs?per_page=100') {
+      const rows = ['frontend-smoke', 'browser-smoke'].map(name => ({
+        name, status: 'completed', conclusion: 'success', app: { slug: 'github-actions' },
+      }));
+      return { total_count: rows.length, check_runs: checksReady ? rows : rows.slice(0, 1) };
+    }
+    assert.equal(path, '/pulls/726');
+    return pr;
+  };
+  const storage = {
+    get: async () => structuredClone(stored),
+    put: async (_, value) => { stored = structuredClone(value); },
+  };
+  const send = async () => Response.json({ workflow_run_id: 1234 + posts++ });
+  const tick = () => lineupRefreshTick({
+    observation: { state: 'stale', checkedAt: stamp(now), feeds: Object.fromEntries(
+      ['lineups', 'starters', 'goalieCheck'].map(key => [key, { timestamp: stamp(started - 30 * MIN) }]),
+    ) }, read, send, storage, actorId: ACTOR, clock: () => now,
+  });
+
+  assert.equal((await tick()).status, 'acknowledged');
+  now += 4 * MIN;
+  assert.equal((await tick()).status, 'awaiting_publication');
+  now += MIN;
+  assert.equal((await tick()).reason, 'lineup_recovery_checks_unverified');
+  assert.equal(stored.pending.runId, 1234);
+  checksReady = true;
+  changeHead = true;
+  assert.equal((await tick()).reason, 'lineup_recovery_pr_changed');
+  changeHead = false;
+  active = true;
+  assert.equal((await tick()).reason, 'lineup_run_active');
+  active = false;
+  assert.deepEqual(await tick(), { status: 'acknowledged', runId: 1235, replacedRunId: 1234, pr: 726 });
+  assert.equal(stored.pending.runId, 1235);
+  assert.equal(posts, 2);
+});

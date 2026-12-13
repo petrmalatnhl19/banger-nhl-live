@@ -117,7 +117,7 @@ export class PublicNHLCoordinator {
     try{
       const {scheduledTime,observation}=await request.json();
       if(!tickValid(scheduledTime,Date.now()))return Response.json(unavailable('invalid_or_delayed_tick'));
-      const read=createReader(this.env.GITHUB_READ_TOKEN);
+      const read=createReader(this.env.GITHUB_READ_TOKEN,undefined,this.env.GITHUB_PUBLIC_CHECKS_TOKEN);
       const send=({path,body})=>fetch(API+path,{
         method:'POST',redirect:'manual',signal:AbortSignal.timeout(10_000),
         headers:{Authorization:'Bearer '+this.env.GITHUB_DISPATCH_TOKEN,Accept:'application/vnd.github+json',
