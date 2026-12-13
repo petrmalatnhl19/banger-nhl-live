@@ -1,12 +1,13 @@
 {
-  "generatedAt": "2026-12-13T05:11:27.299939+00:00",
+  "generatedAt": "2026-12-13T05:46:28.928856+00:00",
   "totalTeams": 32,
   "withProjectedLines": 32,
-  "currentProjections": 25,
+  "currentProjections": 24,
   "needsFreshProjection": [
     "avalanche",
     "canucks",
     "flames",
+    "flyers",
     "islanders",
     "kraken",
     "lightning",
@@ -17,6 +18,7 @@
     "avalanche",
     "canucks",
     "flames",
+    "flyers",
     "islanders",
     "kraken",
     "lightning",
@@ -214,11 +216,11 @@
         "automatic",
         "archive"
       ],
-      "currentProjection": true,
+      "currentProjection": false,
       "publishedAt": "2026-12-11T17:19:24.755000+00:00",
       "source": "https://www.nhl.com/news/calgary-flames-philadelphia-flyers-game-preview-december-11-2026",
-      "needsFreshProjection": false,
-      "status": "recent_verified",
+      "needsFreshProjection": true,
+      "status": "older_verified",
       "specialTeams": {
         "powerplayVerified": false,
         "penaltykillVerified": false
