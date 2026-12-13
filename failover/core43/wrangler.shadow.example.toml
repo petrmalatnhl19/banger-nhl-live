@@ -1,15 +1,11 @@
-# Dedicated read-only shadow monitor configuration.
-# Deploy only to core43-watchdog-shadow; no import dispatch or archive writes.
+# Deploy only to core43-watchdog-shadow. Production scheduler switches are
+# managed in the dashboard. With no switches the code fails closed.
 name = "core43-watchdog-shadow"
 main = "worker.mjs"
 compatibility_date = "2026-07-30"
 workers_dev = false
 preview_urls = false
-[vars]
-MODE = "shadow"
-CORE43_DEEP_OBSERVATION = "yes"
-CORE43_FAILOVER_ENABLED = "no"
-CORE43_FAILOVER_POLICY = ""
+keep_vars = true
 [triggers]
 crons = ["*/15 * * * *"]
 [observability]

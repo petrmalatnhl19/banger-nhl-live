@@ -25,7 +25,9 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-        run: python scripts/archive_core43_rotowire_observations.py
+        run: |
+          python scripts/ingest_core43_goalie_identities.py --nhl-rosters
+          python scripts/archive_core43_rotowire_observations.py
       - name: Produce archived source freshness receipt
         if: github.ref == 'refs/heads/main'
         run: |
