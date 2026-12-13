@@ -1,7 +1,7 @@
 "use strict";
 // Scheduled read-only monitoring of frozen CORE 4.1 / CORE 4.2 forecasts.
 // No database writes, no new predictions, no secrets in output.
-const {readTable}=require("./monitor_core43_revisions.cjs");
+const {readAll}=require("./monitor_core43_revisions.cjs");
 function summarize({schedules=[],predictions=[],now}){
  const t=Date.parse(now);if(!Number.isFinite(t))throw Error("invalid_asof");
  const byGame=new Map();
@@ -43,8 +43,8 @@ async function main(){
  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)||!key)throw Error("missing_server_credentials");
  const now=new Date().toISOString();
  const [schedules,predictions]=await Promise.all([
-  readTable(url,key,"nhl_core43_schedule_snapshots","select=game_id,kickoff_at,away_team,home_team&limit=1000"),
-  readTable(url,key,"nhl_prediction_archive","select=game_id,away_team,home_team,core41_predicted_at,core41_away,core41_home,core41_factors,core42_predicted_at,core42_away,core42_home,core42_factors&limit=1000")
+  readAll(url,key,"nhl_core43_schedule_snapshots","select=game_id,kickoff_at,away_team,home_team&kickoff_at=gt."+encodeURIComponent(now)+"&fetched_at=lte."+encodeURIComponent(now),"game_id.asc,fetched_at.asc"),
+  readAll(url,key,"nhl_prediction_archive","select=game_id,away_team,home_team,core41_predicted_at,core41_away,core41_home,core41_factors,core42_predicted_at,core42_away,core42_home,core42_factors","game_id.asc")
  ]);
  const report=summarize({schedules,predictions,now});
  console.log(JSON.stringify(report,null,2));
@@ -53,4 +53,4 @@ async function main(){
  if(report.blocked>0)process.exitCode=1;
 }
 if(require.main===module)main().catch(e=>{console.error(e.message);process.exitCode=1;});
-module.exports={summarize};
+module.exports={summarize,readAll};
