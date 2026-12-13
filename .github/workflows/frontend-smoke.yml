@@ -471,10 +471,10 @@ jobs:
       - name: Test application startup in Chromium
         run: node .github/scripts/browser-smoke.cjs
       - name: Test unified fan navigation on mobile and desktop
-        if: github.event_name == 'pull_request' && (github.event.pull_request.number == 534 || startsWith(github.head_ref, 'consolidation/') || github.head_ref == 'fix/analytics-dashboard-core-trends')
+        if: github.event_name == 'pull_request' && (github.event.pull_request.number == 534 || startsWith(github.head_ref, 'consolidation/') || github.head_ref == 'fix/analytics-dashboard-core-trends' || github.head_ref == 'fix/analytics-dashboard-02-comparison')
         run: node .github/scripts/browser-unified-fan-navigation.cjs
       - name: Upload unified fan navigation screenshots
-        if: always() && github.event_name == 'pull_request' && (github.event.pull_request.number == 534 || startsWith(github.head_ref, 'consolidation/') || github.head_ref == 'fix/analytics-dashboard-core-trends')
+        if: always() && github.event_name == 'pull_request' && (github.event.pull_request.number == 534 || startsWith(github.head_ref, 'consolidation/') || github.head_ref == 'fix/analytics-dashboard-core-trends' || github.head_ref == 'fix/analytics-dashboard-02-comparison')
         uses: actions/upload-artifact@v4
         with:
           name: unified-nav-screenshots

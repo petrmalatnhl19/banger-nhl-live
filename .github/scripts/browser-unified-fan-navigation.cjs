@@ -160,6 +160,21 @@ async function checkNativeAnalyst(browser){
   assert.match(await core.locator('.core-chart-meta').innerText(),/260 zápasů/);
   await core.locator('#coreTrendModel').selectOption('CORE 4.1');
   assert.match(await core.locator('.core-chart-meta').innerText(),/100,0 %/);
+  const comparison=core.locator('[data-core-comparison]');
+  await comparison.locator('svg').waitFor();
+  assert.equal(await comparison.locator('.core-compare-legend>div').count(),2);
+  assert.deepEqual(await comparison.locator('.core-compare-legend strong').allTextContents(),['100,0 %','0,0 %']);
+  await comparison.locator('[data-compare-control="metric"][data-compare-value="mae"]').click();
+  assert.deepEqual(await comparison.locator('.core-compare-legend strong').allTextContents(),['0,000','1,000']);
+  await comparison.locator('[data-compare-control="window"][data-compare-value="20"]').click();
+  assert.match(await comparison.innerText(),/není dostatek ověřených údajů/);
+  assert.equal(await comparison.locator('svg').count(),0);
+  await comparison.locator('[data-compare-control="window"][data-compare-value="0"]').click();
+  await comparison.locator('[data-compare-control="scope"][data-compare-value="all"]').click();
+  assert.equal(await comparison.locator('[data-compare-control="scope"][data-compare-value="all"]').getAttribute('aria-pressed'),'true');
+  assert.match(await comparison.innerText(),/Vlastní vzorky se mohou lišit/);
+  assert.ok(await comparison.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'comparison fits viewport');
+
   failCore=true;
   await core.locator('[data-core-refresh]').click();
   await core.getByText('Přehled se nepodařilo načíst:',{exact:false}).waitFor();
