@@ -50,6 +50,13 @@ function calculate(archive,schedules,options={}){
   }
  }
  if(options.includeComparison){
+  // Never claim a paired sample if a source repeats a game/model.
+  const seen=new Set();
+  for(const sample of samples){
+   const key=sample.model+'/'+sample.id;
+   if(seen.has(key)){result.comparison=null;return result}
+   seen.add(key);
+  }
   result.comparison={};
   for(const scope of ["all","paired"]){
    result.comparison[scope]={};
