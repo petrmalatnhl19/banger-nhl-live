@@ -1,12 +1,13 @@
 {
-  "generatedAt": "2026-12-13T04:46:43.331782+00:00",
+  "generatedAt": "2026-12-13T05:11:27.299939+00:00",
   "totalTeams": 32,
   "withProjectedLines": 32,
-  "currentProjections": 26,
+  "currentProjections": 25,
   "needsFreshProjection": [
     "avalanche",
     "canucks",
     "flames",
+    "islanders",
     "kraken",
     "lightning",
     "maple leafs"
@@ -16,6 +17,7 @@
     "avalanche",
     "canucks",
     "flames",
+    "islanders",
     "kraken",
     "lightning",
     "maple leafs"
@@ -260,11 +262,11 @@
         "automatic",
         "archive"
       ],
-      "currentProjection": true,
+      "currentProjection": false,
       "publishedAt": "2026-12-11T17:05:00+00:00",
       "source": "https://www.nhl.com/news/new-york-islanders-carolina-hurricanes-game-preview-december-11-2026",
-      "needsFreshProjection": false,
-      "status": "recent_verified",
+      "needsFreshProjection": true,
+      "status": "older_verified",
       "specialTeams": {
         "powerplayVerified": false,
         "penaltykillVerified": false
