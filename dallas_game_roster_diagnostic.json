@@ -1,14 +1,17 @@
 {
-  "checkedAt": "2026-12-13T06:36:23.411936+00:00",
+  "checkedAt": "2026-12-13T07:30:09.974061+00:00",
   "team": "DAL",
   "scope": "Recent completed NHL games; historical evidence only",
   "players": {
     "Trey Taylor": {
       "appearedInGames": [],
-      "checkedGames": 8
+      "checkedGames": 6
     }
   },
-  "errors": [],
+  "errors": [
+    "game 2026020457: TimeoutError",
+    "game 2026020424: TimeoutError"
+  ],
   "gamesInspected": 8,
   "nameFieldDiagnostics": {
     "sampleNames": [
