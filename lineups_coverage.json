@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-13T08:21:35.752162+00:00",
+  "generatedAt": "2026-12-13T08:46:51.265992+00:00",
   "totalTeams": 32,
   "withProjectedLines": 32,
-  "currentProjections": 24,
+  "currentProjections": 23,
   "needsFreshProjection": [
     "avalanche",
     "canucks",
@@ -11,7 +11,8 @@
     "islanders",
     "kraken",
     "lightning",
-    "maple leafs"
+    "maple leafs",
+    "sharks"
   ],
   "missing": [],
   "olderVerified": [
@@ -22,7 +23,8 @@
     "islanders",
     "kraken",
     "lightning",
-    "maple leafs"
+    "maple leafs",
+    "sharks"
   ],
   "manualSnapshots": [],
   "freshnessDefinition": "Publication within 36h; not a confirmed next-game lineup",
@@ -506,11 +508,11 @@
         "automatic",
         "archive"
       ],
-      "currentProjection": true,
+      "currentProjection": false,
       "publishedAt": "2026-12-11T20:22:00+00:00",
       "source": "https://www.nhl.com/news/los-angeles-kings-san-jose-sharks-game-preview-december-11-2026",
-      "needsFreshProjection": false,
-      "status": "recent_verified",
+      "needsFreshProjection": true,
+      "status": "older_verified",
       "specialTeams": {
         "powerplayVerified": false,
         "penaltykillVerified": false
