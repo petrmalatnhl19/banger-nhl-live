@@ -1,39 +1,19 @@
 {
-  "checkedAt": "2026-12-13T07:30:09.974061+00:00",
+  "checkedAt": "2026-12-13T07:58:02.241980+00:00",
   "team": "DAL",
   "scope": "Recent completed NHL games; historical evidence only",
   "players": {
     "Trey Taylor": {
       "appearedInGames": [],
-      "checkedGames": 6
+      "checkedGames": 0
     }
   },
   "errors": [
-    "game 2026020457: TimeoutError",
-    "game 2026020424: TimeoutError"
+    "schedule: TimeoutError"
   ],
-  "gamesInspected": 8,
+  "gamesInspected": 0,
   "nameFieldDiagnostics": {
-    "sampleNames": [
-      {
-        "default": "O. Bäck"
-      },
-      {
-        "default": "J. Benn"
-      },
-      {
-        "default": "D. Perron"
-      },
-      {
-        "default": "S. Steel"
-      },
-      {
-        "default": "J. Robertson"
-      },
-      {
-        "default": "J. Kiviranta"
-      }
-    ],
+    "sampleNames": [],
     "missingNameEntries": 0
   },
   "note": "Never automatically approve a projected line based only on historical participation."
