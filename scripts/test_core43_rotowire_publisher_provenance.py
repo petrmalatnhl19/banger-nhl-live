@@ -128,6 +128,42 @@ class PublishedReportTests(unittest.TestCase):
                 self.assertIsNone(match_report({**article, "about": {"name": "Other Goalie"}}, row, [opponent], observed))
                 self.assertIsNone(match_report(article, row, [opponent], datetime.datetime.fromisoformat(row["startTimeUTC"])))
 
+    def test_crease_announcement_with_the_athletic_reporter_credit(self):
+        # Synthetic regression for the December 13 home-crease wording.
+        # These clocks are fixtures, not a reconstruction of actual evidence.
+        row = {"goalie": "Example Allen", "status": "confirmed",
+               "venue": "home", "date": "2026-12-13",
+               "startTimeUTC": "2026-12-13T23:00:00Z"}
+        wording = "Allen will patrol the home crease against Columbus on Sunday, Alex Reporter of The Athletic reports."
+        article = {"about": {"name": "Example Allen"},
+                   "datePublished": "2026-12-13T20:00:00Z",
+                   "dateModified": "2026-12-13T20:00:00Z",
+                   "description": wording}
+        observed = datetime.datetime.fromisoformat("2026-12-13T21:00:00Z")
+        result = match_report(article, row, ["Blue Jackets", "Columbus"], observed)
+        self.assertIsNotNone(result)
+        self.assertEqual(result["sourcePublishedAt"], "2026-12-13T20:00:00Z")
+        self.assertEqual(result["confirmationEvidence"], wording)
+        for old, new in (("will patrol", "may patrol"),
+                         ("home crease", "road crease"),
+                         ("Columbus", "Buffalo"), ("Sunday", "Monday"),
+                         ("The Athletic reports", "The Athletic speculates")):
+            with self.subTest(old=old, new=new):
+                self.assertIsNone(match_report(
+                    {**article, "description": wording.replace(old, new)},
+                    row, ["Blue Jackets", "Columbus"], observed))
+        for override in ({"about": {"name": "Other Allen"}},
+                         {"datePublished": None},
+                         {"datePublished": "2026-12-13T22:00:00Z"},
+                         {"dateModified": "2026-12-13T20:01:00Z"}):
+            with self.subTest(override=override):
+                self.assertIsNone(match_report({**article, **override}, row,
+                                              ["Blue Jackets", "Columbus"], observed))
+        self.assertIsNone(match_report(article, {**row, "status": "projected"},
+                                      ["Blue Jackets", "Columbus"], observed))
+        self.assertIsNone(match_report(article, row, ["Blue Jackets", "Columbus"],
+                                      datetime.datetime.fromisoformat(row["startTimeUTC"])))
+
     def test_day_before_announcement_with_schedule_city(self):
         row = {"goalie": "Daniil Tarasov", "status": "confirmed", "venue": "home", "date": "2026-11-25",
                "startTimeUTC": "2026-11-26T00:30:00Z"}
