@@ -28,14 +28,24 @@ async function readTable(url,key,table,query,fetchImpl=fetch){
  if(!response.ok)throw Error("read_failed_"+table+"_"+response.status);
  return response.json();
 }
+async function readAll(url,key,table,query,order,fetchImpl=fetch){
+ const all=[];
+ for(let offset=0;offset<100000;offset+=500){
+  const rows=await readTable(url,key,table,query+"&order="+order+"&limit=500&offset="+offset,fetchImpl);
+  if(!Array.isArray(rows)||rows.length>500)throw Error("invalid_page_"+table);
+  all.push(...rows);
+  if(rows.length<500)return all;
+ }
+ throw Error("pagination_limit_"+table);
+}
 async function main(){
  const url=(process.env.SUPABASE_URL||"").replace(/\/$/,""),key=process.env.SUPABASE_SERVICE_ROLE_KEY;
  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)||!key)throw Error("missing_server_credentials");
  const now=new Date().toISOString();
  const [predictions,schedules,evidence]=await Promise.all([
-  readTable(url,key,"nhl_prediction_archive","select=game_id,away_team,home_team,core41_predicted_at&core41_predicted_at=not.is.null&limit=1000"),
-  readTable(url,key,"nhl_core43_schedule_snapshots","select=game_id,away_team,home_team,kickoff_at&kickoff_at=gt."+encodeURIComponent(now)+"&limit=1000"),
-  readTable(url,key,"core43_verified_starter_evidence","select=game_id,team_code,goalie_id,evidence_status,source_name,source_url,source_published_at,verified_at&verified_at=lte."+encodeURIComponent(now)+"&limit=1000")
+  readAll(url,key,"nhl_prediction_archive","select=game_id,away_team,home_team,core41_predicted_at&core41_predicted_at=not.is.null","game_id.asc"),
+  readAll(url,key,"nhl_core43_schedule_snapshots","select=game_id,away_team,home_team,kickoff_at&kickoff_at=gt."+encodeURIComponent(now)+"&fetched_at=lte."+encodeURIComponent(now),"game_id.asc,fetched_at.asc"),
+  readAll(url,key,"core43_verified_starter_evidence","select=game_id,team_code,goalie_id,evidence_status,source_name,source_url,source_published_at,verified_at&verified_at=lte."+encodeURIComponent(now),"id.asc")
  ]);
  const active=new Set(schedules.map(s=>String(s.game_id)));
  const results=evaluateCandidates({predictions:predictions.filter(p=>active.has(String(p.game_id))),schedules,evidence,now});
@@ -43,4 +53,4 @@ async function main(){
   results},null,2));
 }
 if(require.main===module)main().catch(e=>{console.error(e.message);process.exitCode=1;});
-module.exports={evaluateCandidates,readTable};
+module.exports={evaluateCandidates,readTable,readAll};
