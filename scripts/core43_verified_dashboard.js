@@ -10,6 +10,8 @@ function calculate(archive,schedules,options={}){
   else map.set(id,s);
  }
  const samples=[];
+ const archiveCounts=new Map();
+ if(options.includeHistory)for(const a of archive){if(a?.game_id!=null){const id=String(a.game_id);archiveCounts.set(id,(archiveCounts.get(id)||0)+1)}}
  for(const a of archive){
   if(!a||a.status!=="final"||!Number.isInteger(a.actual_away)||!Number.isInteger(a.actual_home)||a.actual_away===a.actual_home)continue;
   const id=String(a.game_id),s=map.get(id);
@@ -20,7 +22,7 @@ function calculate(archive,schedules,options={}){
    const at=a[model+"_predicted_at"],away=a[model+"_away"],home=a[model+"_home"];
    if(typeof at!=="string"||!Number.isFinite(Date.parse(at))||Date.parse(at)>=kickoff||
       typeof away!=="number"||typeof home!=="number"||!Number.isFinite(away)||!Number.isFinite(home))continue;
-   samples.push({id,model,kickoff,win:away===home?null:(away>home)===(a.actual_away>a.actual_home),
+   samples.push({id,model,kickoff,...(options.includeHistory?{awayTeam:a.away_team,homeTeam:a.home_team,actualAway:a.actual_away,actualHome:a.actual_home,predictedAway:away,predictedHome:home,predictedAt:at}:{}),win:away===home?null:(away>home)===(a.actual_away>a.actual_home),
     error:(Math.abs(away-a.actual_away)+Math.abs(home-a.actual_home))/2});
   }
  }
@@ -48,6 +50,16 @@ function calculate(archive,schedules,options={}){
     result.trend.push({model:label,games:i+1,calls,correct,winner_accuracy_pct:calls?100*correct/calls:null,goal_mae:error/(i+1),verified:true});
    });
   }
+ }
+ if(options.includeHistory){
+  const games=new Map();
+  for(const s of samples){
+   if(archiveCounts.get(s.id)!==1)continue;
+   if(!games.has(s.id))games.set(s.id,{id:s.id,kickoff:s.kickoff,awayTeam:s.awayTeam,homeTeam:s.homeTeam,actualAway:s.actualAway,actualHome:s.actualHome,models:{}});
+   games.get(s.id).models[s.model]={away:s.predictedAway,home:s.predictedHome,predictedAt:s.predictedAt,win:s.win,error:s.error};
+  }
+  result.history=[...games.values()].sort((a,b)=>b.kickoff-a.kickoff||b.id.localeCompare(a.id,"en",{numeric:true}));
+  result.historyExcludedDuplicates=[...archiveCounts.values()].filter(n=>n>1).length;
  }
  if(options.includeComparison){
   // Never claim a paired sample if a source repeats a game/model.
