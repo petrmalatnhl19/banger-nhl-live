@@ -200,3 +200,17 @@ body.fan-native:has(>.analysis-panel){overflow:hidden}
 @media(min-width:761px){#fan-expanded-stats .adv-section-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 .compat-footer{display:block;margin-top:8px}.compat-footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:8px 0}
+
+/* Native analytics dashboard: compact navigation before match analysis. */
+.fan-native .analyst-tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
+.fan-native .analyst-tools-grid>button{display:flex;align-items:center;gap:7px;padding:9px 7px;border:1px solid #477f9b;border-radius:9px;background:#102e43b8;color:#e3f3fb;font-size:12px;min-width:0;min-height:44px;text-align:left;white-space:normal}
+.fan-native .analyst-tools-grid>button>span{flex-shrink:0}
+.fan-native .analyst-tools-open{display:block;width:100%;min-height:44px;font-size:13px;font-weight:750}
+.fan-native .fan-analyst-view .analyst-list-card{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:9px}
+.fan-native .fan-analyst-view .analyst-list-card .analyst-teams,.fan-native .fan-analyst-view .analyst-list-card p{grid-column:1/-1}
+.fan-native .fan-analyst-view .analyst-list-card p{margin:0 0 3px}
+.fan-native .fan-analyst-view .analyst-list-card button{min-width:0;min-height:44px;padding:6px 3px;white-space:normal;overflow-wrap:anywhere;line-height:1.25;font-size:11px}
+.fan-native #corePerformancePanel .core-history-title{margin:16px 0 5px;font-size:15px;color:#d9effa}
+.fan-native #corePerformancePanel .core-chart select{max-width:none;min-height:44px}
+.fan-native #corePerformancePanel .core-tabs button{min-height:44px;font-size:12px}
+@media(min-width:761px){.fan-native .analyst-tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}

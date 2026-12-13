@@ -1,7 +1,7 @@
 /* CORE 4.1/4.2 verified accuracy, read-only. Never use unverified archive-only results. */
 (function(root){
 "use strict";
-function calculate(archive,schedules){
+function calculate(archive,schedules,options={}){
  const map=new Map(),conflicts=new Set();
  for(const s of schedules){
   if(!s||s.game_id==null)continue;
@@ -20,7 +20,7 @@ function calculate(archive,schedules){
    const at=a[model+"_predicted_at"],away=a[model+"_away"],home=a[model+"_home"];
    if(typeof at!=="string"||!Number.isFinite(Date.parse(at))||Date.parse(at)>=kickoff||
       typeof away!=="number"||typeof home!=="number"||!Number.isFinite(away)||!Number.isFinite(home))continue;
-   samples.push({id,model,win:away===home?null:(away>home)===(a.actual_away>a.actual_home),
+   samples.push({id,model,kickoff,win:away===home?null:(away>home)===(a.actual_away>a.actual_home),
     error:(Math.abs(away-a.actual_away)+Math.abs(home-a.actual_home))/2});
   }
  }
@@ -34,8 +34,22 @@ function calculate(archive,schedules){
   return {games:data.length,calls:calls.length,correct:calls.filter(s=>s.win).length,
    mae:data.length?data.reduce((sum,s)=>sum+s.error,0)/data.length:null};
  };
- return {core41:metrics("core41",false),core42:metrics("core42",false),
+ const result={core41:metrics("core41",false),core42:metrics("core42",false),
   paired41:metrics("core41",true),paired42:metrics("core42",true),pairedGames:paired.size};
+ // Reuse precisely the same validated samples for the optional cumulative chart.
+ if(options.includeTrend){
+  result.trend=[];
+  for(const [model,label] of [["core41","CORE 4.1"],["core42","CORE 4.2"]]){
+   const rows=samples.filter(s=>s.model===model).sort((a,b)=>a.kickoff-b.kickoff||a.id.localeCompare(b.id,"en",{numeric:true}));
+   let calls=0,correct=0,error=0;
+   rows.forEach((s,i)=>{
+    if(s.win!==null){calls++;if(s.win)correct++}
+    error+=s.error;
+    result.trend.push({model:label,games:i+1,calls,correct,winner_accuracy_pct:calls?100*correct/calls:null,goal_mae:error/(i+1),verified:true});
+   });
+  }
+ }
+ return result;
 }
 function mount(){
  const panel=document.querySelector(".analyst-accuracy-panel .analyst-fold-body");

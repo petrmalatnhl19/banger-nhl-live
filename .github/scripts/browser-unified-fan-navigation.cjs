@@ -112,7 +112,16 @@ async function checkNativeAnalyst(browser){
     if(failCore)return r.fulfill({status:503,json:{}});
     return r.fulfill({json:[{model:'CORE 3.0',games:path.endsWith('/nhl_core_model_accuracy')?8:4,winner_accuracy_pct:50,goal_mae:1.2}]});
    }
-   if(path.endsWith('/nhl_core_model_trend'))return r.fulfill({json:[{model:'CORE 3.0',games:1,winner_accuracy_pct:50},{model:'CORE 3.0',games:2,winner_accuracy_pct:50}]});
+   if(path.endsWith('/nhl_core_model_trend')){
+    const q=new URL(r.request().url()).searchParams;
+    const rows=['CORE 3.0','CORE 3.1','CORE 3.2','CORE 3.3','CORE 4.0'].flatMap(model=>Array.from({length:260},(_,i)=>({model,games:i+1,winner_accuracy_pct:50})));
+    const offset=Number(q.get('offset')||0),limit=Number(q.get('limit')||1000);
+    return r.fulfill({json:rows.slice(offset,offset+limit)});
+   }
+   if(path.endsWith('/nhl_prediction_archive')&&new URL(r.request().url()).searchParams.get('select')?.includes('core41_predicted_at,core42_away')){
+    return r.fulfill({json:[{game_id:987654321,status:'final',away_team:'DAL',home_team:'BOS',actual_away:3,actual_home:2,core41_away:3,core41_home:2,core41_predicted_at:'2026-11-09T19:00:00Z',core42_away:1,core42_home:2,core42_predicted_at:'2026-11-09T19:00:00Z'}]});
+   }
+   if(path.endsWith('/nhl_core43_public_schedule_evidence'))return r.fulfill({json:[{game_id:987654321,away_team:'DAL',home_team:'BOS',kickoff_at:'2026-11-09T20:00:00Z'}]});
    return r.fulfill({json:[]});
   });
   await page.route('**/v1/club-schedule-season/**',r=>r.fulfill({json:{games:[]}}));
@@ -142,6 +151,15 @@ async function checkNativeAnalyst(browser){
   assert.equal(await core.locator('[data-core-body] tbody tr td').nth(1).textContent(),'8');
   assert.equal(await core.locator('[data-core-mode="all"]').getAttribute('aria-pressed'),'true');
   await core.locator('[data-core-trend] svg').waitFor();
+  assert.ok(await core.evaluate(el=>!!(el.compareDocumentPosition(document.querySelector('.analyst-tools-grid'))&Node.DOCUMENT_POSITION_FOLLOWING)));
+  assert.ok(await page.locator('.analyst-tools-grid').evaluate(el=>!!(el.compareDocumentPosition(document.querySelector('.fan-analyst-view'))&Node.DOCUMENT_POSITION_FOLLOWING)));
+  assert.equal(await page.locator('.analyst-tools-grid>button[data-analytics-section]').count(),6);
+  assert.deepEqual(await core.locator('#coreTrendModel option').evaluateAll(nodes=>nodes.map(el=>el.value)),['CORE 3.0','CORE 3.1','CORE 3.2','CORE 3.3','CORE 4.0','CORE 4.1','CORE 4.2']);
+  assert.equal(await core.locator('#coreTrendModel').inputValue(),'CORE 4.2');
+  await core.locator('#coreTrendModel').selectOption('CORE 4.0');
+  assert.match(await core.locator('.core-chart-meta').innerText(),/260 zápasů/);
+  await core.locator('#coreTrendModel').selectOption('CORE 4.1');
+  assert.match(await core.locator('.core-chart-meta').innerText(),/100,0 %/);
   failCore=true;
   await core.locator('[data-core-refresh]').click();
   await core.getByText('Přehled se nepodařilo načíst:',{exact:false}).waitFor();
@@ -207,9 +225,9 @@ async function checkNativeAnalyst(browser){
   assert.equal(await page.locator('footer [data-classic-compat]').count(),1);
   assert.equal(await page.locator('#panel [data-legacy-analytics]').count(),0);
   console.log('NATIVE ANALYST PASS: same document list and full report, error/retry, focus, history, no classic navigation');
-  await page.locator('#panel [data-tab="advanced"]').click();
-  await page.locator('#fan-expanded-stats [data-adv-section]').first().waitFor();
-  assert.equal(expandedRequests,2,'one failed request, one successful request; re-entry reuses module');
+  await page.locator('#panel [data-analytics-section="defense"]').click();
+  await page.locator('#fan-expanded-stats [data-adv-section="defense"].selected').waitFor();
+  assert.equal(expandedRequests,2,'one failed request, one successful request; direct category entry reuses module');
   await page.locator('#panel [data-tab="analyst"]').click();
   await list.waitFor();
   assert.deepEqual(errors,[]);
