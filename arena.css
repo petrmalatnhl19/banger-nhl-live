@@ -214,3 +214,19 @@ body.fan-native:has(>.analysis-panel){overflow:hidden}
 .fan-native #corePerformancePanel .core-chart select{max-width:none;min-height:44px}
 .fan-native #corePerformancePanel .core-tabs button{min-height:44px;font-size:12px}
 @media(min-width:761px){.fan-native .analyst-tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* ANALYTICS 06: dated research snapshot, separate from production analytics. */
+.research-center{margin:12px 0;padding:13px;border:1px solid #71869d80;border-radius:15px;background:linear-gradient(145deg,#172b40,#091c2e);color:#e1edf8;min-width:0}
+.research-center h3{margin:0 0 5px;font-size:17px}
+.research-center p{margin:6px 0;color:#a9c5d8;font-size:12px;line-height:1.5}
+.research-center .research-label{font-weight:750;color:#c5d7ed}
+.research-fold{margin-top:7px;border:1px solid #56748d66;border-radius:8px;background:#0a1e2d}
+.research-fold>summary{cursor:pointer;min-height:44px;padding:8px;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;font-weight:750;color:#d4e5f6}
+.research-fold>summary::after{content:'+';font-size:17px}.research-fold[open]>summary::after{content:'−'}
+.research-body{padding:0 8px 10px;overflow-wrap:anywhere}
+.research-body h4{font-size:12px;margin:9px 0 4px;color:#d8e9f8}
+.research-table-wrap{width:100%;overflow-x:auto}
+.research-body table{width:100%;border-collapse:collapse;font-size:11px;table-layout:fixed;color:#d8e9f8}
+.research-body th,.research-body td{padding:6px 2px;text-align:right;border-bottom:1px solid #56748d55;overflow-wrap:anywhere}
+.research-body th:first-child,.research-body td:first-child{text-align:left;width:17%}
+.research-body a{display:inline-flex;align-items:center;min-height:44px;font-size:12px;color:#a8ddff;text-decoration:underline}
