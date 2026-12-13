@@ -1,6 +1,6 @@
 import unittest
 from html import escape
-from experimental_dailyfaceoff import parse, parse_lines
+from experimental_dailyfaceoff import parse, parse_lines, validate_roster
 
 OTT = """Ottawa Senators NHL Line Combinations
 Last updated: 2026-11-03T18:43:19.045Z
@@ -101,5 +101,52 @@ class DailyFaceoffPreviewTests(unittest.TestCase):
   lines=[s for s in OTT if s not in ("Samuel Ersson","Jonas Johansson")]
   result=parse_lines(lines,"OTT","https://example.test")
   self.assertEqual(result["status"],"incomplete_or_unrecognized")
+
+
+class SpecialTeamsRosterTests(unittest.TestCase):
+ def setUp(self):
+  self.result=parse_lines(OTT,"OTT","https://example.test")
+  self.roster={}
+  next_id=1
+  for field,group in (("forwards","forwards"),("defense","defensemen"),("goalies","goalies")):
+   self.roster[group]=[]
+   for unit in self.result[field]:
+    for name in unit if isinstance(unit,list) else [unit]:
+     first,last=name.split(" ",1)
+     self.roster[group].append({"id":next_id,"firstName":{"default":first},"lastName":{"default":last}})
+     next_id+=1
+ def check(self):
+  validate_roster(self.result,self.roster)
+  self.assertFalse(self.result["diagnostic"]["sourceReusePermissionVerified"])
+  self.assertIsNone(self.result["startingGoalie"])
+  return self.result["diagnostic"]["specialTeamsRosterValidation"]
+ def test_valid_units_have_unique_nhl_ids(self):
+  reports=self.check()
+  for field,size in (("powerplay",5),("penaltykill",4)):
+   self.assertEqual(reports[field]["status"],"validated")
+   self.assertEqual(len(reports[field]["playerIds"]),2)
+   self.assertTrue(all(len(set(unit))==size for unit in reports[field]["playerIds"]))
+  self.assertEqual(self.result["status"],"roster_validated_source_permission_pending")
+ def test_unknown_player_or_goalie_rejected(self):
+  self.result["powerplay"][0][0]="Unknown Skater"
+  self.result["penaltykill"][0][0]=self.result["goalies"][0]
+  reports=self.check()
+  self.assertEqual(reports["powerplay"]["status"],"rejected")
+  self.assertEqual(reports["penaltykill"]["status"],"rejected")
+  self.assertEqual(self.result["status"],"parsed_unverified_do_not_publish")
+ def test_duplicate_and_ambiguous_identity_rejected(self):
+  self.result["powerplay"][0][0]=self.result["powerplay"][0][1]
+  player=next(p for p in self.roster["forwards"] if p["firstName"]["default"]=="Shane")
+  self.roster["forwards"].append(dict(player,id=999))
+  reports=self.check()
+  self.assertEqual(reports["powerplay"]["status"],"rejected")
+  self.assertEqual(reports["penaltykill"]["status"],"rejected")
+ def test_missing_id_and_missing_units_not_verified(self):
+  player=next(p for p in self.roster["forwards"] if p["firstName"]["default"]=="Drake")
+  player.pop("id")
+  self.result["penaltykill"]=[]
+  reports=self.check()
+  self.assertEqual(reports["powerplay"]["status"],"rejected")
+  self.assertEqual(reports["penaltykill"],{"status":"missing","playerIds":[]})
 
 if __name__=="__main__":unittest.main()
