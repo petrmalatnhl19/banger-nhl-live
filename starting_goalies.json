@@ -1,17 +1,7 @@
 {
   "date": "2026-12-13",
-  "updatedAt": "2026-12-13T17:46:29.168453+00:00",
+  "updatedAt": "2026-12-13T18:11:26.474592+00:00",
   "teams": {
-    "CAR": {
-      "name": "Pyotr Kochetkov",
-      "status": "projected",
-      "date": "2026-12-13",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8481611",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-13T17:46:27.629960+00:00",
-      "gameId": 2026020527
-    },
     "CBJ": {
       "name": "Jet Greaves",
       "status": "projected",
@@ -19,11 +9,19 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8482982",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-13T17:46:27.629960+00:00",
+      "checkedAt": "2026-12-13T18:11:25.368470+00:00",
       "gameId": 2026020528
     }
   },
   "conflicts": [
+    {
+      "date": "2026-12-13",
+      "gameId": 2026020529,
+      "team": "TOR",
+      "specialist": "Anthony Stolarz",
+      "nhl": "Sergei Bobrovsky",
+      "nhlSource": "https://www.nhl.com/news/anaheim-ducks-toronto-maple-leafs-game-preview-december-13-2026"
+    },
     {
       "date": "2026-12-13",
       "team": "ANA",
@@ -55,14 +53,6 @@
       "reason": "cross_source_conflicting_goalies",
       "previous": "Andrei Vasilevskiy",
       "rotowire": "Dennis Hildeby"
-    },
-    {
-      "date": "2026-12-13",
-      "team": "TOR",
-      "gameId": 2026020529,
-      "reason": "cross_source_conflicting_goalies",
-      "previous": "Anthony Stolarz",
-      "rotowire": "Sergei Bobrovsky"
     },
     {
       "date": "2026-12-13",
