@@ -150,6 +150,7 @@ async function checkNativeAnalyst(browser){
   assert.match(await research.innerText(),/Nejde o živý monitoring/);
   assert.equal(await research.locator('details').count(),5);
   assert.equal(await research.locator('details[open]').count(),0);
+  assert.ok(await research.evaluate(el=>!!(document.querySelector('.fan-analyst-view').compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)),'match information precedes research');
   await research.locator('summary').nth(0).click();
   assert.equal(await research.locator('tbody tr').count(),10);
   assert.match(await research.innerText(),/928 z 1308/);
@@ -165,6 +166,10 @@ async function checkNativeAnalyst(browser){
   assert.match(await cards.nth(1).innerText(),/Produkční generace/);
   assert.match(await core.locator('.core-delta').innerText(),/-100,0 p\. b\./);
   assert.ok(await core.locator('.core-summary-grid').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'summary cards fit viewport');
+  const deepDive=core.locator('[data-core-deep-dive]');
+  assert.equal(await deepDive.getAttribute('open'),null,'technical charts are collapsed on fan entry');
+  assert.equal(await core.locator('[data-core-comparison]').isVisible(),false);
+  await deepDive.locator(':scope > summary').click();
   assert.equal(await core.locator('[data-core-history]').getAttribute('open'),null);
   const history=core.locator('[data-core-games]');
   assert.equal(await history.getAttribute('open'),null);
@@ -186,7 +191,7 @@ async function checkNativeAnalyst(browser){
   await history.locator('summary').click();
   assert.equal(await core.locator('[data-core-verified-details]').getAttribute('open'),null);
   await core.locator('[data-core-verified-details]>summary').click();
-  await core.locator('[data-core-verified] table').first().waitFor();
+  await core.locator('[data-core-verified-table] table').first().waitFor();
   await core.locator('[data-core-verified-details]>summary').click();
   await core.locator('[data-core-history]>summary').click();
   await core.locator('[data-core-body] tbody tr').waitFor();
@@ -208,6 +213,9 @@ async function checkNativeAnalyst(browser){
   const comparison=core.locator('[data-core-comparison]');
   await comparison.locator('svg').waitFor();
   assert.equal(await comparison.locator('.core-compare-legend>div').count(),2);
+  assert.equal(await comparison.locator('[data-core-series="CORE 4.1"]').count(),1);
+  assert.equal(await comparison.locator('[data-core-series="CORE 4.2"]').count(),1);
+  assert.equal(await comparison.locator('.core-compare-line.dashed').count(),1);
   assert.deepEqual(await comparison.locator('.core-compare-legend strong').allTextContents(),['100,0 %','0,0 %']);
   await comparison.locator('[data-compare-control="metric"][data-compare-value="mae"]').click();
   assert.deepEqual(await comparison.locator('.core-compare-legend strong').allTextContents(),['0,000','1,000']);
@@ -239,7 +247,9 @@ async function checkNativeAnalyst(browser){
   await cards.first().waitFor();
   await core.locator('[data-core-body] tbody tr').waitFor();
   assert.equal(await core.count(),1);
-  console.log('NATIVE CORE PERFORMANCE PASS: existing historical panel, mode, graph, verified view, error/retry');
+  await deepDive.locator(':scope > summary').click();
+  assert.equal(await core.locator('[data-core-comparison]').isVisible(),false);
+  console.log('NATIVE CORE PERFORMANCE PASS: fan-first summary, optional historical panel, mode, graph, verified view, error/retry');
   await list.locator('[data-game]').click();
   await page.locator('#liveArena .match-broadcast-score').waitFor();
   assert.match(await page.locator('#liveArena .arenascore').innerText(),new RegExp(game.awayTeam.abbrev));
