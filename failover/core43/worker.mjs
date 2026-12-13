@@ -4,7 +4,7 @@ import {inspectImportExecution} from './import-execution-observation.mjs';
 import {initDispatchLedger} from './dispatch-coordinator.mjs';
 import {inspectPendingAttempt} from './dispatch-reconciliation.mjs';
 import {assessReadiness} from './readiness-policy.mjs';
-import {runControlledTick} from './controlled-tick.mjs';
+import {dispatchModeEnabled,runControlledTick} from './controlled-tick.mjs';
 export const COOLDOWN = 30 * 60 * 1000;
 export const WINDOW = 24 * 60 * 60 * 1000;
 export const MAX_ATTEMPTS = 2;
@@ -169,13 +169,14 @@ export default {
   async scheduled(event, env) {
     if(env.MODE==='controlled_failover'){
       // Public fetch remains 404. Only cron invokes the internal Durable Object.
-      if(env.CORE43_FAILOVER_ENABLED!=='yes'||env.CORE43_FAILOVER_POLICY!=='core43-pilot-v1')return;
+      if(!dispatchModeEnabled(env))return;
+      const checked=Date.now();
       try{
         const ledger=env.LEDGER.get(env.LEDGER.idFromName('core43-isolated'));
         const r=await ledger.fetch('https://internal.invalid/controlled-tick',{method:'POST',body:JSON.stringify({scheduled_ms:event.scheduledTime})});
         if(!r.ok)throw Error('ledger_unavailable');
-        console.log(JSON.stringify({kind:'core43_controlled_tick',scheduled_ms:event.scheduledTime,...await r.json()}));
-      }catch{console.log(JSON.stringify({kind:'core43_controlled_tick',scheduled_ms:event.scheduledTime,reason:'ledger_unavailable'}));}
+        console.log(JSON.stringify({kind:'core43_controlled_tick',scheduled_ms:event.scheduledTime,checked_ms:checked,duration_ms:Date.now()-checked,...await r.json()}));
+      }catch{console.log(JSON.stringify({kind:'core43_controlled_tick',scheduled_ms:event.scheduledTime,checked_ms:checked,duration_ms:Date.now()-checked,reason:'ledger_unavailable'}));}
       return;
     }
     if (env.MODE !== 'shadow') return;
