@@ -5,18 +5,17 @@ const {inspectLiveShadowGame}=require("./core43_live_shadow_source_reader.cjs");
 const {diagnoseGoalies}=require("./core43_goalie_readiness_diagnostics.cjs");
 const {summarizeReadiness}=require("./core43_readiness_summary.cjs");
 const {classifyMonitor}=require("./core43_pregame_decision.cjs");
+const {latestKnownSchedules}=require("./core43_pregame_source_assembly.cjs");
 const {archiveGate}=require("./core43_archive_safety_gate.cjs");
 const valid=x=>typeof x==="string"&&Number.isFinite(Date.parse(x));
 function discoverUpcomingGames({schedules=[],predictions=[],now,horizonMinutes=180}={}){
  if(!valid(now)||!Number.isInteger(horizonMinutes)||horizonMinutes<1||horizonMinutes>360)throw Error("invalid_window");
- const start=Date.parse(now),byId=new Map();
- for(const s of schedules){
-  if(!s||!/^\d+$/.test(String(s.game_id))||!valid(s.kickoff_at)||!valid(s.fetched_at)||Date.parse(s.fetched_at)>start||Date.parse(s.kickoff_at)<=start||Date.parse(s.kickoff_at)>start+horizonMinutes*60000)continue;
-  const key=String(s.game_id),prev=byId.get(key);
-  if(!prev||Date.parse(prev.fetched_at)<Date.parse(s.fetched_at))byId.set(key,s);
- }
+ const start=Date.parse(now);
+ const current=[...latestKnownSchedules(schedules,start).values()]
+  .filter(({row,conflict})=>!conflict&&valid(row.kickoff_at)&&Date.parse(row.kickoff_at)>start&&Date.parse(row.kickoff_at)<=start+horizonMinutes*60000)
+  .map(({row})=>row);
  const predicted=new Map(predictions.filter(p=>p&&p.game_id!=null).map(p=>[String(p.game_id),p]));
- return [...byId.values()].sort((a,b)=>Date.parse(a.kickoff_at)-Date.parse(b.kickoff_at)).map(s=>{
+ return current.sort((a,b)=>Date.parse(a.kickoff_at)-Date.parse(b.kickoff_at)).map(s=>{
   const p=predicted.get(String(s.game_id));
   const ready=!!p&&p.away_team===s.away_team&&p.home_team===s.home_team&&valid(p.core42_predicted_at)&&Date.parse(p.core42_predicted_at)<=start&&Date.parse(p.core42_predicted_at)<Date.parse(s.kickoff_at)&&typeof p.core42_away==="number"&&typeof p.core42_home==="number";
   return {gameId:String(s.game_id),awayTeam:s.away_team,homeTeam:s.home_team,kickoffAt:s.kickoff_at,baselineReady:ready,reason:ready?null:"missing_valid_core42_baseline"};

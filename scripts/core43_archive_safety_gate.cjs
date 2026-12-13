@@ -7,11 +7,15 @@ function bindStarterEvidence(result,rows){
  const record={...r,starterEvidence};
  return {...result,record,sha256:hashRecord(record)};
 }
+function inArchiveWindow(kickoffMs,checkedMs){
+ const lead=kickoffMs-checkedMs;
+ return lead>=2700000&&lead<=4500000;
+}
 function archiveGate(result,now){
  const r=result?.record;
  if(result?.captured!==true||!r||r.serializationVersion!==VERSION||hashRecord(r)!==result.sha256)return "invalid_v2_capture";
  const k=Date.parse(r.kickoffAt),p=Date.parse(r.predictedAt),f=Date.parse(r.frozenAt),w=Date.parse(now);
- if(![k,p,f,w].every(Number.isFinite)||p>f||f>w||w-f>120000||[p,f,w].some(t=>k-t<2700000||k-t>4500000))return "outside_archive_window";
+ if(![k,p,f,w].every(Number.isFinite)||p>f||f>w||w-f>120000||[p,f,w].some(t=>!inArchiveWindow(k,t)))return "outside_archive_window";
  if(!Array.isArray(r.starterEvidence))return "missing_bound_starter_evidence";
  if(r.awayTeam===r.homeTeam||String(r.goalies?.away?.goalieId)===String(r.goalies?.home?.goalieId))return "invalid_goalie_pair";
  for(const side of ["away","home"]){
@@ -21,4 +25,4 @@ function archiveGate(result,now){
  }
  return null;
 }
-module.exports={archiveGate,bindStarterEvidence};
+module.exports={archiveGate,bindStarterEvidence,inArchiveWindow};
