@@ -53,3 +53,25 @@ assert.deepEqual(calculate([archive(1)],[schedule(1)],{includeComparison:true}).
 assert.equal(calculate([archive(1),archive(1)],[schedule(1)],{includeComparison:true}).comparison,null);
 assert.equal(calculate([archive(1)],[schedule(1)]).comparison,undefined);
 console.log("Verified rolling and paired comparison tests passed");
+
+const historyResult=calculate([
+ archive(1),archive(2,{core42_predicted_at:null}),archive(3,{core41_away:2.5,core41_home:2.5}),archive(4,{core41_predicted_at:"2026-11-09T20:00:00Z",core42_predicted_at:null}),
+ archive(5,{home_team:"NYR"}),archive(6),archive(6,{core42_away:99}),archive(7,{status:"live"}),archive(8,{actual_home:3})
+],[1,2,3,4,5,6,7,8].map(id=>schedule(id)),{includeHistory:true,includeTrend:true,includeComparison:true});
+assert.deepEqual(historyResult.history.map(g=>g.id),["3","2","1"]);
+assert.equal(historyResult.historyExcludedDuplicates,1);
+assert.equal(historyResult.history[0].models.core41.win,null);
+assert.equal(historyResult.history[1].models.core42,undefined);
+assert.equal(historyResult.history[2].models.core41.win,true);
+assert.equal(historyResult.history[2].models.core42.win,false);
+assert.equal(historyResult.history[2].models.core41.predictedAt,"2026-11-09T19:00:00Z");
+assert.equal(historyResult.history[2].models.core41.away,3.2);
+assert.equal(historyResult.history[2].actualAway,3);
+assert.equal(historyResult.history[2].homeTeam,"UTA");
+assert.equal(historyResult.history[2].models.core41.error,(Math.abs(3.2-3)+Math.abs(2.1-2))/2);
+assert.equal(calculate([archive(1)],[schedule(1)]).history,undefined);
+const clean=calculate(rollingArchive,rollingSchedules,{includeHistory:true});
+assert.equal(clean.history.length,105);
+assert.equal(clean.history.filter(g=>g.models.core41&&g.models.core42).length,clean.pairedGames);
+assert.equal(clean.history[0].id,"105");
+console.log("Verified per-game history tests passed");
