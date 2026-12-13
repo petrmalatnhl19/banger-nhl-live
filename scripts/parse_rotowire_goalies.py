@@ -83,11 +83,14 @@ def extract(page, rosters):
         goalie = names.get(team, {}).get(norm(line))
         if not goalie:
             continue
-        next_lines = lines[i+1:i+5]
-        opponent = next((OPPONENT.fullmatch(x) for x in next_lines if OPPONENT.fullmatch(x)), None)
+        # Team-view cells expose a goalie, opponent and status in order.
+        # Searching further can borrow the next cell's opponent or status.
+        if i + 2 >= len(lines):
+            continue
+        opponent = OPPONENT.fullmatch(lines[i + 1])
         if not opponent:
             continue
-        status = next((STATUS[x.lower()] for x in next_lines if x.lower() in STATUS), None)
+        status = STATUS.get(lines[i + 2].lower())
         if not status:
             continue
         candidates.append({"team": team, "goalie": goalie, "opponent": opponent.group(2),
