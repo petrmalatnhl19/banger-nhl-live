@@ -8,7 +8,32 @@ from unittest.mock import patch
 from scripts import parse_rotowire_goalies as parser
 
 from scripts.parse_rotowire_goalies import match_report
+from scripts.ingest_core43_goalie_identities import live_roster_rows
 from scripts.publish_rotowire_goalies import preserve_explicit_confirmation, is_upcoming
+
+
+class LiveRosterIdentityTests(unittest.TestCase):
+    def test_new_goalie_identity_can_be_observed_before_first_game(self):
+        now = datetime.datetime.fromisoformat("2026-12-07T16:22:31+00:00")
+        goalie = "Ilya Nabokov"
+        team = {"abbrev": "COL", "goalies": [goalie], "playerIds": {goalie: 8484996},
+                "updatedAt": "2026-12-07T16:21:00Z"}
+        report = {"team": "COL", "goalie": goalie, "goalieId": "8484996", "status": "confirmed",
+                  "startTimeUTC": "2026-12-07T18:00:00Z",
+                  "source": "https://www.rotowire.com/hockey/headlines/ilya-nabokov-news-drawing-first-nhl-start-monday-602670",
+                  "sourcePublishedAt": "2026-12-07T16:09:15Z",
+                  "confirmationBasis": "explicit_pregame_report", "confirmationEvidence": "Nabokov will start."}
+        catalog = {"teams": {"avalanche": team}}
+        rows = live_roster_rows(catalog, {"games": [report, report]}, now)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["goalie_id"], "8484996")
+        self.assertEqual(rows[0]["observed_at"], now.isoformat())
+        for invalid in ({"goalieId": "9999999"}, {"status": "projected"},
+                        {"team": "NYI"}, {"sourcePublishedAt": "2026-12-07T17:00:00Z"},
+                        {"startTimeUTC": now.isoformat()}):
+            self.assertEqual(live_roster_rows(catalog, {"games": [{**report, **invalid}]}, now), [])
+        team["updatedAt"] = "2026-12-07T16:00:00Z"
+        self.assertEqual(live_roster_rows(catalog, {"games": [report]}, now), [])
 
 
 class ExplicitConfirmationBasisTests(unittest.TestCase):
