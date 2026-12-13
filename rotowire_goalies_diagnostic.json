@@ -1,9 +1,95 @@
 {
-  "checkedAt": "2026-12-13T22:21:17.441309+00:00",
+  "checkedAt": "2026-12-13T22:46:28.982250+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
   "candidateCount": 98,
   "matchedCount": 98,
   "gameIdentityIssues": [],
+  "confirmationDiagnostics": [
+    {
+      "gameId": 2026020527,
+      "team": "BOS",
+      "goalie": "Michael DiPietro",
+      "status": "rejected",
+      "attempts": [
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/michael-dipietro-news-yields-four-goals-in-busy-day-603581",
+          "reasons": [
+            "observation_at_or_after_kickoff"
+          ]
+        },
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/michael-dipietro-news-battling-defending-champs-603542",
+          "reasons": [
+            "observation_at_or_after_kickoff"
+          ]
+        }
+      ],
+      "reason": "no_eligible_article"
+    },
+    {
+      "gameId": 2026020527,
+      "team": "CAR",
+      "goalie": "Pyotr Kochetkov",
+      "status": "rejected",
+      "attempts": [
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/pyotr-kochetkov-news-cruises-to-win-sunday-603582",
+          "reasons": [
+            "observation_at_or_after_kickoff"
+          ]
+        },
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/pyotr-kochetkov-news-battling-bruins-603525",
+          "reasons": [
+            "observation_at_or_after_kickoff"
+          ]
+        }
+      ],
+      "reason": "no_eligible_article"
+    },
+    {
+      "gameId": 2026020528,
+      "team": "CBJ",
+      "goalie": "Jet Greaves",
+      "status": "accepted",
+      "attempts": [
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/jet-greaves-news-between-pipes-sunday-603579",
+          "reasons": [],
+          "accepted": true
+        }
+      ],
+      "reason": "explicit_pregame_report"
+    },
+    {
+      "gameId": 2026020528,
+      "team": "NYR",
+      "goalie": "Dylan Garand",
+      "status": "accepted",
+      "attempts": [
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/dylan-garand-news-tending-twine-sunday-603521",
+          "reasons": [],
+          "accepted": true
+        }
+      ],
+      "reason": "explicit_pregame_report"
+    },
+    {
+      "gameId": 2026020529,
+      "team": "TOR",
+      "goalie": "Sergei Bobrovsky",
+      "status": "accepted",
+      "attempts": [
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/sergei-bobrovsky-news-starting-against-anaheim-603580",
+          "reasons": [],
+          "accepted": true
+        }
+      ],
+      "reason": "explicit_pregame_report"
+    }
+  ],
   "matches": [
     {
       "team": "ANA",
