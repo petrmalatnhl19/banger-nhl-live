@@ -49,6 +49,32 @@ function calculate(archive,schedules,options={}){
    });
   }
  }
+ if(options.includeComparison){
+  result.comparison={};
+  for(const scope of ["all","paired"]){
+   result.comparison[scope]={};
+   for(const windowSize of [0,20,50,100]){
+    const series=[];
+    for(const [model,label] of [["core41","CORE 4.1"],["core42","CORE 4.2"]]){
+     const rows=samples.filter(s=>s.model===model&&(scope==="all"||paired.has(s.id))).sort((a,b)=>a.kickoff-b.kickoff||a.id.localeCompare(b.id,"en",{numeric:true}));
+     let calls=0,correct=0,error=0;
+     rows.forEach((s,i)=>{
+      if(s.win!==null){calls++;if(s.win)correct++}
+      error+=s.error;
+      if(windowSize&&i>=windowSize){
+       const old=rows[i-windowSize];
+       if(old.win!==null){calls--;if(old.win)correct--}
+       error-=old.error;
+      }
+      const count=windowSize?Math.min(windowSize,i+1):i+1;
+      if(windowSize&&count<windowSize)return;
+      series.push({model:label,games:i+1,sample:count,calls,correct,winner_accuracy_pct:calls?100*correct/calls:null,goal_mae:Math.max(0,error/count),verified:true});
+     });
+    }
+    result.comparison[scope][windowSize]=series;
+   }
+  }
+ }
  return result;
 }
 function mount(){
