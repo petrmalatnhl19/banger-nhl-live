@@ -1503,11 +1503,11 @@ async function open(id,opener,host){
     const metrics=accuracyPanel.querySelector('#bangerAccuracyStats');
     const comparison=accuracyPanel.querySelector('#bangerAccuracyComparison');
     try{
-      const endpoint='https://xxwqeiuyislnoxsmjuul.supabase.co/rest/v1/nhl_prediction_archive?select=game_id,game_date,away_team,home_team,baseline_away,baseline_home,experimental_away,experimental_home,model_version,experimental_version,advanced_away,advanced_home,advanced_version,advanced_factors,goalie32_away,goalie32_home,goalie32_version,goalie32_factors,special33_away,special33_home,special33_version,special33_factors,predicted_at,advanced_predicted_at,goalie32_predicted_at,special33_predicted_at,xg4_away,xg4_home,xg4_version,xg4_factors,xg4_predicted_at,core40_away,core40_home,core40_version,core40_factors,core40_predicted_at,core41_away,core41_home,core41_version,core41_factors,core41_predicted_at,core42_away,core42_home,core42_version,core42_factors,core42_predicted_at,status,actual_away,actual_home&order=game_date.desc&limit=1000';
-      const response=await fetch(endpoint,{headers:{apikey:'sb_publishable_SfeHMIvUkYTuD3jCrWub8w_fPIY0B-G'}});
-      if(!response.ok)throw Error('HTTP '+response.status);
-      const rows=await response.json();
-      if(!Array.isArray(rows))throw Error('Neplatný archiv');
+      const endpoint='https://xxwqeiuyislnoxsmjuul.supabase.co/rest/v1/nhl_prediction_archive?select=game_id,game_date,away_team,home_team,baseline_away,baseline_home,experimental_away,experimental_home,model_version,experimental_version,advanced_away,advanced_home,advanced_version,advanced_factors,goalie32_away,goalie32_home,goalie32_version,goalie32_factors,special33_away,special33_home,special33_version,special33_factors,predicted_at,advanced_predicted_at,goalie32_predicted_at,special33_predicted_at,xg4_away,xg4_home,xg4_version,xg4_factors,xg4_predicted_at,core40_away,core40_home,core40_version,core40_factors,core40_predicted_at,core41_away,core41_home,core41_version,core41_factors,core41_predicted_at,core42_away,core42_home,core42_version,core42_factors,core42_predicted_at,status,actual_away,actual_home';
+      const rows=await bangerFetchCompleteArchive(endpoint,{
+        headers:{apikey:'sb_publishable_SfeHMIvUkYTuD3jCrWub8w_fPIY0B-G'},signal:AbortSignal.timeout(9000),sortKeys:['game_id']
+      });
+      rows.sort((a,b)=>String(b.game_date).localeCompare(String(a.game_date))||Number(b.game_id)-Number(a.game_id));
       hubMark('Kompletní archiv modelů ('+rows.length+' zápasů)');
       window.bangerEngineLabArchive=rows;
       window.dispatchEvent(new CustomEvent('banger-engine-lab-archive',{detail:{count:rows.length}}));

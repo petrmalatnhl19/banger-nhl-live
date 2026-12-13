@@ -43,3 +43,37 @@ function mpParseCSV(csv){const records=[];let row=[],cell='',quoted=false;for(le
 function mpName(x){return x.name||x.playerName||x.team||x.teamName||'—'}
 function mpKey(metric,cols){if(metric==='gsax')return cols.includes('xGoals')&&cols.includes('goals')?'gsax':null;return (mpAliases[metric]||[metric]).find(k=>cols.includes(k))||null}
 function mpValue(row,metric,cols){const key=mpKey(metric,cols);if(!key)return NaN;const raw=key==='gsax'?Number(row.xGoals)-Number(row.goals):row[key];if(raw===''||raw===null||raw===undefined)return NaN;return Number(raw)}
+
+
+// PostgREST can cap the returned range below the requested page size.
+async function bangerFetchCompleteArchive(endpoint,{headers,signal,sortKeys}){
+ const url=new URL(endpoint);
+ url.searchParams.set('order',sortKeys.map(column=>column+'.asc').join(','));
+ url.searchParams.set('limit','1000');
+ const rows=[],seen=new Set();
+ let total;
+ do{
+  const offset=rows.length;
+  url.searchParams.set('offset',String(offset));
+  const response=await fetch(url.href,{headers:{...headers,Prefer:'count=exact'},signal,cache:'no-store'});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const page=await response.json();
+  const range=/^(?:(\d+)-(\d+)|\*)\/(\d+)$/.exec(response.headers.get('Content-Range')||'');
+  if(!Array.isArray(page)||!range)throw Error('archive_range_unavailable');
+  const count=Number(range[3]);
+  if(!Number.isSafeInteger(count)||(total!==undefined&&count!==total)||
+     (page.length===0 ? count!==0 : Number(range[1])!==offset||
+      Number(range[2])!==offset+page.length-1||count<offset+page.length)){
+   throw Error('archive_changed_during_pagination');
+  }
+  total=count;
+  for(const row of page){
+   const identity=sortKeys.map(key=>row?.[key]);
+   const key=JSON.stringify(identity);
+   if(identity.some(value=>value==null)||seen.has(key))throw Error('archive_invalid_identity');
+   seen.add(key);
+   rows.push(row);
+  }
+ }while(rows.length<total);
+ return rows;
+}

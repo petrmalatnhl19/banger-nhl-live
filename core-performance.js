@@ -186,16 +186,10 @@ async function loadVerified(panel,signal){
  if(!box||!tableBox)return;
  box.textContent='Načítám ověřené CORE 4.1 / 4.2…';
  try{
-  const get=async path=>{
-   const response=await fetch(ROOT+path,{headers:{apikey:APIKEY},signal,cache:'no-store'});
-   if(!response.ok)throw Error('HTTP '+response.status);
-   const data=await response.json();
-   if(!Array.isArray(data)||data.length>=1000)throw Error('data_incomplete');
-   return data;
-  };
+  const options={headers:{apikey:APIKEY},signal};
   const [archive,schedules]=await Promise.all([
-   get('nhl_prediction_archive?select=game_id,status,away_team,home_team,actual_away,actual_home,core41_away,core41_home,core41_predicted_at,core42_away,core42_home,core42_predicted_at&status=eq.final&limit=1000'),
-   get('nhl_core43_public_schedule_evidence?select=game_id,away_team,home_team,kickoff_at&limit=1000')
+   bangerFetchCompleteArchive(ROOT+'nhl_prediction_archive?select=game_id,status,away_team,home_team,actual_away,actual_home,core41_away,core41_home,core41_predicted_at,core42_away,core42_home,core42_predicted_at&status=eq.final',{...options,sortKeys:['game_id']}),
+   bangerFetchCompleteArchive(ROOT+'nhl_core43_public_schedule_evidence?select=game_id,away_team,home_team,kickoff_at',{...options,sortKeys:['game_id','kickoff_at','away_team','home_team']})
   ]);
   if(!panel.isConnected)return;
   const calculate=window.BangerVerifiedAccuracyCalculate;
