@@ -91,7 +91,7 @@ async function checkNativeAnalyst(browser){
  const game=Object.values(basic.scores).flat().find(g=>['OFF','FINAL'].includes(g.gameState));
  assert.ok(game,'completed match fixture');
  const page=await browser.newPage({viewport:{width:390,height:800}});
- const errors=[],warnings=[],documents=[];let failReport=true,failCore=false,failExpanded=true,expandedRequests=0;
+ const errors=[],warnings=[],documents=[];let failReport=true,failCore=false,failVerified=false,failExpanded=true,expandedRequests=0;
  page.on('pageerror',error=>errors.push(error.message));
  page.on('console',message=>{if(['warning','error'].includes(message.type()))warnings.push(message.text())});
  page.on('request',req=>{if(req.isNavigationRequest()&&req.resourceType()==='document')documents.push(req.url())});
@@ -119,6 +119,7 @@ async function checkNativeAnalyst(browser){
     return r.fulfill({json:rows.slice(offset,offset+limit)});
    }
    if(path.endsWith('/nhl_prediction_archive')&&new URL(r.request().url()).searchParams.get('select')?.includes('core41_predicted_at,core42_away')){
+    if(failVerified)return r.fulfill({status:503,json:{}});
     return r.fulfill({json:[{game_id:987654321,status:'final',away_team:'DAL',home_team:'BOS',actual_away:3,actual_home:2,core41_away:3,core41_home:2,core41_predicted_at:'2026-11-09T19:00:00Z',core42_away:1,core42_home:2,core42_predicted_at:'2026-11-09T19:00:00Z'}]});
    }
    if(path.endsWith('/nhl_core43_public_schedule_evidence'))return r.fulfill({json:[{game_id:987654321,away_team:'DAL',home_team:'BOS',kickoff_at:'2026-11-09T20:00:00Z'}]});
@@ -222,10 +223,20 @@ async function checkNativeAnalyst(browser){
   failCore=true;
   await core.locator('[data-core-refresh]').click();
   await core.getByText('Přehled se nepodařilo načíst:',{exact:false}).waitFor();
-  assert.equal(await cards.count(),0,'failed refresh must not retain old accuracy cards');
-  assert.equal(await records.count(),0,'failed refresh clears verified game history');
+  await cards.first().waitFor({state:'attached'});
+  assert.equal(await cards.count(),2,'legacy failure must not hide verified results');
+  assert.equal(await records.count(),1,'verified history survives legacy failure');
   failCore=false;
+  failVerified=true;
   await core.locator('[data-core-refresh]').click();
+  await core.getByText('Ověřená data CORE 4.1 / 4.2 momentálně nejsou dostupná.',{exact:false}).waitFor();
+  await core.locator('[data-core-body] tbody tr').waitFor();
+  assert.equal(await cards.count(),0,'failed verified refresh must not retain old cards');
+  assert.equal(await records.count(),0,'failed verified refresh clears old history');
+  assert.equal(await core.locator('#coreTrendModel option[value="CORE 4.2"]').count(),0);
+  failVerified=false;
+  await core.locator('[data-core-refresh]').click();
+  await cards.first().waitFor();
   await core.locator('[data-core-body] tbody tr').waitFor();
   assert.equal(await core.count(),1);
   console.log('NATIVE CORE PERFORMANCE PASS: existing historical panel, mode, graph, verified view, error/retry');

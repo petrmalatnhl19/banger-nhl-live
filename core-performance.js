@@ -1,7 +1,6 @@
 (()=>{'use strict';
 const ROOT='https://xxwqeiuyislnoxsmjuul.supabase.co/rest/v1/';
 const APIKEY='sb_publishable_SfeHMIvUkYTuD3jCrWub8w_fPIY0B-G';
-let lastLoad=0;
 const fmt=(n,d=1)=>n==null?'—':Number(n).toLocaleString('cs-CZ',{minimumFractionDigits:d,maximumFractionDigits:d});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const styles=document.createElement('style');styles.textContent=`
@@ -54,9 +53,10 @@ const styles=document.createElement('style');styles.textContent=`
 `;document.head.appendChild(styles);
 function table(rows){
  if(!rows.length)return '<p>Zatím nejsou k dispozici vyhodnocené zápasy.</p>';
- const maxAccuracy=Math.max(...rows.filter(r=>r.model!=='CORE 4.1'&&r.model!=='CORE 4.2').map(r=>Number(r.winner_accuracy_pct)).filter(Number.isFinite));
- const minError=Math.min(...rows.filter(r=>r.model!=='CORE 4.1'&&r.model!=='CORE 4.2').map(r=>Number(r.goal_mae)).filter(Number.isFinite));
- const displayRows=rows.filter(r=>r.model!=='CORE 4.1'&&r.model!=='CORE 4.2');
+ const displayRows=rows.filter(r=>['CORE 3.0','CORE 3.1','CORE 3.2','CORE 3.3','CORE 4.0'].includes(r.model));
+ if(!displayRows.length)return '<p>Zatím nejsou k dispozici historické modely.</p>';
+ const maxAccuracy=Math.max(...displayRows.filter(r=>!r.pending&&r.winner_accuracy_pct!=null).map(r=>Number(r.winner_accuracy_pct)).filter(Number.isFinite));
+ const minError=Math.min(...displayRows.filter(r=>!r.pending&&r.goal_mae!=null).map(r=>Number(r.goal_mae)).filter(Number.isFinite));
  const html=displayRows.map(r=>{
   const accuracy=Number(r.winner_accuracy_pct),error=Number(r.goal_mae);
   const winnerBest=!r.pending&&r.winner_accuracy_pct!=null&&Number.isFinite(accuracy)&&accuracy===maxAccuracy;
@@ -102,7 +102,7 @@ function renderComparison(panel){
  const models=['CORE 4.1','CORE 4.2'];
  const colors=['#86c6ff','#80e6bc'];
  const groups=models.map((model,i)=>({model,color:colors[i],rows:rows.filter(r=>r.model===model)}));
- const maxGames=Math.max(1,...rows.map(r=>r.games));
+ const maxGames=Math.max(windowSize||1,...rows.map(r=>r.games));
  const minGames=windowSize||1;
  const values=rows.map(r=>r[key]).filter(v=>typeof v==='number'&&Number.isFinite(v)&&v>=0);
  const maxY=metric==='mae'?Math.max(1,Math.ceil(Math.max(0,...values)*2)/2):100;
@@ -153,13 +153,13 @@ function renderGameHistory(panel){
  };
  box.innerHTML='<div class="core-game-controls"><button type="button" data-game-history-mode="paired" aria-pressed="'+(mode==='paired')+'">Stejné zápasy</button><button type="button" data-game-history-mode="all" aria-pressed="'+(mode==='all')+'">Všechny ověřené</button></div><p class="core-note">'+rows.length+' zápasů · nejnovější první. Skóre hosté : domácí. Časy v Praze.</p>'+ (panel._coreData.gameHistoryExcluded?'<p class="core-note">Vynecháno duplicitních utkání: '+panel._coreData.gameHistoryExcluded+'</p>':'')+'<div class="core-game-history">'+rows.slice(0,count).map(g=>'<article class="core-game-record"><small class="core-note">'+esc(date(g.kickoff))+' · Konečný výsledek</small><div class="core-game-score">'+team(g.awayTeam)+'<strong>'+esc(g.actualAway)+' : '+esc(g.actualHome)+'</strong>'+team(g.homeTeam)+'</div><div class="core-game-models">'+model('core41','CORE 4.1',g)+model('core42','CORE 4.2',g)+'</div></article>').join('')+'</div>'+(!rows.length?'<p>Žádné zápasy v tomto ověřeném vzorku.</p>':'')+(rows.length>count?'<button type="button" data-game-history-more>Dalších '+Math.min(10,rows.length-count)+' zápasů</button>':'');
 }
-async function loadVerified(panel){
+async function loadVerified(panel,signal){
  const box=panel.querySelector('[data-core-verified]');
  if(!box)return;
  box.textContent='Načítám ověřené CORE 4.1 / 4.2…';
  try{
   const get=async path=>{
-   const response=await fetch(ROOT+path,{headers:{apikey:APIKEY},cache:'no-store'});
+   const response=await fetch(ROOT+path,{headers:{apikey:APIKEY},signal,cache:'no-store'});
    if(!response.ok)throw Error('HTTP '+response.status);
    const data=await response.json();
    if(!Array.isArray(data)||data.length>=1000)throw Error('data_incomplete');
@@ -188,7 +188,7 @@ async function loadVerified(panel){
    '<table><tbody>'+fmtRow('CORE 4.1',result.paired41)+fmtRow('CORE 4.2',result.paired42)+'</tbody></table></details>';
  }catch(e){
   box.textContent='Ověřená data CORE 4.1 / 4.2 momentálně nejsou dostupná. Nezobrazujeme neověřená čísla.';
-  if(panel._coreData){panel._coreData.comparison=null;panel._coreData.gameHistory=null;renderComparison(panel);renderGameHistory(panel)}
+  if(panel._coreData){panel._coreData.comparison=null;panel._coreData.gameHistory=null;panel._coreData.verifiedTrend=[];renderComparison(panel);renderGameHistory(panel);renderTrend(panel)}
   console.warn('CORE performance verified data:',e.message);
  }
 }
@@ -199,8 +199,10 @@ async function load(panel){
  area.textContent='Načítám přesnost modelů…';
  const verifiedBox=panel.querySelector('[data-core-verified]');
  if(verifiedBox)verifiedBox.textContent='Načítám ověřené modely…';
- panel._coreData=null;
+ panel._coreData={all:[],paired:[],trend:[]};
  renderComparison(panel);renderTrend(panel);renderGameHistory(panel);
+ const refresh=panel.querySelector('[data-core-refresh]');
+ if(refresh)refresh.disabled=true;
  const controller=new AbortController();
  const timeout=setTimeout(()=>controller.abort(),9000);
  try{
@@ -236,19 +238,27 @@ async function load(panel){
    }
    throw Error('trend_pagination_limit');
   };
-  const [all,paired,trend,statusRows]=await Promise.all([fetchView('nhl_core_model_accuracy'),fetchView('nhl_core_model_head_to_head'),fetchTrend().catch(e=>{console.warn('CORE historical trend unavailable',e.message);return []}),fetchView('nhl_core42_status',false)]);
-  if(!panel.isConnected)return;
-  panel._coreData={all,paired,trend};
-  lastLoad=Date.now();
-  render(panel);renderTrend(panel);await loadVerified(panel);
+  // Independent sources: a failed legacy view must not hide verified results.
+  const verified=loadVerified(panel,controller.signal);
+  const historical=Promise.all([fetchView('nhl_core_model_accuracy'),fetchView('nhl_core_model_head_to_head'),fetchTrend().catch(e=>{console.warn('CORE historical trend unavailable',e.message);return []})]).then(([all,paired,trend])=>{
+   if(!panel.isConnected)return;
+   Object.assign(panel._coreData,{all,paired,trend});
+   render(panel);renderTrend(panel);
+  }).catch(e=>{
+   if(panel.isConnected){
+    panel._coreData.historicalFailed=true;
+    area.textContent='Přehled se nepodařilo načíst: '+(e?.name==='AbortError'?'časový limit 9 sekund':'historická data nejsou dostupná')+'. Zkus Aktualizovat.';
+   }
+  });
+  await Promise.all([verified,historical]);
  }catch(e){
   if(panel.isConnected){
    if(verifiedBox)verifiedBox.textContent='Ověřený přehled momentálně není dostupný. Zkus Aktualizovat.';
    area.textContent=e?.name==='AbortError'?'Načítání překročilo 9 sekund. Zkus Aktualizovat.':'Přehled se nepodařilo načíst: '+String(e?.message||e);
   }
- }finally{clearTimeout(timeout);panel._loading=false}
+ }finally{clearTimeout(timeout);panel._loading=false;if(refresh)refresh.disabled=false}
 }
-function render(panel){const data=panel._coreData;if(!data)return;const mode=panel.dataset.mode||'paired';const rows=data[mode]||[];panel.querySelector('[data-core-body]').innerHTML=table(rows);panel.querySelector('[data-core-caption]').textContent=mode==='paired'?'Historické srovnání starších modelů na společných zápasech. CORE 4.1 / 4.2 výše používají vlastní ověřený vzorek.':'Starší modely: všechny dostupné dokončené zápasy. CORE 4.1 / 4.2 výše jsou ověřené samostatně.';panel.querySelectorAll('[data-core-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.coreMode===mode)))}
+function render(panel){const data=panel._coreData;if(!data||data.historicalFailed)return;const mode=panel.dataset.mode||'paired';const rows=data[mode]||[];panel.querySelector('[data-core-body]').innerHTML=table(rows);panel.querySelector('[data-core-caption]').textContent=mode==='paired'?'Historické srovnání starších modelů na společných zápasech. CORE 4.1 / 4.2 výše používají vlastní ověřený vzorek.':'Starší modely: všechny dostupné dokončené zápasy. CORE 4.1 / 4.2 výše jsou ověřené samostatně.';panel.querySelectorAll('[data-core-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.coreMode===mode)))}
 function mount(target){if(!target||!target.isConnected||document.getElementById('corePerformancePanel'))return;const panel=document.createElement('section');panel.id='corePerformancePanel';panel.dataset.mode='paired';panel.innerHTML='<div class="core-head"><h3>📊 Výkonnost CORE</h3><button type="button" data-core-refresh>↻ Aktualizovat</button></div><p>Skutečná přesnost předzápasových modelů podle dokončených utkání NHL. Úspěšnost vítěze je zpětně měřená četnost, nikoli pravděpodobnost výhry v dalším zápase.</p><div data-core-verified aria-live="polite"></div><div class="core-chart" data-core-comparison aria-label="Porovnání ověřených modelů"></div><details class="core-fold" data-core-games><summary>Historie predikcí · jednotlivé zápasy</summary><div data-core-games-body aria-live="polite"></div></details><details class="core-fold" data-core-history><summary>Historie jednotlivých modelů · CORE 3.0–4.2</summary><div class="core-chart" data-core-trend aria-label="Graf vývoje přesnosti"></div><h4 class="core-history-title">Historické srovnání modelů</h4><div class="core-tabs"><button type="button" data-core-mode="paired" aria-pressed="true">Stejné zápasy</button><button type="button" data-core-mode="all" aria-pressed="false">Všechny zápasy</button></div><p data-core-caption></p><div data-core-body aria-live="polite">Načítám…</div></details>';panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.gameHistoryMode){panel.dataset.gameHistoryMode=b.dataset.gameHistoryMode;panel.dataset.gameHistoryLimit='10';renderGameHistory(panel);panel.querySelector('[data-game-history-mode="'+b.dataset.gameHistoryMode+'"]')?.focus();return}if(b.hasAttribute('data-game-history-more')){panel.dataset.gameHistoryLimit=String((Number(panel.dataset.gameHistoryLimit)||10)+10);renderGameHistory(panel);(panel.querySelector('[data-game-history-more]')||panel.querySelector('[data-core-games]>summary'))?.focus();return}if(b.dataset.compareControl){const keys={scope:'compareScope',metric:'compareMetric',window:'compareWindow'};const key=keys[b.dataset.compareControl];if(key){panel.dataset[key]=b.dataset.compareValue;renderComparison(panel);panel.querySelector('[data-compare-control="'+b.dataset.compareControl+'"][data-compare-value="'+b.dataset.compareValue+'"]')?.focus()}return}if(b.dataset.coreMode){panel.dataset.mode=b.dataset.coreMode;render(panel)}else if(b.hasAttribute('data-core-refresh'))load(panel)});target.prepend(panel);load(panel);return panel}
 function attach(){if(typeof S==='undefined'||S.tab!=='analyst')return;return mount(document.getElementById('content'))}
 window.BangerCorePerformanceView=Object.freeze({mount});
