@@ -10,11 +10,15 @@ const verified = read("scripts/core43_verified_dashboard.js");
 const scheduleSql = read("scripts/sql/core43_public_schedule_evidence.sql");
 const auditSql = read("scripts/sql/security_public_core_views_audit.sql");
 
-test("CORE analytics must retain its four public REST view contracts", () => {
-  for (const view of ["nhl_core_model_accuracy", "nhl_core_model_head_to_head", "nhl_core_model_trend", "nhl_core42_status"]) {
+test("CORE analytics reads the three used public REST views; all four remain audited", () => {
+  for (const view of ["nhl_core_model_accuracy", "nhl_core_model_head_to_head", "nhl_core_model_trend"]) {
     assert.ok(performance.includes("fetchView('"+view+"'"), view+" missing from CORE analytics");
     assert.ok(auditSql.includes("('"+view+"')"), view+" missing from security audit");
   }
+  // The status response was unused by the renderer; removing the request does not
+  // remove the database view, change its permissions or reduce security audit scope.
+  assert.doesNotMatch(performance, /fetchView\('nhl_core42_status'/);
+  assert.ok(auditSql.includes("('nhl_core42_status')"), "status view must remain audited");
 });
 
 test("TV pregame keeps archive and both CORE 4.3 shadow REST endpoints", () => {
