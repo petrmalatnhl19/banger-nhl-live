@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T21:36:41.275198+00:00",
+  "generatedAt": "2026-12-13T22:01:20.784011+00:00",
   "teams": {
     "golden knights": {
       "team": "VGK",
@@ -114,7 +114,7 @@
           "player": "Matthew Tkachuk",
           "status": "questionable",
           "source": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-13-2026",
-          "publishedAt": "2026-12-13T20:51:00+00:00"
+          "publishedAt": "2026-12-13T21:56:00+00:00"
         }
       ]
     },
@@ -271,8 +271,8 @@
     "maple leafs": {
       "team": "TOR",
       "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-13T20:53:00+00:00",
+      "candidateSource": "https://www.nhl.com/news/anaheim-ducks-toronto-maple-leafs-game-preview-december-13-2026",
+      "candidatePublishedAt": "2026-12-13T21:57:00+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -285,7 +285,7 @@
       "publishedRosterVerification": "current_import",
       "publicationDecision": "accepted",
       "retainedPrevious": false,
-      "publishedSourceTimestamp": "2026-12-13T20:53:00+00:00"
+      "publishedSourceTimestamp": "2026-12-13T21:57:00+00:00"
     },
     "jets": {
       "team": "WPG",
@@ -367,7 +367,7 @@
           "player": "Tyler Myers",
           "status": "injury_reported_availability_unknown",
           "source": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-13-2026",
-          "publishedAt": "2026-12-13T20:51:00+00:00"
+          "publishedAt": "2026-12-13T21:56:00+00:00"
         }
       ]
     },
@@ -584,8 +584,8 @@
     "ducks": {
       "team": "ANA",
       "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-13T20:53:00+00:00",
+      "candidateSource": "https://www.nhl.com/news/anaheim-ducks-toronto-maple-leafs-game-preview-december-13-2026",
+      "candidatePublishedAt": "2026-12-13T21:57:00+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -598,7 +598,7 @@
       "publishedRosterVerification": "current_import",
       "publicationDecision": "accepted",
       "retainedPrevious": false,
-      "publishedSourceTimestamp": "2026-12-13T20:53:00+00:00"
+      "publishedSourceTimestamp": "2026-12-13T21:57:00+00:00"
     },
     "kings": {
       "team": "LAK",
@@ -828,12 +828,12 @@
   },
   "injuryAudit": {
     "mode": "shadow_only",
-    "checkedAt": "2026-12-13T21:36:40.942550+00:00",
+    "checkedAt": "2026-12-13T22:01:20.526025+00:00",
     "sources": [
       {
         "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-13-2026",
         "status": "checked",
-        "publishedAt": "2026-12-13T20:51:00+00:00",
+        "publishedAt": "2026-12-13T21:56:00+00:00",
         "teamsWithEvidence": 2
       },
       {
