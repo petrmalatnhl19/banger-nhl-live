@@ -46,6 +46,19 @@ class ExplicitConfirmationBasisTests(unittest.TestCase):
         self.assertEqual(row["confirmationBasis"], "unverified")
 
 
+class TeamViewCellTests(unittest.TestCase):
+    def test_incomplete_cell_cannot_borrow_next_game_metadata(self):
+        rosters = {"ducks": {"abbrev": "ANA", "goalies": ["Ville Husso", "Lukas Dostal"]}}
+        for incomplete in ("<div>Ville Husso</div>", "<div>Ville Husso</div><div>@ TOR</div>"):
+            with self.subTest(incomplete=incomplete):
+                page = ("<div>ANA</div>" + incomplete +
+                        "<div>Lukas Dostal</div><div>vs. VAN</div><div>Confirmed</div>")
+                self.assertEqual(parser.extract(page, rosters), [
+                    {"team": "ANA", "goalie": "Lukas Dostal", "opponent": "VAN",
+                     "venue": "home", "status": "confirmed"}
+                ])
+
+
 class PublishedReportTests(unittest.TestCase):
     def test_game_and_publication_must_match_original_report(self):
         row = {"goalie": "Devon Levi", "status": "confirmed", "venue": "home", "date": "2026-11-24",

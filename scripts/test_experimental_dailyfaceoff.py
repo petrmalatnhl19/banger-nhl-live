@@ -1,5 +1,6 @@
 import unittest
-from experimental_dailyfaceoff import parse_lines
+from html import escape
+from experimental_dailyfaceoff import parse, parse_lines
 
 OTT = """Ottawa Senators NHL Line Combinations
 Last updated: 2026-11-03T18:43:19.045Z
@@ -68,7 +69,7 @@ Linus Ullmark
 
 class DailyFaceoffPreviewTests(unittest.TestCase):
  def test_ottawa_chart(self):
-  result=parse_lines(OTT,"OTT","https://example.test", "\n".join(OTT))
+  result=parse_lines(OTT,"OTT","https://example.test")
   self.assertEqual(result["status"],"parsed_unverified_do_not_publish")
   self.assertEqual(len(result["forwards"]),4)
   self.assertEqual(len(result["defense"]),3)
@@ -78,6 +79,18 @@ class DailyFaceoffPreviewTests(unittest.TestCase):
   self.assertEqual(len(result["penaltykill"]),2)
   self.assertEqual(result["sourceUpdatedAt"],"2026-11-03T18:43:19.045Z")
   self.assertIsNone(result["startingGoalie"])
+ def test_live_chart_ignores_editorial_sections_and_reads_visible_timestamp(self):
+  before,stamp,*chart=OTT
+  markup=(f"<div>{escape(before)}</div><div>Last updated: <time>{stamp.split()[-1]}</time></div>" +
+          "".join(f"<div>{escape(line)}</div>" for line in chart) +
+          "<div>Badges:</div><h2>Goalies</h2><p>Editorial commentary about the crease.</p>")
+  result=parse(markup,"OTT","https://example.test")
+  self.assertEqual(result["status"],"parsed_unverified_do_not_publish")
+  self.assertEqual(result["sourceUpdatedAt"],"2026-11-03T18:43:19.045Z")
+  self.assertEqual(result["goalies"],["Samuel Ersson","Jonas Johansson"])
+  self.assertEqual((len(result["powerplay"]),len(result["penaltykill"])),(2,2))
+  self.assertFalse(result["diagnostic"]["sourceReusePermissionVerified"])
+
  def test_missing_line_fails_closed(self):
   lines=OTT.copy()
   lines.remove("Sammy Blais")

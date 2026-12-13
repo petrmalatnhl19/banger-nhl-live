@@ -120,9 +120,9 @@ async function checkNativeAnalyst(browser){
    }
    if(path.endsWith('/nhl_prediction_archive')&&new URL(r.request().url()).searchParams.get('select')?.includes('core41_predicted_at,core42_away')){
     if(failVerified)return r.fulfill({status:503,json:{}});
-    return r.fulfill({json:[{game_id:987654321,status:'final',away_team:'DAL',home_team:'BOS',actual_away:3,actual_home:2,core41_away:3,core41_home:2,core41_predicted_at:'2026-11-09T19:00:00Z',core42_away:1,core42_home:2,core42_predicted_at:'2026-11-09T19:00:00Z'}]});
+    return r.fulfill({headers:{'content-range':'0-0/1'},json:[{game_id:987654321,status:'final',away_team:'DAL',home_team:'BOS',actual_away:3,actual_home:2,core41_away:3,core41_home:2,core41_predicted_at:'2026-11-09T19:00:00Z',core42_away:1,core42_home:2,core42_predicted_at:'2026-11-09T19:00:00Z'}]});
    }
-   if(path.endsWith('/nhl_core43_public_schedule_evidence'))return r.fulfill({json:[{game_id:987654321,away_team:'DAL',home_team:'BOS',kickoff_at:'2026-11-09T20:00:00Z'}]});
+   if(path.endsWith('/nhl_core43_public_schedule_evidence'))return r.fulfill({headers:{'content-range':'0-0/1'},json:[{game_id:987654321,away_team:'DAL',home_team:'BOS',kickoff_at:'2026-11-09T20:00:00Z'}]});
    return r.fulfill({json:[]});
   });
   await page.route('**/v1/club-schedule-season/**',r=>r.fulfill({json:{games:[]}}));
