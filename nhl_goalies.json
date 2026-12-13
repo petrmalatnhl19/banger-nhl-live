@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-13T14:46:56.968312+00:00",
-  "rostersUpdatedAt": "2026-12-13T14:46:21.740037+00:00",
+  "updatedAt": "2026-12-13T16:46:48.742309+00:00",
+  "rostersUpdatedAt": "2026-12-13T16:46:16.917617+00:00",
   "projectionDate": "2026-12-13",
   "teamCount": 32,
-  "goalieCount": 73,
+  "goalieCount": 74,
   "goalies": [
     {
       "name": "Mackenzie Blackwood",
@@ -207,10 +207,10 @@
       "starterGameDate": null
     },
     {
-      "name": "Aleksei Kolosov",
+      "name": "Erik Portillo",
       "team": "PHI",
       "teamKey": "flyers",
-      "playerId": 8482783,
+      "playerId": 8481707,
       "starterStatus": "unknown",
       "starterGameDate": null
     },
@@ -360,6 +360,14 @@
       "starterGameDate": null
     },
     {
+      "name": "Artur Akhtyamov",
+      "team": "TOR",
+      "teamKey": "maple leafs",
+      "playerId": 8482515,
+      "starterStatus": "unknown",
+      "starterGameDate": null
+    },
+    {
       "name": "Sergei Bobrovsky",
       "team": "TOR",
       "teamKey": "maple leafs",
@@ -460,9 +468,8 @@
       "team": "NYR",
       "teamKey": "rangers",
       "playerId": 8476914,
-      "starterStatus": "projected",
-      "starterGameDate": "2026-12-13",
-      "starterSource": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "starterStatus": "unknown",
+      "starterGameDate": null
     },
     {
       "name": "Igor Shesterkin",

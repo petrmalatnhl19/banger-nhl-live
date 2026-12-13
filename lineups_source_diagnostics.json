@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-13T14:46:53.777961+00:00",
+  "generatedAt": "2026-12-13T16:46:44.164400+00:00",
   "teams": {
     "golden knights": {
       "team": "VGK",
       "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-13T01:22:00+00:00",
+      "candidateSource": "https://www.nhl.com/news/vegas-golden-knights-toronto-maple-leafs-december-12-2026",
+      "candidatePublishedAt": "2026-12-12T17:44:15.940000+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -14,17 +14,17 @@
       "rejectedPlayerReasons": [],
       "validatedForwardLines": 4,
       "validatedDefensePairs": 3,
-      "accepted": true,
-      "publishedRosterVerification": "current_import",
-      "publicationDecision": "accepted",
-      "retainedPrevious": false,
+      "accepted": false,
+      "publishedRosterVerification": "previous_import",
+      "publicationDecision": "candidate_older",
+      "retainedPrevious": true,
       "publishedSourceTimestamp": "2026-12-13T01:22:00+00:00"
     },
     "bruins": {
       "team": "BOS",
       "candidateFound": true,
       "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-13T01:22:00+00:00",
+      "candidatePublishedAt": "2026-12-13T16:06:00+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -37,13 +37,13 @@
       "publishedRosterVerification": "current_import",
       "publicationDecision": "accepted",
       "retainedPrevious": false,
-      "publishedSourceTimestamp": "2026-12-13T01:22:00+00:00"
+      "publishedSourceTimestamp": "2026-12-13T16:06:00+00:00"
     },
     "red wings": {
       "team": "DET",
       "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-13T01:22:00+00:00",
+      "candidateSource": "https://www.nhl.com/news/florida-panthers-detroit-red-wings-game-preview-december-12-2026",
+      "candidatePublishedAt": "2026-12-12T18:11:10.308000+00:00",
       "candidateForwardLines": 3,
       "candidateDefensePairs": 4,
       "rosterValidation": "passed",
@@ -85,17 +85,17 @@
       ],
       "validatedForwardLines": 3,
       "validatedDefensePairs": 3,
-      "accepted": true,
-      "publishedRosterVerification": "current_import",
-      "publicationDecision": "accepted",
-      "retainedPrevious": false,
+      "accepted": false,
+      "publishedRosterVerification": "previous_import",
+      "publicationDecision": "candidate_older",
+      "retainedPrevious": true,
       "publishedSourceTimestamp": "2026-12-13T01:22:00+00:00"
     },
     "panthers": {
       "team": "FLA",
       "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-13T01:22:00+00:00",
+      "candidateSource": "https://www.nhl.com/news/florida-panthers-detroit-red-wings-game-preview-december-12-2026",
+      "candidatePublishedAt": "2026-12-12T18:11:10.308000+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -104,20 +104,28 @@
       "rejectedPlayerReasons": [],
       "validatedForwardLines": 4,
       "validatedDefensePairs": 3,
-      "accepted": true,
-      "publishedRosterVerification": "current_import",
-      "publicationDecision": "accepted",
-      "retainedPrevious": false,
-      "publishedSourceTimestamp": "2026-12-13T01:22:00+00:00"
+      "accepted": false,
+      "publishedRosterVerification": "previous_import",
+      "publicationDecision": "candidate_older",
+      "retainedPrevious": true,
+      "publishedSourceTimestamp": "2026-12-13T01:22:00+00:00",
+      "injuryEvidence": [
+        {
+          "player": "Matthew Tkachuk",
+          "status": "questionable",
+          "source": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-13-2026",
+          "publishedAt": "2026-12-13T16:24:00+00:00"
+        }
+      ]
     },
     "avalanche": {
       "team": "COL",
       "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-13T01:22:00+00:00",
+      "candidateSource": "https://www.nhl.com/news/washington-capitals-colorado-avalanche-game-preview-december-12-2026",
+      "candidatePublishedAt": "2026-12-12T19:51:05.231000+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
-      "rosterValidation": "passed",
+      "rosterValidation": "insufficient_position_matched_lines",
       "roleMismatches": [],
       "rejectedLines": [
         {
@@ -131,6 +139,18 @@
             "Fedor Svechkov",
             "Nicholas Roy"
           ]
+        },
+        {
+          "group": "forwards",
+          "line": 4,
+          "players": [
+            "Maros Jedlicka"
+          ],
+          "sourceLine": [
+            "Maros Jedlicka",
+            "Parker Kelly",
+            "Logan O’Connor"
+          ]
         }
       ],
       "rejectedPlayerReasons": [
@@ -138,21 +158,26 @@
           "name": "Nicholas Roy",
           "expectedRole": "forwards",
           "reason": "not_in_current_roster"
+        },
+        {
+          "name": "Maros Jedlicka",
+          "expectedRole": "forwards",
+          "reason": "not_in_current_roster"
         }
       ],
-      "validatedForwardLines": 3,
+      "validatedForwardLines": 2,
       "validatedDefensePairs": 3,
       "accepted": false,
       "publishedRosterVerification": "previous_import",
-      "publicationDecision": "candidate_coverage_regression",
+      "publicationDecision": "candidate_unavailable",
       "retainedPrevious": true,
       "publishedSourceTimestamp": "2026-12-05T23:16:00+00:00"
     },
     "blackhawks": {
       "team": "CHI",
       "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-13T01:22:00+00:00",
+      "candidateSource": "https://www.nhl.com/news/utah-mammoth-chicago-blackhawks-game-preview-december-12-2026",
+      "candidatePublishedAt": "2026-12-12T18:05:42.856000+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -161,10 +186,10 @@
       "rejectedPlayerReasons": [],
       "validatedForwardLines": 4,
       "validatedDefensePairs": 3,
-      "accepted": true,
-      "publishedRosterVerification": "current_import",
-      "publicationDecision": "accepted",
-      "retainedPrevious": false,
+      "accepted": false,
+      "publishedRosterVerification": "previous_import",
+      "publicationDecision": "candidate_older",
+      "retainedPrevious": true,
       "publishedSourceTimestamp": "2026-12-13T01:22:00+00:00"
     },
     "flames": {
@@ -227,8 +252,8 @@
     "mammoth": {
       "team": "UTA",
       "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-13T01:22:00+00:00",
+      "candidateSource": "https://www.nhl.com/news/utah-mammoth-chicago-blackhawks-game-preview-december-12-2026",
+      "candidatePublishedAt": "2026-12-12T18:05:42.856000+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -237,17 +262,17 @@
       "rejectedPlayerReasons": [],
       "validatedForwardLines": 4,
       "validatedDefensePairs": 3,
-      "accepted": true,
-      "publishedRosterVerification": "current_import",
-      "publicationDecision": "accepted",
-      "retainedPrevious": false,
+      "accepted": false,
+      "publishedRosterVerification": "previous_import",
+      "publicationDecision": "candidate_older",
+      "retainedPrevious": true,
       "publishedSourceTimestamp": "2026-12-13T01:22:00+00:00"
     },
     "maple leafs": {
       "team": "TOR",
       "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-13T01:22:00+00:00",
+      "candidateSource": "https://www.nhl.com/news/vegas-golden-knights-toronto-maple-leafs-december-12-2026",
+      "candidatePublishedAt": "2026-12-12T17:44:15.940000+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -265,8 +290,8 @@
     "jets": {
       "team": "WPG",
       "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-13T01:22:00+00:00",
+      "candidateSource": "https://www.nhl.com/news/winnipeg-jets-minnesota-wild-december-12-2026",
+      "candidatePublishedAt": "2026-12-11T20:26:00+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -294,17 +319,17 @@
       ],
       "validatedForwardLines": 3,
       "validatedDefensePairs": 3,
-      "accepted": true,
-      "publishedRosterVerification": "current_import",
-      "publicationDecision": "accepted",
-      "retainedPrevious": false,
+      "accepted": false,
+      "publishedRosterVerification": "previous_import",
+      "publicationDecision": "candidate_older",
+      "retainedPrevious": true,
       "publishedSourceTimestamp": "2026-12-13T01:22:00+00:00"
     },
     "canadiens": {
       "team": "MTL",
       "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-13T01:22:00+00:00",
+      "candidateSource": "https://www.nhl.com/news/montreal-canadiens-columbus-blue-jackets-december-12-2026",
+      "candidatePublishedAt": "2026-12-11T18:33:47.280000+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -313,17 +338,17 @@
       "rejectedPlayerReasons": [],
       "validatedForwardLines": 4,
       "validatedDefensePairs": 3,
-      "accepted": true,
-      "publishedRosterVerification": "current_import",
-      "publicationDecision": "accepted",
-      "retainedPrevious": false,
+      "accepted": false,
+      "publishedRosterVerification": "previous_import",
+      "publicationDecision": "candidate_older",
+      "retainedPrevious": true,
       "publishedSourceTimestamp": "2026-12-13T01:22:00+00:00"
     },
     "stars": {
       "team": "DAL",
       "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-13T01:22:00+00:00",
+      "candidateSource": "https://www.nhl.com/news/st-louis-blues-dallas-stars-game-preview-december-12-2026",
+      "candidatePublishedAt": "2026-12-12T18:17:15.696000+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -332,17 +357,25 @@
       "rejectedPlayerReasons": [],
       "validatedForwardLines": 4,
       "validatedDefensePairs": 3,
-      "accepted": true,
-      "publishedRosterVerification": "current_import",
-      "publicationDecision": "accepted",
-      "retainedPrevious": false,
-      "publishedSourceTimestamp": "2026-12-13T01:22:00+00:00"
+      "accepted": false,
+      "publishedRosterVerification": "previous_import",
+      "publicationDecision": "candidate_older",
+      "retainedPrevious": true,
+      "publishedSourceTimestamp": "2026-12-13T01:22:00+00:00",
+      "injuryEvidence": [
+        {
+          "player": "Tyler Myers",
+          "status": "injury_reported_availability_unknown",
+          "source": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-13-2026",
+          "publishedAt": "2026-12-13T16:24:00+00:00"
+        }
+      ]
     },
     "rangers": {
       "team": "NYR",
       "candidateFound": true,
       "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-13T01:22:00+00:00",
+      "candidatePublishedAt": "2026-12-13T16:06:00+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -355,7 +388,7 @@
       "publishedRosterVerification": "current_import",
       "publicationDecision": "accepted",
       "retainedPrevious": false,
-      "publishedSourceTimestamp": "2026-12-13T01:22:00+00:00"
+      "publishedSourceTimestamp": "2026-12-13T16:06:00+00:00"
     },
     "islanders": {
       "team": "NYI",
@@ -379,8 +412,8 @@
     "devils": {
       "team": "NJD",
       "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-13T01:22:00+00:00",
+      "candidateSource": "https://www.nhl.com/news/new-jersey-devils-boston-bruins-game-preview-december-12-2026",
+      "candidatePublishedAt": "2026-12-11T18:07:00+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -389,17 +422,17 @@
       "rejectedPlayerReasons": [],
       "validatedForwardLines": 4,
       "validatedDefensePairs": 3,
-      "accepted": true,
-      "publishedRosterVerification": "current_import",
-      "publicationDecision": "accepted",
-      "retainedPrevious": false,
+      "accepted": false,
+      "publishedRosterVerification": "previous_import",
+      "publicationDecision": "candidate_older",
+      "retainedPrevious": true,
       "publishedSourceTimestamp": "2026-12-13T01:22:00+00:00"
     },
     "hurricanes": {
       "team": "CAR",
       "candidateFound": true,
       "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-13T01:22:00+00:00",
+      "candidatePublishedAt": "2026-12-13T16:06:00+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -412,27 +445,18 @@
       "publishedRosterVerification": "current_import",
       "publicationDecision": "accepted",
       "retainedPrevious": false,
-      "publishedSourceTimestamp": "2026-12-13T01:22:00+00:00"
+      "publishedSourceTimestamp": "2026-12-13T16:06:00+00:00"
     },
     "lightning": {
       "team": "TBL",
       "candidateFound": true,
       "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-13T01:22:00+00:00",
+      "candidatePublishedAt": "2026-12-13T16:06:00+00:00",
       "candidateForwardLines": 3,
-      "candidateDefensePairs": 4,
+      "candidateDefensePairs": 3,
       "rosterValidation": "insufficient_position_matched_lines",
       "incompleteForwardFragments": [],
-      "roleMismatches": [
-        {
-          "sourcePair": 1,
-          "players": [
-            "Jansen Harkins",
-            "Yanni Gourde"
-          ],
-          "reason": "forward_in_defense_row"
-        }
-      ],
+      "roleMismatches": [],
       "rejectedLines": [
         {
           "group": "forwards",
@@ -441,21 +465,9 @@
             "Jacob Pelletier"
           ],
           "sourceLine": [
-            "Jacob Pelletier",
-            "Brayden Point",
-            "Gage Goncalves"
-          ]
-        },
-        {
-          "group": "defense",
-          "line": 1,
-          "players": [
-            "Jansen Harkins",
-            "Yanni Gourde"
-          ],
-          "sourceLine": [
-            "Jansen Harkins",
-            "Yanni Gourde"
+            "Jeffrey Viel",
+            "Yanni Gourde",
+            "Jacob Pelletier"
           ]
         }
       ],
@@ -464,16 +476,6 @@
           "name": "Jacob Pelletier",
           "expectedRole": "forwards",
           "reason": "not_in_current_roster"
-        },
-        {
-          "name": "Jansen Harkins",
-          "expectedRole": "defense",
-          "reason": "other_position_group"
-        },
-        {
-          "name": "Yanni Gourde",
-          "expectedRole": "defense",
-          "reason": "other_position_group"
         }
       ],
       "validatedForwardLines": 2,
@@ -487,8 +489,8 @@
     "senators": {
       "team": "OTT",
       "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-13T01:22:00+00:00",
+      "candidateSource": "https://www.nhl.com/news/edmonton-oilers-ottawa-senators-game-preview-december-12-2026",
+      "candidatePublishedAt": "2026-12-12T17:33:44.562000+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -497,17 +499,17 @@
       "rejectedPlayerReasons": [],
       "validatedForwardLines": 4,
       "validatedDefensePairs": 3,
-      "accepted": true,
-      "publishedRosterVerification": "current_import",
-      "publicationDecision": "accepted",
-      "retainedPrevious": false,
+      "accepted": false,
+      "publishedRosterVerification": "previous_import",
+      "publicationDecision": "candidate_older",
+      "retainedPrevious": true,
       "publishedSourceTimestamp": "2026-12-13T01:22:00+00:00"
     },
     "sabres": {
       "team": "BUF",
       "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-13T01:22:00+00:00",
+      "candidateSource": "https://www.nhl.com/news/anaheim-ducks-buffalo-sabres-game-preview-december-12-2026",
+      "candidatePublishedAt": "2026-12-12T17:35:50.389000+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -516,17 +518,17 @@
       "rejectedPlayerReasons": [],
       "validatedForwardLines": 4,
       "validatedDefensePairs": 3,
-      "accepted": true,
-      "publishedRosterVerification": "current_import",
-      "publicationDecision": "accepted",
-      "retainedPrevious": false,
+      "accepted": false,
+      "publishedRosterVerification": "previous_import",
+      "publicationDecision": "candidate_older",
+      "retainedPrevious": true,
       "publishedSourceTimestamp": "2026-12-13T01:22:00+00:00"
     },
     "penguins": {
       "team": "PIT",
       "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-13T01:22:00+00:00",
+      "candidateSource": "https://www.nhl.com/news/pittsburgh-penguins-tampa-bay-lightning-game-preview-december-12-2026",
+      "candidatePublishedAt": "2026-12-12T14:40:11.903000+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -535,10 +537,10 @@
       "rejectedPlayerReasons": [],
       "validatedForwardLines": 4,
       "validatedDefensePairs": 3,
-      "accepted": true,
-      "publishedRosterVerification": "current_import",
-      "publicationDecision": "accepted",
-      "retainedPrevious": false,
+      "accepted": false,
+      "publishedRosterVerification": "previous_import",
+      "publicationDecision": "candidate_older",
+      "retainedPrevious": true,
       "publishedSourceTimestamp": "2026-12-13T01:22:00+00:00"
     },
     "flyers": {
@@ -563,8 +565,8 @@
     "capitals": {
       "team": "WSH",
       "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-13T01:22:00+00:00",
+      "candidateSource": "https://www.nhl.com/news/washington-capitals-colorado-avalanche-game-preview-december-12-2026",
+      "candidatePublishedAt": "2026-12-12T19:51:05.231000+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -573,17 +575,17 @@
       "rejectedPlayerReasons": [],
       "validatedForwardLines": 4,
       "validatedDefensePairs": 3,
-      "accepted": true,
-      "publishedRosterVerification": "current_import",
-      "publicationDecision": "accepted",
-      "retainedPrevious": false,
+      "accepted": false,
+      "publishedRosterVerification": "previous_import",
+      "publicationDecision": "candidate_older",
+      "retainedPrevious": true,
       "publishedSourceTimestamp": "2026-12-13T01:22:00+00:00"
     },
     "ducks": {
       "team": "ANA",
       "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-13T01:22:00+00:00",
+      "candidateSource": "https://www.nhl.com/news/anaheim-ducks-buffalo-sabres-game-preview-december-12-2026",
+      "candidatePublishedAt": "2026-12-12T17:35:50.389000+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -592,10 +594,10 @@
       "rejectedPlayerReasons": [],
       "validatedForwardLines": 4,
       "validatedDefensePairs": 3,
-      "accepted": true,
-      "publishedRosterVerification": "current_import",
-      "publicationDecision": "accepted",
-      "retainedPrevious": false,
+      "accepted": false,
+      "publishedRosterVerification": "previous_import",
+      "publicationDecision": "candidate_older",
+      "retainedPrevious": true,
       "publishedSourceTimestamp": "2026-12-13T01:22:00+00:00"
     },
     "kings": {
@@ -620,8 +622,8 @@
     "kraken": {
       "team": "SEA",
       "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-13T01:22:00+00:00",
+      "candidateSource": "https://www.nhl.com/news/nashville-predators-seattle-kraken-game-preview-december-12-2026",
+      "candidatePublishedAt": "2026-12-12T19:59:11.273000+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -658,27 +660,46 @@
     "wild": {
       "team": "MIN",
       "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-13T01:22:00+00:00",
+      "candidateSource": "https://www.nhl.com/news/winnipeg-jets-minnesota-wild-december-12-2026",
+      "candidatePublishedAt": "2026-12-11T20:26:00+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
       "roleMismatches": [],
-      "rejectedLines": [],
-      "rejectedPlayerReasons": [],
-      "validatedForwardLines": 4,
+      "rejectedLines": [
+        {
+          "group": "forwards",
+          "line": 3,
+          "players": [
+            "Tyler Pitlick"
+          ],
+          "sourceLine": [
+            "Tyler Pitlick",
+            "Danila Yurov",
+            "Nico Sturm"
+          ]
+        }
+      ],
+      "rejectedPlayerReasons": [
+        {
+          "name": "Tyler Pitlick",
+          "expectedRole": "forwards",
+          "reason": "not_in_current_roster"
+        }
+      ],
+      "validatedForwardLines": 3,
       "validatedDefensePairs": 3,
-      "accepted": true,
-      "publishedRosterVerification": "current_import",
-      "publicationDecision": "accepted",
-      "retainedPrevious": false,
+      "accepted": false,
+      "publishedRosterVerification": "previous_import",
+      "publicationDecision": "candidate_older",
+      "retainedPrevious": true,
       "publishedSourceTimestamp": "2026-12-13T01:22:00+00:00"
     },
     "blues": {
       "team": "STL",
       "candidateFound": true,
       "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-13T01:22:00+00:00",
+      "candidatePublishedAt": "2026-12-13T16:06:00+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -691,13 +712,13 @@
       "publishedRosterVerification": "current_import",
       "publicationDecision": "accepted",
       "retainedPrevious": false,
-      "publishedSourceTimestamp": "2026-12-13T01:22:00+00:00"
+      "publishedSourceTimestamp": "2026-12-13T16:06:00+00:00"
     },
     "predators": {
       "team": "NSH",
       "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-13T01:22:00+00:00",
+      "candidateSource": "https://www.nhl.com/news/nashville-predators-seattle-kraken-game-preview-december-12-2026",
+      "candidatePublishedAt": "2026-12-12T19:59:11.273000+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -706,17 +727,17 @@
       "rejectedPlayerReasons": [],
       "validatedForwardLines": 4,
       "validatedDefensePairs": 3,
-      "accepted": true,
-      "publishedRosterVerification": "current_import",
-      "publicationDecision": "accepted",
-      "retainedPrevious": false,
+      "accepted": false,
+      "publishedRosterVerification": "previous_import",
+      "publicationDecision": "candidate_older",
+      "retainedPrevious": true,
       "publishedSourceTimestamp": "2026-12-13T01:22:00+00:00"
     },
     "oilers": {
       "team": "EDM",
       "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-13T01:22:00+00:00",
+      "candidateSource": "https://www.nhl.com/news/edmonton-oilers-ottawa-senators-game-preview-december-12-2026",
+      "candidatePublishedAt": "2026-12-12T17:33:44.562000+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -725,10 +746,10 @@
       "rejectedPlayerReasons": [],
       "validatedForwardLines": 4,
       "validatedDefensePairs": 3,
-      "accepted": true,
-      "publishedRosterVerification": "current_import",
-      "publicationDecision": "accepted",
-      "retainedPrevious": false,
+      "accepted": false,
+      "publishedRosterVerification": "previous_import",
+      "publicationDecision": "candidate_older",
+      "retainedPrevious": true,
       "publishedSourceTimestamp": "2026-12-13T01:22:00+00:00"
     },
     "canucks": {
@@ -789,7 +810,7 @@
       "team": "CBJ",
       "candidateFound": true,
       "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-13T01:22:00+00:00",
+      "candidatePublishedAt": "2026-12-13T16:06:00+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -802,17 +823,18 @@
       "publishedRosterVerification": "current_import",
       "publicationDecision": "accepted",
       "retainedPrevious": false,
-      "publishedSourceTimestamp": "2026-12-13T01:22:00+00:00"
+      "publishedSourceTimestamp": "2026-12-13T16:06:00+00:00"
     }
   },
   "injuryAudit": {
     "mode": "shadow_only",
-    "checkedAt": "2026-12-13T14:46:53.315562+00:00",
+    "checkedAt": "2026-12-13T16:46:43.729956+00:00",
     "sources": [
       {
         "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-13-2026",
-        "status": "unavailable",
-        "error": "publication timestamp missing"
+        "status": "checked",
+        "publishedAt": "2026-12-13T16:24:00+00:00",
+        "teamsWithEvidence": 2
       },
       {
         "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-12-2026",

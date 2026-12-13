@@ -109,6 +109,7 @@ class TestPublicationIntegration(unittest.TestCase):
                           for number in range(10)], "goalieCount": 10}
         baseline = {"updatedAt": (now - dt.timedelta(hours=2)).isoformat()}
         writes = []
+        comparison = {"status": "ahead", "behind_by": 0}
         def api(path, token, method="GET", payload=None):
             if method == "PUT":
                 writes.append(payload)
@@ -123,6 +124,8 @@ class TestPublicationIntegration(unittest.TestCase):
                 return {"check_runs": checks}
             if path == "/branches/main":
                 return {"commit": {"sha": "base"}}
+            if path.startswith("/compare/"):
+                return comparison
             if path.startswith("/contents/"):
                 if path.endswith("ref=base"):
                     data = {**baseline, "teams": {}, "conflicts": []}
@@ -140,6 +143,10 @@ class TestPublicationIntegration(unittest.TestCase):
             self.assertEqual(writes, [])
             feed["updatedAt"] = now.isoformat()
             pr["head"]["sha"] = "new"
+            comparison.update(status="diverged", behind_by=1)
+            merger.main()
+            self.assertEqual(writes, [])
+            comparison.update(status="ahead", behind_by=0)
             merger.main()
             self.assertEqual([w["sha"] for w in writes], ["new"])
             baseline["updatedAt"] = feed["updatedAt"]
