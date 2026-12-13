@@ -112,6 +112,45 @@ def roster_player_names(roster):
   result[key]=names
  return result
 
+def validate_special_teams_roster(result,roster):
+ """Resolve diagnostic PP/PK units to unique current-club NHL skater IDs."""
+ skaters={}
+ for group in ("forwards","defensemen"):
+  for player in roster.get(group,[]):
+   first=player.get("firstName",{})
+   last=player.get("lastName",{})
+   first=first.get("default","") if isinstance(first,dict) else first
+   last=last.get("default","") if isinstance(last,dict) else last
+   name=normalize_name(str(first)+" "+str(last))
+   if name:
+    pid=player.get("id")
+    skaters.setdefault(name,set()).add(pid if type(pid) is int and pid>0 else None)
+ reports={}
+ for field,size in (("powerplay",5),("penaltykill",4)):
+  units=result.get(field)
+  report={"status":"missing","playerIds":[]}
+  if units:
+   report["status"]="rejected"
+   if isinstance(units,list) and len(units)==2:
+    matched=[]
+    for unit in units:
+     if not isinstance(unit,list) or len(unit)!=size or not all(isinstance(n,str) and n.strip() for n in unit):
+      break
+     ids=[]
+     for name in unit:
+      candidates=skaters.get(normalize_name(name),set())
+      if len(candidates)!=1 or None in candidates:
+       break
+      ids.append(next(iter(candidates)))
+     if len(ids)!=size or len(set(ids))!=size:
+      break
+     matched.append(ids)
+    if len(matched)==2:
+     report={"status":"validated","playerIds":matched}
+  reports[field]=report
+ result["diagnostic"]["specialTeamsRosterValidation"]=reports
+ return reports
+
 def validate_roster(result,roster):
  """Reject wrong-team and wrong-position entries; no partial publishing."""
  known=roster_player_names(roster)
@@ -124,8 +163,10 @@ def validate_roster(result,roster):
      missing.append({"name":name,"expectedPositionGroup":group})
  result["diagnostic"]["notOnCurrentRosterInExpectedPosition"]=missing
  result["diagnostic"]["rosterPlayerCounts"]={k:len(v) for k,v in known.items()}
+ special=validate_special_teams_roster(result,roster)
  if (result["status"]=="parsed_unverified_do_not_publish"
-     and all(known.values()) and not missing):
+     and all(known.values()) and not missing
+     and all(r["status"]!="rejected" for r in special.values())):
   result["status"]="roster_validated_source_permission_pending"
   result["diagnostic"]["needsRosterValidation"]=False
  return result
