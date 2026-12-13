@@ -144,6 +144,11 @@ def main(official=False):
     if not ok:
         print("Not merging PR", number, ":", reason)
         return
+    base = api("/branches/main", read_token)["commit"]["sha"]
+    comparison = api(f"/compare/{base}...{sha}", read_token)
+    if comparison.get("status") != "ahead" or comparison.get("behind_by") != 0:
+        print("Not merging PR", number, ": candidate not based on current main")
+        return
     # Validate actual generated JSON, not just GitHub's green build.
     for file in files:
         name = file["filename"]
@@ -151,7 +156,6 @@ def main(official=False):
         req = urllib.request.Request(raw_url, headers={"Authorization": "Bearer " + read_token})
         with urllib.request.urlopen(req, timeout=25) as response:
             json.load(response)
-    base = api("/branches/main", read_token)["commit"]["sha"]
     now = dt.datetime.now(dt.timezone.utc)
     if official:
         validate_official(snapshot(OFFICIAL_FILE, sha, read_token),
