@@ -36,6 +36,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Refresh native RotoWire data if external feed is absent
+        id: native
         env:
           CORE43_STARTER_FEED_URL: ${{ secrets.CORE43_STARTER_FEED_URL }}
           CORE43_STARTER_FEED_TOKEN: ${{ secrets.CORE43_STARTER_FEED_TOKEN }}
@@ -44,6 +45,7 @@ jobs:
             time python scripts/update_rosters.py
             time python scripts/parse_rotowire_goalies.py
             time python scripts/publish_rotowire_goalies.py
+            echo "refreshed=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Test starter evidence provenance contract
         run: python -m unittest scripts.test_core43_source_provenance scripts.test_core43_legacy_evidence scripts.test_core43_rotowire_publisher_provenance scripts.test_core43_goalie_id_validation scripts.test_core43_schedule_pagination scripts.test_core43_conflicting_starters
@@ -53,7 +55,7 @@ jobs:
           CORE43_STARTER_FEED_TOKEN: ${{ secrets.CORE43_STARTER_FEED_TOKEN }}
         run: |
           if [ -z "$CORE43_STARTER_FEED_URL" ] || [ -z "$CORE43_STARTER_FEED_TOKEN" ]; then
-            echo '::warning title=CORE 4.3 starter feed inactive::Missing CORE43_STARTER_FEED_URL or CORE43_STARTER_FEED_TOKEN. Verified starter evidence cannot be ingested.'
+            echo '::warning title=CORE 4.3 starter feed inactive::Missing CORE43_STARTER_FEED_URL or CORE43_STARTER_FEED_TOKEN. Using the native RotoWire evidence path.'
             echo '### CORE 4.3 confirmed starter feed: NATIVE FALLBACK' >> "$GITHUB_STEP_SUMMARY"
             echo 'External feed is not configured. The native RotoWire bridge checks local reports for explicit per-goalie publication timestamps and IDs. Untimestamped confirmations remain unverified.' >> "$GITHUB_STEP_SUMMARY"
           else
@@ -85,9 +87,15 @@ jobs:
           path: core43-regular-receipt.json
           if-no-files-found: error
           retention-days: 7
+      - name: Store RotoWire observations from this controlled import
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.failover_attempt_id != '' && steps.native.outputs.refreshed == 'true' }}
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: time python scripts/archive_core43_rotowire_observations.py
       # Informational audits must not delay the time-sensitive validated import.
       - name: Audit native RotoWire evidence coverage
-        if: ${{ always() }}
+        if: ${{ always() && steps.native.outputs.refreshed == 'true' }}
         run: python scripts/audit_core43_rotowire_evidence.py
       - name: Audit historical starter evidence provenance
         if: ${{ always() }}

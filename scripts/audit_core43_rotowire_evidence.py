@@ -56,9 +56,33 @@ def audit(data):
         result["blocked_by_reason"][reason] = result["blocked_by_reason"].get(reason, 0) + 1
     return result
 
+def audit_source_labels(diagnostic, published):
+    """Distinguish lack of a source label from a locally downgraded label."""
+    counts = {"confirmed_source_labels": 0, "missing_explicit_article": 0,
+              "not_retained_by_publisher": 0, "retained_confirmed": 0}
+    published_keys = {(row["gameId"], row["team"], row["goalie"]): row
+                      for row in published.get("games", [])}
+    for row in diagnostic.get("matches", []):
+        if row.get("status") != "confirmed":
+            continue
+        counts["confirmed_source_labels"] += 1
+        key = (row["gameId"], row["team"], row["goalie"])
+        delivered = published_keys.get(key)
+        if not row.get("sourcePublishedAt") or not row.get("confirmationEvidence"):
+            counts["missing_explicit_article"] += 1
+        elif delivered and delivered.get("status") == "confirmed":
+            counts["retained_confirmed"] += 1
+        else:
+            counts["not_retained_by_publisher"] += 1
+    return counts
+
 def main():
     data = json.loads((ROOT / "rotowire_goalies.json").read_text(encoding="utf-8"))
     counts = audit(data)
+    diagnostic = ROOT / "rotowire_goalies_diagnostic.json"
+    if diagnostic.is_file():
+        source = json.loads(diagnostic.read_text(encoding="utf-8"))
+        counts["source_labels"] = audit_source_labels(source, data)
     print("CORE 4.3 RotoWire evidence provenance: " + json.dumps(counts, sort_keys=True))
     summary = Path(__import__("os").environ.get("GITHUB_STEP_SUMMARY", ""))
     if summary.is_file():

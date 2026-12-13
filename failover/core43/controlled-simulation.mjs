@@ -1,7 +1,7 @@
 // Offline experiment only. Never imported by the deployed Worker.
 import {COOLDOWN,WINDOW,MAX_ATTEMPTS} from './worker.mjs';
 
-export function classify(observation) {
+export function classify(observation,{pregame=false}={}) {
   const o=observation ?? {};
   if(o.enabled!==true)return 'disabled';
   if(o.cloudflare_ok!==true)return o.cloudflare_ok===false?'cloudflare_unavailable':'cloudflare_unknown';
@@ -10,6 +10,7 @@ export function classify(observation) {
   if(o.github_history_read_ok!==true)return o.github_history_read_ok===false?'github_unavailable':'github_unknown';
   if(o.github_rate_limited!==false)return 'github_rate_unknown';
   if(o.active_or_queued!==false)return o.active_or_queued===true?'active_or_queued':'queue_unknown';
+  if(pregame)return o.evidence_trusted===true?'candidate':'untrusted_evidence';
   if(o.source_fresh===true&&o.import_current===true)return 'current_import';
   if(o.source_fresh!==false)return 'source_freshness_unknown_or_fresh';
   if(o.import_current!==false)return 'import_state_unknown_or_current';

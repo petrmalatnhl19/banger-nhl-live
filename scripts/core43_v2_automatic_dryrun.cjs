@@ -11,7 +11,7 @@ async function run({url,key,now=new Date().toISOString(),fetchImpl=fetch,monitor
  const games=[];
  for(const g of readiness.results||[]){
   const kickoff=Date.parse(g.kickoffAt);
-  const window={kickoffAt:g.kickoffAt??null,inArchiveWindow:Number.isFinite(kickoff)?inArchiveWindow(kickoff,Date.parse(now)):null};
+  const window={verifiedGoaliePair:g.goalieDiagnostics?.verifiedBoth??null,kickoffAt:g.kickoffAt??null,inArchiveWindow:Number.isFinite(kickoff)?inArchiveWindow(kickoff,Date.parse(now)):null};
   if(!g.ready){games.push({...window,gameId:g.gameId,awayTeam:g.awayTeam,homeTeam:g.homeTeam,ready:false,archiveEligible:false,archived:false,archiveBlockReason:g.archiveBlockReason||g.reason||"not_ready",reason:g.reason});continue;}
   const capture=await inspectImpl({url,key,gameId:g.gameId,awayTeam:g.awayTeam,homeTeam:g.homeTeam,asOf:now,now,fetchImpl});
   if(!capture.captured){games.push({...window,gameId:g.gameId,ready:false,archiveEligible:false,archived:false,archiveBlockReason:capture.reason||"capture_unavailable",reason:capture.reason||"capture_unavailable"});continue;}
@@ -36,7 +36,7 @@ async function run({url,key,now=new Date().toISOString(),fetchImpl=fetch,monitor
   }
   games.push({...window,archiveEligible:!blocked,archived,writeReason,archiveBlockReason:blocked,gameId:g.gameId,awayTeam:g.awayTeam,homeTeam:g.homeTeam,ready:true,serializationVersion:VERSION,sha256:capture.sha256});
  }
- return {mode:enabled===true?"v2_controlled_capture":"v2_read_only_dry_run",generatedAt:now,serializationVersion:VERSION,checked:games.length,checkedInArchiveWindow:games.filter(g=>g.inArchiveWindow===true).length,ready:games.filter(g=>g.ready).length,archiveEligible:games.filter(g=>g.archiveEligible).length,archived:games.filter(g=>g.archived).length,writesEnabled:enabled===true,games};
+ return {mode:enabled===true?"v2_controlled_capture":"v2_read_only_dry_run",generatedAt:now,serializationVersion:VERSION,checked:games.length,checkedInArchiveWindow:games.filter(g=>g.inArchiveWindow===true).length,verifiedGoaliePairsInWindow:games.filter(g=>g.inArchiveWindow===true&&g.verifiedGoaliePair===true).length,ready:games.filter(g=>g.ready).length,archiveEligible:games.filter(g=>g.archiveEligible).length,archived:games.filter(g=>g.archived).length,writesEnabled:enabled===true,games};
 }
 if(require.main===module)run({url:process.env.SUPABASE_URL,key:process.env.SUPABASE_SERVICE_ROLE_KEY})
  .then(r=>console.log(JSON.stringify(r,null,2))).catch(e=>{console.error(e.message);process.exitCode=1;});

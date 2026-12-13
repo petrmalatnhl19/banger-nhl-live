@@ -179,13 +179,14 @@ test("mismatched capture identity is never ready or eligible even in read-only m
 });
 
 test("reports actual window coverage separately from readiness and eligibility",async()=>{
- const live={gameId:"123",awayTeam:"DAL",homeTeam:"MIN",kickoffAt:"2026-11-27T20:00:00Z",ready:true};
+ const live={gameId:"123",awayTeam:"DAL",homeTeam:"MIN",kickoffAt:"2026-11-27T20:00:00Z",ready:true,goalieDiagnostics:{verifiedBoth:true}};
  const result=await run({key:"test",now,monitorImpl:async()=>({results:[
   live,
-  {...live,gameId:"456",kickoffAt:"2026-11-27T19:45:00Z",ready:false,reason:"missing_baseline"},
+  {...live,gameId:"456",kickoffAt:"2026-11-27T19:45:00Z",ready:false,goalieDiagnostics:{verifiedBoth:false},reason:"missing_baseline"},
   {...live,gameId:"789",kickoffAt:"2026-11-27T20:16:00Z",ready:false}
  ]}),inspectImpl:async()=>fixture()});
  assert.equal(result.checkedInArchiveWindow,2);
+ assert.equal(result.verifiedGoaliePairsInWindow,1);
  assert.equal(result.ready,1);
  assert.equal(result.archiveEligible,1);
  assert.deepEqual(result.games.map(game=>game.inArchiveWindow),[true,true,false]);
