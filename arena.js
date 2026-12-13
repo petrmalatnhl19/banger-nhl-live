@@ -631,7 +631,7 @@ function analystMatches(d){
  const dates=[today(),shift(today(),1)];
  const items=dates.flatMap(day=>(d.scores[day]||[]).map(g=>({...g,analysisDate:day})));
  const list=items.length?BangerAnalystListView.matches(items,esc,code=>'https://assets.nhle.com/logos/nhl/svg/'+encodeURIComponent(code)+'_dark.svg'):BangerAnalystListView.empty();
- return section('Analýza zápasů NHL','<p class="section-sub">Dnes a zítra · vlastní publikovaný rozpis</p><div class="fan-analyst-view">'+list+'</div>')+'<div id="fan-core-performance"></div>'+section('Statistické nástroje','<p class="section-sub">Rozšířené žebříčky, grafy a porovnání hráčů a týmů přímo v aplikaci.</p><button type="button" data-tab="advanced">Rozšířené statistiky NHL</button>');
+ return '<div id="fan-core-performance"></div>'+section('Rozšířené statistiky NHL','<p class="section-sub">Žebříčky, srovnání a pokročilé ukazatele NHL a MoneyPuck.</p><div class="analyst-tools-grid">'+[['🎯','Útok'],['🛡️','Obrana'],['🥅','Brankáři'],['⚡','Speciální týmy'],['📈','xG analytika'],['🏆','Týmy']].map(([icon,label])=>'<span><span aria-hidden="true">'+icon+'</span>'+esc(label)+'</span>').join('')+'</div><button class="analyst-tools-open" type="button" data-tab="advanced">Otevřít rozšířené statistiky ›</button>')+section('Analýza zápasů NHL','<p class="section-sub">Dnes a zítra · vlastní publikovaný rozpis</p><div class="fan-analyst-view">'+list+'</div>');
 }
 // PERFORMANCE 14B experiment: load only the optional expanded-statistics view.
 let expandedStatsPending=null;
