@@ -1,15 +1,17 @@
 {
-  "checkedAt": "2026-12-13T07:29:52.651351+00:00",
+  "checkedAt": "2026-12-13T07:57:25.817929+00:00",
   "team": "DET",
   "scope": "Recent completed NHL games; historical evidence only",
   "players": {
     "John Leonard": {
       "appearedInGames": [],
-      "checkedGames": 7
+      "checkedGames": 5
     }
   },
   "errors": [
-    "game 2026020436: TimeoutError"
+    "game 2026020436: TimeoutError",
+    "game 2026020417: TimeoutError",
+    "game 2026020407: TimeoutError"
   ],
   "gamesInspected": 8,
   "nameFieldDiagnostics": {

@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-13T07:29:21.969468+00:00",
+  "checkedAt": "2026-12-13T07:56:52.678548+00:00",
   "team": "UTA",
   "scope": "Recent completed NHL games; historical evidence only",
   "players": {
@@ -10,24 +10,43 @@
           "gameDate": "2026-12-05"
         },
         {
-          "gameId": 2026020458,
-          "gameDate": "2026-12-03"
-        },
-        {
           "gameId": 2026020447,
           "gameDate": "2026-12-02"
+        },
+        {
+          "gameId": 2026020435,
+          "gameDate": "2026-11-30"
         }
       ],
-      "checkedGames": 7
+      "checkedGames": 6
     }
   },
   "errors": [
-    "game 2026020435: TimeoutError",
-    "sample names: TimeoutError"
+    "game 2026020458: TimeoutError",
+    "game 2026020424: TimeoutError"
   ],
   "gamesInspected": 8,
   "nameFieldDiagnostics": {
-    "sampleNames": [],
+    "sampleNames": [
+      {
+        "default": "N. Schmaltz"
+      },
+      {
+        "default": "C. Keller"
+      },
+      {
+        "default": "D. Guenther"
+      },
+      {
+        "default": "V. Trocheck"
+      },
+      {
+        "default": "J. McBain"
+      },
+      {
+        "default": "B. Hayton"
+      }
+    ],
     "missingNameEntries": 0
   },
   "note": "Never automatically approve a projected line based only on historical participation."
