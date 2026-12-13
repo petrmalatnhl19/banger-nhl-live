@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-13T23:11:25.277268+00:00",
+  "checkedAt": "2026-12-13T23:46:49.086772+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
   "candidateCount": 98,
   "matchedCount": 98,
@@ -76,6 +76,14 @@
         }
       ],
       "reason": "no_eligible_article"
+    },
+    {
+      "gameId": 2026020530,
+      "team": "STL",
+      "goalie": "Jordan Binnington",
+      "status": "rejected",
+      "attempts": [],
+      "reason": "no_player_headline_link"
     },
     {
       "gameId": 2026020529,
@@ -890,7 +898,7 @@
       "goalie": "Jordan Binnington",
       "opponent": "TBL",
       "venue": "home",
-      "status": "projected",
+      "status": "confirmed",
       "date": "2026-12-13",
       "gameId": 2026020530,
       "startTimeUTC": "2026-12-14T01:00:00Z",
