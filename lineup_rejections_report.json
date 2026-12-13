@@ -1,9 +1,9 @@
 {
-  "teamsWithRejectedLines": 6,
+  "teamsWithRejectedLines": 7,
   "teams": {
     "avalanche": {
       "team": "COL",
-      "rosterUpdatedAt": "2026-12-13T07:56:36.296017+00:00",
+      "rosterUpdatedAt": "2026-12-13T08:21:04.550288+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -31,7 +31,7 @@
     },
     "canucks": {
       "team": "VAN",
-      "rosterUpdatedAt": "2026-12-13T07:56:52.220735+00:00",
+      "rosterUpdatedAt": "2026-12-13T08:21:06.500694+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -75,7 +75,7 @@
     },
     "flames": {
       "team": "CGY",
-      "rosterUpdatedAt": "2026-12-13T07:56:36.227714+00:00",
+      "rosterUpdatedAt": "2026-12-13T08:21:04.382781+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -101,9 +101,37 @@
         }
       ]
     },
+    "jets": {
+      "team": "WPG",
+      "rosterUpdatedAt": "2026-12-13T08:21:06.660691+00:00",
+      "rosterSnapshotPresent": true,
+      "candidateForwardLines": 4,
+      "candidateDefensePairs": 3,
+      "validatedForwardLines": 3,
+      "validatedDefensePairs": 3,
+      "rejected": [
+        {
+          "group": "forwards",
+          "sourceLineNumber": 4,
+          "sourceLine": [
+            "Cole Koepke",
+            "Vladislav Namestnikov",
+            "Tyrel Bauer"
+          ],
+          "unverifiedPlayers": [
+            {
+              "name": "Tyrel Bauer",
+              "reason": "other_position_group",
+              "inLocalCurrentRoster": true,
+              "requiresIndependentGameEvidence": true
+            }
+          ]
+        }
+      ]
+    },
     "kraken": {
       "team": "SEA",
-      "rosterUpdatedAt": "2026-12-13T07:56:49.338702+00:00",
+      "rosterUpdatedAt": "2026-12-13T08:21:05.942151+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -131,7 +159,7 @@
     },
     "lightning": {
       "team": "TBL",
-      "rosterUpdatedAt": "2026-12-13T07:56:51.939215+00:00",
+      "rosterUpdatedAt": "2026-12-13T08:21:06.199741+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 3,
       "candidateDefensePairs": 4,
@@ -181,7 +209,7 @@
     },
     "red wings": {
       "team": "DET",
-      "rosterUpdatedAt": "2026-12-13T07:56:36.374676+00:00",
+      "rosterUpdatedAt": "2026-12-13T08:21:04.722091+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 3,
       "candidateDefensePairs": 4,

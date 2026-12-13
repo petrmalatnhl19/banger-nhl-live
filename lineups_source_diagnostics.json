@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T07:59:02.962991+00:00",
+  "generatedAt": "2026-12-13T08:21:34.759319+00:00",
   "teams": {
     "golden knights": {
       "team": "VGK",
@@ -269,12 +269,35 @@
       "candidatePublishedAt": "2026-12-13T01:22:00+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
-      "rosterValidation": "roster_api_unavailable",
-      "error": "The read operation timed out",
-      "accepted": false,
-      "publishedRosterVerification": "previous_import",
-      "publicationDecision": "candidate_unavailable",
-      "retainedPrevious": true,
+      "rosterValidation": "passed",
+      "roleMismatches": [],
+      "rejectedLines": [
+        {
+          "group": "forwards",
+          "line": 4,
+          "players": [
+            "Tyrel Bauer"
+          ],
+          "sourceLine": [
+            "Cole Koepke",
+            "Vladislav Namestnikov",
+            "Tyrel Bauer"
+          ]
+        }
+      ],
+      "rejectedPlayerReasons": [
+        {
+          "name": "Tyrel Bauer",
+          "expectedRole": "forwards",
+          "reason": "other_position_group"
+        }
+      ],
+      "validatedForwardLines": 3,
+      "validatedDefensePairs": 3,
+      "accepted": true,
+      "publishedRosterVerification": "current_import",
+      "publicationDecision": "accepted",
+      "retainedPrevious": false,
       "publishedSourceTimestamp": "2026-12-13T01:22:00+00:00"
     },
     "canadiens": {
@@ -360,12 +383,16 @@
       "candidatePublishedAt": "2026-12-13T01:22:00+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
-      "rosterValidation": "roster_api_unavailable",
-      "error": "The read operation timed out",
-      "accepted": false,
-      "publishedRosterVerification": "previous_import",
-      "publicationDecision": "candidate_unavailable",
-      "retainedPrevious": true,
+      "rosterValidation": "passed",
+      "roleMismatches": [],
+      "rejectedLines": [],
+      "rejectedPlayerReasons": [],
+      "validatedForwardLines": 4,
+      "validatedDefensePairs": 3,
+      "accepted": true,
+      "publishedRosterVerification": "current_import",
+      "publicationDecision": "accepted",
+      "retainedPrevious": false,
       "publishedSourceTimestamp": "2026-12-13T01:22:00+00:00"
     },
     "hurricanes": {
@@ -780,7 +807,7 @@
   },
   "injuryAudit": {
     "mode": "shadow_only",
-    "checkedAt": "2026-12-13T07:59:02.595721+00:00",
+    "checkedAt": "2026-12-13T08:21:34.385688+00:00",
     "sources": [
       {
         "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-13-2026",
