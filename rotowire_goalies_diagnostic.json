@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-14T22:46:48.948974+00:00",
+  "checkedAt": "2026-12-14T23:11:35.598015+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
   "candidateCount": 108,
   "matchedCount": 104,
@@ -36,7 +36,7 @@
           "goalie": "Scott Wedgewood",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T10:43:39-08:00",
-          "observedAt": "2026-12-14T22:46:46.119157+00:00",
+          "observedAt": "2026-12-14T23:11:33.192849+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -75,7 +75,7 @@
           "goalie": "Akira Schmid",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T09:27:01-08:00",
-          "observedAt": "2026-12-14T22:46:46.777039+00:00",
+          "observedAt": "2026-12-14T23:11:33.734609+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         },
@@ -87,7 +87,7 @@
           ],
           "explicitWordingCandidate": true,
           "sourcePublishedAt": "2026-12-14T10:08:55-08:00",
-          "observedAt": "2026-12-14T22:46:47.085729+00:00",
+          "observedAt": "2026-12-14T23:11:33.988491+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -107,7 +107,7 @@
           "goalie": "Jacob Markstrom",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T10:08:55-08:00",
-          "observedAt": "2026-12-14T22:46:47.085729+00:00",
+          "observedAt": "2026-12-14T23:11:33.988491+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -128,7 +128,7 @@
           "goalie": "Jesper Wallstedt",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T09:59:45-08:00",
-          "observedAt": "2026-12-14T22:46:47.406233+00:00",
+          "observedAt": "2026-12-14T23:11:34.316222+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -152,7 +152,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-14T07:58:39-08:00",
-          "observedAt": "2026-12-14T22:46:47.722572+00:00",
+          "observedAt": "2026-12-14T23:11:34.677268+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -189,7 +189,7 @@
           "goalie": "Joseph Woll",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T07:35:30-08:00",
-          "observedAt": "2026-12-14T22:46:48.380468+00:00",
+          "observedAt": "2026-12-14T23:11:35.120316+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -213,11 +213,21 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-14T11:22:33-08:00",
-          "observedAt": "2026-12-14T22:46:48.679317+00:00",
+          "observedAt": "2026-12-14T23:11:35.364146+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
       "reason": "no_eligible_article"
+    },
+    {
+      "gameId": 2026020534,
+      "team": "UTA",
+      "goalie": "Karel Vejmelka",
+      "cardStatus": "projected",
+      "v2CutoffAt": "2026-12-15T01:15:00+00:00",
+      "status": "rejected",
+      "attempts": [],
+      "reason": "no_player_headline_link"
     },
     {
       "gameId": 2026020535,
@@ -235,7 +245,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-14T11:25:55-08:00",
-          "observedAt": "2026-12-14T22:46:48.947799+00:00",
+          "observedAt": "2026-12-14T23:11:35.596595+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
