@@ -312,65 +312,29 @@
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
     },
     "flyers": {
-      "updatedAt": "2026-12-11T18:02:13.813017+00:00",
-      "previousPublishedAt": "2026-12-08T19:58:00+00:00",
-      "publishedAt": "2026-12-11T17:19:24.755000+00:00",
-      "source": "https://www.nhl.com/news/calgary-flames-philadelphia-flyers-game-preview-december-11-2026",
+      "updatedAt": "2026-12-14T18:11:48.072342+00:00",
+      "previousPublishedAt": "2026-12-11T17:19:24.755000+00:00",
+      "publishedAt": "2026-12-14T17:53:42.571000+00:00",
+      "source": "https://www.nhl.com/news/florida-panthers-philadelphia-flyers-game-preview-december-14-2026",
       "events": [
         {
-          "type": "moved",
-          "player": "Travis Konecny",
-          "from": "Útok 2",
-          "to": "Útok 1"
-        },
-        {
-          "type": "moved",
-          "player": "Noah Cates",
-          "from": "Útok 2",
-          "to": "Útok 1"
-        },
-        {
-          "type": "moved",
-          "player": "Matvei Michkov",
-          "from": "Útok 2",
-          "to": "Útok 1"
+          "type": "added",
+          "player": "Simon Benoit",
+          "to": "Obrana 3"
         },
         {
           "type": "added",
-          "player": "Cole Knuble",
-          "to": "Útok 2"
-        },
-        {
-          "type": "moved",
-          "player": "Denver Barkey",
-          "from": "Útok 3",
-          "to": "Útok 2"
-        },
-        {
-          "type": "moved",
-          "player": "Tyson Foerster",
-          "from": "Útok 1",
-          "to": "Útok 2"
-        },
-        {
-          "type": "moved",
-          "player": "Christian Dvorak",
-          "from": "Útok 1",
-          "to": "Útok 3"
-        },
-        {
-          "type": "added",
-          "player": "David Jiricek",
+          "player": "Oliver Bonk",
           "to": "Obrana 3"
         },
         {
           "type": "removed",
-          "player": "Porter Martone",
-          "from": "Útok 1"
+          "player": "Nick Seeler",
+          "from": "Obrana 3"
         },
         {
           "type": "removed",
-          "player": "Oliver Bonk",
+          "player": "David Jiricek",
           "from": "Obrana 3"
         }
       ],
@@ -1055,6 +1019,49 @@
           "type": "removed",
           "player": "Stefan Noesen",
           "from": "Útok 3"
+        }
+      ],
+      "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
+    },
+    "panthers": {
+      "updatedAt": "2026-12-14T18:11:48.072566+00:00",
+      "previousPublishedAt": "2026-12-13T01:22:00+00:00",
+      "publishedAt": "2026-12-14T17:53:42.571000+00:00",
+      "source": "https://www.nhl.com/news/florida-panthers-philadelphia-flyers-game-preview-december-14-2026",
+      "events": [
+        {
+          "type": "moved",
+          "player": "Aleksander Barkov",
+          "from": "Útok 2",
+          "to": "Útok 1"
+        },
+        {
+          "type": "moved",
+          "player": "Sam Reinhart",
+          "from": "Útok 2",
+          "to": "Útok 1"
+        },
+        {
+          "type": "moved",
+          "player": "Sam Bennett",
+          "from": "Útok 1",
+          "to": "Útok 2"
+        },
+        {
+          "type": "moved",
+          "player": "Sandis Vilmanis",
+          "from": "Útok 4",
+          "to": "Útok 2"
+        },
+        {
+          "type": "added",
+          "player": "Bokondji Imama",
+          "to": "Útok 4"
+        },
+        {
+          "type": "removed",
+          "player": "Matthew Tkachuk",
+          "from": "Útok 1"
         }
       ],
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"

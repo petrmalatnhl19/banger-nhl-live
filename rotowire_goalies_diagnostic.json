@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-14T17:47:23.492787+00:00",
+  "checkedAt": "2026-12-14T18:11:53.552981+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
   "candidateCount": 108,
   "matchedCount": 104,
@@ -31,7 +31,7 @@
           ],
           "explicitWordingCandidate": true,
           "sourcePublishedAt": "2026-12-14T08:41:55-08:00",
-          "observedAt": "2026-12-14T17:47:22.361696+00:00",
+          "observedAt": "2026-12-14T18:11:51.796420+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -50,13 +50,55 @@
           "goalie": "Akira Schmid",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T09:27:01-08:00",
-          "observedAt": "2026-12-14T17:47:22.645842+00:00",
+          "observedAt": "2026-12-14T18:11:52.093283+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
       ],
       "reason": "explicit_pregame_report",
       "resolvedGoalie": "Akira Schmid"
+    },
+    {
+      "gameId": 2026020536,
+      "team": "FLA",
+      "goalie": "Jacob Markstrom",
+      "cardStatus": "confirmed",
+      "v2CutoffAt": "2026-12-15T23:15:00+00:00",
+      "status": "accepted",
+      "attempts": [
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/jacob-markstrom-news-expected-to-start-tuesday-603649",
+          "goalie": "Jacob Markstrom",
+          "reasons": [],
+          "sourcePublishedAt": "2026-12-14T10:08:55-08:00",
+          "observedAt": "2026-12-14T18:11:52.383562+00:00",
+          "v2Timing": "observed_by_v2_cutoff",
+          "accepted": true
+        }
+      ],
+      "reason": "explicit_pregame_report",
+      "resolvedGoalie": "Jacob Markstrom"
+    },
+    {
+      "gameId": 2026020544,
+      "team": "MIN",
+      "goalie": "Jesper Wallstedt",
+      "cardStatus": "confirmed",
+      "v2CutoffAt": "2026-12-16T00:15:00+00:00",
+      "status": "accepted",
+      "attempts": [
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/jesper-wallstedt-news-set-to-start-tuesday-603648",
+          "goalie": "Jesper Wallstedt",
+          "reasons": [],
+          "sourcePublishedAt": "2026-12-14T09:59:45-08:00",
+          "observedAt": "2026-12-14T18:11:52.640394+00:00",
+          "v2Timing": "observed_by_v2_cutoff",
+          "accepted": true
+        }
+      ],
+      "reason": "explicit_pregame_report",
+      "resolvedGoalie": "Jesper Wallstedt"
     },
     {
       "gameId": 2026020533,
@@ -74,7 +116,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-14T07:58:39-08:00",
-          "observedAt": "2026-12-14T17:47:22.930147+00:00",
+          "observedAt": "2026-12-14T18:11:52.898938+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -93,7 +135,7 @@
           "goalie": "Samuel Ersson",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T09:03:33-08:00",
-          "observedAt": "2026-12-14T17:47:23.191721+00:00",
+          "observedAt": "2026-12-14T18:11:53.252924+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -114,7 +156,7 @@
           "goalie": "Joseph Woll",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T07:35:30-08:00",
-          "observedAt": "2026-12-14T17:47:23.491641+00:00",
+          "observedAt": "2026-12-14T18:11:53.551698+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -539,11 +581,14 @@
       "goalie": "Jacob Markstrom",
       "opponent": "BOS",
       "venue": "away",
-      "status": "projected",
+      "status": "confirmed",
       "date": "2026-12-15",
       "gameId": 2026020536,
       "startTimeUTC": "2026-12-16T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "source": "https://www.rotowire.com/hockey/headlines/jacob-markstrom-news-expected-to-start-tuesday-603649",
+      "confirmationBasis": "explicit_pregame_report",
+      "confirmationEvidence": "Markstrom will defend the road net against Boston on Tuesday, according to George Richards of Florida Hockey Now.",
+      "sourcePublishedAt": "2026-12-14T18:08:55Z"
     },
     {
       "team": "FLA",
@@ -605,11 +650,14 @@
       "goalie": "Jesper Wallstedt",
       "opponent": "TOR",
       "venue": "home",
-      "status": "projected",
+      "status": "confirmed",
       "date": "2026-12-15",
       "gameId": 2026020544,
       "startTimeUTC": "2026-12-16T01:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "source": "https://www.rotowire.com/hockey/headlines/jesper-wallstedt-news-set-to-start-tuesday-603648",
+      "confirmationBasis": "explicit_pregame_report",
+      "confirmationEvidence": "Wallstedt will start Tuesday's home game against the Maple Leafs, Michael Russo of The Athletic reports.",
+      "sourcePublishedAt": "2026-12-14T17:59:45Z"
     },
     {
       "team": "MIN",
