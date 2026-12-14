@@ -1,6 +1,6 @@
 {
   "date": "2026-12-14",
-  "updatedAt": "2026-12-14T19:11:49.611228+00:00",
+  "updatedAt": "2026-12-14T19:36:38.091853+00:00",
   "teams": {
     "COL": {
       "name": "Scott Wedgewood",
@@ -22,7 +22,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8482221",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-14T19:11:49.557248+00:00",
+      "checkedAt": "2026-12-14T19:36:38.043072+00:00",
       "gameId": 2026020533
     },
     "FLA": {
@@ -58,7 +58,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8482137",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-14T19:11:49.557248+00:00",
+      "checkedAt": "2026-12-14T19:36:38.043072+00:00",
       "gameId": 2026020535
     },
     "UTA": {
@@ -68,18 +68,8 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8478872",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-14T19:11:49.557248+00:00",
+      "checkedAt": "2026-12-14T19:36:38.043072+00:00",
       "gameId": 2026020534
-    },
-    "VAN": {
-      "name": "Leevi Meriläinen",
-      "status": "projected",
-      "date": "2026-12-14",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8482447",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-14T19:11:49.557248+00:00",
-      "gameId": 2026020535
     }
   },
   "conflicts": [
@@ -90,6 +80,14 @@
       "reason": "cross_source_conflicting_goalies",
       "previous": "Jakub Dobes",
       "rotowire": "Jacob Fowler"
+    },
+    {
+      "date": "2026-12-14",
+      "team": "VAN",
+      "gameId": 2026020535,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Leevi Meriläinen",
+      "rotowire": "Kevin Lankinen"
     }
   ],
   "sourceErrors": [],

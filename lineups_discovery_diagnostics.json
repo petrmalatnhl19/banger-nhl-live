@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-14T19:11:29.494747+00:00",
-  "checked": 21,
-  "articlesFound": 3,
+  "generatedAt": "2026-12-14T19:36:25.908633+00:00",
+  "checked": 20,
+  "articlesFound": 4,
   "errors": [],
   "fixtures": [
     {
@@ -146,13 +146,12 @@
     },
     {
       "url": "https://www.nhl.com/news/utah-mammoth-colorado-avalanche-game-preview-december-14-2026",
-      "result": "no_complete_projection",
-      "teams": []
-    },
-    {
-      "url": "https://www.nhl.com/news/colorado-avalanche-utah-mammoth-game-preview-december-14-2026",
-      "result": "no_complete_projection",
-      "teams": []
+      "result": "parsed",
+      "teams": [
+        "mammoth",
+        "avalanche"
+      ],
+      "coversBothTeams": true
     },
     {
       "url": "https://www.nhl.com/news/vancouver-canucks-san-jose-sharks-game-preview-december-14-2026",
@@ -204,42 +203,42 @@
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/los-angeles-kings-detroit-red-wings-game-preview-december-15-2026",
+      "url": "https://www.nhl.com/news/seattle-kraken-nashville-predators-game-preview-december-15-2026",
       "result": "no_complete_projection",
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/detroit-red-wings-los-angeles-kings-game-preview-december-15-2026",
+      "url": "https://www.nhl.com/news/nashville-predators-seattle-kraken-game-preview-december-15-2026",
       "result": "no_complete_projection",
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/new-york-rangers-new-jersey-devils-game-preview-december-15-2026",
+      "url": "https://www.nhl.com/news/tampa-bay-lightning-pittsburgh-penguins-game-preview-december-15-2026",
       "result": "no_complete_projection",
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/new-jersey-devils-new-york-rangers-game-preview-december-15-2026",
+      "url": "https://www.nhl.com/news/pittsburgh-penguins-tampa-bay-lightning-game-preview-december-15-2026",
       "result": "no_complete_projection",
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/toronto-maple-leafs-minnesota-wild-game-preview-december-15-2026",
+      "url": "https://www.nhl.com/news/washington-capitals-dallas-stars-game-preview-december-15-2026",
       "result": "no_complete_projection",
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/minnesota-wild-toronto-maple-leafs-game-preview-december-15-2026",
+      "url": "https://www.nhl.com/news/dallas-stars-washington-capitals-game-preview-december-15-2026",
       "result": "no_complete_projection",
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/winnipeg-jets-st-louis-blues-game-preview-december-15-2026",
+      "url": "https://www.nhl.com/news/carolina-hurricanes-columbus-blue-jackets-game-preview-december-15-2026",
       "result": "no_complete_projection",
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/st-louis-blues-winnipeg-jets-game-preview-december-15-2026",
+      "url": "https://www.nhl.com/news/columbus-blue-jackets-carolina-hurricanes-game-preview-december-15-2026",
       "result": "no_complete_projection",
       "teams": []
     }
@@ -248,11 +247,11 @@
   "fixturesSelected": 12,
   "fixturesDeferred": 8,
   "rotation": {
-    "window": 1996972,
+    "window": 1996974,
     "fixed": 8,
     "rotating": 4,
     "remainingPool": 12,
-    "rotationStart": 4
+    "rotationStart": 0
   },
   "selectedFixtures": [
     {
@@ -297,23 +296,23 @@
     },
     {
       "date": "2026-12-15",
-      "away": "LAK",
-      "home": "DET"
+      "away": "SEA",
+      "home": "NSH"
     },
     {
       "date": "2026-12-15",
-      "away": "NYR",
-      "home": "NJD"
+      "away": "TBL",
+      "home": "PIT"
     },
     {
       "date": "2026-12-15",
-      "away": "TOR",
-      "home": "MIN"
+      "away": "WSH",
+      "home": "DAL"
     },
     {
       "date": "2026-12-15",
-      "away": "WPG",
-      "home": "STL"
+      "away": "CAR",
+      "home": "CBJ"
     }
   ]
 }

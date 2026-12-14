@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-14T19:11:49.557248+00:00",
+  "checkedAt": "2026-12-14T19:36:38.043072+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
   "candidateCount": 108,
   "matchedCount": 104,
@@ -36,7 +36,7 @@
           "goalie": "Scott Wedgewood",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T10:43:39-08:00",
-          "observedAt": "2026-12-14T19:11:46.812934+00:00",
+          "observedAt": "2026-12-14T19:36:35.414104+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -60,7 +60,7 @@
           ],
           "explicitWordingCandidate": true,
           "sourcePublishedAt": "2026-12-14T08:41:55-08:00",
-          "observedAt": "2026-12-14T19:11:47.252459+00:00",
+          "observedAt": "2026-12-14T19:36:35.628576+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -79,7 +79,7 @@
           "goalie": "Akira Schmid",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T09:27:01-08:00",
-          "observedAt": "2026-12-14T19:11:47.669497+00:00",
+          "observedAt": "2026-12-14T19:36:35.873675+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -100,7 +100,7 @@
           "goalie": "Jacob Markstrom",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T10:08:55-08:00",
-          "observedAt": "2026-12-14T19:11:48.054378+00:00",
+          "observedAt": "2026-12-14T19:36:36.123594+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -121,7 +121,7 @@
           "goalie": "Jesper Wallstedt",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T09:59:45-08:00",
-          "observedAt": "2026-12-14T19:11:48.457854+00:00",
+          "observedAt": "2026-12-14T19:36:36.380936+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -145,7 +145,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-14T07:58:39-08:00",
-          "observedAt": "2026-12-14T19:11:48.784660+00:00",
+          "observedAt": "2026-12-14T19:36:36.717011+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -182,13 +182,57 @@
           "goalie": "Joseph Woll",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T07:35:30-08:00",
-          "observedAt": "2026-12-14T19:11:49.555709+00:00",
+          "observedAt": "2026-12-14T19:36:37.549185+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
       ],
       "reason": "explicit_pregame_report",
       "resolvedGoalie": "Joseph Woll"
+    },
+    {
+      "gameId": 2026020535,
+      "team": "SJS",
+      "goalie": "Yaroslav Askarov",
+      "cardStatus": "confirmed",
+      "v2CutoffAt": "2026-12-15T02:15:00+00:00",
+      "status": "rejected",
+      "attempts": [
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/yaroslav-askarov-news-first-goalie-off-monday-603658",
+          "goalie": "Yaroslav Askarov",
+          "reasons": [
+            "unsupported_or_mismatched_start_wording"
+          ],
+          "explicitWordingCandidate": false,
+          "sourcePublishedAt": "2026-12-14T11:22:33-08:00",
+          "observedAt": "2026-12-14T19:36:37.795354+00:00",
+          "v2Timing": "observed_by_v2_cutoff"
+        }
+      ],
+      "reason": "no_eligible_article"
+    },
+    {
+      "gameId": 2026020535,
+      "team": "VAN",
+      "goalie": "Kevin Lankinen",
+      "cardStatus": "confirmed",
+      "v2CutoffAt": "2026-12-15T02:15:00+00:00",
+      "status": "rejected",
+      "attempts": [
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/kevin-lankinen-news-set-to-face-sharks-603659",
+          "goalie": "Kevin Lankinen",
+          "reasons": [
+            "unsupported_or_mismatched_start_wording"
+          ],
+          "explicitWordingCandidate": false,
+          "sourcePublishedAt": "2026-12-14T11:25:55-08:00",
+          "observedAt": "2026-12-14T19:36:38.041786+00:00",
+          "v2Timing": "observed_by_v2_cutoff"
+        }
+      ],
+      "reason": "no_eligible_article"
     }
   ],
   "matches": [
@@ -1070,7 +1114,7 @@
       "goalie": "Yaroslav Askarov",
       "opponent": "VAN",
       "venue": "home",
-      "status": "projected",
+      "status": "confirmed",
       "date": "2026-12-14",
       "gameId": 2026020535,
       "startTimeUTC": "2026-12-15T03:00:00Z",
@@ -1254,10 +1298,10 @@
     },
     {
       "team": "VAN",
-      "goalie": "Leevi Meriläinen",
+      "goalie": "Kevin Lankinen",
       "opponent": "SJS",
       "venue": "away",
-      "status": "projected",
+      "status": "confirmed",
       "date": "2026-12-14",
       "gameId": 2026020535,
       "startTimeUTC": "2026-12-15T03:00:00Z",
