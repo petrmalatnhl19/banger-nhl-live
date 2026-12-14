@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-14T00:46:42.762598+00:00",
+  "checkedAt": "2026-12-14T01:11:47.213295+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
   "candidateCount": 98,
   "matchedCount": 98,
@@ -107,7 +107,7 @@
         {
           "url": "https://www.rotowire.com/hockey/headlines/jordan-binnington-news-set-to-face-tampa-bay-603594",
           "reasons": [
-            "article_modified_or_timezone_missing"
+            "observation_at_or_after_kickoff"
           ]
         }
       ],
@@ -122,7 +122,7 @@
         {
           "url": "https://www.rotowire.com/hockey/headlines/dennis-hildeby-news-getting-start-in-st-louis-603600",
           "reasons": [
-            "unsupported_or_mismatched_start_wording"
+            "observation_at_or_after_kickoff"
           ]
         }
       ],
