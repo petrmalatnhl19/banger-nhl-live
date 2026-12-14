@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T21:46:42.715166+00:00",
+  "generatedAt": "2026-12-14T22:11:28.127297+00:00",
   "teams": {
     "golden knights": {
       "team": "VGK",
@@ -95,7 +95,7 @@
       "team": "FLA",
       "candidateFound": true,
       "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-14T19:50:00+00:00",
+      "candidatePublishedAt": "2026-12-14T22:00:00+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -108,13 +108,13 @@
       "publishedRosterVerification": "current_import",
       "publicationDecision": "accepted",
       "retainedPrevious": false,
-      "publishedSourceTimestamp": "2026-12-14T19:50:00+00:00"
+      "publishedSourceTimestamp": "2026-12-14T22:00:00+00:00"
     },
     "avalanche": {
       "team": "COL",
       "candidateFound": true,
       "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-14T19:50:00+00:00",
+      "candidatePublishedAt": "2026-12-14T22:00:00+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -208,8 +208,8 @@
     "sharks": {
       "team": "SJS",
       "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/vancouver-canucks-san-jose-sharks-game-preview-december-14-2026",
-      "candidatePublishedAt": "2026-12-14T19:55:00+00:00",
+      "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "candidatePublishedAt": "2026-12-14T22:00:00+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -222,13 +222,13 @@
       "publishedRosterVerification": "current_import",
       "publicationDecision": "accepted",
       "retainedPrevious": false,
-      "publishedSourceTimestamp": "2026-12-14T19:55:00+00:00"
+      "publishedSourceTimestamp": "2026-12-14T22:00:00+00:00"
     },
     "mammoth": {
       "team": "UTA",
       "candidateFound": true,
       "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-14T19:50:00+00:00",
+      "candidatePublishedAt": "2026-12-14T22:00:00+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -241,7 +241,7 @@
       "publishedRosterVerification": "current_import",
       "publicationDecision": "accepted",
       "retainedPrevious": false,
-      "publishedSourceTimestamp": "2026-12-14T19:50:00+00:00"
+      "publishedSourceTimestamp": "2026-12-14T22:00:00+00:00"
     },
     "maple leafs": {
       "team": "TOR",
@@ -304,7 +304,7 @@
       "team": "MTL",
       "candidateFound": true,
       "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-14T19:50:00+00:00",
+      "candidatePublishedAt": "2026-12-14T22:00:00+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -500,8 +500,8 @@
     "senators": {
       "team": "OTT",
       "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-14T19:50:00+00:00",
+      "candidateSource": "https://www.nhl.com/news/buffalo-sabres-ottawa-senators-game-preview-december-14-2026",
+      "candidatePublishedAt": "2026-12-13T18:49:20.014000+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -510,17 +510,17 @@
       "rejectedPlayerReasons": [],
       "validatedForwardLines": 4,
       "validatedDefensePairs": 3,
-      "accepted": true,
-      "publishedRosterVerification": "current_import",
-      "publicationDecision": "accepted",
-      "retainedPrevious": false,
+      "accepted": false,
+      "publishedRosterVerification": "previous_import",
+      "publicationDecision": "candidate_older",
+      "retainedPrevious": true,
       "publishedSourceTimestamp": "2026-12-14T19:50:00+00:00"
     },
     "sabres": {
       "team": "BUF",
       "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-14T19:50:00+00:00",
+      "candidateSource": "https://www.nhl.com/news/buffalo-sabres-ottawa-senators-game-preview-december-14-2026",
+      "candidatePublishedAt": "2026-12-13T18:49:20.014000+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -529,10 +529,10 @@
       "rejectedPlayerReasons": [],
       "validatedForwardLines": 4,
       "validatedDefensePairs": 3,
-      "accepted": true,
-      "publishedRosterVerification": "current_import",
-      "publicationDecision": "accepted",
-      "retainedPrevious": false,
+      "accepted": false,
+      "publishedRosterVerification": "previous_import",
+      "publicationDecision": "candidate_older",
+      "retainedPrevious": true,
       "publishedSourceTimestamp": "2026-12-14T19:50:00+00:00"
     },
     "penguins": {
@@ -558,7 +558,7 @@
       "team": "PHI",
       "candidateFound": true,
       "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-14T19:50:00+00:00",
+      "candidatePublishedAt": "2026-12-14T22:00:00+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -571,7 +571,7 @@
       "publishedRosterVerification": "current_import",
       "publicationDecision": "accepted",
       "retainedPrevious": false,
-      "publishedSourceTimestamp": "2026-12-14T19:50:00+00:00"
+      "publishedSourceTimestamp": "2026-12-14T22:00:00+00:00"
     },
     "capitals": {
       "team": "WSH",
@@ -748,7 +748,7 @@
       "team": "EDM",
       "candidateFound": true,
       "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "candidatePublishedAt": "2026-12-14T19:50:00+00:00",
+      "candidatePublishedAt": "2026-12-14T22:00:00+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -761,13 +761,13 @@
       "publishedRosterVerification": "current_import",
       "publicationDecision": "accepted",
       "retainedPrevious": false,
-      "publishedSourceTimestamp": "2026-12-14T19:50:00+00:00"
+      "publishedSourceTimestamp": "2026-12-14T22:00:00+00:00"
     },
     "canucks": {
       "team": "VAN",
       "candidateFound": true,
-      "candidateSource": "https://www.nhl.com/news/vancouver-canucks-san-jose-sharks-game-preview-december-14-2026",
-      "candidatePublishedAt": "2026-12-14T19:55:00+00:00",
+      "candidateSource": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "candidatePublishedAt": "2026-12-14T22:00:00+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
       "rosterValidation": "passed",
@@ -822,7 +822,7 @@
   },
   "injuryAudit": {
     "mode": "shadow_only",
-    "checkedAt": "2026-12-14T21:46:42.342950+00:00",
+    "checkedAt": "2026-12-14T22:11:27.934908+00:00",
     "sources": [
       {
         "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-14-2026",
