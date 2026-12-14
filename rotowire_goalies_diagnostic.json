@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-14T17:12:09.783456+00:00",
+  "checkedAt": "2026-12-14T17:47:23.492787+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
   "candidateCount": 108,
   "matchedCount": 104,
@@ -31,11 +31,32 @@
           ],
           "explicitWordingCandidate": true,
           "sourcePublishedAt": "2026-12-14T08:41:55-08:00",
-          "observedAt": "2026-12-14T17:12:08.490091+00:00",
+          "observedAt": "2026-12-14T17:47:22.361696+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
       "reason": "no_eligible_article"
+    },
+    {
+      "gameId": 2026020532,
+      "team": "FLA",
+      "goalie": "Akira Schmid",
+      "cardStatus": "confirmed",
+      "v2CutoffAt": "2026-12-14T23:15:00+00:00",
+      "status": "accepted",
+      "attempts": [
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/akira-schmid-news-drawing-start-monday-603645",
+          "goalie": "Akira Schmid",
+          "reasons": [],
+          "sourcePublishedAt": "2026-12-14T09:27:01-08:00",
+          "observedAt": "2026-12-14T17:47:22.645842+00:00",
+          "v2Timing": "observed_by_v2_cutoff",
+          "accepted": true
+        }
+      ],
+      "reason": "explicit_pregame_report",
+      "resolvedGoalie": "Akira Schmid"
     },
     {
       "gameId": 2026020533,
@@ -53,7 +74,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-14T07:58:39-08:00",
-          "observedAt": "2026-12-14T17:12:08.808234+00:00",
+          "observedAt": "2026-12-14T17:47:22.930147+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -72,7 +93,7 @@
           "goalie": "Samuel Ersson",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T09:03:33-08:00",
-          "observedAt": "2026-12-14T17:12:09.267048+00:00",
+          "observedAt": "2026-12-14T17:47:23.191721+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -93,7 +114,7 @@
           "goalie": "Joseph Woll",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T07:35:30-08:00",
-          "observedAt": "2026-12-14T17:12:09.782207+00:00",
+          "observedAt": "2026-12-14T17:47:23.491641+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -501,18 +522,21 @@
     },
     {
       "team": "FLA",
-      "goalie": "Jacob Markstrom",
+      "goalie": "Akira Schmid",
       "opponent": "PHI",
       "venue": "away",
-      "status": "projected",
+      "status": "confirmed",
       "date": "2026-12-14",
       "gameId": 2026020532,
       "startTimeUTC": "2026-12-15T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "source": "https://www.rotowire.com/hockey/headlines/akira-schmid-news-drawing-start-monday-603645",
+      "confirmationBasis": "explicit_pregame_report",
+      "confirmationEvidence": "Schmid will start Monday's road game against Philadelphia.",
+      "sourcePublishedAt": "2026-12-14T17:27:01Z"
     },
     {
       "team": "FLA",
-      "goalie": "Akira Schmid",
+      "goalie": "Jacob Markstrom",
       "opponent": "BOS",
       "venue": "away",
       "status": "projected",

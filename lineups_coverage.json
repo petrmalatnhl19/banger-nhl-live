@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-14T17:12:06.020395+00:00",
+  "generatedAt": "2026-12-14T17:47:20.079521+00:00",
   "totalTeams": 32,
   "withProjectedLines": 32,
-  "currentProjections": 9,
+  "currentProjections": 10,
   "needsFreshProjection": [
     "avalanche",
     "blackhawks",
@@ -19,7 +19,6 @@
     "kraken",
     "lightning",
     "mammoth",
-    "oilers",
     "panthers",
     "penguins",
     "predators",
@@ -45,7 +44,6 @@
     "kraken",
     "lightning",
     "mammoth",
-    "oilers",
     "panthers",
     "penguins",
     "predators",
@@ -408,11 +406,11 @@
         "automatic",
         "archive"
       ],
-      "currentProjection": false,
-      "publishedAt": "2026-12-13T01:22:00+00:00",
+      "currentProjection": true,
+      "publishedAt": "2026-12-14T17:43:00+00:00",
       "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "needsFreshProjection": true,
-      "status": "older_verified",
+      "needsFreshProjection": false,
+      "status": "recent_verified",
       "specialTeams": {
         "powerplayVerified": false,
         "penaltykillVerified": false
@@ -505,7 +503,7 @@
         "archive"
       ],
       "currentProjection": true,
-      "publishedAt": "2026-12-14T05:00:00+00:00",
+      "publishedAt": "2026-12-14T17:43:00+00:00",
       "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
       "needsFreshProjection": false,
       "status": "recent_verified",
@@ -521,7 +519,7 @@
         "archive"
       ],
       "currentProjection": true,
-      "publishedAt": "2026-12-14T05:00:00+00:00",
+      "publishedAt": "2026-12-14T17:43:00+00:00",
       "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
       "needsFreshProjection": false,
       "status": "recent_verified",
