@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T20:11:27.192567+00:00",
+  "generatedAt": "2026-12-14T20:46:37.542922+00:00",
   "checked": 19,
   "articlesFound": 5,
   "errors": [],
@@ -54,6 +54,12 @@
     },
     {
       "date": "2026-12-15",
+      "away": "NYR",
+      "home": "NJD",
+      "priority": true
+    },
+    {
+      "date": "2026-12-15",
       "away": "SEA",
       "home": "NSH",
       "priority": true
@@ -84,12 +90,6 @@
     },
     {
       "date": "2026-12-15",
-      "away": "NYR",
-      "home": "NJD",
-      "priority": false
-    },
-    {
-      "date": "2026-12-15",
       "away": "TOR",
       "home": "MIN",
       "priority": false
@@ -108,12 +108,6 @@
     },
     {
       "date": "2026-12-16",
-      "away": "SJS",
-      "home": "VGK",
-      "priority": true
-    },
-    {
-      "date": "2026-12-16",
       "away": "VAN",
       "home": "ANA",
       "priority": true
@@ -122,6 +116,12 @@
       "date": "2026-12-16",
       "away": "NYR",
       "home": "PHI",
+      "priority": false
+    },
+    {
+      "date": "2026-12-16",
+      "away": "SJS",
+      "home": "VGK",
       "priority": false
     }
   ],
@@ -212,16 +212,6 @@
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/san-jose-sharks-vegas-golden-knights-game-preview-december-16-2026",
-      "result": "no_complete_projection",
-      "teams": []
-    },
-    {
-      "url": "https://www.nhl.com/news/vegas-golden-knights-san-jose-sharks-game-preview-december-16-2026",
-      "result": "no_complete_projection",
-      "teams": []
-    },
-    {
       "url": "https://www.nhl.com/news/vancouver-canucks-anaheim-ducks-game-preview-december-16-2026",
       "result": "no_complete_projection",
       "teams": []
@@ -240,13 +230,23 @@
       "url": "https://www.nhl.com/news/philadelphia-flyers-new-york-rangers-game-preview-december-16-2026",
       "result": "no_complete_projection",
       "teams": []
+    },
+    {
+      "url": "https://www.nhl.com/news/san-jose-sharks-vegas-golden-knights-game-preview-december-16-2026",
+      "result": "no_complete_projection",
+      "teams": []
+    },
+    {
+      "url": "https://www.nhl.com/news/vegas-golden-knights-san-jose-sharks-game-preview-december-16-2026",
+      "result": "no_complete_projection",
+      "teams": []
     }
   ],
   "note": "Upcoming games today through two days ahead; prioritize older sources and nearest games. A fixture is not proof a preview article exists.",
   "fixturesSelected": 12,
   "fixturesDeferred": 8,
   "rotation": {
-    "window": 1996976,
+    "window": 1996979,
     "fixed": 8,
     "rotating": 4,
     "remainingPool": 12,
@@ -300,11 +300,6 @@
     },
     {
       "date": "2026-12-16",
-      "away": "SJS",
-      "home": "VGK"
-    },
-    {
-      "date": "2026-12-16",
       "away": "VAN",
       "home": "ANA"
     },
@@ -312,6 +307,11 @@
       "date": "2026-12-16",
       "away": "NYR",
       "home": "PHI"
+    },
+    {
+      "date": "2026-12-16",
+      "away": "SJS",
+      "home": "VGK"
     }
   ]
 }
