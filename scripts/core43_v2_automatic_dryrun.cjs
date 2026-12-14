@@ -11,7 +11,7 @@ async function run({url,key,now=new Date().toISOString(),fetchImpl=fetch,monitor
  const games=[];
  for(const g of readiness.results||[]){
   const kickoff=Date.parse(g.kickoffAt);
-  const window={verifiedGoaliePair:g.goalieDiagnostics?.verifiedBoth??null,kickoffAt:g.kickoffAt??null,inArchiveWindow:Number.isFinite(kickoff)?inArchiveWindow(kickoff,Date.parse(now)):null};
+  const window={verifiedGoaliePair:g.goalieDiagnostics?.verifiedBoth??null,baselineReady:typeof g.baselineReady==="boolean"?g.baselineReady:null,readinessSummary:g.readinessSummary??null,kickoffAt:g.kickoffAt??null,inArchiveWindow:Number.isFinite(kickoff)?inArchiveWindow(kickoff,Date.parse(now)):null};
   if(!g.ready){games.push({...window,gameId:g.gameId,awayTeam:g.awayTeam,homeTeam:g.homeTeam,ready:false,archiveEligible:false,archived:false,archiveBlockReason:g.archiveBlockReason||g.reason||"not_ready",reason:g.reason});continue;}
   const capture=await inspectImpl({url,key,gameId:g.gameId,awayTeam:g.awayTeam,homeTeam:g.homeTeam,asOf:now,now,fetchImpl});
   if(!capture.captured){games.push({...window,gameId:g.gameId,ready:false,archiveEligible:false,archived:false,archiveBlockReason:capture.reason||"capture_unavailable",reason:capture.reason||"capture_unavailable"});continue;}
