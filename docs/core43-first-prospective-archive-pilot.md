@@ -1,7 +1,11 @@
 # CORE 4.3 first prospective archive pilot
 
-This workflow is **manual-only**. It does not modify the 30-minute read-only monitor or schedule any writes. Choose a game ID with a future kickoff. By default `confirm_write=false`, so it only checks eligibility and produces an experimental SHA-256. To perform a real insert, manually select `confirm_write=true` after reviewing the upcoming game, the independent schedule and archived goalie data. GitHub environment `core43-archive-pilot` should be configured with required reviewer approval before enabling real writes; merely naming the environment does not enforce approval.
+The [manual pilot workflow](../.github/workflows/core43-manual-archive-pilot.yml) runs on `main` in the BANGER NHL LIVE repository. The default `confirm_write=false` checks eligibility and reports the SHA-256 when a capture is ready. The scheduled V2 monitor runs in read-only mode.
+
+For a real insert, the repository owner starts a new manual run with the NHL game ID, selects `confirm_write`, and types `WRITE-<game ID>` in the confirmation field. A rerun requires a fresh manual dispatch with a new confirmation. The Actions summary records the approving account ID, game ID and run ID. The `core43-archive-pilot` environment restricts deployment to `main` and disallows administrator bypass of any configured environment protection.
+
+Start the write run 75 to 45 minutes before kickoff after both starters are verified and the CORE 4.2 snapshot is available. The runner rechecks the timing immediately before calling the experimental V2 writer. A blocked or duplicate write is reported in the run artifact and fails the requested write.
 
 The script refuses historical or started games, stale capture windows, missing baseline, missing goalie identity and GSAx source evidence. The archive is experimental and not calibrated. An archive row is evidence of a prospective computation, not evidence of predictive accuracy.
 
-**Still required:** inspect actual scheduled monitor runs and confirm a real eligible game; validate one end-to-end live pilot in GitHub Actions and the Supabase table. The connector available here cannot independently list scheduled workflow executions, so none are claimed. The pilot must not be used to retroactively fill gaps.
+After a successful run, use Supabase to verify the game ID, serialization version, SHA-256, inputs, and experimental status against the run artifact.
