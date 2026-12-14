@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-14T18:46:53.396037+00:00",
+  "checkedAt": "2026-12-14T19:11:49.557248+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
   "candidateCount": 108,
   "matchedCount": 104,
@@ -17,12 +17,8 @@
           "url": "https://www.rotowire.com/hockey/headlines/colten-ellis-news-between-pipes-against-ottawa-603652",
           "goalie": "Colten Ellis",
           "reasons": [
-            "unsupported_or_mismatched_start_wording"
-          ],
-          "explicitWordingCandidate": true,
-          "sourcePublishedAt": "2026-12-14T10:32:13-08:00",
-          "observedAt": "2026-12-14T18:46:50.348867+00:00",
-          "v2Timing": "published_after_v2_cutoff"
+            "observation_at_or_after_kickoff"
+          ]
         }
       ],
       "reason": "no_eligible_article"
@@ -40,7 +36,7 @@
           "goalie": "Scott Wedgewood",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T10:43:39-08:00",
-          "observedAt": "2026-12-14T18:46:50.767561+00:00",
+          "observedAt": "2026-12-14T19:11:46.812934+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -64,7 +60,7 @@
           ],
           "explicitWordingCandidate": true,
           "sourcePublishedAt": "2026-12-14T08:41:55-08:00",
-          "observedAt": "2026-12-14T18:46:51.178374+00:00",
+          "observedAt": "2026-12-14T19:11:47.252459+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -83,7 +79,7 @@
           "goalie": "Akira Schmid",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T09:27:01-08:00",
-          "observedAt": "2026-12-14T18:46:51.569624+00:00",
+          "observedAt": "2026-12-14T19:11:47.669497+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -104,7 +100,7 @@
           "goalie": "Jacob Markstrom",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T10:08:55-08:00",
-          "observedAt": "2026-12-14T18:46:51.937358+00:00",
+          "observedAt": "2026-12-14T19:11:48.054378+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -125,7 +121,7 @@
           "goalie": "Jesper Wallstedt",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T09:59:45-08:00",
-          "observedAt": "2026-12-14T18:46:52.277792+00:00",
+          "observedAt": "2026-12-14T19:11:48.457854+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -149,7 +145,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-14T07:58:39-08:00",
-          "observedAt": "2026-12-14T18:46:52.626635+00:00",
+          "observedAt": "2026-12-14T19:11:48.784660+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -161,20 +157,17 @@
       "goalie": "Samuel Ersson",
       "cardStatus": "confirmed",
       "v2CutoffAt": "2026-12-14T18:15:00+00:00",
-      "status": "accepted",
+      "status": "rejected",
       "attempts": [
         {
           "url": "https://www.rotowire.com/hockey/headlines/samuel-ersson-news-starting-against-buffalo-603644",
           "goalie": "Samuel Ersson",
-          "reasons": [],
-          "sourcePublishedAt": "2026-12-14T09:03:33-08:00",
-          "observedAt": "2026-12-14T18:46:53.034505+00:00",
-          "v2Timing": "observed_after_v2_cutoff",
-          "accepted": true
+          "reasons": [
+            "observation_at_or_after_kickoff"
+          ]
         }
       ],
-      "reason": "explicit_pregame_report",
-      "resolvedGoalie": "Samuel Ersson"
+      "reason": "no_eligible_article"
     },
     {
       "gameId": 2026020532,
@@ -189,7 +182,7 @@
           "goalie": "Joseph Woll",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T07:35:30-08:00",
-          "observedAt": "2026-12-14T18:46:53.394878+00:00",
+          "observedAt": "2026-12-14T19:11:49.555709+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -924,10 +917,7 @@
       "date": "2026-12-14",
       "gameId": 2026020531,
       "startTimeUTC": "2026-12-14T19:00:00Z",
-      "source": "https://www.rotowire.com/hockey/headlines/samuel-ersson-news-starting-against-buffalo-603644",
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Ersson will start Monday's home game against the Sabres, Andrew Wilimek of the Senators' official site reports.",
-      "sourcePublishedAt": "2026-12-14T17:03:33Z"
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
       "team": "OTT",
