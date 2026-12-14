@@ -201,3 +201,12 @@ test("rejects a valid capture from a different schedule before the writer",async
  assert.equal(result.archiveEligible,0);
  assert.equal(result.games[0].reason,"capture_schedule_mismatch");
 });
+
+
+test("V2 diagnostic retains independent baseline and goalie blockers without a capture",async()=>{
+ const readinessSummary={experimentalReady:false,verifiedStarters:false,missing:["core42_baseline","away_verified_starter_evidence","home_verified_starter_evidence"],captureReason:"missing_valid_core42_baseline",archived:false};
+ let captures=0,writes=0;
+ const result=await run({key:"test",now,monitorImpl:async()=>({results:[{gameId:"123",awayTeam:"DAL",homeTeam:"MIN",kickoffAt:"2026-11-27T20:00:00Z",ready:false,baselineReady:false,goalieDiagnostics:{verifiedBoth:false},readinessSummary,reason:"missing_valid_core42_baseline"},{gameId:"456",ready:false}]}),inspectImpl:async()=>{captures++;throw Error("unexpected capture")},writerImpl:async()=>{writes++;throw Error("unexpected write")}});
+ assert.equal(result.games[0].baselineReady,false);assert.equal(result.games[0].verifiedGoaliePair,false);assert.deepEqual(result.games[0].readinessSummary,readinessSummary);assert.equal(result.games[0].inArchiveWindow,true);assert.equal(result.games[0].archiveEligible,false);
+ assert.equal(result.games[1].baselineReady,null);assert.equal(result.games[1].readinessSummary,null);assert.equal(captures,0);assert.equal(writes,0);assert.equal(result.archived,0);
+});
