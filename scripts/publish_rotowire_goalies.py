@@ -40,6 +40,26 @@ def is_upcoming(item, checked_at, now):
         return False
 
 
+def supersedes_older_projection(existing, incoming, checked_at):
+    """Allow a dated explicit report to supersede an earlier public projection."""
+    if (existing.get("status") != "projected" or existing.get("confirmationBasis")
+            or existing.get("confirmationEvidence") or existing.get("gameId") != incoming["gameId"]
+            or existing.get("date") != incoming["date"]):
+        return False
+    old_id = str(existing.get("goalieId", ""))
+    new_id = str(incoming.get("goalieId", ""))
+    if not (old_id.isdecimal() and new_id.isdecimal()) or int(old_id) <= 0 or int(new_id) <= 0 or int(old_id) == int(new_id):
+        return False
+    try:
+        prior, current, observed = [
+            datetime.datetime.fromisoformat(value.replace("Z", "+00:00"))
+            for value in (existing.get("sourcePublishedAt"), incoming.get("sourcePublishedAt"), checked_at)
+        ]
+    except (AttributeError, TypeError, ValueError):
+        return False
+    return all(stamp.tzinfo is not None for stamp in (prior, current, observed)) and prior < current <= observed
+
+
 def main():
     diagnostic = read("rotowire_goalies_diagnostic.json")
     catalog = read("nhl_rosters.json")["teams"]
@@ -112,6 +132,9 @@ def main():
             entries.pop(abbr, None)
             continue
         existing = entries.get(abbr)
+        if (existing and evidenced_confirmation and not prior_conflicts
+                and supersedes_older_projection(existing, item, diagnostic.get("checkedAt"))):
+            existing = None
         # DATA-13: compare claims only when both reference the same verified game.
         # Older specialist records may lack gameId; retain legacy behavior for those.
         if existing and existing.get("gameId") is not None:

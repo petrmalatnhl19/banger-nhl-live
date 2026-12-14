@@ -21,7 +21,7 @@ class GoalieConflictSuppressionTests(unittest.TestCase):
                 "rotowire_goalies_diagnostic.json": {"matchedCount": 10,
                     "source": "https://example.org/goalies", "checkedAt": now.isoformat(), "matches": [incoming]},
                 "nhl_rosters.json": {"teams": {"stars": {"abbrev": "DAL",
-                    "goalies": ["Goalie A", "Goalie B"], "playerIds": {}}}},
+                    "goalies": ["Goalie A", "Goalie B"], "playerIds": {"Goalie A": 1, "Goalie B": 2}}}},
                 "starting_goalies.json": {"date": today, "teams": {"DAL": {
                     "name": "Goalie A", "date": today, "status": "projected",
                     **existing}}, "conflicts": conflicts or []},
@@ -57,6 +57,30 @@ class GoalieConflictSuppressionTests(unittest.TestCase):
                                     "confirmationEvidence": "https://example.org/evidence"})
         self.assertNotIn("DAL", output["teams"])
         self.assertTrue(any(c.get("team") == "DAL" for c in output["conflicts"]))
+
+    def test_explicit_report_supersedes_older_same_game_projection(self):
+        existing = dict(goalieId=1, gameId=2026020001, sourcePublishedAt="2026-11-29T23:40:00Z")
+        incoming = dict(confirmationBasis="explicit_pregame_report", confirmationEvidence="Goalie B will start",
+                        sourcePublishedAt="2026-11-30T00:05:00Z")
+        output = self.run_case(existing, incoming)
+        self.assertEqual(output["teams"]["DAL"]["name"], "Goalie B")
+        self.assertEqual(output["teams"]["DAL"]["status"], "confirmed")
+        self.assertEqual(output["conflicts"], [])
+        for date in (None, "2026-11-30", "2026-11-30T00:05:00Z", "2026-11-30T00:06:00Z"):
+            with self.subTest(date=date):
+                output = self.run_case({**existing, "sourcePublishedAt": date}, incoming)
+                self.assertNotIn("DAL", output["teams"])
+                self.assertTrue(output["conflicts"])
+
+    def test_new_report_preserves_conflict_with_other_explicit_confirmation(self):
+        existing = dict(goalieId=1, gameId=2026020001, sourcePublishedAt="2026-11-29T23:40:00Z",
+                        status="confirmed", confirmationBasis="explicit_pregame_report",
+                        confirmationEvidence="Goalie A will start")
+        incoming = dict(confirmationBasis="explicit_pregame_report", confirmationEvidence="Goalie B will start",
+                        sourcePublishedAt="2026-11-30T00:05:00Z")
+        output = self.run_case(existing, incoming)
+        self.assertEqual(output["teams"]["DAL"]["name"], "Goalie A")
+        self.assertEqual(output["conflicts"][0]["reason"], "cross_source_conflicting_goalies")
 
     def test_existing_specialist_nhl_conflict_blocks_rotowire_projection(self):
         output = self.run_case({}, {"status": "projected"}, [
