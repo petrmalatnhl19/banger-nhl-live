@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T21:51:38.261916+00:00",
+  "generatedAt": "2026-12-14T04:11:24.671041+00:00",
   "source": "official_nhl_final_boxscore",
   "historicalPredictionMutation": false,
   "games": [
@@ -2926,13 +2926,142 @@
         "starterVerified": true
       },
       "sourceUrl": "https://www.nhl.com/gamecenter/2026020527/boxscore"
+    },
+    {
+      "gameId": 2026020528,
+      "gameDate": "2026-12-13",
+      "away": {
+        "team": "CBJ",
+        "participants": [
+          {
+            "playerId": 8475660,
+            "name": "C. Talbot",
+            "starter": false,
+            "toi": "00:00"
+          },
+          {
+            "playerId": 8482982,
+            "name": "J. Greaves",
+            "starter": true,
+            "toi": "58:34"
+          }
+        ],
+        "startingGoalieId": 8482982,
+        "starterVerified": true
+      },
+      "home": {
+        "team": "NYR",
+        "participants": [
+          {
+            "playerId": 8482193,
+            "name": "D. Garand",
+            "starter": true,
+            "toi": "60:00"
+          },
+          {
+            "playerId": 8476914,
+            "name": "J. Korpisalo",
+            "starter": false,
+            "toi": "00:00"
+          }
+        ],
+        "startingGoalieId": 8482193,
+        "starterVerified": true
+      },
+      "sourceUrl": "https://www.nhl.com/gamecenter/2026020528/boxscore"
+    },
+    {
+      "gameId": 2026020529,
+      "gameDate": "2026-12-13",
+      "away": {
+        "team": "ANA",
+        "participants": [
+          {
+            "playerId": 8480843,
+            "name": "L. Dostal",
+            "starter": false,
+            "toi": "00:00"
+          },
+          {
+            "playerId": 8478024,
+            "name": "V. Husso",
+            "starter": true,
+            "toi": "60:00"
+          }
+        ],
+        "startingGoalieId": 8478024,
+        "starterVerified": true
+      },
+      "home": {
+        "team": "TOR",
+        "participants": [
+          {
+            "playerId": 8482515,
+            "name": "A. Akhtyamov",
+            "starter": false,
+            "toi": "00:00"
+          },
+          {
+            "playerId": 8475683,
+            "name": "S. Bobrovsky",
+            "starter": true,
+            "toi": "57:53"
+          }
+        ],
+        "startingGoalieId": 8475683,
+        "starterVerified": true
+      },
+      "sourceUrl": "https://www.nhl.com/gamecenter/2026020529/boxscore"
+    },
+    {
+      "gameId": 2026020530,
+      "gameDate": "2026-12-13",
+      "away": {
+        "team": "TBL",
+        "participants": [
+          {
+            "playerId": 8483710,
+            "name": "D. Hildeby",
+            "starter": null,
+            "toi": "60:00"
+          },
+          {
+            "playerId": 8476883,
+            "name": "A. Vasilevskiy",
+            "starter": null,
+            "toi": "00:00"
+          }
+        ],
+        "startingGoalieId": null,
+        "starterVerified": false
+      },
+      "home": {
+        "team": "STL",
+        "participants": [
+          {
+            "playerId": 8480981,
+            "name": "J. Hofer",
+            "starter": null,
+            "toi": "00:00"
+          },
+          {
+            "playerId": 8476412,
+            "name": "J. Binnington",
+            "starter": null,
+            "toi": "60:00"
+          }
+        ],
+        "startingGoalieId": null,
+        "starterVerified": false
+      },
+      "sourceUrl": "https://www.nhl.com/gamecenter/2026020530/boxscore"
     }
   ],
   "failures": [],
   "summary": {
-    "finalGames": 68,
-    "withBothVerifiedStarters": 68,
-    "withBothGoalieParticipants": 68,
+    "finalGames": 71,
+    "withBothVerifiedStarters": 70,
+    "withBothGoalieParticipants": 71,
     "fetchFailures": 0
   }
 }
