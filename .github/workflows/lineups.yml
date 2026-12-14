@@ -40,7 +40,8 @@ jobs:
           from pathlib import Path
           from scripts.validate_goalie_display_refresh import timestamp
           published = timestamp(json.loads(Path("rotowire_goalies.json").read_text())["updatedAt"])
-          due = not timedelta(0) <= datetime.now(timezone.utc) - published < timedelta(minutes=30)
+          # Leave ten minutes for validation and Pages publication before the UI marks the check stale.
+          due = not timedelta(0) <= datetime.now(timezone.utc) - published < timedelta(minutes=20)
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               print(f"refresh={str(due).lower()}", file=out)
           PYTHON
