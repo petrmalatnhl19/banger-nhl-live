@@ -1,16 +1,19 @@
 {
   "date": "2026-12-14",
-  "updatedAt": "2026-12-14T18:46:53.438461+00:00",
+  "updatedAt": "2026-12-14T19:11:49.611228+00:00",
   "teams": {
-    "BUF": {
-      "name": "Colten Ellis",
-      "status": "projected",
+    "COL": {
+      "name": "Scott Wedgewood",
+      "status": "confirmed",
       "date": "2026-12-14",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8481551",
+      "source": "https://www.rotowire.com/hockey/headlines/scott-wedgewood-news-defending-home-crease-monday-603654",
+      "goalieId": "8475809",
+      "sourcePublishedAt": "2026-12-14T18:43:39Z",
       "sourceLabel": "RotoWire",
       "checkedAt": "2026-12-14T18:46:53.396037+00:00",
-      "gameId": 2026020531
+      "gameId": 2026020534,
+      "confirmationBasis": "explicit_pregame_report",
+      "confirmationEvidence": "Wedgewood will start Monday's home game against the Mammoth, Aarif Deen of Colorado Hockey Now reports."
     },
     "EDM": {
       "name": "Devon Levi",
@@ -19,7 +22,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8482221",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-14T18:46:53.396037+00:00",
+      "checkedAt": "2026-12-14T19:11:49.557248+00:00",
       "gameId": 2026020533
     },
     "FLA": {
@@ -34,19 +37,6 @@
       "gameId": 2026020532,
       "confirmationBasis": "explicit_pregame_report",
       "confirmationEvidence": "Schmid will start Monday's road game against Philadelphia."
-    },
-    "OTT": {
-      "name": "Samuel Ersson",
-      "status": "confirmed",
-      "date": "2026-12-14",
-      "source": "https://www.rotowire.com/hockey/headlines/samuel-ersson-news-starting-against-buffalo-603644",
-      "goalieId": "8481035",
-      "sourcePublishedAt": "2026-12-14T17:03:33Z",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-14T17:12:09.783456+00:00",
-      "gameId": 2026020531,
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Ersson will start Monday's home game against the Sabres, Andrew Wilimek of the Senators' official site reports."
     },
     "PHI": {
       "name": "Joseph Woll",
@@ -68,7 +58,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8482137",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-14T18:46:53.396037+00:00",
+      "checkedAt": "2026-12-14T19:11:49.557248+00:00",
       "gameId": 2026020535
     },
     "UTA": {
@@ -78,7 +68,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8478872",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-14T18:46:53.396037+00:00",
+      "checkedAt": "2026-12-14T19:11:49.557248+00:00",
       "gameId": 2026020534
     },
     "VAN": {
@@ -88,21 +78,8 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8482447",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-14T18:46:53.396037+00:00",
+      "checkedAt": "2026-12-14T19:11:49.557248+00:00",
       "gameId": 2026020535
-    },
-    "COL": {
-      "name": "Scott Wedgewood",
-      "status": "confirmed",
-      "date": "2026-12-14",
-      "source": "https://www.rotowire.com/hockey/headlines/scott-wedgewood-news-defending-home-crease-monday-603654",
-      "goalieId": "8475809",
-      "sourcePublishedAt": "2026-12-14T18:43:39Z",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-14T18:46:53.396037+00:00",
-      "gameId": 2026020534,
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Wedgewood will start Monday's home game against the Mammoth, Aarif Deen of Colorado Hockey Now reports."
     }
   },
   "conflicts": [

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T18:46:46.016019+00:00",
+  "generatedAt": "2026-12-14T19:11:41.620784+00:00",
   "teams": {
     "golden knights": {
       "team": "VGK",
@@ -480,6 +480,18 @@
             "Yanni Gourde",
             "Jacob Pelletier"
           ]
+        },
+        {
+          "group": "forwards",
+          "line": 3,
+          "players": [
+            "Jansen Harkins"
+          ],
+          "sourceLine": [
+            "Jansen Harkins",
+            "Lucas Mercuri",
+            "Scott Sabourin"
+          ]
         }
       ],
       "rejectedPlayerReasons": [
@@ -487,9 +499,14 @@
           "name": "Jacob Pelletier",
           "expectedRole": "forwards",
           "reason": "not_in_current_roster"
+        },
+        {
+          "name": "Jansen Harkins",
+          "expectedRole": "forwards",
+          "reason": "not_in_current_roster"
         }
       ],
-      "validatedForwardLines": 2,
+      "validatedForwardLines": 1,
       "validatedDefensePairs": 3,
       "accepted": false,
       "publishedRosterVerification": "previous_import",
@@ -839,7 +856,7 @@
   },
   "injuryAudit": {
     "mode": "shadow_only",
-    "checkedAt": "2026-12-14T18:46:45.730972+00:00",
+    "checkedAt": "2026-12-14T19:11:41.165289+00:00",
     "sources": [
       {
         "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-14-2026",
