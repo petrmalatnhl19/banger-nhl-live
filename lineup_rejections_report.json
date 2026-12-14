@@ -1,9 +1,9 @@
 {
-  "teamsWithRejectedLines": 8,
+  "teamsWithRejectedLines": 9,
   "teams": {
     "avalanche": {
       "team": "COL",
-      "rosterUpdatedAt": "2026-12-14T17:11:20.584277+00:00",
+      "rosterUpdatedAt": "2026-12-14T17:46:17.125180+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -46,9 +46,37 @@
         }
       ]
     },
+    "canadiens": {
+      "team": "MTL",
+      "rosterUpdatedAt": "2026-12-14T17:46:19.470986+00:00",
+      "rosterSnapshotPresent": true,
+      "candidateForwardLines": 4,
+      "candidateDefensePairs": 3,
+      "validatedForwardLines": 3,
+      "validatedDefensePairs": 3,
+      "rejected": [
+        {
+          "group": "forwards",
+          "sourceLineNumber": 2,
+          "sourceLine": [
+            "Alex Newhook",
+            "Dylan Larkin",
+            "Oliver Kapanane"
+          ],
+          "unverifiedPlayers": [
+            {
+              "name": "Oliver Kapanane",
+              "reason": "not_in_current_roster",
+              "inLocalCurrentRoster": false,
+              "requiresIndependentGameEvidence": true
+            }
+          ]
+        }
+      ]
+    },
     "canucks": {
       "team": "VAN",
-      "rosterUpdatedAt": "2026-12-14T17:11:24.921690+00:00",
+      "rosterUpdatedAt": "2026-12-14T17:46:22.582172+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -92,7 +120,7 @@
     },
     "flames": {
       "team": "CGY",
-      "rosterUpdatedAt": "2026-12-14T17:11:20.135377+00:00",
+      "rosterUpdatedAt": "2026-12-14T17:46:16.419318+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -120,7 +148,7 @@
     },
     "jets": {
       "team": "WPG",
-      "rosterUpdatedAt": "2026-12-14T17:11:25.397120+00:00",
+      "rosterUpdatedAt": "2026-12-14T17:46:22.991999+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -148,7 +176,7 @@
     },
     "kraken": {
       "team": "SEA",
-      "rosterUpdatedAt": "2026-12-14T17:11:23.875572+00:00",
+      "rosterUpdatedAt": "2026-12-14T17:46:21.262975+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -176,7 +204,7 @@
     },
     "lightning": {
       "team": "TBL",
-      "rosterUpdatedAt": "2026-12-14T17:11:24.368122+00:00",
+      "rosterUpdatedAt": "2026-12-14T17:46:21.941689+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 3,
       "candidateDefensePairs": 3,
@@ -204,7 +232,7 @@
     },
     "red wings": {
       "team": "DET",
-      "rosterUpdatedAt": "2026-12-14T17:11:21.041475+00:00",
+      "rosterUpdatedAt": "2026-12-14T17:46:17.749157+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 3,
       "candidateDefensePairs": 4,
@@ -237,7 +265,7 @@
     },
     "wild": {
       "team": "MIN",
-      "rosterUpdatedAt": "2026-12-14T17:11:21.846530+00:00",
+      "rosterUpdatedAt": "2026-12-14T17:46:19.247584+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
