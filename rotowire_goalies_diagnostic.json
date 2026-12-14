@@ -1,173 +1,11 @@
 {
-  "checkedAt": "2026-12-14T04:46:29.948343+00:00",
+  "checkedAt": "2026-12-14T05:22:02.721974+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
   "candidateCount": 98,
-  "matchedCount": 98,
+  "matchedCount": 88,
   "gameIdentityIssues": [],
-  "confirmationDiagnostics": [
-    {
-      "gameId": 2026020529,
-      "team": "ANA",
-      "goalie": "Ville Husso",
-      "status": "rejected",
-      "attempts": [
-        {
-          "url": "https://www.rotowire.com/hockey/headlines/ville-husso-news-slated-to-start-again-sunday-603593",
-          "reasons": [
-            "observation_at_or_after_kickoff"
-          ]
-        },
-        {
-          "url": "https://www.rotowire.com/hockey/headlines/ville-husso-news-cut-down-by-sabres-in-ot-603531",
-          "reasons": [
-            "observation_at_or_after_kickoff"
-          ]
-        }
-      ],
-      "reason": "no_eligible_article"
-    },
-    {
-      "gameId": 2026020527,
-      "team": "BOS",
-      "goalie": "Michael DiPietro",
-      "status": "rejected",
-      "attempts": [
-        {
-          "url": "https://www.rotowire.com/hockey/headlines/michael-dipietro-news-yields-four-goals-in-busy-day-603581",
-          "reasons": [
-            "observation_at_or_after_kickoff"
-          ]
-        },
-        {
-          "url": "https://www.rotowire.com/hockey/headlines/michael-dipietro-news-battling-defending-champs-603542",
-          "reasons": [
-            "observation_at_or_after_kickoff"
-          ]
-        }
-      ],
-      "reason": "no_eligible_article"
-    },
-    {
-      "gameId": 2026020527,
-      "team": "CAR",
-      "goalie": "Pyotr Kochetkov",
-      "status": "rejected",
-      "attempts": [
-        {
-          "url": "https://www.rotowire.com/hockey/headlines/pyotr-kochetkov-news-cruises-to-win-sunday-603582",
-          "reasons": [
-            "observation_at_or_after_kickoff"
-          ]
-        },
-        {
-          "url": "https://www.rotowire.com/hockey/headlines/pyotr-kochetkov-news-battling-bruins-603525",
-          "reasons": [
-            "observation_at_or_after_kickoff"
-          ]
-        }
-      ],
-      "reason": "no_eligible_article"
-    },
-    {
-      "gameId": 2026020528,
-      "team": "CBJ",
-      "goalie": "Jet Greaves",
-      "status": "rejected",
-      "attempts": [
-        {
-          "url": "https://www.rotowire.com/hockey/headlines/jet-greaves-news-takes-tough-loss-sunday-603605",
-          "reasons": [
-            "observation_at_or_after_kickoff"
-          ]
-        },
-        {
-          "url": "https://www.rotowire.com/hockey/headlines/jet-greaves-news-between-pipes-sunday-603579",
-          "reasons": [
-            "observation_at_or_after_kickoff"
-          ]
-        }
-      ],
-      "reason": "no_eligible_article"
-    },
-    {
-      "gameId": 2026020528,
-      "team": "NYR",
-      "goalie": "Dylan Garand",
-      "status": "rejected",
-      "attempts": [
-        {
-          "url": "https://www.rotowire.com/hockey/headlines/dylan-garand-news-turns-aside-21-shots-in-win-603607",
-          "reasons": [
-            "observation_at_or_after_kickoff"
-          ]
-        },
-        {
-          "url": "https://www.rotowire.com/hockey/headlines/dylan-garand-news-tending-twine-sunday-603521",
-          "reasons": [
-            "observation_at_or_after_kickoff"
-          ]
-        }
-      ],
-      "reason": "no_eligible_article"
-    },
-    {
-      "gameId": 2026020530,
-      "team": "STL",
-      "goalie": "Jordan Binnington",
-      "status": "rejected",
-      "attempts": [
-        {
-          "url": "https://www.rotowire.com/hockey/headlines/jordan-binnington-news-set-to-face-tampa-bay-603594",
-          "reasons": [
-            "observation_at_or_after_kickoff"
-          ]
-        }
-      ],
-      "reason": "no_eligible_article"
-    },
-    {
-      "gameId": 2026020530,
-      "team": "TBL",
-      "goalie": "Dennis Hildeby",
-      "status": "rejected",
-      "attempts": [
-        {
-          "url": "https://www.rotowire.com/hockey/headlines/dennis-hildeby-news-getting-start-in-st-louis-603600",
-          "reasons": [
-            "observation_at_or_after_kickoff"
-          ]
-        }
-      ],
-      "reason": "no_eligible_article"
-    },
-    {
-      "gameId": 2026020529,
-      "team": "TOR",
-      "goalie": "Sergei Bobrovsky",
-      "status": "rejected",
-      "attempts": [
-        {
-          "url": "https://www.rotowire.com/hockey/headlines/sergei-bobrovsky-news-starting-against-anaheim-603580",
-          "reasons": [
-            "observation_at_or_after_kickoff"
-          ]
-        }
-      ],
-      "reason": "no_eligible_article"
-    }
-  ],
+  "confirmationDiagnostics": [],
   "matches": [
-    {
-      "team": "ANA",
-      "goalie": "Ville Husso",
-      "opponent": "TOR",
-      "venue": "away",
-      "status": "confirmed",
-      "date": "2026-12-13",
-      "gameId": 2026020529,
-      "startTimeUTC": "2026-12-14T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
-    },
     {
       "team": "ANA",
       "goalie": "Lukas Dostal",
@@ -188,17 +26,6 @@
       "date": "2026-12-18",
       "gameId": 2026020564,
       "startTimeUTC": "2026-12-19T01:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
-    },
-    {
-      "team": "BOS",
-      "goalie": "Michael DiPietro",
-      "opponent": "CAR",
-      "venue": "away",
-      "status": "confirmed",
-      "date": "2026-12-13",
-      "gameId": 2026020527,
-      "startTimeUTC": "2026-12-13T18:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
@@ -270,17 +97,6 @@
     {
       "team": "CAR",
       "goalie": "Pyotr Kochetkov",
-      "opponent": "BOS",
-      "venue": "home",
-      "status": "confirmed",
-      "date": "2026-12-13",
-      "gameId": 2026020527,
-      "startTimeUTC": "2026-12-13T18:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
-    },
-    {
-      "team": "CAR",
-      "goalie": "Pyotr Kochetkov",
       "opponent": "CBJ",
       "venue": "away",
       "status": "projected",
@@ -309,17 +125,6 @@
       "date": "2026-12-18",
       "gameId": 2026020565,
       "startTimeUTC": "2026-12-19T02:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
-    },
-    {
-      "team": "CBJ",
-      "goalie": "Jet Greaves",
-      "opponent": "NYR",
-      "venue": "away",
-      "status": "confirmed",
-      "date": "2026-12-13",
-      "gameId": 2026020528,
-      "startTimeUTC": "2026-12-13T23:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
@@ -452,17 +257,6 @@
       "date": "2026-12-17",
       "gameId": 2026020557,
       "startTimeUTC": "2026-12-18T01:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
-    },
-    {
-      "team": "DAL",
-      "goalie": "Jake Oettinger",
-      "opponent": "WPG",
-      "venue": "away",
-      "status": "projected",
-      "date": "2026-12-19",
-      "gameId": 2026020574,
-      "startTimeUTC": "2026-12-20T00:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
@@ -753,17 +547,6 @@
     },
     {
       "team": "NYR",
-      "goalie": "Dylan Garand",
-      "opponent": "CBJ",
-      "venue": "home",
-      "status": "confirmed",
-      "date": "2026-12-13",
-      "gameId": 2026020528,
-      "startTimeUTC": "2026-12-13T23:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
-    },
-    {
-      "team": "NYR",
       "goalie": "Joonas Korpisalo",
       "opponent": "NJD",
       "venue": "away",
@@ -951,17 +734,6 @@
     },
     {
       "team": "STL",
-      "goalie": "Jordan Binnington",
-      "opponent": "TBL",
-      "venue": "home",
-      "status": "confirmed",
-      "date": "2026-12-13",
-      "gameId": 2026020530,
-      "startTimeUTC": "2026-12-14T01:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
-    },
-    {
-      "team": "STL",
       "goalie": "Joel Hofer",
       "opponent": "WPG",
       "venue": "home",
@@ -995,17 +767,6 @@
     },
     {
       "team": "TBL",
-      "goalie": "Dennis Hildeby",
-      "opponent": "STL",
-      "venue": "away",
-      "status": "confirmed",
-      "date": "2026-12-13",
-      "gameId": 2026020530,
-      "startTimeUTC": "2026-12-14T01:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
-    },
-    {
-      "team": "TBL",
       "goalie": "Andrei Vasilevskiy",
       "opponent": "PIT",
       "venue": "away",
@@ -1035,17 +796,6 @@
       "date": "2026-12-19",
       "gameId": 2026020570,
       "startTimeUTC": "2026-12-20T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
-    },
-    {
-      "team": "TOR",
-      "goalie": "Sergei Bobrovsky",
-      "opponent": "ANA",
-      "venue": "home",
-      "status": "confirmed",
-      "date": "2026-12-13",
-      "gameId": 2026020529,
-      "startTimeUTC": "2026-12-14T00:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
@@ -1192,17 +942,6 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
-      "team": "WPG",
-      "goalie": "Stuart Skinner",
-      "opponent": "DAL",
-      "venue": "home",
-      "status": "projected",
-      "date": "2026-12-19",
-      "gameId": 2026020574,
-      "startTimeUTC": "2026-12-20T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
-    },
-    {
       "team": "WSH",
       "goalie": "Logan Thompson",
       "opponent": "DAL",
@@ -1236,5 +975,76 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     }
   ],
-  "unmatched": []
+  "unmatched": [
+    {
+      "team": "ANA",
+      "goalie": "Ville Husso",
+      "opponent": "TOR",
+      "venue": "away",
+      "status": "confirmed"
+    },
+    {
+      "team": "BOS",
+      "goalie": "Michael DiPietro",
+      "opponent": "CAR",
+      "venue": "away",
+      "status": "confirmed"
+    },
+    {
+      "team": "CAR",
+      "goalie": "Pyotr Kochetkov",
+      "opponent": "BOS",
+      "venue": "home",
+      "status": "confirmed"
+    },
+    {
+      "team": "CBJ",
+      "goalie": "Jet Greaves",
+      "opponent": "NYR",
+      "venue": "away",
+      "status": "confirmed"
+    },
+    {
+      "team": "DAL",
+      "goalie": "Jake Oettinger",
+      "opponent": "WPG",
+      "venue": "away",
+      "status": "projected"
+    },
+    {
+      "team": "NYR",
+      "goalie": "Dylan Garand",
+      "opponent": "CBJ",
+      "venue": "home",
+      "status": "confirmed"
+    },
+    {
+      "team": "STL",
+      "goalie": "Jordan Binnington",
+      "opponent": "TBL",
+      "venue": "home",
+      "status": "confirmed"
+    },
+    {
+      "team": "TBL",
+      "goalie": "Dennis Hildeby",
+      "opponent": "STL",
+      "venue": "away",
+      "status": "confirmed"
+    },
+    {
+      "team": "TOR",
+      "goalie": "Sergei Bobrovsky",
+      "opponent": "ANA",
+      "venue": "home",
+      "status": "confirmed"
+    },
+    {
+      "team": "WPG",
+      "goalie": "Stuart Skinner",
+      "opponent": "DAL",
+      "venue": "home",
+      "status": "projected"
+    }
+  ]
 }
