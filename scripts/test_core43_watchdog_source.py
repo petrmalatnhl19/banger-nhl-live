@@ -1,4 +1,5 @@
 import datetime as dt
+import hashlib
 import unittest
 import io
 import json
@@ -35,7 +36,7 @@ class SourceTests(unittest.TestCase):
         class Fake:
             def open(self, request, timeout):
                 if '/runs/1/artifacts?' in request.full_url:
-                    return io.BytesIO(json.dumps({'artifacts':[{'name':'core43-source-freshness','expired':False,'size_in_bytes':len(data.getvalue()),'id':9}]}).encode())
+                    return io.BytesIO(json.dumps({'artifacts':[{'name':'core43-source-freshness','expired':False,'size_in_bytes':len(data.getvalue()),'id':9,'workflow_run':{'id':1},'digest':'sha256:'+hashlib.sha256(data.getvalue()).hexdigest()}]}).encode())
                 self.assert_url=request.full_url
                 return io.BytesIO(data.getvalue())
         fake=Fake()

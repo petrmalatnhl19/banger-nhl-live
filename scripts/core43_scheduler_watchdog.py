@@ -1,4 +1,5 @@
 """Read-only Actions health monitor. No dispatch or database credentials."""
+from concurrent.futures import ThreadPoolExecutor
 import datetime as dt
 import json
 import http.client
@@ -10,9 +11,9 @@ import urllib.parse
 import zipfile
 
 if __package__:
-    from .core43_watchdog_source import read_receipt
+    from .core43_watchdog_source import REPO, read_receipt, read_run_artifact
 else:
-    from core43_watchdog_source import read_receipt
+    from core43_watchdog_source import REPO, read_receipt, read_run_artifact
 
 WORKFLOWS = {
     'core43-starter-feed.yml': (15, 0),
@@ -81,6 +82,66 @@ def inspect(runs, now, since, interval, offset, complete, workflow=None):
             'fallback': {'enabled': False, 'dispatch': False, 'reason': 'monitor_only',
                          'candidate': complete and not active and stale, 'max_attempts':2, 'cooldown_seconds':1800}}
 
+def inspect_import_receipts(repo, runs, now, token, sample_size=12):
+    """Measure recent ordinary import completions independently of workflow success."""
+    eligible = sorted((
+        run for run in {row['id']: row for row in runs}.values()
+        if repo == REPO and (run.get('head_repository') or {}).get('full_name') == repo
+        and run.get('head_branch') == 'main' and run.get('path') == '.github/workflows/core43-starter-feed.yml'
+        and run.get('status') == 'completed' and run.get('conclusion') == 'success'
+        and run.get('display_title') == 'CORE43 starter feed'
+        and run.get('event') in ('push', 'schedule', 'workflow_dispatch')
+    ), key=lambda run: stamp(run['updated_at']), reverse=True)
+
+    def verify(run):
+        result = {'run_id': run['id'], 'attempt': run['run_attempt'], 'event': run['event']}
+        try:
+            name = f"core43-regular-receipt-{run['id']}-{run['run_attempt']}"
+            receipt = read_run_artifact(repo, run, token, name, 'core43-regular-receipt.json')
+            if receipt is None:
+                return dict(result, state='missing_receipt')
+            completed_at = validate_ordinary_import(receipt, run, now)
+            return dict(result, state='verified_execution', completed_at=completed_at.isoformat(),
+                        outcome=receipt['outcome'], validated_count=receipt['validated_count'])
+        except (OSError, ValueError, KeyError, TypeError, OverflowError, http.client.IncompleteRead, zipfile.BadZipFile):
+            return dict(result, state='unverified_receipt')
+
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        sample = list(executor.map(verify, eligible[:sample_size]))
+    verified = [row for row in sample if row['state'] == 'verified_execution']
+    completions = sorted(stamp(row['completed_at']) for row in verified)
+    return {
+        'state': 'verified_sample' if verified else 'not_measured',
+        'eligible_workflow_successes': len(eligible),
+        'sampled': len(sample),
+        'verified': len(verified),
+        'last_verified_at': completions[-1].isoformat() if completions else None,
+        'last_verified_age_seconds': seconds(now, completions[-1]) if completions else None,
+        'sample_verified_gap_seconds': stats([seconds(end, start) for start, end in zip(completions, completions[1:])]),
+        'new_database_rows_independently_verified': False,
+        'sample': sample,
+    }
+
+
+def validate_ordinary_import(receipt, run, now):
+    if (receipt.get('version') != 1 or receipt.get('run_id') != str(run['id'])
+            or receipt.get('run_attempt') != str(run['run_attempt']) or receipt.get('event') != run['event']
+            or receipt.get('ref') != 'refs/heads/main' or receipt['attempt_id'] is not None
+            or receipt['inserted_count'] is not None):
+        raise ValueError('import_receipt_identity')
+    count, outcome = receipt['validated_count'], receipt['outcome']
+    if type(count) is not int or (count == 0 and outcome != 'no_valid_reports') or (
+        count > 0 and outcome != 'submission_acknowledged'
+    ) or count < 0:
+        raise ValueError('import_receipt_outcome')
+    if type(receipt['completed_ms']) is not int:
+        raise ValueError('import_receipt_timestamp')
+    completed = dt.datetime.fromtimestamp(receipt['completed_ms']/1000, UTC)
+    if not stamp(run['run_started_at']) <= completed <= min(stamp(run['updated_at']), now):
+        raise ValueError('import_receipt_timestamp')
+    return completed
+
+
 def followup_latency(imports, diagnostics):
     """Observed next diagnostic, not proof of causal association."""
     starts = sorted(stamp(r['run_started_at']) for r in diagnostics if r.get('run_started_at'))
@@ -138,6 +199,9 @@ def main():
             result['components'][workflow] = inspect(rows, now, since, interval, offset, complete, workflow)
         except (OSError, ValueError, KeyError, http.client.IncompleteRead) as exc:
             result['components'][workflow] = {'state':'history_unavailable', 'error_type':type(exc).__name__, 'history_complete':False}
+    result['ordinary_import_execution'] = inspect_import_receipts(
+        os.environ['GITHUB_REPOSITORY'], histories.get('core43-starter-feed.yml', []),
+        now, os.environ['GH_TOKEN'])
     result['observed_followup_seconds'] = {name: followup_latency(histories['core43-starter-feed.yml'], histories[name])
         for name in histories if name in ('core43-pregame-readiness.yml','core43-v2-automatic-dryrun.yml') and 'core43-starter-feed.yml' in histories}
     try:
