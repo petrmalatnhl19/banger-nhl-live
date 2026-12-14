@@ -462,26 +462,32 @@
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
     },
     "sharks": {
-      "updatedAt": "2026-12-11T20:46:55.820464+00:00",
-      "previousPublishedAt": "2026-12-09T19:34:21.983000+00:00",
-      "publishedAt": "2026-12-11T20:22:00+00:00",
-      "source": "https://www.nhl.com/news/los-angeles-kings-san-jose-sharks-game-preview-december-11-2026",
+      "updatedAt": "2026-12-14T20:11:32.762327+00:00",
+      "previousPublishedAt": "2026-12-11T20:22:00+00:00",
+      "publishedAt": "2026-12-14T19:55:00+00:00",
+      "source": "https://www.nhl.com/news/vancouver-canucks-san-jose-sharks-game-preview-december-14-2026",
       "events": [
         {
-          "type": "added",
+          "type": "moved",
           "player": "Mason Marchment",
-          "to": "Útok 3"
+          "from": "Útok 3",
+          "to": "Útok 2"
         },
         {
           "type": "moved",
           "player": "Cam Lund",
-          "from": "Útok 3",
+          "from": "Útok 4",
+          "to": "Útok 3"
+        },
+        {
+          "type": "added",
+          "player": "Adam Gaudette",
           "to": "Útok 4"
         },
         {
           "type": "removed",
-          "player": "Adam Gaudette",
-          "from": "Útok 4"
+          "player": "Tyler Toffoli",
+          "from": "Útok 2"
         }
       ],
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
