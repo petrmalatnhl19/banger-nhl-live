@@ -1,6 +1,6 @@
 {
   "date": "2026-12-14",
-  "updatedAt": "2026-12-14T04:21:49.181636+00:00",
+  "updatedAt": "2026-12-14T04:46:33.672775+00:00",
   "teams": {
     "BUF": {
       "name": "Colten Ellis",
@@ -9,18 +9,8 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8481551",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-14T04:21:45.226640+00:00",
+      "checkedAt": "2026-12-14T04:46:29.948343+00:00",
       "gameId": 2026020531
-    },
-    "COL": {
-      "name": "Scott Wedgewood",
-      "status": "projected",
-      "date": "2026-12-14",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8475809",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-14T04:21:45.226640+00:00",
-      "gameId": 2026020534
     },
     "EDM": {
       "name": "Devon Levi",
@@ -29,7 +19,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8482221",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-14T04:21:45.226640+00:00",
+      "checkedAt": "2026-12-14T04:46:29.948343+00:00",
       "gameId": 2026020533
     },
     "FLA": {
@@ -39,28 +29,8 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8474593",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-14T04:21:45.226640+00:00",
+      "checkedAt": "2026-12-14T04:46:29.948343+00:00",
       "gameId": 2026020532
-    },
-    "MTL": {
-      "name": "Jacob Fowler",
-      "status": "projected",
-      "date": "2026-12-14",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8484170",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-14T04:21:45.226640+00:00",
-      "gameId": 2026020533
-    },
-    "OTT": {
-      "name": "Linus Ullmark",
-      "status": "projected",
-      "date": "2026-12-14",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8476999",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-14T04:21:45.226640+00:00",
-      "gameId": 2026020531
     },
     "PHI": {
       "name": "Joseph Woll",
@@ -69,7 +39,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8479361",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-14T04:21:45.226640+00:00",
+      "checkedAt": "2026-12-14T04:46:29.948343+00:00",
       "gameId": 2026020532
     },
     "SJS": {
@@ -79,7 +49,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8482137",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-14T04:21:45.226640+00:00",
+      "checkedAt": "2026-12-14T04:46:29.948343+00:00",
       "gameId": 2026020535
     },
     "UTA": {
@@ -89,7 +59,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8478872",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-14T04:21:45.226640+00:00",
+      "checkedAt": "2026-12-14T04:46:29.948343+00:00",
       "gameId": 2026020534
     },
     "VAN": {
@@ -99,13 +69,36 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8482447",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-14T04:21:45.226640+00:00",
+      "checkedAt": "2026-12-14T04:46:29.948343+00:00",
       "gameId": 2026020535
     }
   },
-  "conflicts": [],
-  "sourceErrors": [
-    "specialist [missing_current_date]: ValueError: Source does not show today's date"
+  "conflicts": [
+    {
+      "date": "2026-12-14",
+      "team": "COL",
+      "gameId": 2026020534,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Ilya Nabokov",
+      "rotowire": "Scott Wedgewood"
+    },
+    {
+      "date": "2026-12-14",
+      "team": "MTL",
+      "gameId": 2026020533,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Jakub Dobes",
+      "rotowire": "Jacob Fowler"
+    },
+    {
+      "date": "2026-12-14",
+      "team": "OTT",
+      "gameId": 2026020531,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Samuel Ersson",
+      "rotowire": "Linus Ullmark"
+    }
   ],
+  "sourceErrors": [],
   "status": "partial"
 }
