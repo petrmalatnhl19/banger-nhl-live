@@ -1,55 +1,111 @@
 {
-  "date": "2026-12-13",
-  "updatedAt": "2026-12-13T23:46:52.013236+00:00",
+  "date": "2026-12-14",
+  "updatedAt": "2026-12-14T00:21:53.814939+00:00",
   "teams": {
-    "TOR": {
-      "name": "Sergei Bobrovsky",
-      "status": "confirmed",
-      "date": "2026-12-13",
-      "source": "https://www.rotowire.com/hockey/headlines/sergei-bobrovsky-news-starting-against-anaheim-603580",
-      "goalieId": "8475683",
-      "sourcePublishedAt": "2026-12-13T22:03:59Z",
+    "BUF": {
+      "name": "Colten Ellis",
+      "status": "projected",
+      "date": "2026-12-14",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8481551",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-13T22:21:17.441309+00:00",
-      "gameId": 2026020529,
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Bobrovsky will start Sunday's home game against the Ducks, Tony Ambrogio of TSN Sports reports."
+      "checkedAt": "2026-12-14T00:21:49.738001+00:00",
+      "gameId": 2026020531
+    },
+    "COL": {
+      "name": "Scott Wedgewood",
+      "status": "projected",
+      "date": "2026-12-14",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8475809",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-14T00:21:49.738001+00:00",
+      "gameId": 2026020534
+    },
+    "EDM": {
+      "name": "Devon Levi",
+      "status": "projected",
+      "date": "2026-12-14",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8482221",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-14T00:21:49.738001+00:00",
+      "gameId": 2026020533
+    },
+    "FLA": {
+      "name": "Jacob Markstrom",
+      "status": "projected",
+      "date": "2026-12-14",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8474593",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-14T00:21:49.738001+00:00",
+      "gameId": 2026020532
+    },
+    "MTL": {
+      "name": "Jacob Fowler",
+      "status": "projected",
+      "date": "2026-12-14",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8484170",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-14T00:21:49.738001+00:00",
+      "gameId": 2026020533
+    },
+    "OTT": {
+      "name": "Linus Ullmark",
+      "status": "projected",
+      "date": "2026-12-14",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8476999",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-14T00:21:49.738001+00:00",
+      "gameId": 2026020531
+    },
+    "PHI": {
+      "name": "Joseph Woll",
+      "status": "projected",
+      "date": "2026-12-14",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8479361",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-14T00:21:49.738001+00:00",
+      "gameId": 2026020532
+    },
+    "SJS": {
+      "name": "Yaroslav Askarov",
+      "status": "projected",
+      "date": "2026-12-14",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8482137",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-14T00:21:49.738001+00:00",
+      "gameId": 2026020535
+    },
+    "UTA": {
+      "name": "Karel Vejmelka",
+      "status": "projected",
+      "date": "2026-12-14",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8478872",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-14T00:21:49.738001+00:00",
+      "gameId": 2026020534
+    },
+    "VAN": {
+      "name": "Leevi Meriläinen",
+      "status": "projected",
+      "date": "2026-12-14",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8482447",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-14T00:21:49.738001+00:00",
+      "gameId": 2026020535
     }
   },
-  "conflicts": [
-    {
-      "date": "2026-12-13",
-      "team": "ANA",
-      "gameId": 2026020529,
-      "reason": "cross_source_conflicting_goalies",
-      "previous": "Ville Husso",
-      "rotowire": "Lukas Dostal"
-    },
-    {
-      "date": "2026-12-13",
-      "team": "BOS",
-      "gameId": 2026020527,
-      "reason": "cross_source_conflicting_goalies",
-      "previous": "Jeremy Swayman",
-      "rotowire": "Michael DiPietro"
-    },
-    {
-      "date": "2026-12-13",
-      "team": "STL",
-      "gameId": 2026020530,
-      "reason": "cross_source_conflicting_goalies",
-      "previous": "Joel Hofer",
-      "rotowire": "Jordan Binnington"
-    },
-    {
-      "date": "2026-12-13",
-      "team": "TBL",
-      "gameId": 2026020530,
-      "reason": "cross_source_conflicting_goalies",
-      "previous": "Andrei Vasilevskiy",
-      "rotowire": "Dennis Hildeby"
-    }
+  "conflicts": [],
+  "sourceErrors": [
+    "specialist [missing_current_date]: ValueError: Source does not show today's date"
   ],
-  "sourceErrors": [],
   "status": "partial"
 }

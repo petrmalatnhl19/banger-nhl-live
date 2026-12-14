@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T23:46:45.772983+00:00",
+  "generatedAt": "2026-12-14T00:21:46.156972+00:00",
   "teams": {
     "golden knights": {
       "team": "VGK",
@@ -114,7 +114,7 @@
           "player": "Matthew Tkachuk",
           "status": "questionable",
           "source": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-13-2026",
-          "publishedAt": "2026-12-13T21:56:00+00:00"
+          "publishedAt": "2026-12-14T00:10:00+00:00"
         }
       ]
     },
@@ -367,7 +367,7 @@
           "player": "Tyler Myers",
           "status": "injury_reported_availability_unknown",
           "source": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-13-2026",
-          "publishedAt": "2026-12-13T21:56:00+00:00"
+          "publishedAt": "2026-12-14T00:10:00+00:00"
         }
       ]
     },
@@ -828,19 +828,18 @@
   },
   "injuryAudit": {
     "mode": "shadow_only",
-    "checkedAt": "2026-12-13T23:46:45.418871+00:00",
+    "checkedAt": "2026-12-14T00:21:45.729545+00:00",
     "sources": [
+      {
+        "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-14-2026",
+        "status": "unavailable",
+        "error": "publication timestamp missing"
+      },
       {
         "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-13-2026",
         "status": "checked",
-        "publishedAt": "2026-12-13T21:56:00+00:00",
+        "publishedAt": "2026-12-14T00:10:00+00:00",
         "teamsWithEvidence": 2
-      },
-      {
-        "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-12-2026",
-        "status": "checked",
-        "publishedAt": "2026-12-13T05:28:00+00:00",
-        "teamsWithEvidence": 0
       }
     ]
   }
