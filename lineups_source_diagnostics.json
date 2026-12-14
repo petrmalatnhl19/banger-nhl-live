@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T15:46:48.420283+00:00",
+  "generatedAt": "2026-12-14T16:11:56.489995+00:00",
   "teams": {
     "golden knights": {
       "team": "VGK",
@@ -110,6 +110,12 @@
       "retainedPrevious": true,
       "publishedSourceTimestamp": "2026-12-13T01:22:00+00:00",
       "injuryEvidence": [
+        {
+          "player": "Matthew Tkachuk",
+          "status": "questionable",
+          "source": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-14-2026",
+          "publishedAt": "2026-12-14T16:01:00+00:00"
+        },
         {
           "player": "Matthew Tkachuk",
           "status": "questionable",
@@ -828,12 +834,13 @@
   },
   "injuryAudit": {
     "mode": "shadow_only",
-    "checkedAt": "2026-12-14T15:46:47.805532+00:00",
+    "checkedAt": "2026-12-14T16:11:56.117732+00:00",
     "sources": [
       {
         "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-14-2026",
-        "status": "unavailable",
-        "error": "publication timestamp missing"
+        "status": "checked",
+        "publishedAt": "2026-12-14T16:01:00+00:00",
+        "teamsWithEvidence": 1
       },
       {
         "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-13-2026",
