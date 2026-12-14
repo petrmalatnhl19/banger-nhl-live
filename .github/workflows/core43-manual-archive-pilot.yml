@@ -22,25 +22,44 @@ concurrency:
 
 jobs:
   pilot:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: core43-archive-pilot
     env:
-      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       CORE43_PILOT_GAME_ID: ${{ inputs.game_id }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Validate server credentials
+      - name: Verify the manual write is enabled for this environment
+        if: inputs.confirm_write
+        env:
+          CORE43_MANUAL_PILOT_WRITE_ENABLED: ${{ vars.CORE43_MANUAL_PILOT_WRITE_ENABLED }}
         shell: bash
         run: |
-          test -n "$SUPABASE_URL" && test -n "$SUPABASE_SERVICE_ROLE_KEY"
-      - name: Verify experimental archive access
-        run: node scripts/core43_verify_archive_deployment.cjs
+          if [[ "$CORE43_MANUAL_PILOT_WRITE_ENABLED" != "yes" ]]; then
+            echo "::error::Manual V2 writes are disabled. Configure the independent environment approval before enabling writes."
+            exit 1
+          fi
       - name: Run manual prospective pilot
         env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           CORE43_PILOT_WRITE: ${{ inputs.confirm_write && 'I_CONFIRM_EXPERIMENTAL_INSERT' || 'DRY_RUN' }}
-        run: node scripts/core43_manual_prospective_archive_pilot.cjs
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/core43_manual_prospective_archive_pilot.cjs | tee core43-manual-pilot.json
+          if [[ "$CORE43_PILOT_WRITE" == "I_CONFIRM_EXPERIMENTAL_INSERT" ]]; then
+            node -e 'const r = require("./core43-manual-pilot.json"); if (r.inserted !== true) { console.error(r.reason); process.exitCode = 1; }'
+          fi
+      - name: Retain the pilot decision
+        if: ${{ always() && hashFiles('core43-manual-pilot.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: core43-manual-pilot-${{ github.run_id }}-${{ github.run_attempt }}
+          path: core43-manual-pilot.json
+          if-no-files-found: error
+          retention-days: 7
