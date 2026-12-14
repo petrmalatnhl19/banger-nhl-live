@@ -52,6 +52,28 @@ class ConfirmationTests(unittest.TestCase):
         self.assertIsNone(self.check(wording, row={"status": "projected"}))
         self.assertIsNone(self.check(wording, observed=datetime.fromisoformat("2026-11-27T20:00:00Z")))
 
+    def test_road_pipes_requires_explicit_same_game_report(self):
+        # RotoWire 603600. Fixture timestamps exercise the existing time checks.
+        wording = ("Hildeby will be between the road pipes against the Blues on Sunday, "
+                   "according to Gabby Shirley of the Lightning's official site.")
+        row = dict(goalie="Dennis Hildeby", status="confirmed", venue="away",
+                   date="2026-12-13", startTimeUTC="2026-12-14T01:00:00Z")
+        article = dict(about={"name": "Dennis Hildeby"}, description=wording,
+                       datePublished="2026-12-14T00:41:00Z")
+        observed = datetime.fromisoformat("2026-12-14T00:46:00Z")
+        self.assertEqual(match_report(article, row, ["Blues", "St. Louis"], observed)["confirmationEvidence"], wording)
+        for override in (
+            {"description": wording.replace("will", "may")},
+            {"description": wording.replace("Blues", "Stars")},
+            {"description": wording.replace("Sunday", "Monday")},
+            {"description": wording.replace("Hildeby", "Binnington")},
+            {"dateModified": "2026-12-14T00:42:00Z"},
+        ):
+            with self.subTest(override=override):
+                self.assertIsNone(match_report({**article, **override}, row, ["Blues", "St. Louis"], observed))
+        self.assertIsNone(match_report(article, {**row, "venue": "home"}, ["Blues"], observed))
+        self.assertIsNone(match_report(article, row, ["Blues"], datetime.fromisoformat(row["startTimeUTC"])))
+
     def test_exact_rejection_reasons_without_changing_acceptance(self):
         wording = "Allen will patrol the home net against Winnipeg on Friday."
         cases = [

@@ -229,7 +229,11 @@ def match_report(article, row, opponent, observed, rejection=None):
     rival = "(?:" + "|".join(re.escape(name) for name in opponent) + ")"
     matchup = rf"(?:against (?:the )?{rival} on {weekday}|in {weekday}'s clash against (?:the )?{rival})"
     credit = r"(?:, (?:[\w’\x27 -]+ of (?:NHL\.com|The Athletic) reports|(?:according to|per) [^.!?]+(?:\.com)?))?"
-    crease_report = rf"(?:defend the {venue} net|patrol the {venue} crease|guard the {venue} net|patrol the {venue} net) {matchup}{credit}"
+    crease_verbs = [f"defend the {venue} net", f"patrol the {venue} crease",
+                    f"guard the {venue} net", f"patrol the {venue} net"]
+    if venue == "road":
+        crease_verbs.append("be between the road pipes")
+    crease_report = rf"(?:{'|'.join(crease_verbs)}) {matchup}{credit}"
     # A reporter credit may follow the complete, schedule-bound start announcement.
     start_report = rf"start {weekday}'s {venue} game against (?:the )?{rival}(?:, [\w’' -]+ of [\w’' -]+ reports)?"
     if not isinstance(text, str) or not text.strip():
