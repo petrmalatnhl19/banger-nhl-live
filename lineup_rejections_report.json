@@ -3,11 +3,11 @@
   "teams": {
     "avalanche": {
       "team": "COL",
-      "rosterUpdatedAt": "2026-12-14T19:11:06.866498+00:00",
+      "rosterUpdatedAt": "2026-12-14T19:36:04.402455+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
-      "validatedForwardLines": 2,
+      "validatedForwardLines": 3,
       "validatedDefensePairs": 3,
       "rejected": [
         {
@@ -26,29 +26,12 @@
               "requiresIndependentGameEvidence": true
             }
           ]
-        },
-        {
-          "group": "forwards",
-          "sourceLineNumber": 4,
-          "sourceLine": [
-            "Maros Jedlicka",
-            "Parker Kelly",
-            "Logan O’Connor"
-          ],
-          "unverifiedPlayers": [
-            {
-              "name": "Maros Jedlicka",
-              "reason": "not_in_current_roster",
-              "inLocalCurrentRoster": false,
-              "requiresIndependentGameEvidence": true
-            }
-          ]
         }
       ]
     },
     "canadiens": {
       "team": "MTL",
-      "rosterUpdatedAt": "2026-12-14T19:11:07.600584+00:00",
+      "rosterUpdatedAt": "2026-12-14T19:36:04.880849+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -76,7 +59,7 @@
     },
     "canucks": {
       "team": "VAN",
-      "rosterUpdatedAt": "2026-12-14T19:11:10.047473+00:00",
+      "rosterUpdatedAt": "2026-12-14T19:36:05.933016+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -120,7 +103,7 @@
     },
     "flames": {
       "team": "CGY",
-      "rosterUpdatedAt": "2026-12-14T19:11:06.588855+00:00",
+      "rosterUpdatedAt": "2026-12-14T19:36:04.257516+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -148,7 +131,7 @@
     },
     "jets": {
       "team": "WPG",
-      "rosterUpdatedAt": "2026-12-14T19:11:10.448958+00:00",
+      "rosterUpdatedAt": "2026-12-14T19:36:06.167524+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -176,7 +159,7 @@
     },
     "kraken": {
       "team": "SEA",
-      "rosterUpdatedAt": "2026-12-14T19:11:08.982943+00:00",
+      "rosterUpdatedAt": "2026-12-14T19:36:05.434555+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -204,7 +187,7 @@
     },
     "lightning": {
       "team": "TBL",
-      "rosterUpdatedAt": "2026-12-14T19:11:09.433718+00:00",
+      "rosterUpdatedAt": "2026-12-14T19:36:05.619229+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 3,
       "candidateDefensePairs": 3,
@@ -249,7 +232,7 @@
     },
     "red wings": {
       "team": "DET",
-      "rosterUpdatedAt": "2026-12-14T19:11:07.105582+00:00",
+      "rosterUpdatedAt": "2026-12-14T19:36:04.539041+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 3,
       "candidateDefensePairs": 4,
@@ -282,7 +265,7 @@
     },
     "wild": {
       "team": "MIN",
-      "rosterUpdatedAt": "2026-12-14T19:11:07.527284+00:00",
+      "rosterUpdatedAt": "2026-12-14T19:36:04.794359+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
