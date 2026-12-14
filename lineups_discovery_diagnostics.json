@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T18:11:37.472753+00:00",
+  "generatedAt": "2026-12-14T18:46:34.728039+00:00",
   "checked": 21,
   "articlesFound": 3,
   "errors": [],
@@ -18,12 +18,6 @@
     },
     {
       "date": "2026-12-14",
-      "away": "FLA",
-      "home": "PHI",
-      "priority": true
-    },
-    {
-      "date": "2026-12-14",
       "away": "UTA",
       "home": "COL",
       "priority": true
@@ -33,6 +27,12 @@
       "away": "VAN",
       "home": "SJS",
       "priority": true
+    },
+    {
+      "date": "2026-12-14",
+      "away": "FLA",
+      "home": "PHI",
+      "priority": false
     },
     {
       "date": "2026-12-15",
@@ -66,6 +66,12 @@
     },
     {
       "date": "2026-12-15",
+      "away": "WSH",
+      "home": "DAL",
+      "priority": true
+    },
+    {
+      "date": "2026-12-15",
       "away": "CAR",
       "home": "CBJ",
       "priority": false
@@ -95,21 +101,9 @@
       "priority": false
     },
     {
-      "date": "2026-12-15",
-      "away": "WSH",
-      "home": "DAL",
-      "priority": false
-    },
-    {
       "date": "2026-12-16",
       "away": "NYI",
       "home": "COL",
-      "priority": true
-    },
-    {
-      "date": "2026-12-16",
-      "away": "NYR",
-      "home": "PHI",
       "priority": true
     },
     {
@@ -123,6 +117,12 @@
       "away": "VAN",
       "home": "ANA",
       "priority": true
+    },
+    {
+      "date": "2026-12-16",
+      "away": "NYR",
+      "home": "PHI",
+      "priority": false
     }
   ],
   "attempts": [
@@ -145,15 +145,6 @@
       "coversBothTeams": true
     },
     {
-      "url": "https://www.nhl.com/news/florida-panthers-philadelphia-flyers-game-preview-december-14-2026",
-      "result": "parsed",
-      "teams": [
-        "panthers",
-        "flyers"
-      ],
-      "coversBothTeams": true
-    },
-    {
       "url": "https://www.nhl.com/news/utah-mammoth-colorado-avalanche-game-preview-december-14-2026",
       "result": "no_complete_projection",
       "teams": []
@@ -172,6 +163,15 @@
       "url": "https://www.nhl.com/news/san-jose-sharks-vancouver-canucks-game-preview-december-14-2026",
       "result": "no_complete_projection",
       "teams": []
+    },
+    {
+      "url": "https://www.nhl.com/news/florida-panthers-philadelphia-flyers-game-preview-december-14-2026",
+      "result": "parsed",
+      "teams": [
+        "panthers",
+        "flyers"
+      ],
+      "coversBothTeams": true
     },
     {
       "url": "https://www.nhl.com/news/calgary-flames-buffalo-sabres-game-preview-december-15-2026",
@@ -224,6 +224,16 @@
       "teams": []
     },
     {
+      "url": "https://www.nhl.com/news/washington-capitals-dallas-stars-game-preview-december-15-2026",
+      "result": "no_complete_projection",
+      "teams": []
+    },
+    {
+      "url": "https://www.nhl.com/news/dallas-stars-washington-capitals-game-preview-december-15-2026",
+      "result": "no_complete_projection",
+      "teams": []
+    },
+    {
       "url": "https://www.nhl.com/news/carolina-hurricanes-columbus-blue-jackets-game-preview-december-15-2026",
       "result": "no_complete_projection",
       "teams": []
@@ -232,23 +242,13 @@
       "url": "https://www.nhl.com/news/columbus-blue-jackets-carolina-hurricanes-game-preview-december-15-2026",
       "result": "no_complete_projection",
       "teams": []
-    },
-    {
-      "url": "https://www.nhl.com/news/los-angeles-kings-detroit-red-wings-game-preview-december-15-2026",
-      "result": "no_complete_projection",
-      "teams": []
-    },
-    {
-      "url": "https://www.nhl.com/news/detroit-red-wings-los-angeles-kings-game-preview-december-15-2026",
-      "result": "no_complete_projection",
-      "teams": []
     }
   ],
   "note": "Upcoming games today through two days ahead; prioritize older sources and nearest games. A fixture is not proof a preview article exists.",
   "fixturesSelected": 12,
   "fixturesDeferred": 8,
   "rotation": {
-    "window": 1996968,
+    "window": 1996971,
     "fixed": 8,
     "rotating": 4,
     "remainingPool": 12,
@@ -267,11 +267,6 @@
     },
     {
       "date": "2026-12-14",
-      "away": "FLA",
-      "home": "PHI"
-    },
-    {
-      "date": "2026-12-14",
       "away": "UTA",
       "home": "COL"
     },
@@ -279,6 +274,11 @@
       "date": "2026-12-14",
       "away": "VAN",
       "home": "SJS"
+    },
+    {
+      "date": "2026-12-14",
+      "away": "FLA",
+      "home": "PHI"
     },
     {
       "date": "2026-12-15",
@@ -307,13 +307,13 @@
     },
     {
       "date": "2026-12-15",
-      "away": "CAR",
-      "home": "CBJ"
+      "away": "WSH",
+      "home": "DAL"
     },
     {
       "date": "2026-12-15",
-      "away": "LAK",
-      "home": "DET"
+      "away": "CAR",
+      "home": "CBJ"
     }
   ]
 }

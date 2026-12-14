@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-14T18:11:53.552981+00:00",
+  "checkedAt": "2026-12-14T18:46:53.396037+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
   "candidateCount": 108,
   "matchedCount": 104,
@@ -9,11 +9,44 @@
       "gameId": 2026020531,
       "team": "BUF",
       "goalie": "Colten Ellis",
-      "cardStatus": "projected",
+      "cardStatus": "confirmed",
       "v2CutoffAt": "2026-12-14T18:15:00+00:00",
       "status": "rejected",
-      "attempts": [],
-      "reason": "no_player_headline_link"
+      "attempts": [
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/colten-ellis-news-between-pipes-against-ottawa-603652",
+          "goalie": "Colten Ellis",
+          "reasons": [
+            "unsupported_or_mismatched_start_wording"
+          ],
+          "explicitWordingCandidate": true,
+          "sourcePublishedAt": "2026-12-14T10:32:13-08:00",
+          "observedAt": "2026-12-14T18:46:50.348867+00:00",
+          "v2Timing": "published_after_v2_cutoff"
+        }
+      ],
+      "reason": "no_eligible_article"
+    },
+    {
+      "gameId": 2026020534,
+      "team": "COL",
+      "goalie": "Scott Wedgewood",
+      "cardStatus": "confirmed",
+      "v2CutoffAt": "2026-12-15T01:15:00+00:00",
+      "status": "accepted",
+      "attempts": [
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/scott-wedgewood-news-defending-home-crease-monday-603654",
+          "goalie": "Scott Wedgewood",
+          "reasons": [],
+          "sourcePublishedAt": "2026-12-14T10:43:39-08:00",
+          "observedAt": "2026-12-14T18:46:50.767561+00:00",
+          "v2Timing": "observed_by_v2_cutoff",
+          "accepted": true
+        }
+      ],
+      "reason": "explicit_pregame_report",
+      "resolvedGoalie": "Scott Wedgewood"
     },
     {
       "gameId": 2026020533,
@@ -31,7 +64,7 @@
           ],
           "explicitWordingCandidate": true,
           "sourcePublishedAt": "2026-12-14T08:41:55-08:00",
-          "observedAt": "2026-12-14T18:11:51.796420+00:00",
+          "observedAt": "2026-12-14T18:46:51.178374+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -50,7 +83,7 @@
           "goalie": "Akira Schmid",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T09:27:01-08:00",
-          "observedAt": "2026-12-14T18:11:52.093283+00:00",
+          "observedAt": "2026-12-14T18:46:51.569624+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -71,7 +104,7 @@
           "goalie": "Jacob Markstrom",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T10:08:55-08:00",
-          "observedAt": "2026-12-14T18:11:52.383562+00:00",
+          "observedAt": "2026-12-14T18:46:51.937358+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -92,7 +125,7 @@
           "goalie": "Jesper Wallstedt",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T09:59:45-08:00",
-          "observedAt": "2026-12-14T18:11:52.640394+00:00",
+          "observedAt": "2026-12-14T18:46:52.277792+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -116,7 +149,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-14T07:58:39-08:00",
-          "observedAt": "2026-12-14T18:11:52.898938+00:00",
+          "observedAt": "2026-12-14T18:46:52.626635+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -135,8 +168,8 @@
           "goalie": "Samuel Ersson",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T09:03:33-08:00",
-          "observedAt": "2026-12-14T18:11:53.252924+00:00",
-          "v2Timing": "observed_by_v2_cutoff",
+          "observedAt": "2026-12-14T18:46:53.034505+00:00",
+          "v2Timing": "observed_after_v2_cutoff",
           "accepted": true
         }
       ],
@@ -156,7 +189,7 @@
           "goalie": "Joseph Woll",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T07:35:30-08:00",
-          "observedAt": "2026-12-14T18:11:53.551698+00:00",
+          "observedAt": "2026-12-14T18:46:53.394878+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -248,7 +281,7 @@
       "goalie": "Colten Ellis",
       "opponent": "OTT",
       "venue": "away",
-      "status": "projected",
+      "status": "confirmed",
       "date": "2026-12-14",
       "gameId": 2026020531,
       "startTimeUTC": "2026-12-14T19:00:00Z",
@@ -413,11 +446,14 @@
       "goalie": "Scott Wedgewood",
       "opponent": "UTA",
       "venue": "home",
-      "status": "projected",
+      "status": "confirmed",
       "date": "2026-12-14",
       "gameId": 2026020534,
       "startTimeUTC": "2026-12-15T02:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "source": "https://www.rotowire.com/hockey/headlines/scott-wedgewood-news-defending-home-crease-monday-603654",
+      "confirmationBasis": "explicit_pregame_report",
+      "confirmationEvidence": "Wedgewood will start Monday's home game against the Mammoth, Aarif Deen of Colorado Hockey Now reports.",
+      "sourcePublishedAt": "2026-12-14T18:43:39Z"
     },
     {
       "team": "COL",
