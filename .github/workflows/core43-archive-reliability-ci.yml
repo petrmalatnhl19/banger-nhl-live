@@ -44,6 +44,7 @@ jobs:
           node scripts/test_core43_append_only_capture_writer.cjs
           node scripts/test_core43_verify_archive_deployment.cjs
           node scripts/test_core43_manual_prospective_archive_pilot.cjs
+          node --test scripts/core43_v2_automatic_dryrun.test.cjs
   history-smoke:
     permissions:
       contents: read
