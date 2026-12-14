@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-14T02:21:31.268524+00:00",
+  "checkedAt": "2026-12-14T02:46:26.657612+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
   "candidateCount": 98,
   "matchedCount": 98,
@@ -75,6 +75,12 @@
       "status": "rejected",
       "attempts": [
         {
+          "url": "https://www.rotowire.com/hockey/headlines/jet-greaves-news-takes-tough-loss-sunday-603605",
+          "reasons": [
+            "observation_at_or_after_kickoff"
+          ]
+        },
+        {
           "url": "https://www.rotowire.com/hockey/headlines/jet-greaves-news-between-pipes-sunday-603579",
           "reasons": [
             "observation_at_or_after_kickoff"
@@ -89,6 +95,12 @@
       "goalie": "Dylan Garand",
       "status": "rejected",
       "attempts": [
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/dylan-garand-news-turns-aside-21-shots-in-win-603607",
+          "reasons": [
+            "observation_at_or_after_kickoff"
+          ]
+        },
         {
           "url": "https://www.rotowire.com/hockey/headlines/dylan-garand-news-tending-twine-sunday-603521",
           "reasons": [
