@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-14T00:21:49.738001+00:00",
+  "checkedAt": "2026-12-14T00:46:42.762598+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
   "candidateCount": 98,
   "matchedCount": 98,
@@ -108,6 +108,21 @@
           "url": "https://www.rotowire.com/hockey/headlines/jordan-binnington-news-set-to-face-tampa-bay-603594",
           "reasons": [
             "article_modified_or_timezone_missing"
+          ]
+        }
+      ],
+      "reason": "no_eligible_article"
+    },
+    {
+      "gameId": 2026020530,
+      "team": "TBL",
+      "goalie": "Dennis Hildeby",
+      "status": "rejected",
+      "attempts": [
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/dennis-hildeby-news-getting-start-in-st-louis-603600",
+          "reasons": [
+            "unsupported_or_mismatched_start_wording"
           ]
         }
       ],
@@ -971,7 +986,7 @@
       "goalie": "Dennis Hildeby",
       "opponent": "STL",
       "venue": "away",
-      "status": "projected",
+      "status": "confirmed",
       "date": "2026-12-13",
       "gameId": 2026020530,
       "startTimeUTC": "2026-12-14T01:00:00Z",
