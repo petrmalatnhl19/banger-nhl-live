@@ -103,6 +103,14 @@ jobs:
       - name: Audit native RotoWire evidence coverage
         if: ${{ always() && steps.native.outputs.refreshed == 'true' }}
         run: python scripts/audit_core43_rotowire_evidence.py
+      - name: Upload native goalie confirmation diagnostics
+        if: ${{ always() && steps.native.outputs.refreshed == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: core43-rotowire-confirmation-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: rotowire_goalies_diagnostic.json
+          if-no-files-found: error
+          retention-days: 7
       - name: Audit historical starter evidence provenance
         if: ${{ always() }}
         env:

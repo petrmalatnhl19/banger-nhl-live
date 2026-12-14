@@ -5,6 +5,7 @@ from unittest.mock import patch
 from urllib.error import URLError
 from scripts import parse_rotowire_goalies as parser
 from scripts.parse_rotowire_goalies import match_report
+from scripts.audit_core43_rotowire_evidence import confirmation_events
 
 class ConfirmationTests(unittest.TestCase):
     def setUp(self):
@@ -132,6 +133,84 @@ class ConfirmationTests(unittest.TestCase):
             self.assertEqual(result[0]["status"], "accepted")
             self.assertTrue(result[0]["attempts"][0]["accepted"])
             self.assertEqual(target["confirmationEvidence"], article["description"])
+
+
+    def test_schedule_roster_fallback_and_v2_timing(self):
+        kickoff = "2026-12-14T01:00:00Z"
+        game = {"id": 2026020530, "startTimeUTC": kickoff,
+                "awayTeam": {"abbrev": "TBL"},
+                "homeTeam": {"abbrev": "STL", "commonName": {"default": "Blues"}}}
+        schedule = {"gameWeek": [{"date": "2026-12-13", "games": [game]}]}
+        rosters = {"Tampa": {"abbrev": "TBL", "goalies": ["Dennis Hildeby", "Example Starter"]},
+                   "St. Louis": {"abbrev": "STL", "goalies": ["Example Home"]}}
+        observed = datetime.fromisoformat("2026-12-14T00:46:00Z")
+        missing = list(parser.missing_card_sides([], [], schedule, rosters, observed))
+        self.assertEqual({row["team"] for row in missing}, {"TBL", "STL"})
+        away = next(row for row in missing if row["team"] == "TBL")
+        path = "/hockey/headlines/dennis-hildeby-news-getting-start-in-st-louis-603600"
+        index = f"<a href='https://www.rotowire.com{path}'>Hildeby</a>"
+        article = {"@type": "NewsArticle", "about": {"name": "Dennis Hildeby"},
+                   "description": "Hildeby will be between the road pipes against the Blues on Sunday."}
+        for publication, read_time, wording, expected in (
+            ("00:41", "00:46", article["description"], "published_after_v2_cutoff"),
+            ("00:10", "00:46", article["description"], "observed_after_v2_cutoff"),
+            ("00:10", "00:15", article["description"], "observed_by_v2_cutoff"),
+            ("00:10", "00:15", "Hildeby will tend the road twine against the Blues on Sunday.", "observed_by_v2_cutoff"),
+            ("00:10", "00:15", "Hildeby is expected to start Sunday.", "observed_by_v2_cutoff"),
+        ):
+            with self.subTest(publication=publication, read_time=read_time, wording=wording):
+                target = dict(away)
+                current = {**article, "datePublished": f"2026-12-14T{publication}:00Z", "description": wording}
+                page = '<script type="application/ld+json">' + json.dumps(current) + '</script>'
+                seen = datetime.fromisoformat(f"2026-12-14T{read_time}:00Z")
+                run_start = datetime.fromisoformat("2026-12-14T00:00:00Z")
+                with patch.object(parser, "load", side_effect=[index, page]):
+                    diagnostics = parser.attach_reports([target], schedule, run_start, rosters, lambda: seen)
+                self.assertEqual(diagnostics[0]["attempts"][0]["v2Timing"], expected)
+                if wording == article["description"]:
+                    self.assertEqual((target["goalie"], target["status"]), ("Dennis Hildeby", "confirmed"))
+                    if expected != "observed_by_v2_cutoff":
+                        self.assertIn((game["id"], "TBL", expected), confirmation_events(diagnostics))
+                    else:
+                        self.assertFalse(confirmation_events(diagnostics))
+                else:
+                    self.assertEqual(target["status"], "missing")
+                    self.assertEqual((game["id"], "TBL", "unrecognized_wording_before_v2_cutoff")
+                                     in confirmation_events(diagnostics), " will " in wording)
+        issue = {"gameId": game["id"], "team": "TBL", "reason": "conflicting_goalies"}
+        self.assertEqual([r["team"] for r in parser.missing_card_sides([], [issue], schedule, rosters, observed)], ["STL"])
+
+    def test_projected_garand_card_and_disagreeing_starters(self):
+        row = dict(gameId=2026020528, goalie="Dylan Garand", status="projected", team="NYR",
+                   opponent="CBJ", date="2026-12-13", venue="home", startTimeUTC="2026-12-13T23:00:00Z")
+        schedule = {"gameWeek": [{"games": [{"awayTeam": {"abbrev": "CBJ",
+                     "placeName": {"default": "Columbus"}}, "homeTeam": {"abbrev": "NYR"}}]}]}
+        rosters = {"Rangers": {"abbrev": "NYR", "goalies": ["Dylan Garand", "Example Allen"]}}
+        observed = datetime.fromisoformat("2026-12-13T22:00:00Z")
+        def article(name, text):
+            data = {"@type": "NewsArticle", "about": {"name": name},
+                    "description": text, "datePublished": "2026-12-13T15:51:18Z"}
+            return '<script type="application/ld+json">' + json.dumps(data) + '</script>'
+
+        garand_link = '<a href="/hockey/headlines/dylan-garand-news-603521">Garand</a>'
+        allen_link = '<a href="/hockey/headlines/example-allen-news-603522">Allen</a>'
+        garand = article("Dylan Garand", "Garand will patrol the home crease against Columbus on Sunday, "
+                         "Peter Baugh of The Athletic reports.")
+        allen = article("Example Allen", "Allen will patrol the home crease against Columbus on Sunday.")
+        target = dict(row)
+        with patch.object(parser, "load", side_effect=[garand_link, garand]):
+            result = parser.attach_reports([target], schedule, observed, rosters)
+        self.assertEqual(result[0]["status"], "accepted")
+        self.assertEqual(target["status"], "confirmed")
+        for card_status, responses in (
+            ("projected", [garand_link + allen_link, garand, allen]),
+            ("confirmed", [allen_link, allen]),
+        ):
+            with self.subTest(card_status=card_status), patch.object(parser, "load", side_effect=responses):
+                target = {**row, "status": card_status}
+                result = parser.attach_reports([target], schedule, observed, rosters)
+                self.assertEqual(result[0]["reason"], "conflicting_starter_claims")
+                self.assertNotIn("confirmationEvidence", target)
 
 if __name__ == "__main__":
     unittest.main()
