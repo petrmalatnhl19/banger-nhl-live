@@ -1,10 +1,52 @@
 {
-  "checkedAt": "2026-12-14T15:46:52.553741+00:00",
+  "checkedAt": "2026-12-14T16:12:00.508556+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
   "candidateCount": 108,
   "matchedCount": 104,
   "gameIdentityIssues": [],
   "confirmationDiagnostics": [
+    {
+      "gameId": 2026020531,
+      "team": "BUF",
+      "goalie": "Colten Ellis",
+      "cardStatus": "projected",
+      "v2CutoffAt": "2026-12-14T18:15:00+00:00",
+      "status": "rejected",
+      "attempts": [],
+      "reason": "no_player_headline_link"
+    },
+    {
+      "gameId": 2026020533,
+      "team": "MTL",
+      "goalie": "Jakub Dobes",
+      "cardStatus": "confirmed",
+      "v2CutoffAt": "2026-12-14T23:45:00+00:00",
+      "status": "rejected",
+      "attempts": [
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/jakub-dobes-news-poised-to-start-monday-603638",
+          "goalie": "Jakub Dobes",
+          "reasons": [
+            "unsupported_or_mismatched_start_wording"
+          ],
+          "explicitWordingCandidate": false,
+          "sourcePublishedAt": "2026-12-14T07:58:39-08:00",
+          "observedAt": "2026-12-14T16:12:00.248360+00:00",
+          "v2Timing": "observed_by_v2_cutoff"
+        }
+      ],
+      "reason": "no_eligible_article"
+    },
+    {
+      "gameId": 2026020531,
+      "team": "OTT",
+      "goalie": "Linus Ullmark",
+      "cardStatus": "projected",
+      "v2CutoffAt": "2026-12-14T18:15:00+00:00",
+      "status": "rejected",
+      "attempts": [],
+      "reason": "no_player_headline_link"
+    },
     {
       "gameId": 2026020532,
       "team": "PHI",
@@ -18,7 +60,7 @@
           "goalie": "Joseph Woll",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T07:35:30-08:00",
-          "observedAt": "2026-12-14T15:46:52.552175+00:00",
+          "observedAt": "2026-12-14T16:12:00.507458+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -536,10 +578,10 @@
     },
     {
       "team": "MTL",
-      "goalie": "Jacob Fowler",
+      "goalie": "Jakub Dobes",
       "opponent": "EDM",
       "venue": "home",
-      "status": "projected",
+      "status": "confirmed",
       "date": "2026-12-14",
       "gameId": 2026020533,
       "startTimeUTC": "2026-12-15T00:30:00Z",
