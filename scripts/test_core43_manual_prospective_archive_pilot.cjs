@@ -1,5 +1,9 @@
 "use strict";
 const assert=require("node:assert/strict");
+const {spawnSync}=require("node:child_process");
+const {mkdtempSync,readFileSync,rmSync}=require("node:fs");
+const {tmpdir}=require("node:os");
+const {join}=require("node:path");
 const {pilot}=require("./core43_manual_prospective_archive_pilot.cjs");
 const {VERSION,hashRecord}=require("./core43_json_canonicalization.cjs");
 const timestamp="2026-11-27T19:15:00Z";
@@ -18,7 +22,41 @@ function capture(overrides={}){
  };
  return {captured:true,record,sha256:hashRecord(record),provenance:{gsaxArchiveId:"source",baselineModel:"core42"}};
 }
+function testOwnerApproval(){
+ const workflow=readFileSync(join(__dirname,"../.github/workflows/core43-manual-archive-pilot.yml"),"utf8");
+ const step=workflow.split("- name: Verify explicit owner approval for this game")[1].split("      - uses:")[0];
+ const guard=step.split("        run: |\n")[1];
+ assert.match(step,/id: approval\s+if: inputs\.confirm_write/);
+ assert.match(workflow,/CORE43_PILOT_WRITE: .*steps\.approval\.outputs\.approved == 'true'/);
+ const dir=mkdtempSync(join(tmpdir(),"core43-approval-"));
+ try {
+  for (const [label,overrides,approved] of [
+   ["owner confirms this game",{},true],
+   ["missing confirmation",{WRITE_CONFIRMATION:""},false],
+   ["confirmation for another game",{WRITE_CONFIRMATION:"WRITE-2026020532"},false],
+   ["another actor",{GITHUB_ACTOR_ID:"22",TRIGGERING_ACTOR:"other"},false],
+   ["another triggering actor",{TRIGGERING_ACTOR:"other"},false],
+   ["rerun",{GITHUB_RUN_ATTEMPT:"2"},false],
+   ["unresolved owner",{REPOSITORY_OWNER_ID:""},false],
+  ]){
+   const output=join(dir,"output");
+   rmSync(output,{force:true});
+   const env={...process.env,GITHUB_OUTPUT:output,GITHUB_STEP_SUMMARY:join(dir,"summary"),
+    GITHUB_RUN_ATTEMPT:"1",GITHUB_RUN_ID:"100",CORE43_PILOT_GAME_ID:"2026020531",
+    REPOSITORY_OWNER_ID:"11",GITHUB_ACTOR_ID:"11",TRIGGERING_ACTOR:"owner",
+    GITHUB_REPOSITORY_OWNER:"owner",WRITE_CONFIRMATION:"WRITE-2026020531",...overrides};
+   const result=spawnSync("bash",["-eo","pipefail","-c",guard],{env,encoding:"utf8"});
+   if(result.error)throw result.error;
+   assert.equal(result.status,approved?0:1,label);
+   if(approved)assert.equal(readFileSync(output,"utf8"),"approved=true\n");
+   else assert.throws(()=>readFileSync(output),{code:"ENOENT"});
+  }
+ }finally{
+  rmSync(dir,{recursive:true,force:true});
+ }
+}
 (async()=>{
+ testOwnerApproval();
  await assert.rejects(()=>pilot({gameId:"bad",key:"x"}),/invalid_game_id/);
  await assert.rejects(()=>pilot({gameId:"123"}),/missing_server_credentials/);
  const calls=[];
