@@ -1,0 +1,581 @@
+{
+  "schemaVersion": 1,
+  "verifiedOn": "2026-12-14",
+  "clubDirectory": "https://www.nhl.com/info/teams/",
+  "policy": "Discovery only. A club affiliation or reporter listing is not a starter confirmation. Retain the original case-specific public evidence and publication time. Check provider terms before adding any automated collector.",
+  "sourceTypes": {
+    "official_club": {
+      "trust": "first_party_for_explicit_announcements",
+      "availability": "public_club_site",
+      "collection": "manual_newsroom_review",
+      "machineProcessing": "not_evaluated",
+      "limitations": "Previews, projected lineups and crease observations can be provisional."
+    },
+    "club_reporter": {
+      "trust": "attributed_candidate",
+      "availability": "public_reference",
+      "collection": "follow_public_club_bylines",
+      "machineProcessing": "not_evaluated",
+      "limitations": "Verify the original statement, publication time and matchup. Practice attendance varies."
+    },
+    "independent_reporter": {
+      "trust": "attributed_candidate",
+      "availability": "public_reference",
+      "collection": "follow_public_byline_or_profile",
+      "machineProcessing": "not_evaluated",
+      "limitations": "Articles may require a subscription. Profile links document attribution and are not ingestion endpoints. Practice attendance varies."
+    },
+    "local_broadcaster": {
+      "trust": "attributed_candidate",
+      "availability": "public_reference",
+      "collection": "check_public_radio_show_or_recap",
+      "machineProcessing": "manual_only",
+      "limitations": "Archives and transcripts may be unavailable. Practice attendance varies."
+    },
+    "league_editorial": {
+      "trust": "league_editorial",
+      "availability": "public",
+      "collection": "manual_lineup_review",
+      "machineProcessing": "not_evaluated",
+      "limitations": "Projected lineups are often provisional."
+    },
+    "aggregator": {
+      "trust": "secondary",
+      "availability": "public_listing",
+      "collection": "existing_source_integration_or_manual_review",
+      "machineProcessing": "existing_pipeline_only",
+      "limitations": "Follow the underlying attribution. Aggregator contact does not prove first-party publication time or an explicit start."
+    }
+  },
+  "leagueWideSources": [
+    {
+      "name": "NHL.com projected lineups",
+      "type": "league_editorial",
+      "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season"
+    },
+    {
+      "name": "RotoWire NHL starting goalies",
+      "type": "aggregator",
+      "url": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+    },
+    {
+      "name": "Daily Faceoff NHL starting goalies",
+      "type": "aggregator",
+      "url": "https://www.dailyfaceoff.com/starting-goalies"
+    }
+  ],
+  "clubs": [
+    {
+      "teamCode": "ANA",
+      "teamName": "Anaheim Ducks",
+      "sources": [
+        {
+          "name": "Anaheim Ducks official site",
+          "type": "official_club",
+          "url": "https://www.nhl.com/ducks/"
+        },
+        {
+          "name": "Derek Lee",
+          "type": "independent_reporter",
+          "url": "https://thehockeywriters.com/author/dlee/"
+        }
+      ]
+    },
+    {
+      "teamCode": "BOS",
+      "teamName": "Boston Bruins",
+      "sources": [
+        {
+          "name": "Boston Bruins official site",
+          "type": "official_club",
+          "url": "https://www.nhl.com/bruins/"
+        },
+        {
+          "name": "Fluto Shinzawa",
+          "type": "independent_reporter",
+          "url": "https://muckrack.com/fluto-shinzawa"
+        }
+      ]
+    },
+    {
+      "teamCode": "BUF",
+      "teamName": "Buffalo Sabres",
+      "sources": [
+        {
+          "name": "Buffalo Sabres official site",
+          "type": "official_club",
+          "url": "https://www.nhl.com/sabres/"
+        },
+        {
+          "name": "Paul Hamilton",
+          "type": "independent_reporter",
+          "url": "https://www.audacy.com/wgr550/sports/sabres/hamilton-sabres-rangers-game-preview-12-12-2026"
+        }
+      ]
+    },
+    {
+      "teamCode": "CAR",
+      "teamName": "Carolina Hurricanes",
+      "sources": [
+        {
+          "name": "Carolina Hurricanes official site",
+          "type": "official_club",
+          "url": "https://www.nhl.com/hurricanes/"
+        },
+        {
+          "name": "Ryan Henkel",
+          "type": "independent_reporter",
+          "url": "https://thehockeynews.com/nhl/carolina-hurricanes/author/ryan-henkel"
+        }
+      ]
+    },
+    {
+      "teamCode": "CBJ",
+      "teamName": "Columbus Blue Jackets",
+      "sources": [
+        {
+          "name": "Columbus Blue Jackets official site",
+          "type": "official_club",
+          "url": "https://www.nhl.com/bluejackets/"
+        },
+        {
+          "name": "Natalie Zurakowski",
+          "type": "club_reporter",
+          "url": "https://www.nhl.com/bluejackets/news/game-preview-121326"
+        }
+      ]
+    },
+    {
+      "teamCode": "CGY",
+      "teamName": "Calgary Flames",
+      "sources": [
+        {
+          "name": "Calgary Flames official site",
+          "type": "official_club",
+          "url": "https://www.nhl.com/flames/"
+        },
+        {
+          "name": "Pat Steinberg",
+          "type": "local_broadcaster",
+          "url": "https://flamesnation.ca/news/calgary-flames-radio-qr-calgary-derek-wills-pat-steinberg"
+        }
+      ]
+    },
+    {
+      "teamCode": "CHI",
+      "teamName": "Chicago Blackhawks",
+      "sources": [
+        {
+          "name": "Chicago Blackhawks official site",
+          "type": "official_club",
+          "url": "https://www.nhl.com/blackhawks/"
+        },
+        {
+          "name": "Ben Pope",
+          "type": "independent_reporter",
+          "url": "https://chicago.suntimes.com/authors/ben-pope"
+        }
+      ]
+    },
+    {
+      "teamCode": "COL",
+      "teamName": "Colorado Avalanche",
+      "sources": [
+        {
+          "name": "Colorado Avalanche official site",
+          "type": "official_club",
+          "url": "https://www.nhl.com/avalanche/"
+        },
+        {
+          "name": "Evan Rawal",
+          "type": "independent_reporter",
+          "url": "https://www.denvergazette.com/2026/12/10/avalanche-look-to-carry-road-momentum-into-season-long-homestand/"
+        }
+      ]
+    },
+    {
+      "teamCode": "DAL",
+      "teamName": "Dallas Stars",
+      "sources": [
+        {
+          "name": "Dallas Stars official site",
+          "type": "official_club",
+          "url": "https://www.nhl.com/stars/"
+        },
+        {
+          "name": "Mike Heika",
+          "type": "club_reporter",
+          "url": "https://www.nhl.com/stars/team/front-office"
+        }
+      ]
+    },
+    {
+      "teamCode": "DET",
+      "teamName": "Detroit Red Wings",
+      "sources": [
+        {
+          "name": "Detroit Red Wings official site",
+          "type": "official_club",
+          "url": "https://www.nhl.com/redwings/"
+        },
+        {
+          "name": "Jonathan Mills",
+          "type": "club_reporter",
+          "url": "https://frontend.d3.nhle.com/redwings/news/preview-detroit-begins-december-slate-plays-host-to-calgary-on-tuesday"
+        }
+      ]
+    },
+    {
+      "teamCode": "EDM",
+      "teamName": "Edmonton Oilers",
+      "sources": [
+        {
+          "name": "Edmonton Oilers official site",
+          "type": "official_club",
+          "url": "https://www.nhl.com/oilers/"
+        },
+        {
+          "name": "Maki Jenner",
+          "type": "club_reporter",
+          "url": "https://www.nhl.com/oilers/team/media"
+        }
+      ]
+    },
+    {
+      "teamCode": "FLA",
+      "teamName": "Florida Panthers",
+      "sources": [
+        {
+          "name": "Florida Panthers official site",
+          "type": "official_club",
+          "url": "https://www.nhl.com/panthers/"
+        },
+        {
+          "name": "Rob Darragh",
+          "type": "club_reporter",
+          "url": "https://frontend.d3.nhle.com/panthers/news/preview-panthers-look-to-build-off-recent-road-success-against-red-wings"
+        }
+      ]
+    },
+    {
+      "teamCode": "LAK",
+      "teamName": "Los Angeles Kings",
+      "sources": [
+        {
+          "name": "Los Angeles Kings official site",
+          "type": "official_club",
+          "url": "https://www.nhl.com/kings/"
+        },
+        {
+          "name": "Zach Dooley",
+          "type": "club_reporter",
+          "url": "https://lakingsinsider.com/author/zdooley/"
+        }
+      ]
+    },
+    {
+      "teamCode": "MIN",
+      "teamName": "Minnesota Wild",
+      "sources": [
+        {
+          "name": "Minnesota Wild official site",
+          "type": "official_club",
+          "url": "https://www.nhl.com/wild/"
+        },
+        {
+          "name": "Michael Russo",
+          "type": "independent_reporter",
+          "url": "https://www.youtube.com/watch?v=RtI6xsihbqM"
+        }
+      ]
+    },
+    {
+      "teamCode": "MTL",
+      "teamName": "Montreal Canadiens",
+      "sources": [
+        {
+          "name": "Montreal Canadiens official site",
+          "type": "official_club",
+          "url": "https://www.nhl.com/canadiens/"
+        },
+        {
+          "name": "Marc-Antoine Godin",
+          "type": "independent_reporter",
+          "url": "https://muckrack.com/marc-antoine-godin"
+        }
+      ]
+    },
+    {
+      "teamCode": "NJD",
+      "teamName": "New Jersey Devils",
+      "sources": [
+        {
+          "name": "New Jersey Devils official site",
+          "type": "official_club",
+          "url": "https://www.nhl.com/devils/"
+        },
+        {
+          "name": "Amanda Stein",
+          "type": "club_reporter",
+          "url": "https://www.nhl.com/devils/news/topic/features/10-takeaways-12-11-26"
+        }
+      ]
+    },
+    {
+      "teamCode": "NSH",
+      "teamName": "Nashville Predators",
+      "sources": [
+        {
+          "name": "Nashville Predators official site",
+          "type": "official_club",
+          "url": "https://www.nhl.com/predators/"
+        },
+        {
+          "name": "Brooks Bratten",
+          "type": "club_reporter",
+          "url": "https://www.nhl.com/predators/news/smashville-scope-a-new-franchise-record-wrapping-a-year-of-music-and-more-2026-12-04"
+        }
+      ]
+    },
+    {
+      "teamCode": "NYI",
+      "teamName": "New York Islanders",
+      "sources": [
+        {
+          "name": "New York Islanders official site",
+          "type": "official_club",
+          "url": "https://www.nhl.com/islanders/"
+        },
+        {
+          "name": "Andrew Gross",
+          "type": "independent_reporter",
+          "url": "https://newsday.atexcloud.io/people/andrew-gross"
+        }
+      ]
+    },
+    {
+      "teamCode": "NYR",
+      "teamName": "New York Rangers",
+      "sources": [
+        {
+          "name": "New York Rangers official site",
+          "type": "official_club",
+          "url": "https://www.nhl.com/rangers/"
+        },
+        {
+          "name": "Mollie Walker",
+          "type": "independent_reporter",
+          "url": "https://nypost.com/2026/12/09/sports/responsibility-for-navigating-this-rangers-funk-falls-teams-trio-of-leaders/"
+        }
+      ]
+    },
+    {
+      "teamCode": "OTT",
+      "teamName": "Ottawa Senators",
+      "sources": [
+        {
+          "name": "Ottawa Senators official site",
+          "type": "official_club",
+          "url": "https://www.nhl.com/senators/"
+        },
+        {
+          "name": "Andrew Wilimek",
+          "type": "club_reporter",
+          "url": "https://www.nhl.com/senators/news/topic/game-previews/golden-knights-enter-town-as-latest-test-for-sens"
+        }
+      ]
+    },
+    {
+      "teamCode": "PHI",
+      "teamName": "Philadelphia Flyers",
+      "sources": [
+        {
+          "name": "Philadelphia Flyers official site",
+          "type": "official_club",
+          "url": "https://www.nhl.com/flyers/"
+        },
+        {
+          "name": "Kevin Kurz",
+          "type": "independent_reporter",
+          "url": "https://muckrack.com/kevin-kurz"
+        }
+      ]
+    },
+    {
+      "teamCode": "PIT",
+      "teamName": "Pittsburgh Penguins",
+      "sources": [
+        {
+          "name": "Pittsburgh Penguins official site",
+          "type": "official_club",
+          "url": "https://www.nhl.com/penguins/"
+        },
+        {
+          "name": "Dan Kingerski",
+          "type": "independent_reporter",
+          "url": "https://pittsburghhockeynow.com/author/dkingerski/"
+        }
+      ]
+    },
+    {
+      "teamCode": "SEA",
+      "teamName": "Seattle Kraken",
+      "sources": [
+        {
+          "name": "Seattle Kraken official site",
+          "type": "official_club",
+          "url": "https://www.nhl.com/kraken/"
+        },
+        {
+          "name": "Kate Shefte",
+          "type": "independent_reporter",
+          "url": "https://muckrack.com/kate-shefte"
+        }
+      ]
+    },
+    {
+      "teamCode": "SJS",
+      "teamName": "San Jose Sharks",
+      "sources": [
+        {
+          "name": "San Jose Sharks official site",
+          "type": "official_club",
+          "url": "https://www.nhl.com/sharks/"
+        },
+        {
+          "name": "Sheng Peng",
+          "type": "independent_reporter",
+          "url": "https://sanjosehockeynow.com/author/speng/"
+        }
+      ]
+    },
+    {
+      "teamCode": "STL",
+      "teamName": "St Louis Blues",
+      "sources": [
+        {
+          "name": "St Louis Blues official site",
+          "type": "official_club",
+          "url": "https://www.nhl.com/blues/"
+        },
+        {
+          "name": "Lou Korac",
+          "type": "independent_reporter",
+          "url": "https://thehockeynews.com/nhl/st-louis-blues/author/lou-korac"
+        }
+      ]
+    },
+    {
+      "teamCode": "TBL",
+      "teamName": "Tampa Bay Lightning",
+      "sources": [
+        {
+          "name": "Tampa Bay Lightning official site",
+          "type": "official_club",
+          "url": "https://www.nhl.com/lightning/"
+        },
+        {
+          "name": "Benjamin Pierce",
+          "type": "club_reporter",
+          "url": "https://www.nhl.com/lightning/news/the-backcheck-tampa-bay-lightning-surge-at-4-on-4-explode-past-st-louis-blues-sunday-to-halt-winless-streak"
+        }
+      ]
+    },
+    {
+      "teamCode": "TOR",
+      "teamName": "Toronto Maple Leafs",
+      "sources": [
+        {
+          "name": "Toronto Maple Leafs official site",
+          "type": "official_club",
+          "url": "https://www.nhl.com/mapleleafs/"
+        },
+        {
+          "name": "Mark Masters",
+          "type": "independent_reporter",
+          "url": "https://muckrack.com/mark-masters-1/articles"
+        }
+      ]
+    },
+    {
+      "teamCode": "UTA",
+      "teamName": "Utah Mammoth",
+      "sources": [
+        {
+          "name": "Utah Mammoth official site",
+          "type": "official_club",
+          "url": "https://www.nhl.com/utah/"
+        },
+        {
+          "name": "Catherine Bogart",
+          "type": "club_reporter",
+          "url": "https://www.nhl.com/utah/news/utah-starts-mentors-trip-in-chicago-game-preview-12-12-26"
+        }
+      ]
+    },
+    {
+      "teamCode": "VAN",
+      "teamName": "Vancouver Canucks",
+      "sources": [
+        {
+          "name": "Vancouver Canucks official site",
+          "type": "official_club",
+          "url": "https://www.nhl.com/canucks/"
+        },
+        {
+          "name": "Jeff Paterson",
+          "type": "independent_reporter",
+          "url": "https://canucksarmy.com/author/jeffpaterson"
+        }
+      ]
+    },
+    {
+      "teamCode": "VGK",
+      "teamName": "Vegas Golden Knights",
+      "sources": [
+        {
+          "name": "Vegas Golden Knights official site",
+          "type": "official_club",
+          "url": "https://www.nhl.com/goldenknights/"
+        },
+        {
+          "name": "Daniela Carballo",
+          "type": "club_reporter",
+          "url": "https://www.nhl.com/goldenknights/news/topic/morning-skate/morning-skate-report-dec-10-2026"
+        }
+      ]
+    },
+    {
+      "teamCode": "WPG",
+      "teamName": "Winnipeg Jets",
+      "sources": [
+        {
+          "name": "Winnipeg Jets official site",
+          "type": "official_club",
+          "url": "https://www.nhl.com/jets/"
+        },
+        {
+          "name": "Ken Wiebe",
+          "type": "independent_reporter",
+          "url": "https://www.winnipegfreepress.com/breakingnews/2026/12/09/yeah-theyre-scoring-this-one"
+        }
+      ]
+    },
+    {
+      "teamCode": "WSH",
+      "teamName": "Washington Capitals",
+      "sources": [
+        {
+          "name": "Washington Capitals official site",
+          "type": "official_club",
+          "url": "https://www.nhl.com/capitals/"
+        },
+        {
+          "name": "Mike Vogel",
+          "type": "club_reporter",
+          "url": "https://frontend.d3.nhle.com/capitals/news/topic/dump-n-chase/miroshnichenko-aims-to-make-his-mark"
+        }
+      ]
+    }
+  ]
+}
