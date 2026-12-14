@@ -1,6 +1,6 @@
 {
   "date": "2026-12-14",
-  "updatedAt": "2026-12-14T18:11:53.600119+00:00",
+  "updatedAt": "2026-12-14T18:46:53.438461+00:00",
   "teams": {
     "BUF": {
       "name": "Colten Ellis",
@@ -9,7 +9,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8481551",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-14T18:11:53.552981+00:00",
+      "checkedAt": "2026-12-14T18:46:53.396037+00:00",
       "gameId": 2026020531
     },
     "EDM": {
@@ -19,8 +19,21 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8482221",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-14T18:11:53.552981+00:00",
+      "checkedAt": "2026-12-14T18:46:53.396037+00:00",
       "gameId": 2026020533
+    },
+    "FLA": {
+      "name": "Akira Schmid",
+      "status": "confirmed",
+      "date": "2026-12-14",
+      "source": "https://www.rotowire.com/hockey/headlines/akira-schmid-news-drawing-start-monday-603645",
+      "goalieId": "8481033",
+      "sourcePublishedAt": "2026-12-14T17:27:01Z",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-14T18:11:53.552981+00:00",
+      "gameId": 2026020532,
+      "confirmationBasis": "explicit_pregame_report",
+      "confirmationEvidence": "Schmid will start Monday's road game against Philadelphia."
     },
     "OTT": {
       "name": "Samuel Ersson",
@@ -55,7 +68,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8482137",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-14T18:11:53.552981+00:00",
+      "checkedAt": "2026-12-14T18:46:53.396037+00:00",
       "gameId": 2026020535
     },
     "UTA": {
@@ -65,7 +78,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8478872",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-14T18:11:53.552981+00:00",
+      "checkedAt": "2026-12-14T18:46:53.396037+00:00",
       "gameId": 2026020534
     },
     "VAN": {
@@ -75,32 +88,24 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8482447",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-14T18:11:53.552981+00:00",
+      "checkedAt": "2026-12-14T18:46:53.396037+00:00",
       "gameId": 2026020535
     },
-    "FLA": {
-      "name": "Akira Schmid",
+    "COL": {
+      "name": "Scott Wedgewood",
       "status": "confirmed",
       "date": "2026-12-14",
-      "source": "https://www.rotowire.com/hockey/headlines/akira-schmid-news-drawing-start-monday-603645",
-      "goalieId": "8481033",
-      "sourcePublishedAt": "2026-12-14T17:27:01Z",
+      "source": "https://www.rotowire.com/hockey/headlines/scott-wedgewood-news-defending-home-crease-monday-603654",
+      "goalieId": "8475809",
+      "sourcePublishedAt": "2026-12-14T18:43:39Z",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-14T18:11:53.552981+00:00",
-      "gameId": 2026020532,
+      "checkedAt": "2026-12-14T18:46:53.396037+00:00",
+      "gameId": 2026020534,
       "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Schmid will start Monday's road game against Philadelphia."
+      "confirmationEvidence": "Wedgewood will start Monday's home game against the Mammoth, Aarif Deen of Colorado Hockey Now reports."
     }
   },
   "conflicts": [
-    {
-      "date": "2026-12-14",
-      "team": "COL",
-      "gameId": 2026020534,
-      "reason": "cross_source_conflicting_goalies",
-      "previous": "Ilya Nabokov",
-      "rotowire": "Scott Wedgewood"
-    },
     {
       "date": "2026-12-14",
       "team": "MTL",
