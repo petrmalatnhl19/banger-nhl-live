@@ -1,10 +1,32 @@
 {
-  "checkedAt": "2026-12-14T15:01:56.595580+00:00",
+  "checkedAt": "2026-12-14T15:46:52.553741+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
   "candidateCount": 108,
   "matchedCount": 104,
   "gameIdentityIssues": [],
-  "confirmationDiagnostics": [],
+  "confirmationDiagnostics": [
+    {
+      "gameId": 2026020532,
+      "team": "PHI",
+      "goalie": "Joseph Woll",
+      "cardStatus": "confirmed",
+      "v2CutoffAt": "2026-12-14T23:15:00+00:00",
+      "status": "accepted",
+      "attempts": [
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/joseph-woll-news-tending-twine-monday-603636",
+          "goalie": "Joseph Woll",
+          "reasons": [],
+          "sourcePublishedAt": "2026-12-14T07:35:30-08:00",
+          "observedAt": "2026-12-14T15:46:52.552175+00:00",
+          "v2Timing": "observed_by_v2_cutoff",
+          "accepted": true
+        }
+      ],
+      "reason": "explicit_pregame_report",
+      "resolvedGoalie": "Joseph Woll"
+    }
+  ],
   "matches": [
     {
       "team": "ANA",
@@ -748,11 +770,14 @@
       "goalie": "Joseph Woll",
       "opponent": "FLA",
       "venue": "home",
-      "status": "projected",
+      "status": "confirmed",
       "date": "2026-12-14",
       "gameId": 2026020532,
       "startTimeUTC": "2026-12-15T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "source": "https://www.rotowire.com/hockey/headlines/joseph-woll-news-tending-twine-monday-603636",
+      "confirmationBasis": "explicit_pregame_report",
+      "confirmationEvidence": "Woll will patrol the home crease against Florida on Monday, per Jordan Hall of NBC Sports Philadelphia.",
+      "sourcePublishedAt": "2026-12-14T15:35:30Z"
     },
     {
       "team": "PHI",
