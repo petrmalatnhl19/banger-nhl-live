@@ -1,6 +1,23 @@
 "use strict";
 const assert=require("node:assert/strict");
 const {pilot}=require("./core43_manual_prospective_archive_pilot.cjs");
+const {VERSION,hashRecord}=require("./core43_json_canonicalization.cjs");
+const timestamp="2026-11-27T19:15:00Z";
+const kickoff="2026-11-27T20:00:00Z";
+const schedule={game_id:123,away_team:"DAL",home_team:"MIN",kickoff_at:kickoff,fetched_at:"2026-11-27T14:00:00Z"};
+const prediction={...schedule,core42_predicted_at:"2026-11-27T14:01:00Z",core42_away:2,core42_home:3};
+function capture(overrides={}){
+ const starterEvidence=[["DAL","1"],["MIN","2"]].map(([team_code,goalie_id])=>({
+  game_id:overrides.gameId??"123",team_code,goalie_id,evidence_status:"confirmed",source_published_at:timestamp,verified_at:timestamp
+ }));
+ const record={
+  schema:"core43_shadow_capture_v1",serializationVersion:VERSION,gameId:"123",
+  awayTeam:"DAL",homeTeam:"MIN",kickoffAt:kickoff,predictedAt:timestamp,frozenAt:timestamp,
+  production:false,persistable:false,experimental:true,calibrated:false,frozenBeforeKickoff:true,
+  goalies:{away:{goalieId:1},home:{goalieId:2}},starterEvidence,...overrides
+ };
+ return {captured:true,record,sha256:hashRecord(record),provenance:{gsaxArchiveId:"source",baselineModel:"core42"}};
+}
 (async()=>{
  await assert.rejects(()=>pilot({gameId:"bad",key:"x"}),/invalid_game_id/);
  await assert.rejects(()=>pilot({gameId:"123"}),/missing_server_credentials/);
@@ -12,5 +29,44 @@ const {pilot}=require("./core43_manual_prospective_archive_pilot.cjs");
  assert.deepEqual(r.diagnostics.reasons,["missing_valid_schedule"]);
  assert.equal(r.diagnostics.writes,0);
  assert.equal(calls.every(c=>c.method==="GET"),true);
+ for(const scenario of [
+  {label:"read only",enabled:false,reason:"dry_run_ready"},
+  {label:"wrong game",changes:{gameId:"999"},reason:"capture_schedule_mismatch"},
+  {label:"wrong puck drop",changes:{kickoffAt:"2026-11-27T20:01:00Z"},reason:"capture_schedule_mismatch"},
+  {label:"window closed",writeTime:"2026-11-27T19:15:01Z",reason:"outside_archive_window"},
+  {label:"clock reversed",writeTime:"2026-11-27T19:14:59Z",reason:"stale_capture"},
+  {label:"valid write",posted:true,rpcResult:true},
+  {label:"duplicate",posted:true,rpcResult:false,reason:"duplicate_capture"},
+ ]){
+  let posts=0,clockReads=0;
+  const result=await pilot({url:"https://example.supabase.co",key:"test",gameId:"123",
+   enabled:scenario.enabled??true,
+   now:()=>clockReads++===0?timestamp:scenario.writeTime??timestamp,
+   inspect:async()=>capture(scenario.changes),
+   fetchImpl:async(url,opts)=>{
+    const path=new URL(url).pathname;
+    let rows;
+    switch(path){
+     case "/rest/v1/nhl_core43_schedule_snapshots": rows=[schedule];break;
+     case "/rest/v1/nhl_prediction_archive": rows=[prediction];break;
+     case "/rest/v1/rpc/core43_v2_archive_insert": {
+      posts++;
+      assert.equal(opts.method,"POST");
+      const {archive_row}=JSON.parse(opts.body);
+      assert.equal(archive_row.game_id,"123");
+      assert.equal(archive_row.payload.serializationVersion,VERSION);
+      assert.equal(archive_row.capture_sha256,hashRecord(archive_row.payload));
+      rows=scenario.rpcResult;
+      break;
+     }
+     default: throw Error("unexpected request "+path);
+    }
+    return {ok:true,status:200,json:async()=>rows};
+   }
+  });
+  assert.equal(posts,scenario.posted?1:0,scenario.label);
+  assert.equal(result.inserted,scenario.rpcResult===true,scenario.label);
+  assert.equal(result.reason,scenario.reason,scenario.label);
+ }
  console.log("CORE 4.3 manual pilot safeguards passed");
 })().catch(e=>{console.error(e);process.exitCode=1});
