@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-13T23:21:12.826975+00:00",
+  "generatedAt": "2026-12-14T05:56:08.493872+00:00",
   "mode": "historical_regulation_5v4_shift_overlap",
   "available": 32,
   "totalTeams": 32,
-  "gamesRequested": 18,
+  "gamesRequested": 20,
   "teams": {
     "ANA": {
-      "gameId": 2026020518,
-      "startTimeUTC": "2026-12-13T00:00:00Z",
+      "gameId": 2026020529,
+      "startTimeUTC": "2026-12-14T00:00:00Z",
       "available": true,
-      "excludedShortIntervalSeconds": 12,
+      "excludedShortIntervalSeconds": 14,
       "powerplay": {
-        "observedSeconds": 116,
+        "observedSeconds": 371,
         "combinations": [
           {
             "playerIds": [
@@ -28,12 +28,63 @@
               "L. Carlsson",
               "B. Sennecke"
             ],
-            "seconds": 116
+            "seconds": 305
+          },
+          {
+            "playerIds": [
+              8473986,
+              8480068,
+              8481538,
+              8483482,
+              8484859
+            ],
+            "names": [
+              "A. Killorn",
+              "R. Poehling",
+              "J. Caulfield",
+              "T. Luneau",
+              "S. Solberg"
+            ],
+            "seconds": 33
+          },
+          {
+            "playerIds": [
+              8480068,
+              8481538,
+              8481563,
+              8482408,
+              8483490
+            ],
+            "names": [
+              "R. Poehling",
+              "J. Caulfield",
+              "D. Helleson",
+              "J. Malott",
+              "P. Mintyukov"
+            ],
+            "seconds": 18
+          },
+          {
+            "playerIds": [
+              8480068,
+              8481538,
+              8481605,
+              8483445,
+              8484859
+            ],
+            "names": [
+              "R. Poehling",
+              "J. Caulfield",
+              "J. LaCombe",
+              "C. Gauthier",
+              "S. Solberg"
+            ],
+            "seconds": 13
           }
         ]
       },
       "penaltykill": {
-        "observedSeconds": 232,
+        "observedSeconds": 142,
         "combinations": [
           {
             "playerIds": [
@@ -48,7 +99,7 @@
               "J. LaCombe",
               "I. Moore"
             ],
-            "seconds": 108
+            "seconds": 84
           },
           {
             "playerIds": [
@@ -63,22 +114,52 @@
               "D. Helleson",
               "P. Mintyukov"
             ],
-            "seconds": 92
+            "seconds": 18
           },
           {
             "playerIds": [
-              8473986,
+              8475798,
               8481538,
+              8481563,
+              8481605
+            ],
+            "names": [
+              "M. Granlund",
+              "J. Caulfield",
+              "D. Helleson",
+              "J. LaCombe"
+            ],
+            "seconds": 16
+          },
+          {
+            "playerIds": [
+              8475798,
+              8480068,
               8481605,
               8482178
             ],
             "names": [
-              "A. Killorn",
-              "J. Caulfield",
+              "M. Granlund",
+              "R. Poehling",
               "J. LaCombe",
               "I. Moore"
             ],
-            "seconds": 11
+            "seconds": 12
+          },
+          {
+            "playerIds": [
+              8481563,
+              8483445,
+              8483490,
+              8484153
+            ],
+            "names": [
+              "D. Helleson",
+              "C. Gauthier",
+              "P. Mintyukov",
+              "L. Carlsson"
+            ],
+            "seconds": 12
           }
         ]
       }
@@ -535,30 +616,13 @@
       }
     },
     "CBJ": {
-      "gameId": 2026020515,
-      "startTimeUTC": "2026-12-12T18:00:00Z",
+      "gameId": 2026020528,
+      "startTimeUTC": "2026-12-13T23:00:00Z",
       "available": true,
-      "excludedShortIntervalSeconds": 22,
+      "excludedShortIntervalSeconds": 12,
       "powerplay": {
-        "observedSeconds": 233,
+        "observedSeconds": 257,
         "combinations": [
-          {
-            "playerIds": [
-              8477497,
-              8477501,
-              8478500,
-              8478856,
-              8484166
-            ],
-            "names": [
-              "S. Monahan",
-              "V. Nichushkin",
-              "I. Provorov",
-              "C. Garland",
-              "A. Fantilli"
-            ],
-            "seconds": 104
-          },
           {
             "playerIds": [
               8475745,
@@ -574,29 +638,29 @@
               "M. Knies",
               "L. Del Bel Belluz"
             ],
-            "seconds": 64
+            "seconds": 211
           },
           {
             "playerIds": [
               8477497,
               8477501,
               8478500,
-              8482660,
+              8478856,
               8484166
             ],
             "names": [
               "S. Monahan",
               "V. Nichushkin",
               "I. Provorov",
-              "K. Johnson",
+              "C. Garland",
               "A. Fantilli"
             ],
-            "seconds": 53
+            "seconds": 35
           }
         ]
       },
       "penaltykill": {
-        "observedSeconds": 368,
+        "observedSeconds": 235,
         "combinations": [
           {
             "playerIds": [
@@ -611,67 +675,67 @@
               "Z. Werenski",
               "J. Williams"
             ],
-            "seconds": 121
+            "seconds": 94
           },
           {
             "playerIds": [
+              8477497,
               8477501,
               8478500,
-              8481161,
-              8482451
+              8479371
             ],
             "names": [
+              "S. Monahan",
               "V. Nichushkin",
               "I. Provorov",
-              "J. Christiansen",
-              "M. Pyyhtia"
-            ],
-            "seconds": 84
-          },
-          {
-            "playerIds": [
-              8475790,
-              8477501,
-              8481161,
-              8482451
-            ],
-            "names": [
-              "E. Gudbranson",
-              "V. Nichushkin",
-              "J. Christiansen",
-              "M. Pyyhtia"
-            ],
-            "seconds": 46
-          },
-          {
-            "playerIds": [
-              8475790,
-              8477497,
-              8478460,
-              8482705
-            ],
-            "names": [
-              "E. Gudbranson",
-              "S. Monahan",
-              "Z. Werenski",
-              "C. Sillinger"
+              "D. Fabbro"
             ],
             "seconds": 38
           },
           {
             "playerIds": [
               8475745,
-              8475790,
+              8478500,
+              8479371,
+              8480806
+            ],
+            "names": [
+              "C. Coyle",
+              "I. Provorov",
+              "D. Fabbro",
+              "I. Lundestrom"
+            ],
+            "seconds": 35
+          },
+          {
+            "playerIds": [
+              8477497,
+              8478500,
+              8479371,
+              8482451
+            ],
+            "names": [
+              "S. Monahan",
+              "I. Provorov",
+              "D. Fabbro",
+              "M. Pyyhtia"
+            ],
+            "seconds": 24
+          },
+          {
+            "playerIds": [
+              8476923,
+              8477501,
               8478460,
               8485469
             ],
             "names": [
-              "C. Coyle",
-              "E. Gudbranson",
+              "D. Severson",
+              "V. Nichushkin",
               "Z. Werenski",
               "J. Williams"
             ],
-            "seconds": 33
+            "seconds": 15
           }
         ]
       }
@@ -2328,12 +2392,12 @@
       }
     },
     "NYR": {
-      "gameId": 2026020510,
-      "startTimeUTC": "2026-12-12T00:00:00Z",
+      "gameId": 2026020528,
+      "startTimeUTC": "2026-12-13T23:00:00Z",
       "available": true,
-      "excludedShortIntervalSeconds": 5,
+      "excludedShortIntervalSeconds": 12,
       "powerplay": {
-        "observedSeconds": 230,
+        "observedSeconds": 235,
         "combinations": [
           {
             "playerIds": [
@@ -2350,7 +2414,24 @@
               "A. Fox",
               "A. Lafreni\u00e8re"
             ],
-            "seconds": 197
+            "seconds": 149
+          },
+          {
+            "playerIds": [
+              8478882,
+              8482666,
+              8482877,
+              8483690,
+              8484136
+            ],
+            "names": [
+              "V. Gavrikov",
+              "S. Morrow",
+              "J. Chmelar",
+              "N. Laba",
+              "M. Sasson"
+            ],
+            "seconds": 25
           },
           {
             "playerIds": [
@@ -2367,72 +2448,121 @@
               "W. Cuylle",
               "S. Morrow"
             ],
-            "seconds": 27
-          }
-        ]
-      },
-      "penaltykill": {
-        "observedSeconds": 209,
-        "combinations": [
-          {
-            "playerIds": [
-              8477969,
-              8480802,
-              8481525,
-              8481789
-            ],
-            "names": [
-              "M. Pettersson",
-              "R. McLeod",
-              "M. Robertson",
-              "T. Kartye"
-            ],
-            "seconds": 82
+            "seconds": 22
           },
           {
             "playerIds": [
               8478882,
-              8479323,
+              8479390,
               8482157,
+              8482666,
               8483690
             ],
             "names": [
               "V. Gavrikov",
-              "A. Fox",
+              "T. Raddysh",
               "W. Cuylle",
+              "S. Morrow",
               "N. Laba"
             ],
-            "seconds": 43
+            "seconds": 11
           },
           {
             "playerIds": [
+              8475765,
+              8476459,
               8477969,
-              8481525,
+              8479323,
+              8482109
+            ],
+            "names": [
+              "V. Tarasenko",
+              "M. Zibanejad",
+              "M. Pettersson",
+              "A. Fox",
+              "A. Lafreni\u00e8re"
+            ],
+            "seconds": 10
+          }
+        ]
+      },
+      "penaltykill": {
+        "observedSeconds": 257,
+        "combinations": [
+          {
+            "playerIds": [
+              8477969,
+              8480434,
               8483690,
               8484136
             ],
             "names": [
               "M. Pettersson",
-              "M. Robertson",
+              "S. Durzi",
               "N. Laba",
               "M. Sasson"
             ],
-            "seconds": 36
+            "seconds": 49
           },
           {
             "playerIds": [
               8477969,
-              8481525,
-              8482157,
+              8480434,
+              8480802,
               8483690
             ],
             "names": [
               "M. Pettersson",
-              "M. Robertson",
-              "W. Cuylle",
+              "S. Durzi",
+              "R. McLeod",
               "N. Laba"
             ],
-            "seconds": 32
+            "seconds": 41
+          },
+          {
+            "playerIds": [
+              8476468,
+              8478882,
+              8479323,
+              8481789
+            ],
+            "names": [
+              "J. Miller",
+              "V. Gavrikov",
+              "A. Fox",
+              "T. Kartye"
+            ],
+            "seconds": 31
+          },
+          {
+            "playerIds": [
+              8476459,
+              8478882,
+              8479323,
+              8481789
+            ],
+            "names": [
+              "M. Zibanejad",
+              "V. Gavrikov",
+              "A. Fox",
+              "T. Kartye"
+            ],
+            "seconds": 25
+          },
+          {
+            "playerIds": [
+              8478882,
+              8479323,
+              8480802,
+              8481789
+            ],
+            "names": [
+              "V. Gavrikov",
+              "A. Fox",
+              "R. McLeod",
+              "T. Kartye"
+            ],
+            "seconds": 24
           }
         ]
       }
@@ -3088,52 +3218,116 @@
       }
     },
     "STL": {
-      "gameId": 2026020523,
-      "startTimeUTC": "2026-12-13T01:00:00Z",
+      "gameId": 2026020530,
+      "startTimeUTC": "2026-12-14T01:00:00Z",
       "available": true,
-      "excludedShortIntervalSeconds": 7,
+      "excludedShortIntervalSeconds": 17,
       "powerplay": {
-        "observedSeconds": 284,
+        "observedSeconds": 235,
         "combinations": [
           {
             "playerIds": [
-              8477402,
+              8480023,
               8481598,
               8482089,
               8482745,
               8483516
             ],
             "names": [
-              "P. Buchnevich",
+              "R. Thomas",
               "P. Broberg",
               "J. Neighbours",
               "M. McTavish",
               "J. Snuggerud"
             ],
-            "seconds": 192
+            "seconds": 113
           },
           {
             "playerIds": [
-              8481013,
+              8477402,
               8481580,
               8482077,
               8482111,
               8482733
             ],
             "names": [
-              "J. Berggren",
+              "P. Buchnevich",
               "C. McMichael",
               "D. Holloway",
               "J. Barron",
               "L. Mailloux"
             ],
-            "seconds": 81
+            "seconds": 50
+          },
+          {
+            "playerIds": [
+              8477402,
+              8481013,
+              8482077,
+              8482111,
+              8482733
+            ],
+            "names": [
+              "P. Buchnevich",
+              "J. Berggren",
+              "D. Holloway",
+              "J. Barron",
+              "L. Mailloux"
+            ],
+            "seconds": 37
+          },
+          {
+            "playerIds": [
+              8475764,
+              8477527,
+              8478443,
+              8480281,
+              8480459
+            ],
+            "names": [
+              "C. Fowler",
+              "R. Johnston",
+              "B. Carlo",
+              "A. Toropchenko",
+              "P. Suter"
+            ],
+            "seconds": 20
           }
         ]
       },
       "penaltykill": {
-        "observedSeconds": 404,
+        "observedSeconds": 377,
         "combinations": [
+          {
+            "playerIds": [
+              8475764,
+              8478443,
+              8480281,
+              8480459
+            ],
+            "names": [
+              "C. Fowler",
+              "B. Carlo",
+              "A. Toropchenko",
+              "P. Suter"
+            ],
+            "seconds": 74
+          },
+          {
+            "playerIds": [
+              8475764,
+              8477402,
+              8478443,
+              8480023
+            ],
+            "names": [
+              "C. Fowler",
+              "P. Buchnevich",
+              "B. Carlo",
+              "R. Thomas"
+            ],
+            "seconds": 55
+          },
           {
             "playerIds": [
               8476892,
@@ -3147,79 +3341,83 @@
               "P. Suter",
               "P. Broberg"
             ],
-            "seconds": 155
-          },
-          {
-            "playerIds": [
-              8476892,
-              8480459,
-              8481598,
-              8483463
-            ],
-            "names": [
-              "C. Parayko",
-              "P. Suter",
-              "P. Broberg",
-              "A. Kaskimaki"
-            ],
-            "seconds": 44
+            "seconds": 53
           },
           {
             "playerIds": [
               8475764,
-              8477402,
               8478443,
+              8481580,
               8483463
             ],
             "names": [
               "C. Fowler",
-              "P. Buchnevich",
               "B. Carlo",
+              "C. McMichael",
               "A. Kaskimaki"
             ],
-            "seconds": 39
+            "seconds": 37
           },
           {
             "playerIds": [
               8476892,
               8477402,
-              8480459,
-              8481598
+              8482111,
+              8483463
             ],
             "names": [
               "C. Parayko",
               "P. Buchnevich",
-              "P. Suter",
-              "P. Broberg"
+              "J. Barron",
+              "A. Kaskimaki"
             ],
-            "seconds": 39
-          },
-          {
-            "playerIds": [
-              8475764,
-              8477402,
-              8478443,
-              8480281
-            ],
-            "names": [
-              "C. Fowler",
-              "P. Buchnevich",
-              "B. Carlo",
-              "A. Toropchenko"
-            ],
-            "seconds": 28
+            "seconds": 34
           }
         ]
       }
     },
     "TBL": {
-      "gameId": 2026020516,
-      "startTimeUTC": "2026-12-12T20:30:00Z",
+      "gameId": 2026020530,
+      "startTimeUTC": "2026-12-14T01:00:00Z",
       "available": true,
-      "excludedShortIntervalSeconds": 16,
+      "excludedShortIntervalSeconds": 17,
       "powerplay": {
-        "observedSeconds": 280,
+        "observedSeconds": 377,
         "combinations": [
+          {
+            "playerIds": [
+              8474590,
+              8477404,
+              8478010,
+              8480426,
+              8482201
+            ],
+            "names": [
+              "J. Carlson",
+              "J. Guentzel",
+              "B. Point",
+              "C. D'Astous",
+              "G. Goncalves"
+            ],
+            "seconds": 127
+          },
+          {
+            "playerIds": [
+              8475167,
+              8476826,
+              8479705,
+              8481592,
+              8481624
+            ],
+            "names": [
+              "V. Hedman",
+              "Y. Gourde",
+              "J. Viel",
+              "J. Pelletier",
+              "I. Mikheyev"
+            ],
+            "seconds": 66
+          },
           {
             "playerIds": [
               8474590,
@@ -3235,61 +3433,91 @@
               "G. Goncalves",
               "L. Mercuri"
             ],
-            "seconds": 123
+            "seconds": 64
           },
           {
             "playerIds": [
-              8476826,
-              8479705,
-              8480426,
-              8481592,
-              8481624
+              8475167,
+              8476878,
+              8478416,
+              8481624,
+              8482655
             ],
             "names": [
-              "Y. Gourde",
-              "J. Viel",
-              "C. D'Astous",
-              "J. Pelletier",
-              "I. Mikheyev"
+              "V. Hedman",
+              "Z. Girgensons",
+              "E. Cernak",
+              "I. Mikheyev",
+              "J. Moser"
             ],
-            "seconds": 107
+            "seconds": 61
           },
           {
             "playerIds": [
               8474151,
-              8477404,
-              8478416,
-              8479705,
-              8481624
+              8476826,
+              8477149,
+              8481592,
+              8481719
             ],
             "names": [
               "R. McDonagh",
-              "J. Guentzel",
-              "E. Cernak",
-              "J. Viel",
-              "I. Mikheyev"
+              "Y. Gourde",
+              "S. Sabourin",
+              "J. Pelletier",
+              "M. Crozier"
             ],
-            "seconds": 11
+            "seconds": 57
           }
         ]
       },
       "penaltykill": {
-        "observedSeconds": 148,
+        "observedSeconds": 235,
         "combinations": [
           {
             "playerIds": [
               8474151,
               8476878,
-              8477404,
-              8478416
+              8478416,
+              8481624
             ],
             "names": [
               "R. McDonagh",
               "Z. Girgensons",
-              "J. Guentzel",
-              "E. Cernak"
+              "E. Cernak",
+              "I. Mikheyev"
             ],
-            "seconds": 52
+            "seconds": 130
+          },
+          {
+            "playerIds": [
+              8474590,
+              8476826,
+              8477404,
+              8482655
+            ],
+            "names": [
+              "J. Carlson",
+              "Y. Gourde",
+              "J. Guentzel",
+              "J. Moser"
+            ],
+            "seconds": 45
+          },
+          {
+            "playerIds": [
+              8475167,
+              8476826,
+              8477404,
+              8481719
+            ],
+            "names": [
+              "V. Hedman",
+              "Y. Gourde",
+              "J. Guentzel",
+              "M. Crozier"
+            ],
+            "seconds": 36
           },
           {
             "playerIds": [
@@ -3304,48 +3532,18 @@
               "J. Guentzel",
               "E. Cernak"
             ],
-            "seconds": 37
-          },
-          {
-            "playerIds": [
-              8474151,
-              8476878,
-              8478416,
-              8481624
-            ],
-            "names": [
-              "R. McDonagh",
-              "Z. Girgensons",
-              "E. Cernak",
-              "I. Mikheyev"
-            ],
-            "seconds": 30
-          },
-          {
-            "playerIds": [
-              8476878,
-              8481624,
-              8481719,
-              8482655
-            ],
-            "names": [
-              "Z. Girgensons",
-              "I. Mikheyev",
-              "M. Crozier",
-              "J. Moser"
-            ],
-            "seconds": 22
+            "seconds": 16
           }
         ]
       }
     },
     "TOR": {
-      "gameId": 2026020519,
-      "startTimeUTC": "2026-12-13T00:00:00Z",
+      "gameId": 2026020529,
+      "startTimeUTC": "2026-12-14T00:00:00Z",
       "available": true,
-      "excludedShortIntervalSeconds": 16,
+      "excludedShortIntervalSeconds": 14,
       "powerplay": {
-        "observedSeconds": 437,
+        "observedSeconds": 142,
         "combinations": [
           {
             "playerIds": [
@@ -3362,7 +3560,24 @@
               "K. Marchenko",
               "G. McKenna"
             ],
-            "seconds": 281
+            "seconds": 73
+          },
+          {
+            "playerIds": [
+              8476853,
+              8477426,
+              8477939,
+              8478458,
+              8484158
+            ],
+            "names": [
+              "M. Rielly",
+              "N. Paul",
+              "W. Nylander",
+              "J. Roslovic",
+              "E. Cowan"
+            ],
+            "seconds": 40
           },
           {
             "playerIds": [
@@ -3370,118 +3585,22 @@
               8477939,
               8478178,
               8479318,
-              8480893
+              8486067
             ],
             "names": [
               "J. Tavares",
               "W. Nylander",
               "D. Raddysh",
               "A. Matthews",
-              "K. Marchenko"
-            ],
-            "seconds": 76
-          },
-          {
-            "playerIds": [
-              8476853,
-              8478458,
-              8483565,
-              8484158,
-              8486067
-            ],
-            "names": [
-              "M. Rielly",
-              "J. Roslovic",
-              "N. Blankenburg",
-              "E. Cowan",
               "G. McKenna"
             ],
-            "seconds": 33
-          },
-          {
-            "playerIds": [
-              8476853,
-              8477426,
-              8477939,
-              8479442,
-              8484158
-            ],
-            "names": [
-              "M. Rielly",
-              "N. Paul",
-              "W. Nylander",
-              "T. Stecher",
-              "E. Cowan"
-            ],
-            "seconds": 14
-          },
-          {
-            "playerIds": [
-              8476853,
-              8477426,
-              8477939,
-              8478458,
-              8484158
-            ],
-            "names": [
-              "M. Rielly",
-              "N. Paul",
-              "W. Nylander",
-              "J. Roslovic",
-              "E. Cowan"
-            ],
-            "seconds": 12
+            "seconds": 29
           }
         ]
       },
       "penaltykill": {
-        "observedSeconds": 279,
+        "observedSeconds": 371,
         "combinations": [
-          {
-            "playerIds": [
-              8476931,
-              8478057,
-              8479442,
-              8479520
-            ],
-            "names": [
-              "J. McCabe",
-              "D. Joshua",
-              "T. Stecher",
-              "B. Duhaime"
-            ],
-            "seconds": 68
-          },
-          {
-            "playerIds": [
-              8476925,
-              8476931,
-              8477426,
-              8479442
-            ],
-            "names": [
-              "C. Sissons",
-              "J. McCabe",
-              "N. Paul",
-              "T. Stecher"
-            ],
-            "seconds": 48
-          },
-          {
-            "playerIds": [
-              8476853,
-              8477426,
-              8479318,
-              8479442
-            ],
-            "names": [
-              "M. Rielly",
-              "N. Paul",
-              "A. Matthews",
-              "T. Stecher"
-            ],
-            "seconds": 44
-          },
           {
             "playerIds": [
               8476925,
@@ -3495,22 +3614,67 @@
               "J. McCabe",
               "T. Stecher"
             ],
-            "seconds": 34
+            "seconds": 90
           },
           {
             "playerIds": [
-              8476925,
               8476931,
+              8477426,
               8479442,
+              8479520
+            ],
+            "names": [
+              "J. McCabe",
+              "N. Paul",
+              "T. Stecher",
+              "B. Duhaime"
+            ],
+            "seconds": 82
+          },
+          {
+            "playerIds": [
+              8476853,
+              8476925,
+              8476927,
+              8479442
+            ],
+            "names": [
+              "M. Rielly",
+              "C. Sissons",
+              "T. Blueger",
+              "T. Stecher"
+            ],
+            "seconds": 66
+          },
+          {
+            "playerIds": [
+              8477541,
+              8478057,
+              8478178,
               8484158
             ],
             "names": [
-              "C. Sissons",
-              "J. McCabe",
-              "T. Stecher",
+              "D. Mermis",
+              "D. Joshua",
+              "D. Raddysh",
               "E. Cowan"
             ],
-            "seconds": 30
+            "seconds": 27
+          },
+          {
+            "playerIds": [
+              8476927,
+              8477541,
+              8478057,
+              8484805
+            ],
+            "names": [
+              "T. Blueger",
+              "D. Mermis",
+              "D. Joshua",
+              "B. Danford"
+            ],
+            "seconds": 22
           }
         ]
       }
