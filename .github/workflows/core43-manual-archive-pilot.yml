@@ -12,6 +12,10 @@ on:
         required: true
         type: boolean
         default: false
+      write_confirmation:
+        description: "For a write, type WRITE- followed by the NHL game ID"
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -22,32 +26,44 @@ concurrency:
 
 jobs:
   pilot:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && github.repository == 'petrmalatnhl19/banger-nhl-live'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: core43-archive-pilot
     env:
       CORE43_PILOT_GAME_ID: ${{ inputs.game_id }}
     steps:
+      - name: Verify explicit owner approval for this game
+        id: approval
+        if: inputs.confirm_write
+        env:
+          REPOSITORY_OWNER_ID: ${{ github.repository_owner_id }}
+          TRIGGERING_ACTOR: ${{ github.triggering_actor }}
+          WRITE_CONFIRMATION: ${{ inputs.write_confirmation }}
+        shell: bash
+        run: |
+          if [[ "$GITHUB_RUN_ATTEMPT" != "1" || -z "$REPOSITORY_OWNER_ID" || "$GITHUB_ACTOR_ID" != "$REPOSITORY_OWNER_ID" || "$TRIGGERING_ACTOR" != "$GITHUB_REPOSITORY_OWNER" ]]; then
+            echo "::error::The repository owner must create a new manual run to approve a V2 write."
+            exit 1
+          fi
+          if [[ ! "$CORE43_PILOT_GAME_ID" =~ ^[0-9]{10}$ || "$WRITE_CONFIRMATION" != "WRITE-${CORE43_PILOT_GAME_ID}" ]]; then
+            echo "::error::Write confirmation must match the selected NHL game ID."
+            exit 1
+          fi
+          printf 'approved=true\n' >> "$GITHUB_OUTPUT"
+          printf 'Owner-approved V2 write request for NHL game %s, actor ID %s, run %s.\n' \
+            "$CORE43_PILOT_GAME_ID" "$GITHUB_ACTOR_ID" "$GITHUB_RUN_ID" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify the manual write is enabled for this environment
-        if: inputs.confirm_write
-        env:
-          CORE43_MANUAL_PILOT_WRITE_ENABLED: ${{ vars.CORE43_MANUAL_PILOT_WRITE_ENABLED }}
-        shell: bash
-        run: |
-          if [[ "$CORE43_MANUAL_PILOT_WRITE_ENABLED" != "yes" ]]; then
-            echo "::error::Manual V2 writes are disabled. Configure the independent environment approval before enabling writes."
-            exit 1
-          fi
       - name: Run manual prospective pilot
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          CORE43_PILOT_WRITE: ${{ inputs.confirm_write && 'I_CONFIRM_EXPERIMENTAL_INSERT' || 'DRY_RUN' }}
+          CORE43_PILOT_WRITE: ${{ steps.approval.outputs.approved == 'true' && 'I_CONFIRM_EXPERIMENTAL_INSERT' || 'DRY_RUN' }}
         shell: bash
         run: |
           set -o pipefail
