@@ -5,7 +5,7 @@ import io
 import json
 import unittest
 from unittest.mock import patch
-from scripts.core43_scheduler_watchdog import inspect, stamp, followup_latency, fetch_runs, expected_slots, main
+from scripts.core43_scheduler_watchdog import inspect, stamp, followup_latency, fetch_runs, expected_slots, main, inspect_import_receipts, REPO
 
 NOW = stamp('2026-12-01T10:00:00Z')
 SINCE = NOW-dt.timedelta(hours=1)
@@ -132,6 +132,30 @@ class WatchdogTests(unittest.TestCase):
                             for c in report['components'].values()))
         self.assertEqual(report['source_freshness']['state'],'not_measured')
         self.assertEqual(report['source_freshness']['error_type'],'IncompleteRead')
+
+    def test_only_valid_receipt_counts_as_measured_import(self):
+        first = run(head_branch='main', head_repository={'full_name': REPO},
+                    display_title='CORE43 starter feed', path='.github/workflows/core43-starter-feed.yml')
+        second = dict(first, id=2, event='workflow_dispatch')
+        receipt = dict(version=1, attempt_id=None, run_id='1', run_attempt='1', event='schedule',
+                       ref='refs/heads/main', completed_ms=int(stamp('2026-12-01T09:32:00Z').timestamp()*1000),
+                       validated_count=0, inserted_count=None, outcome='no_valid_reports')
+        with patch('scripts.core43_scheduler_watchdog.read_run_artifact', return_value=receipt):
+            report = inspect_import_receipts(REPO, [first, second, first], NOW, 'fixture')
+        self.assertEqual(report['eligible_workflow_successes'], 2)
+        self.assertEqual(report['verified'], 1)
+        self.assertEqual(report['sample'][1]['state'], 'unverified_receipt')
+        self.assertEqual(report['last_verified_age_seconds'], 1680)
+        self.assertFalse(report['new_database_rows_independently_verified'])
+
+    def test_success_without_receipt_is_not_measured(self):
+        starter = run(head_branch='main', head_repository={'full_name': REPO},
+                      display_title='CORE43 starter feed', path='.github/workflows/core43-starter-feed.yml')
+        with patch('scripts.core43_scheduler_watchdog.read_run_artifact', return_value=None):
+            report = inspect_import_receipts(REPO, [starter], NOW, 'fixture')
+        self.assertEqual(report['state'], 'not_measured')
+        self.assertEqual(report['sample'][0]['state'], 'missing_receipt')
+        self.assertIsNone(report['last_verified_age_seconds'])
 
     def test_candidate_blocked_by_active_run(self):
         self.assertFalse(self.check([run(status='queued',conclusion=None)])['fallback']['candidate'])
