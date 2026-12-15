@@ -548,41 +548,65 @@
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
     },
     "bruins": {
-      "updatedAt": "2026-12-12T22:56:23.113730+00:00",
-      "previousPublishedAt": "2026-12-12T21:52:00+00:00",
-      "publishedAt": "2026-12-12T22:53:00+00:00",
-      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "updatedAt": "2026-12-15T17:21:35.230699+00:00",
+      "previousPublishedAt": "2026-12-13T18:46:00+00:00",
+      "publishedAt": "2026-12-15T17:15:00+00:00",
+      "source": "https://www.nhl.com/news/florida-panthers-boston-bruins-game-preview-december-15-2026",
       "events": [
         {
-          "type": "added",
-          "player": "Tanner Jeannot",
-          "to": "Útok 4"
+          "type": "moved",
+          "player": "Marat Khusnutdinov",
+          "from": "Útok 3",
+          "to": "Útok 1"
         },
         {
           "type": "moved",
-          "player": "Hampus Lindholm",
+          "player": "Morgan Geekie",
+          "from": "Útok 1",
+          "to": "Útok 2"
+        },
+        {
+          "type": "moved",
+          "player": "Tanner Jeannot",
+          "from": "Útok 4",
+          "to": "Útok 3"
+        },
+        {
+          "type": "moved",
+          "player": "Fraser Minten",
+          "from": "Útok 2",
+          "to": "Útok 3"
+        },
+        {
+          "type": "added",
+          "player": "Alex Steeves",
+          "to": "Útok 4"
+        },
+        {
+          "type": "added",
+          "player": "Jonathan Aspirot",
+          "to": "Obrana 1"
+        },
+        {
+          "type": "moved",
+          "player": "Mason Lohrei",
           "from": "Obrana 3",
           "to": "Obrana 2"
         },
         {
-          "type": "added",
-          "player": "William Borgen",
-          "to": "Obrana 2"
-        },
-        {
           "type": "moved",
-          "player": "Connor Clifton",
-          "from": "Obrana 2",
+          "player": "Frederic Brunet",
+          "from": "Obrana 1",
           "to": "Obrana 3"
         },
         {
           "type": "removed",
-          "player": "Alex Steeves",
-          "from": "Útok 4"
+          "player": "Ivan Ivan",
+          "from": "Útok 3"
         },
         {
           "type": "removed",
-          "player": "Jonathan Aspirot",
+          "player": "Hampus Lindholm",
           "from": "Obrana 2"
         }
       ],

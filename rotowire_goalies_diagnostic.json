@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-15T16:56:39.740684+00:00",
+  "checkedAt": "2026-12-15T17:21:40.885875+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
   "candidateCount": 107,
   "matchedCount": 103,
@@ -11,9 +11,20 @@
       "goalie": "Jeremy Swayman",
       "cardStatus": "confirmed",
       "v2CutoffAt": "2026-12-15T23:15:00+00:00",
-      "status": "rejected",
-      "attempts": [],
-      "reason": "no_player_headline_link"
+      "status": "accepted",
+      "attempts": [
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/jeremy-swayman-news-set-for-rematch-with-florida-603711",
+          "goalie": "Jeremy Swayman",
+          "reasons": [],
+          "sourcePublishedAt": "2026-12-15T09:07:04-08:00",
+          "observedAt": "2026-12-15T17:21:38.859737+00:00",
+          "v2Timing": "observed_by_v2_cutoff",
+          "accepted": true
+        }
+      ],
+      "reason": "explicit_pregame_report",
+      "resolvedGoalie": "Jeremy Swayman"
     },
     {
       "gameId": 2026020541,
@@ -28,7 +39,7 @@
           "goalie": "Jet Greaves",
           "reasons": [],
           "sourcePublishedAt": "2026-12-15T08:18:24-08:00",
-          "observedAt": "2026-12-15T16:56:37.869067+00:00",
+          "observedAt": "2026-12-15T17:21:39.183335+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -37,14 +48,46 @@
       "resolvedGoalie": "Jet Greaves"
     },
     {
+      "gameId": 2026020537,
+      "team": "CGY",
+      "goalie": "Dustin Wolf",
+      "cardStatus": "confirmed",
+      "v2CutoffAt": "2026-12-15T23:15:00+00:00",
+      "status": "accepted",
+      "attempts": [
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/dustin-wolf-news-starting-in-buffalo-603713",
+          "goalie": "Dustin Wolf",
+          "reasons": [],
+          "sourcePublishedAt": "2026-12-15T09:17:14-08:00",
+          "observedAt": "2026-12-15T17:21:39.521235+00:00",
+          "v2Timing": "observed_by_v2_cutoff",
+          "accepted": true
+        }
+      ],
+      "reason": "explicit_pregame_report",
+      "resolvedGoalie": "Dustin Wolf"
+    },
+    {
       "gameId": 2026020538,
       "team": "DET",
       "goalie": "Michal Postava",
       "cardStatus": "confirmed",
       "v2CutoffAt": "2026-12-15T23:45:00+00:00",
-      "status": "rejected",
-      "attempts": [],
-      "reason": "no_player_headline_link"
+      "status": "accepted",
+      "attempts": [
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/michal-postava-news-set-to-battle-kings-603709",
+          "goalie": "Michal Postava",
+          "reasons": [],
+          "sourcePublishedAt": "2026-12-15T09:00:10-08:00",
+          "observedAt": "2026-12-15T17:21:39.787672+00:00",
+          "v2Timing": "observed_by_v2_cutoff",
+          "accepted": true
+        }
+      ],
+      "reason": "explicit_pregame_report",
+      "resolvedGoalie": "Michal Postava"
     },
     {
       "gameId": 2026020536,
@@ -59,7 +102,7 @@
           "goalie": "Jacob Markstrom",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T10:08:55-08:00",
-          "observedAt": "2026-12-15T16:56:38.125656+00:00",
+          "observedAt": "2026-12-15T17:21:40.076608+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -80,7 +123,7 @@
           "goalie": "Jesper Wallstedt",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T09:59:45-08:00",
-          "observedAt": "2026-12-15T16:56:38.984786+00:00",
+          "observedAt": "2026-12-15T17:21:40.362660+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -94,6 +137,27 @@
       "goalie": "Juuse Saros",
       "cardStatus": "confirmed",
       "v2CutoffAt": "2026-12-16T00:15:00+00:00",
+      "status": "accepted",
+      "attempts": [
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/juuse-saros-news-tending-twine-tuesday-603712",
+          "goalie": "Juuse Saros",
+          "reasons": [],
+          "sourcePublishedAt": "2026-12-15T09:12:49-08:00",
+          "observedAt": "2026-12-15T17:21:40.613167+00:00",
+          "v2Timing": "observed_by_v2_cutoff",
+          "accepted": true
+        }
+      ],
+      "reason": "explicit_pregame_report",
+      "resolvedGoalie": "Juuse Saros"
+    },
+    {
+      "gameId": 2026020539,
+      "team": "NYR",
+      "goalie": "Joonas Korpisalo",
+      "cardStatus": "confirmed",
+      "v2CutoffAt": "2026-12-15T23:15:00+00:00",
       "status": "rejected",
       "attempts": [],
       "reason": "no_player_headline_link"
@@ -114,7 +178,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-15T07:55:09-08:00",
-          "observedAt": "2026-12-15T16:56:39.739557+00:00",
+          "observedAt": "2026-12-15T17:21:40.884548+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -164,7 +228,10 @@
       "date": "2026-12-15",
       "gameId": 2026020536,
       "startTimeUTC": "2026-12-16T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "source": "https://www.rotowire.com/hockey/headlines/jeremy-swayman-news-set-for-rematch-with-florida-603711",
+      "confirmationBasis": "explicit_pregame_report",
+      "confirmationEvidence": "Swayman will guard the home net in Tuesday's clash against the Panthers, per Scott McLaughlin of WEEI.",
+      "sourcePublishedAt": "2026-12-15T17:07:04Z"
     },
     {
       "team": "BOS",
@@ -328,11 +395,14 @@
       "goalie": "Dustin Wolf",
       "opponent": "BUF",
       "venue": "away",
-      "status": "projected",
+      "status": "confirmed",
       "date": "2026-12-15",
       "gameId": 2026020537,
       "startTimeUTC": "2026-12-16T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "source": "https://www.rotowire.com/hockey/headlines/dustin-wolf-news-starting-in-buffalo-603713",
+      "confirmationBasis": "explicit_pregame_report",
+      "confirmationEvidence": "Wolf will defend the road net against the Sabres on Tuesday, according to Derek Wills of QR Calgary 770 AM.",
+      "sourcePublishedAt": "2026-12-15T17:17:14Z"
     },
     {
       "team": "CGY",
@@ -442,7 +512,10 @@
       "date": "2026-12-15",
       "gameId": 2026020538,
       "startTimeUTC": "2026-12-16T00:30:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "source": "https://www.rotowire.com/hockey/headlines/michal-postava-news-set-to-battle-kings-603709",
+      "confirmationBasis": "explicit_pregame_report",
+      "confirmationEvidence": "Postava will defend the home net in Tuesday's clash against the Kings, per Red Wings' radio broadcaster Ken Kal.",
+      "sourcePublishedAt": "2026-12-15T17:00:10Z"
     },
     {
       "team": "DET",
@@ -701,7 +774,10 @@
       "date": "2026-12-15",
       "gameId": 2026020543,
       "startTimeUTC": "2026-12-16T01:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "source": "https://www.rotowire.com/hockey/headlines/juuse-saros-news-tending-twine-tuesday-603712",
+      "confirmationBasis": "explicit_pregame_report",
+      "confirmationEvidence": "Saros will patrol the home crease against Seattle on Tuesday, per Brooks Bratten of the Predators' official site.",
+      "sourcePublishedAt": "2026-12-15T17:12:49Z"
     },
     {
       "team": "NSH",
@@ -774,7 +850,7 @@
       "goalie": "Joonas Korpisalo",
       "opponent": "NJD",
       "venue": "away",
-      "status": "projected",
+      "status": "confirmed",
       "date": "2026-12-15",
       "gameId": 2026020539,
       "startTimeUTC": "2026-12-16T00:00:00Z",
