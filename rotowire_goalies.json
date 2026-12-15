@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T15:46:50.516216+00:00",
+  "updatedAt": "2026-12-15T16:22:00.011346+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
   "goalieCount": 104,
   "games": [
@@ -41,15 +41,18 @@
     },
     {
       "team": "CBJ",
-      "goalie": "Cam Talbot",
+      "goalie": "Jet Greaves",
       "opponent": "CAR",
       "venue": "home",
-      "status": "projected",
+      "status": "confirmed",
       "date": "2026-12-15",
       "gameId": 2026020541,
       "startTimeUTC": "2026-12-16T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8475660"
+      "source": "https://www.rotowire.com/hockey/headlines/jet-greaves-news-facing-defending-champs-603703",
+      "confirmationBasis": "explicit_pregame_report",
+      "confirmationEvidence": "Greaves will patrol the home crease in Tuesday's clash against the Hurricanes, per Aaron Portzline of The Athletic.",
+      "sourcePublishedAt": "2026-12-15T16:18:24Z",
+      "goalieId": "8482982"
     },
     {
       "team": "CGY",
@@ -77,7 +80,7 @@
     },
     {
       "team": "DET",
-      "goalie": "John Gibson",
+      "goalie": "Michal Postava",
       "opponent": "LAK",
       "venue": "home",
       "status": "projected",
@@ -85,7 +88,7 @@
       "gameId": 2026020538,
       "startTimeUTC": "2026-12-16T00:30:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8476434"
+      "goalieId": "8485545"
     },
     {
       "team": "FLA",
@@ -479,7 +482,7 @@
     },
     {
       "team": "PIT",
-      "goalie": "Arturs Silovs",
+      "goalie": "Sergei Murashov",
       "opponent": "LAK",
       "venue": "home",
       "status": "projected",
@@ -487,7 +490,7 @@
       "gameId": 2026020554,
       "startTimeUTC": "2026-12-18T00:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8481668"
+      "goalieId": "8483703"
     },
     {
       "team": "SEA",
@@ -719,7 +722,7 @@
     },
     {
       "team": "PIT",
-      "goalie": "Sergei Murashov",
+      "goalie": "Arturs Silovs",
       "opponent": "SEA",
       "venue": "home",
       "status": "projected",
@@ -727,7 +730,7 @@
       "gameId": 2026020563,
       "startTimeUTC": "2026-12-19T00:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8483703"
+      "goalieId": "8481668"
     },
     {
       "team": "SEA",
