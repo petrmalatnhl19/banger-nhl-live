@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-15T23:11:48.512540+00:00",
+  "checkedAt": "2026-12-15T23:36:59.903489+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
   "candidateCount": 108,
   "matchedCount": 104,
@@ -18,8 +18,8 @@
           "goalie": "Jeremy Swayman",
           "reasons": [],
           "sourcePublishedAt": "2026-12-15T09:07:04-08:00",
-          "observedAt": "2026-12-15T23:11:43.316385+00:00",
-          "v2Timing": "observed_by_v2_cutoff",
+          "observedAt": "2026-12-15T23:36:54.331035+00:00",
+          "v2Timing": "observed_after_v2_cutoff",
           "accepted": true
         }
       ],
@@ -33,20 +33,8 @@
       "cardStatus": "confirmed",
       "v2CutoffAt": "2026-12-15T23:15:00+00:00",
       "status": "rejected",
-      "attempts": [
-        {
-          "url": "https://www.rotowire.com/hockey/headlines/colten-ellis-news-hangs-on-for-ot-win-in-ottawa-603688",
-          "goalie": "Colten Ellis",
-          "reasons": [
-            "unsupported_or_mismatched_start_wording"
-          ],
-          "explicitWordingCandidate": false,
-          "sourcePublishedAt": "2026-12-15T06:40:18-08:00",
-          "observedAt": "2026-12-15T23:11:43.610495+00:00",
-          "v2Timing": "observed_by_v2_cutoff"
-        }
-      ],
-      "reason": "no_eligible_article"
+      "attempts": [],
+      "reason": "no_player_headline_link"
     },
     {
       "gameId": 2026020541,
@@ -61,8 +49,8 @@
           "goalie": "Pyotr Kochetkov",
           "reasons": [],
           "sourcePublishedAt": "2026-12-15T10:14:51-08:00",
-          "observedAt": "2026-12-15T23:11:43.927714+00:00",
-          "v2Timing": "observed_by_v2_cutoff",
+          "observedAt": "2026-12-15T23:36:54.598345+00:00",
+          "v2Timing": "observed_after_v2_cutoff",
           "accepted": true
         }
       ],
@@ -75,20 +63,17 @@
       "goalie": "Jet Greaves",
       "cardStatus": "confirmed",
       "v2CutoffAt": "2026-12-15T23:15:00+00:00",
-      "status": "accepted",
+      "status": "rejected",
       "attempts": [
         {
           "url": "https://www.rotowire.com/hockey/headlines/jet-greaves-news-facing-defending-champs-603703",
           "goalie": "Jet Greaves",
-          "reasons": [],
-          "sourcePublishedAt": "2026-12-15T08:18:24-08:00",
-          "observedAt": "2026-12-15T23:11:44.201966+00:00",
-          "v2Timing": "observed_by_v2_cutoff",
-          "accepted": true
+          "reasons": [
+            "article_modified_or_timezone_missing"
+          ]
         }
       ],
-      "reason": "explicit_pregame_report",
-      "resolvedGoalie": "Jet Greaves"
+      "reason": "no_eligible_article"
     },
     {
       "gameId": 2026020537,
@@ -103,8 +88,8 @@
           "goalie": "Dustin Wolf",
           "reasons": [],
           "sourcePublishedAt": "2026-12-15T09:17:14-08:00",
-          "observedAt": "2026-12-15T23:11:44.483464+00:00",
-          "v2Timing": "observed_by_v2_cutoff",
+          "observedAt": "2026-12-15T23:36:55.154316+00:00",
+          "v2Timing": "observed_after_v2_cutoff",
           "accepted": true
         }
       ],
@@ -127,7 +112,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-15T09:42:24-08:00",
-          "observedAt": "2026-12-15T23:11:44.841043+00:00",
+          "observedAt": "2026-12-15T23:36:55.464165+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -139,16 +124,14 @@
       "goalie": "Michal Postava",
       "cardStatus": "confirmed",
       "v2CutoffAt": "2026-12-15T23:45:00+00:00",
-      "status": "accepted",
+      "status": "rejected",
       "attempts": [
         {
           "url": "https://www.rotowire.com/hockey/headlines/michal-postava-news-set-to-battle-kings-603709",
           "goalie": "Michal Postava",
-          "reasons": [],
-          "sourcePublishedAt": "2026-12-15T09:00:10-08:00",
-          "observedAt": "2026-12-15T23:11:45.084002+00:00",
-          "v2Timing": "observed_by_v2_cutoff",
-          "accepted": true
+          "reasons": [
+            "article_modified_or_timezone_missing"
+          ]
         },
         {
           "url": "https://www.rotowire.com/hockey/headlines/john-gibson-injury-deemed-day-to-day-603710",
@@ -158,12 +141,11 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-15T09:04:49-08:00",
-          "observedAt": "2026-12-15T23:11:45.339824+00:00",
+          "observedAt": "2026-12-15T23:36:55.991461+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
-      "reason": "explicit_pregame_report",
-      "resolvedGoalie": "Michal Postava"
+      "reason": "no_eligible_article"
     },
     {
       "gameId": 2026020536,
@@ -199,7 +181,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-15T10:04:43-08:00",
-          "observedAt": "2026-12-15T23:11:46.004038+00:00",
+          "observedAt": "2026-12-15T23:36:56.537054+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -219,11 +201,19 @@
       "gameId": 2026020539,
       "team": "NJD",
       "goalie": "Connor Hellebuyck",
-      "cardStatus": "projected",
+      "cardStatus": "confirmed",
       "v2CutoffAt": "2026-12-15T23:15:00+00:00",
       "status": "rejected",
-      "attempts": [],
-      "reason": "no_player_headline_link"
+      "attempts": [
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/connor-hellebuyck-news-between-pipes-tuesday-603761",
+          "goalie": "Connor Hellebuyck",
+          "reasons": [
+            "no_json_ld"
+          ]
+        }
+      ],
+      "reason": "no_eligible_article"
     },
     {
       "gameId": 2026020543,
@@ -238,7 +228,7 @@
           "goalie": "Juuse Saros",
           "reasons": [],
           "sourcePublishedAt": "2026-12-15T09:12:49-08:00",
-          "observedAt": "2026-12-15T23:11:46.288492+00:00",
+          "observedAt": "2026-12-15T23:36:57.292011+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -262,7 +252,7 @@
           ],
           "explicitWordingCandidate": true,
           "sourcePublishedAt": "2026-12-15T09:58:03-08:00",
-          "observedAt": "2026-12-15T23:11:46.578972+00:00",
+          "observedAt": "2026-12-15T23:36:57.609837+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -284,8 +274,8 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-15T09:23:24-08:00",
-          "observedAt": "2026-12-15T23:11:46.880881+00:00",
-          "v2Timing": "observed_by_v2_cutoff"
+          "observedAt": "2026-12-15T23:36:57.876339+00:00",
+          "v2Timing": "observed_after_v2_cutoff"
         }
       ],
       "reason": "no_eligible_article"
@@ -302,12 +292,8 @@
           "url": "https://www.rotowire.com/hockey/headlines/arturs-silovs-news-first-goalie-off-tuesday-603699",
           "goalie": "Arturs Silovs",
           "reasons": [
-            "unsupported_or_mismatched_start_wording"
-          ],
-          "explicitWordingCandidate": false,
-          "sourcePublishedAt": "2026-12-15T07:55:09-08:00",
-          "observedAt": "2026-12-15T23:11:47.172722+00:00",
-          "v2Timing": "observed_by_v2_cutoff"
+            "article_modified_or_timezone_missing"
+          ]
         }
       ],
       "reason": "no_eligible_article"
@@ -328,7 +314,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-15T09:59:53-08:00",
-          "observedAt": "2026-12-15T23:11:47.467087+00:00",
+          "observedAt": "2026-12-15T23:36:58.485405+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -347,7 +333,7 @@
           "goalie": "Joel Hofer",
           "reasons": [],
           "sourcePublishedAt": "2026-12-15T10:40:30-08:00",
-          "observedAt": "2026-12-15T23:11:47.726461+00:00",
+          "observedAt": "2026-12-15T23:36:58.780007+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -359,11 +345,23 @@
       "gameId": 2026020540,
       "team": "TBL",
       "goalie": "Andrei Vasilevskiy",
-      "cardStatus": "projected",
+      "cardStatus": "confirmed",
       "v2CutoffAt": "2026-12-15T23:15:00+00:00",
       "status": "rejected",
-      "attempts": [],
-      "reason": "no_player_headline_link"
+      "attempts": [
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/andrei-vasilevskiy-news-tending-twine-in-pittsburgh-603760",
+          "goalie": "Andrei Vasilevskiy",
+          "reasons": [
+            "unsupported_or_mismatched_start_wording"
+          ],
+          "explicitWordingCandidate": true,
+          "sourcePublishedAt": "2026-12-15T15:32:53-08:00",
+          "observedAt": "2026-12-15T23:36:59.066874+00:00",
+          "v2Timing": "published_after_v2_cutoff"
+        }
+      ],
+      "reason": "no_eligible_article"
     },
     {
       "gameId": 2026020544,
@@ -381,7 +379,7 @@
           ],
           "explicitWordingCandidate": true,
           "sourcePublishedAt": "2026-12-15T10:10:55-08:00",
-          "observedAt": "2026-12-15T23:11:48.015902+00:00",
+          "observedAt": "2026-12-15T23:36:59.350717+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -413,7 +411,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-15T09:56:26-08:00",
-          "observedAt": "2026-12-15T23:11:48.279888+00:00",
+          "observedAt": "2026-12-15T23:36:59.615468+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -435,7 +433,7 @@
           ],
           "explicitWordingCandidate": true,
           "sourcePublishedAt": "2026-12-15T14:05:52-08:00",
-          "observedAt": "2026-12-15T23:11:48.511297+00:00",
+          "observedAt": "2026-12-15T23:36:59.902296+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -612,10 +610,7 @@
       "date": "2026-12-15",
       "gameId": 2026020541,
       "startTimeUTC": "2026-12-16T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/headlines/jet-greaves-news-facing-defending-champs-603703",
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Greaves will patrol the home crease in Tuesday's clash against the Hurricanes, per Aaron Portzline of The Athletic.",
-      "sourcePublishedAt": "2026-12-15T16:18:24Z"
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
       "team": "CBJ",
@@ -772,10 +767,7 @@
       "date": "2026-12-15",
       "gameId": 2026020538,
       "startTimeUTC": "2026-12-16T00:30:00Z",
-      "source": "https://www.rotowire.com/hockey/headlines/michal-postava-news-set-to-battle-kings-603709",
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Postava will defend the home net in Tuesday's clash against the Kings, per Red Wings' radio broadcaster Ken Kal.",
-      "sourcePublishedAt": "2026-12-15T17:00:10Z"
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
       "team": "DET",
@@ -980,7 +972,7 @@
       "goalie": "Connor Hellebuyck",
       "opponent": "NYR",
       "venue": "home",
-      "status": "projected",
+      "status": "confirmed",
       "date": "2026-12-15",
       "gameId": 2026020539,
       "startTimeUTC": "2026-12-16T00:00:00Z",
@@ -1360,7 +1352,7 @@
       "goalie": "Andrei Vasilevskiy",
       "opponent": "PIT",
       "venue": "away",
-      "status": "projected",
+      "status": "confirmed",
       "date": "2026-12-15",
       "gameId": 2026020540,
       "startTimeUTC": "2026-12-16T00:00:00Z",
