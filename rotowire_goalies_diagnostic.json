@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-15T07:26:36.363866+00:00",
+  "checkedAt": "2026-12-15T08:01:39.442577+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
   "candidateCount": 108,
-  "matchedCount": 94,
+  "matchedCount": 104,
   "gameIdentityIssues": [],
   "confirmationDiagnostics": [
     {
@@ -18,7 +18,7 @@
           "goalie": "Jacob Markstrom",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T10:08:55-08:00",
-          "observedAt": "2026-12-15T07:26:36.140030+00:00",
+          "observedAt": "2026-12-15T08:01:39.232910+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -39,7 +39,7 @@
           "goalie": "Jesper Wallstedt",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T09:59:45-08:00",
-          "observedAt": "2026-12-15T07:26:36.362587+00:00",
+          "observedAt": "2026-12-15T08:01:39.441239+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -193,6 +193,17 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
+      "team": "CAR",
+      "goalie": "Pyotr Kochetkov",
+      "opponent": "VGK",
+      "venue": "away",
+      "status": "projected",
+      "date": "2026-12-21",
+      "gameId": 2026020589,
+      "startTimeUTC": "2026-12-22T03:00:00Z",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+    },
+    {
       "team": "CBJ",
       "goalie": "Cam Talbot",
       "opponent": "CAR",
@@ -223,6 +234,17 @@
       "date": "2026-12-19",
       "gameId": 2026020572,
       "startTimeUTC": "2026-12-20T00:00:00Z",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+    },
+    {
+      "team": "CBJ",
+      "goalie": "Cam Talbot",
+      "opponent": "PHI",
+      "venue": "away",
+      "status": "projected",
+      "date": "2026-12-21",
+      "gameId": 2026020587,
+      "startTimeUTC": "2026-12-22T00:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
@@ -435,6 +457,17 @@
       "date": "2026-12-19",
       "gameId": 2026020568,
       "startTimeUTC": "2026-12-19T18:00:00Z",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+    },
+    {
+      "team": "FLA",
+      "goalie": "Jacob Markstrom",
+      "opponent": "STL",
+      "venue": "home",
+      "status": "projected",
+      "date": "2026-12-21",
+      "gameId": 2026020586,
+      "startTimeUTC": "2026-12-22T00:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
@@ -760,6 +793,17 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
+      "team": "PHI",
+      "goalie": "Erik Portillo",
+      "opponent": "CBJ",
+      "venue": "home",
+      "status": "projected",
+      "date": "2026-12-21",
+      "gameId": 2026020587,
+      "startTimeUTC": "2026-12-22T00:00:00Z",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+    },
+    {
       "team": "PIT",
       "goalie": "Arturs Silovs",
       "opponent": "TBL",
@@ -892,6 +936,17 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
+      "team": "STL",
+      "goalie": "Joel Hofer",
+      "opponent": "FLA",
+      "venue": "away",
+      "status": "projected",
+      "date": "2026-12-21",
+      "gameId": 2026020586,
+      "startTimeUTC": "2026-12-22T00:00:00Z",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+    },
+    {
       "team": "TBL",
       "goalie": "Andrei Vasilevskiy",
       "opponent": "PIT",
@@ -969,6 +1024,17 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
+      "team": "TOR",
+      "goalie": "Anthony Stolarz",
+      "opponent": "WSH",
+      "venue": "home",
+      "status": "projected",
+      "date": "2026-12-21",
+      "gameId": 2026020585,
+      "startTimeUTC": "2026-12-21T19:00:00Z",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+    },
+    {
       "team": "UTA",
       "goalie": "Sebastian Cossa",
       "opponent": "NYI",
@@ -1002,6 +1068,17 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
+      "team": "UTA",
+      "goalie": "Karel Vejmelka",
+      "opponent": "VAN",
+      "venue": "away",
+      "status": "projected",
+      "date": "2026-12-21",
+      "gameId": 2026020588,
+      "startTimeUTC": "2026-12-22T02:00:00Z",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+    },
+    {
       "team": "VAN",
       "goalie": "Leevi Meriläinen",
       "opponent": "ANA",
@@ -1024,6 +1101,17 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
+      "team": "VAN",
+      "goalie": "Leevi Meriläinen",
+      "opponent": "UTA",
+      "venue": "home",
+      "status": "projected",
+      "date": "2026-12-21",
+      "gameId": 2026020588,
+      "startTimeUTC": "2026-12-22T02:00:00Z",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+    },
+    {
       "team": "VGK",
       "goalie": "Carter Hart",
       "opponent": "SJS",
@@ -1043,6 +1131,17 @@
       "date": "2026-12-18",
       "gameId": 2026020566,
       "startTimeUTC": "2026-12-19T03:00:00Z",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+    },
+    {
+      "team": "VGK",
+      "goalie": "Carter Hart",
+      "opponent": "CAR",
+      "venue": "home",
+      "status": "projected",
+      "date": "2026-12-21",
+      "gameId": 2026020589,
+      "startTimeUTC": "2026-12-22T03:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
@@ -1088,23 +1187,20 @@
       "gameId": 2026020571,
       "startTimeUTC": "2026-12-20T00:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+    },
+    {
+      "team": "WSH",
+      "goalie": "Logan Thompson",
+      "opponent": "TOR",
+      "venue": "away",
+      "status": "projected",
+      "date": "2026-12-21",
+      "gameId": 2026020585,
+      "startTimeUTC": "2026-12-21T19:00:00Z",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     }
   ],
   "unmatched": [
-    {
-      "team": "BUF",
-      "goalie": "Colten Ellis",
-      "opponent": "OTT",
-      "venue": "away",
-      "status": "confirmed"
-    },
-    {
-      "team": "COL",
-      "goalie": "Scott Wedgewood",
-      "opponent": "UTA",
-      "venue": "home",
-      "status": "confirmed"
-    },
     {
       "team": "DAL",
       "goalie": "Jake Oettinger",
@@ -1118,62 +1214,6 @@
       "opponent": "WPG",
       "venue": "away",
       "status": "projected"
-    },
-    {
-      "team": "EDM",
-      "goalie": "Devon Levi",
-      "opponent": "MTL",
-      "venue": "away",
-      "status": "confirmed"
-    },
-    {
-      "team": "FLA",
-      "goalie": "Akira Schmid",
-      "opponent": "PHI",
-      "venue": "away",
-      "status": "confirmed"
-    },
-    {
-      "team": "MTL",
-      "goalie": "Jakub Dobes",
-      "opponent": "EDM",
-      "venue": "home",
-      "status": "confirmed"
-    },
-    {
-      "team": "OTT",
-      "goalie": "Samuel Ersson",
-      "opponent": "BUF",
-      "venue": "home",
-      "status": "confirmed"
-    },
-    {
-      "team": "PHI",
-      "goalie": "Joseph Woll",
-      "opponent": "FLA",
-      "venue": "home",
-      "status": "confirmed"
-    },
-    {
-      "team": "SJS",
-      "goalie": "Yaroslav Askarov",
-      "opponent": "VAN",
-      "venue": "home",
-      "status": "confirmed"
-    },
-    {
-      "team": "UTA",
-      "goalie": "Karel Vejmelka",
-      "opponent": "COL",
-      "venue": "away",
-      "status": "confirmed"
-    },
-    {
-      "team": "VAN",
-      "goalie": "Kevin Lankinen",
-      "opponent": "SJS",
-      "venue": "away",
-      "status": "confirmed"
     },
     {
       "team": "WPG",
