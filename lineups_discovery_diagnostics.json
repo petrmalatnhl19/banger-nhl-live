@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T23:11:29.396440+00:00",
+  "generatedAt": "2026-12-15T23:36:39.493246+00:00",
   "checked": 16,
   "articlesFound": 8,
   "errors": [],
@@ -217,42 +217,42 @@
       "coversBothTeams": true
     },
     {
-      "url": "https://www.nhl.com/news/detroit-red-wings-washington-capitals-game-preview-december-17-2026",
+      "url": "https://www.nhl.com/news/new-york-rangers-philadelphia-flyers-game-preview-december-16-2026",
       "result": "no_complete_projection",
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/washington-capitals-detroit-red-wings-game-preview-december-17-2026",
+      "url": "https://www.nhl.com/news/philadelphia-flyers-new-york-rangers-game-preview-december-16-2026",
       "result": "no_complete_projection",
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/los-angeles-kings-pittsburgh-penguins-game-preview-december-17-2026",
+      "url": "https://www.nhl.com/news/san-jose-sharks-vegas-golden-knights-game-preview-december-16-2026",
       "result": "no_complete_projection",
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/pittsburgh-penguins-los-angeles-kings-game-preview-december-17-2026",
+      "url": "https://www.nhl.com/news/vegas-golden-knights-san-jose-sharks-game-preview-december-16-2026",
       "result": "no_complete_projection",
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/seattle-kraken-columbus-blue-jackets-game-preview-december-17-2026",
+      "url": "https://www.nhl.com/news/vancouver-canucks-anaheim-ducks-game-preview-december-16-2026",
       "result": "no_complete_projection",
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/columbus-blue-jackets-seattle-kraken-game-preview-december-17-2026",
+      "url": "https://www.nhl.com/news/anaheim-ducks-vancouver-canucks-game-preview-december-16-2026",
       "result": "no_complete_projection",
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/toronto-maple-leafs-new-jersey-devils-game-preview-december-17-2026",
+      "url": "https://www.nhl.com/news/calgary-flames-tampa-bay-lightning-game-preview-december-17-2026",
       "result": "no_complete_projection",
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/new-jersey-devils-toronto-maple-leafs-game-preview-december-17-2026",
+      "url": "https://www.nhl.com/news/tampa-bay-lightning-calgary-flames-game-preview-december-17-2026",
       "result": "no_complete_projection",
       "teams": []
     }
@@ -261,11 +261,11 @@
   "fixturesSelected": 12,
   "fixturesDeferred": 11,
   "rotation": {
-    "window": 1997084,
+    "window": 1997086,
     "fixed": 8,
     "rotating": 4,
     "remainingPool": 15,
-    "rotationStart": 11
+    "rotationStart": 4
   },
   "selectedFixtures": [
     {
@@ -309,24 +309,24 @@
       "home": "NSH"
     },
     {
-      "date": "2026-12-17",
-      "away": "DET",
-      "home": "WSH"
+      "date": "2026-12-16",
+      "away": "NYR",
+      "home": "PHI"
+    },
+    {
+      "date": "2026-12-16",
+      "away": "SJS",
+      "home": "VGK"
+    },
+    {
+      "date": "2026-12-16",
+      "away": "VAN",
+      "home": "ANA"
     },
     {
       "date": "2026-12-17",
-      "away": "LAK",
-      "home": "PIT"
-    },
-    {
-      "date": "2026-12-17",
-      "away": "SEA",
-      "home": "CBJ"
-    },
-    {
-      "date": "2026-12-17",
-      "away": "TOR",
-      "home": "NJD"
+      "away": "CGY",
+      "home": "TBL"
     }
   ]
 }
