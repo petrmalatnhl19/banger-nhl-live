@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "updatedAt": "2026-12-15T18:56:51.182433+00:00",
+  "updatedAt": "2026-12-15T19:21:34.037676+00:00",
   "teams": {
     "BOS": {
       "name": "Jeremy Swayman",
@@ -61,7 +61,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8479979",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T18:56:51.129743+00:00",
+      "checkedAt": "2026-12-15T19:21:33.993684+00:00",
       "gameId": 2026020546
     },
     "DET": {
@@ -97,7 +97,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8475311",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T18:56:51.129743+00:00",
+      "checkedAt": "2026-12-15T19:21:33.993684+00:00",
       "gameId": 2026020538
     },
     "MIN": {
@@ -120,7 +120,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8476945",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T18:56:51.129743+00:00",
+      "checkedAt": "2026-12-15T19:21:33.993684+00:00",
       "gameId": 2026020539
     },
     "NSH": {
@@ -143,7 +143,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8478009",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T18:56:51.129743+00:00",
+      "checkedAt": "2026-12-15T19:21:33.993684+00:00",
       "gameId": 2026020545
     },
     "NYR": {
@@ -153,28 +153,8 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8476914",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T18:56:51.129743+00:00",
+      "checkedAt": "2026-12-15T19:21:33.993684+00:00",
       "gameId": 2026020539
-    },
-    "TBL": {
-      "name": "Andrei Vasilevskiy",
-      "status": "projected",
-      "date": "2026-12-15",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8476883",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T18:56:51.129743+00:00",
-      "gameId": 2026020540
-    },
-    "WSH": {
-      "name": "Logan Thompson",
-      "status": "projected",
-      "date": "2026-12-15",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8480313",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T18:56:51.129743+00:00",
-      "gameId": 2026020546
     },
     "STL": {
       "name": "Joel Hofer",
@@ -188,6 +168,26 @@
       "gameId": 2026020542,
       "confirmationBasis": "explicit_pregame_report",
       "confirmationEvidence": "Hofer will patrol the home crease in Tuesday's clash against the Jets, per Lou Korac of The Hockey News."
+    },
+    "TBL": {
+      "name": "Andrei Vasilevskiy",
+      "status": "projected",
+      "date": "2026-12-15",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8476883",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-15T19:21:33.993684+00:00",
+      "gameId": 2026020540
+    },
+    "WSH": {
+      "name": "Logan Thompson",
+      "status": "projected",
+      "date": "2026-12-15",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8480313",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-15T19:21:33.993684+00:00",
+      "gameId": 2026020546
     }
   },
   "conflicts": [
