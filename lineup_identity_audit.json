@@ -82,6 +82,29 @@
         }
       ]
     },
+    "lightning": {
+      "players": [
+        {
+          "sourceName": "Jacob Pelletier",
+          "expectedRole": "forwards",
+          "sameSurnameInRoster": [
+            {
+              "name": "Jakob Pelletier",
+              "role": "forwards"
+            }
+          ],
+          "classification": "possible_name_variant_needs_review",
+          "automaticApproval": false
+        },
+        {
+          "sourceName": "Jansen Harkins",
+          "expectedRole": "forwards",
+          "sameSurnameInRoster": [],
+          "classification": "not_on_current_roster",
+          "automaticApproval": false
+        }
+      ]
+    },
     "kraken": {
       "players": [
         {
