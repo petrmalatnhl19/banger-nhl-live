@@ -658,32 +658,54 @@
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
     },
     "wild": {
-      "updatedAt": "2026-12-12T22:33:19.506187+00:00",
-      "previousPublishedAt": "2026-12-12T16:55:00+00:00",
-      "publishedAt": "2026-12-12T21:52:00+00:00",
-      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "updatedAt": "2026-12-15T18:56:41.656707+00:00",
+      "previousPublishedAt": "2026-12-13T01:22:00+00:00",
+      "publishedAt": "2026-12-15T18:42:14.526000+00:00",
+      "source": "https://www.nhl.com/news/toronto-maple-leafs-minnesota-wild-game-preview-december-15-2026",
       "events": [
         {
           "type": "moved",
-          "player": "Blake Coleman",
-          "from": "Útok 2",
-          "to": "Útok 1"
-        },
-        {
-          "type": "moved",
-          "player": "Maxim Shabanov",
-          "from": "Útok 3",
-          "to": "Útok 2"
-        },
-        {
-          "type": "added",
-          "player": "Tyler Pitlick",
+          "player": "Marcus Foligno",
+          "from": "Útok 4",
           "to": "Útok 3"
         },
         {
+          "type": "moved",
+          "player": "Michael McCarron",
+          "from": "Útok 4",
+          "to": "Útok 3"
+        },
+        {
+          "type": "moved",
+          "player": "Nico Sturm",
+          "from": "Útok 3",
+          "to": "Útok 4"
+        },
+        {
+          "type": "added",
+          "player": "Nick Foligno",
+          "to": "Útok 4"
+        },
+        {
+          "type": "added",
+          "player": "Jonas Brodin",
+          "to": "Obrana 2"
+        },
+        {
+          "type": "moved",
+          "player": "Olli Maatta",
+          "from": "Obrana 2",
+          "to": "Obrana 3"
+        },
+        {
           "type": "removed",
-          "player": "Kirill Kaprizov",
-          "from": "Útok 1"
+          "player": "Tyler Pitlick",
+          "from": "Útok 3"
+        },
+        {
+          "type": "removed",
+          "player": "Matt Kiersted",
+          "from": "Obrana 3"
         }
       ],
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
@@ -720,47 +742,19 @@
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
     },
     "maple leafs": {
-      "updatedAt": "2026-12-13T17:46:25.401677+00:00",
-      "previousPublishedAt": "2026-12-09T19:27:00+00:00",
-      "publishedAt": "2026-12-13T17:43:00+00:00",
-      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "updatedAt": "2026-12-15T18:56:41.656067+00:00",
+      "previousPublishedAt": "2026-12-13T21:57:00+00:00",
+      "publishedAt": "2026-12-15T18:42:14.526000+00:00",
+      "source": "https://www.nhl.com/news/toronto-maple-leafs-minnesota-wild-game-preview-december-15-2026",
       "events": [
         {
-          "type": "moved",
-          "player": "Easton Cowan",
-          "from": "Útok 3",
-          "to": "Útok 1"
-        },
-        {
-          "type": "moved",
-          "player": "Nick Paul",
-          "from": "Útok 1",
-          "to": "Útok 2"
-        },
-        {
           "type": "added",
-          "player": "Gavin McKenna",
-          "to": "Útok 3"
-        },
-        {
-          "type": "moved",
-          "player": "Dakota Joshua",
-          "from": "Útok 2",
-          "to": "Útok 4"
-        },
-        {
-          "type": "added",
-          "player": "Ben Danford",
+          "player": "Oliver Ekman-Larsson",
           "to": "Obrana 3"
         },
         {
           "type": "removed",
-          "player": "Zack MacEwen",
-          "from": "Útok 4"
-        },
-        {
-          "type": "removed",
-          "player": "Nick Blankenburg",
+          "player": "Dakota Mermis",
           "from": "Obrana 3"
         }
       ],
