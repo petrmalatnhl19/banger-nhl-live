@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T23:46:37.863221+00:00",
+  "generatedAt": "2026-12-15T00:11:25.189357+00:00",
   "teams": {
     "golden knights": {
       "team": "VGK",
@@ -355,15 +355,7 @@
       "publishedRosterVerification": "previous_import",
       "publicationDecision": "candidate_older",
       "retainedPrevious": true,
-      "publishedSourceTimestamp": "2026-12-13T01:22:00+00:00",
-      "injuryEvidence": [
-        {
-          "player": "Tyler Myers",
-          "status": "injury_reported_availability_unknown",
-          "source": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-13-2026",
-          "publishedAt": "2026-12-14T00:10:00+00:00"
-        }
-      ]
+      "publishedSourceTimestamp": "2026-12-13T01:22:00+00:00"
     },
     "rangers": {
       "team": "NYR",
@@ -822,19 +814,18 @@
   },
   "injuryAudit": {
     "mode": "shadow_only",
-    "checkedAt": "2026-12-14T23:46:37.644113+00:00",
+    "checkedAt": "2026-12-15T00:11:24.864094+00:00",
     "sources": [
+      {
+        "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-15-2026",
+        "status": "unavailable",
+        "error": "publication timestamp missing"
+      },
       {
         "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-14-2026",
         "status": "checked",
-        "publishedAt": "2026-12-14T19:58:00+00:00",
+        "publishedAt": "2026-12-15T00:04:00+00:00",
         "teamsWithEvidence": 0
-      },
-      {
-        "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-13-2026",
-        "status": "checked",
-        "publishedAt": "2026-12-14T00:10:00+00:00",
-        "teamsWithEvidence": 1
       }
     ]
   }

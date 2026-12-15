@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-14T23:46:44.881378+00:00",
+  "checkedAt": "2026-12-15T00:11:31.325660+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
   "candidateCount": 108,
   "matchedCount": 104,
@@ -36,7 +36,7 @@
           "goalie": "Scott Wedgewood",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T10:43:39-08:00",
-          "observedAt": "2026-12-14T23:46:42.271676+00:00",
+          "observedAt": "2026-12-15T00:11:29.060887+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -68,31 +68,17 @@
       "goalie": "Akira Schmid",
       "cardStatus": "confirmed",
       "v2CutoffAt": "2026-12-14T23:15:00+00:00",
-      "status": "accepted",
+      "status": "rejected",
       "attempts": [
         {
           "url": "https://www.rotowire.com/hockey/headlines/akira-schmid-news-drawing-start-monday-603645",
           "goalie": "Akira Schmid",
-          "reasons": [],
-          "sourcePublishedAt": "2026-12-14T09:27:01-08:00",
-          "observedAt": "2026-12-14T23:46:42.928892+00:00",
-          "v2Timing": "observed_after_v2_cutoff",
-          "accepted": true
-        },
-        {
-          "url": "https://www.rotowire.com/hockey/headlines/jacob-markstrom-news-expected-to-start-tuesday-603649",
-          "goalie": "Jacob Markstrom",
           "reasons": [
-            "unsupported_or_mismatched_start_wording"
-          ],
-          "explicitWordingCandidate": true,
-          "sourcePublishedAt": "2026-12-14T10:08:55-08:00",
-          "observedAt": "2026-12-14T23:46:43.182074+00:00",
-          "v2Timing": "observed_after_v2_cutoff"
+            "observation_at_or_after_kickoff"
+          ]
         }
       ],
-      "reason": "explicit_pregame_report",
-      "resolvedGoalie": "Akira Schmid"
+      "reason": "no_eligible_article"
     },
     {
       "gameId": 2026020536,
@@ -107,7 +93,7 @@
           "goalie": "Jacob Markstrom",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T10:08:55-08:00",
-          "observedAt": "2026-12-14T23:46:43.182074+00:00",
+          "observedAt": "2026-12-15T00:11:29.866104+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -128,7 +114,7 @@
           "goalie": "Jesper Wallstedt",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T09:59:45-08:00",
-          "observedAt": "2026-12-14T23:46:43.451834+00:00",
+          "observedAt": "2026-12-15T00:11:30.089065+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -152,7 +138,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-14T07:58:39-08:00",
-          "observedAt": "2026-12-14T23:46:43.742660+00:00",
+          "observedAt": "2026-12-15T00:11:30.328991+00:00",
           "v2Timing": "observed_after_v2_cutoff"
         }
       ],
@@ -182,20 +168,17 @@
       "goalie": "Joseph Woll",
       "cardStatus": "confirmed",
       "v2CutoffAt": "2026-12-14T23:15:00+00:00",
-      "status": "accepted",
+      "status": "rejected",
       "attempts": [
         {
           "url": "https://www.rotowire.com/hockey/headlines/joseph-woll-news-tending-twine-monday-603636",
           "goalie": "Joseph Woll",
-          "reasons": [],
-          "sourcePublishedAt": "2026-12-14T07:35:30-08:00",
-          "observedAt": "2026-12-14T23:46:44.330734+00:00",
-          "v2Timing": "observed_after_v2_cutoff",
-          "accepted": true
+          "reasons": [
+            "observation_at_or_after_kickoff"
+          ]
         }
       ],
-      "reason": "explicit_pregame_report",
-      "resolvedGoalie": "Joseph Woll"
+      "reason": "no_eligible_article"
     },
     {
       "gameId": 2026020535,
@@ -213,7 +196,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-14T11:22:33-08:00",
-          "observedAt": "2026-12-14T23:46:44.610564+00:00",
+          "observedAt": "2026-12-15T00:11:31.044531+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -245,7 +228,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-14T11:25:55-08:00",
-          "observedAt": "2026-12-14T23:46:44.879543+00:00",
+          "observedAt": "2026-12-15T00:11:31.324360+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -661,10 +644,7 @@
       "date": "2026-12-14",
       "gameId": 2026020532,
       "startTimeUTC": "2026-12-15T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/headlines/akira-schmid-news-drawing-start-monday-603645",
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Schmid will start Monday's road game against Philadelphia.",
-      "sourcePublishedAt": "2026-12-14T17:27:01Z"
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
       "team": "FLA",
@@ -1011,10 +991,7 @@
       "date": "2026-12-14",
       "gameId": 2026020532,
       "startTimeUTC": "2026-12-15T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/headlines/joseph-woll-news-tending-twine-monday-603636",
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Woll will patrol the home crease against Florida on Monday, per Jordan Hall of NBC Sports Philadelphia.",
-      "sourcePublishedAt": "2026-12-14T15:35:30Z"
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
       "team": "PHI",
