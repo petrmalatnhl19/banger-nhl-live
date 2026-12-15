@@ -1,10 +1,20 @@
 {
-  "checkedAt": "2026-12-15T16:21:59.963656+00:00",
+  "checkedAt": "2026-12-15T16:56:39.740684+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-  "candidateCount": 108,
-  "matchedCount": 104,
+  "candidateCount": 107,
+  "matchedCount": 103,
   "gameIdentityIssues": [],
   "confirmationDiagnostics": [
+    {
+      "gameId": 2026020536,
+      "team": "BOS",
+      "goalie": "Jeremy Swayman",
+      "cardStatus": "confirmed",
+      "v2CutoffAt": "2026-12-15T23:15:00+00:00",
+      "status": "rejected",
+      "attempts": [],
+      "reason": "no_player_headline_link"
+    },
     {
       "gameId": 2026020541,
       "team": "CBJ",
@@ -18,7 +28,7 @@
           "goalie": "Jet Greaves",
           "reasons": [],
           "sourcePublishedAt": "2026-12-15T08:18:24-08:00",
-          "observedAt": "2026-12-15T16:21:58.780816+00:00",
+          "observedAt": "2026-12-15T16:56:37.869067+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -49,7 +59,7 @@
           "goalie": "Jacob Markstrom",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T10:08:55-08:00",
-          "observedAt": "2026-12-15T16:21:59.078114+00:00",
+          "observedAt": "2026-12-15T16:56:38.125656+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -70,13 +80,23 @@
           "goalie": "Jesper Wallstedt",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T09:59:45-08:00",
-          "observedAt": "2026-12-15T16:21:59.355397+00:00",
+          "observedAt": "2026-12-15T16:56:38.984786+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
       ],
       "reason": "explicit_pregame_report",
       "resolvedGoalie": "Jesper Wallstedt"
+    },
+    {
+      "gameId": 2026020543,
+      "team": "NSH",
+      "goalie": "Juuse Saros",
+      "cardStatus": "confirmed",
+      "v2CutoffAt": "2026-12-16T00:15:00+00:00",
+      "status": "rejected",
+      "attempts": [],
+      "reason": "no_player_headline_link"
     },
     {
       "gameId": 2026020540,
@@ -94,7 +114,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-15T07:55:09-08:00",
-          "observedAt": "2026-12-15T16:21:59.962288+00:00",
+          "observedAt": "2026-12-15T16:56:39.739557+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -140,7 +160,7 @@
       "goalie": "Jeremy Swayman",
       "opponent": "FLA",
       "venue": "home",
-      "status": "projected",
+      "status": "confirmed",
       "date": "2026-12-15",
       "gameId": 2026020536,
       "startTimeUTC": "2026-12-16T00:00:00Z",
@@ -677,7 +697,7 @@
       "goalie": "Juuse Saros",
       "opponent": "SEA",
       "venue": "home",
-      "status": "projected",
+      "status": "confirmed",
       "date": "2026-12-15",
       "gameId": 2026020543,
       "startTimeUTC": "2026-12-16T01:00:00Z",
@@ -846,17 +866,6 @@
       "date": "2026-12-20",
       "gameId": 2026020576,
       "startTimeUTC": "2026-12-20T18:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
-    },
-    {
-      "team": "PHI",
-      "goalie": "Erik Portillo",
-      "opponent": "CBJ",
-      "venue": "home",
-      "status": "projected",
-      "date": "2026-12-21",
-      "gameId": 2026020587,
-      "startTimeUTC": "2026-12-22T00:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {

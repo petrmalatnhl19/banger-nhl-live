@@ -85,11 +85,23 @@
     "lightning": {
       "players": [
         {
-          "sourceName": "Jacob Pelletier",
+          "sourceName": "Victor Hedman",
           "expectedRole": "forwards",
           "sameSurnameInRoster": [
             {
-              "name": "Jakob Pelletier",
+              "name": "Victor Hedman",
+              "role": "defense"
+            }
+          ],
+          "classification": "possible_name_variant_needs_review",
+          "automaticApproval": false
+        },
+        {
+          "sourceName": "Jeff Viel",
+          "expectedRole": "forwards",
+          "sameSurnameInRoster": [
+            {
+              "name": "Jeffrey Viel",
               "role": "forwards"
             }
           ],
@@ -97,7 +109,7 @@
           "automaticApproval": false
         },
         {
-          "sourceName": "Jansen Harkins",
+          "sourceName": "Nick Abruzzese",
           "expectedRole": "forwards",
           "sameSurnameInRoster": [],
           "classification": "not_on_current_roster",
