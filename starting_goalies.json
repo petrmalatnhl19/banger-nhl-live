@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "updatedAt": "2026-12-15T15:46:50.516216+00:00",
+  "updatedAt": "2026-12-15T16:22:00.011346+00:00",
   "teams": {
     "CAR": {
       "name": "Pyotr Kochetkov",
@@ -9,7 +9,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8481611",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T15:46:50.468881+00:00",
+      "checkedAt": "2026-12-15T16:21:59.963656+00:00",
       "gameId": 2026020541
     },
     "DAL": {
@@ -19,7 +19,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8479979",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T15:46:50.468881+00:00",
+      "checkedAt": "2026-12-15T16:21:59.963656+00:00",
       "gameId": 2026020546
     },
     "FLA": {
@@ -42,7 +42,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8475311",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T15:46:50.468881+00:00",
+      "checkedAt": "2026-12-15T16:21:59.963656+00:00",
       "gameId": 2026020538
     },
     "MIN": {
@@ -65,7 +65,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8476945",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T15:46:50.468881+00:00",
+      "checkedAt": "2026-12-15T16:21:59.963656+00:00",
       "gameId": 2026020539
     },
     "NSH": {
@@ -75,7 +75,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8477424",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T15:46:50.468881+00:00",
+      "checkedAt": "2026-12-15T16:21:59.963656+00:00",
       "gameId": 2026020543
     },
     "NYI": {
@@ -85,7 +85,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8478009",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T15:46:50.468881+00:00",
+      "checkedAt": "2026-12-15T16:21:59.963656+00:00",
       "gameId": 2026020545
     },
     "NYR": {
@@ -95,7 +95,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8476914",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T15:46:50.468881+00:00",
+      "checkedAt": "2026-12-15T16:21:59.963656+00:00",
       "gameId": 2026020539
     },
     "TBL": {
@@ -105,7 +105,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8476883",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T15:46:50.468881+00:00",
+      "checkedAt": "2026-12-15T16:21:59.963656+00:00",
       "gameId": 2026020540
     },
     "WSH": {
@@ -115,8 +115,21 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8480313",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T15:46:50.468881+00:00",
+      "checkedAt": "2026-12-15T16:21:59.963656+00:00",
       "gameId": 2026020546
+    },
+    "CBJ": {
+      "name": "Jet Greaves",
+      "status": "confirmed",
+      "date": "2026-12-15",
+      "source": "https://www.rotowire.com/hockey/headlines/jet-greaves-news-facing-defending-champs-603703",
+      "goalieId": "8482982",
+      "sourcePublishedAt": "2026-12-15T16:18:24Z",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-15T16:21:59.963656+00:00",
+      "gameId": 2026020541,
+      "confirmationBasis": "explicit_pregame_report",
+      "confirmationEvidence": "Greaves will patrol the home crease in Tuesday's clash against the Hurricanes, per Aaron Portzline of The Athletic."
     }
   },
   "conflicts": [
@@ -135,14 +148,6 @@
       "reason": "cross_source_conflicting_goalies",
       "previous": "Colten Ellis",
       "rotowire": "Ukko-Pekka Luukkonen"
-    },
-    {
-      "date": "2026-12-15",
-      "team": "CBJ",
-      "gameId": 2026020541,
-      "reason": "cross_source_conflicting_goalies",
-      "previous": "Jet Greaves",
-      "rotowire": "Cam Talbot"
     },
     {
       "date": "2026-12-15",
