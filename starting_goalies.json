@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "updatedAt": "2026-12-15T18:21:29.277002+00:00",
+  "updatedAt": "2026-12-15T18:56:51.182433+00:00",
   "teams": {
     "BOS": {
       "name": "Jeremy Swayman",
@@ -61,7 +61,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8479979",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T18:21:29.238245+00:00",
+      "checkedAt": "2026-12-15T18:56:51.129743+00:00",
       "gameId": 2026020546
     },
     "DET": {
@@ -97,7 +97,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8475311",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T18:21:29.238245+00:00",
+      "checkedAt": "2026-12-15T18:56:51.129743+00:00",
       "gameId": 2026020538
     },
     "MIN": {
@@ -120,7 +120,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8476945",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T18:21:29.238245+00:00",
+      "checkedAt": "2026-12-15T18:56:51.129743+00:00",
       "gameId": 2026020539
     },
     "NSH": {
@@ -143,7 +143,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8478009",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T18:21:29.238245+00:00",
+      "checkedAt": "2026-12-15T18:56:51.129743+00:00",
       "gameId": 2026020545
     },
     "NYR": {
@@ -153,7 +153,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8476914",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T18:21:29.238245+00:00",
+      "checkedAt": "2026-12-15T18:56:51.129743+00:00",
       "gameId": 2026020539
     },
     "TBL": {
@@ -163,7 +163,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8476883",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T18:21:29.238245+00:00",
+      "checkedAt": "2026-12-15T18:56:51.129743+00:00",
       "gameId": 2026020540
     },
     "WSH": {
@@ -173,11 +173,32 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8480313",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T18:21:29.238245+00:00",
+      "checkedAt": "2026-12-15T18:56:51.129743+00:00",
       "gameId": 2026020546
+    },
+    "STL": {
+      "name": "Joel Hofer",
+      "status": "confirmed",
+      "date": "2026-12-15",
+      "source": "https://www.rotowire.com/hockey/headlines/joel-hofer-news-battling-jets-on-tuesday-603742",
+      "goalieId": "8480981",
+      "sourcePublishedAt": "2026-12-15T18:40:30Z",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-15T18:56:51.129743+00:00",
+      "gameId": 2026020542,
+      "confirmationBasis": "explicit_pregame_report",
+      "confirmationEvidence": "Hofer will patrol the home crease in Tuesday's clash against the Jets, per Lou Korac of The Hockey News."
     }
   },
   "conflicts": [
+    {
+      "date": "2026-12-15",
+      "gameId": 2026020544,
+      "team": "TOR",
+      "specialist": "Sergei Bobrovsky",
+      "nhl": "Anthony Stolarz",
+      "nhlSource": "https://www.nhl.com/news/toronto-maple-leafs-minnesota-wild-game-preview-december-15-2026"
+    },
     {
       "date": "2026-12-15",
       "team": "BUF",
@@ -201,22 +222,6 @@
       "reason": "cross_source_conflicting_goalies",
       "previous": "Joey Daccord",
       "rotowire": "Philipp Grubauer"
-    },
-    {
-      "date": "2026-12-15",
-      "team": "STL",
-      "gameId": 2026020542,
-      "reason": "cross_source_conflicting_goalies",
-      "previous": "Jordan Binnington",
-      "rotowire": "Joel Hofer"
-    },
-    {
-      "date": "2026-12-15",
-      "team": "TOR",
-      "gameId": 2026020544,
-      "reason": "cross_source_conflicting_goalies",
-      "previous": "Sergei Bobrovsky",
-      "rotowire": "Anthony Stolarz"
     },
     {
       "date": "2026-12-15",
