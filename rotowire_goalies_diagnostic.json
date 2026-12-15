@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-15T02:46:57.166582+00:00",
+  "checkedAt": "2026-12-15T03:11:39.258647+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
   "candidateCount": 108,
   "matchedCount": 104,
@@ -90,7 +90,7 @@
           "goalie": "Jacob Markstrom",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T10:08:55-08:00",
-          "observedAt": "2026-12-15T02:46:55.415505+00:00",
+          "observedAt": "2026-12-15T03:11:37.679943+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -111,7 +111,7 @@
           "goalie": "Jesper Wallstedt",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T09:59:45-08:00",
-          "observedAt": "2026-12-15T02:46:55.660118+00:00",
+          "observedAt": "2026-12-15T03:11:37.881238+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -185,12 +185,8 @@
           "url": "https://www.rotowire.com/hockey/headlines/yaroslav-askarov-news-first-goalie-off-monday-603658",
           "goalie": "Yaroslav Askarov",
           "reasons": [
-            "unsupported_or_mismatched_start_wording"
-          ],
-          "explicitWordingCandidate": false,
-          "sourcePublishedAt": "2026-12-14T11:22:33-08:00",
-          "observedAt": "2026-12-15T02:46:56.739964+00:00",
-          "v2Timing": "observed_after_v2_cutoff"
+            "observation_at_or_after_kickoff"
+          ]
         }
       ],
       "reason": "no_eligible_article"
@@ -225,12 +221,8 @@
           "url": "https://www.rotowire.com/hockey/headlines/kevin-lankinen-news-set-to-face-sharks-603659",
           "goalie": "Kevin Lankinen",
           "reasons": [
-            "unsupported_or_mismatched_start_wording"
-          ],
-          "explicitWordingCandidate": false,
-          "sourcePublishedAt": "2026-12-14T11:25:55-08:00",
-          "observedAt": "2026-12-15T02:46:57.164870+00:00",
-          "v2Timing": "observed_after_v2_cutoff"
+            "observation_at_or_after_kickoff"
+          ]
         }
       ],
       "reason": "no_eligible_article"
