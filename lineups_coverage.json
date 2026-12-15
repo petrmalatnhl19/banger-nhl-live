@@ -1,17 +1,19 @@
 {
-  "generatedAt": "2026-12-15T06:26:29.433555+00:00",
+  "generatedAt": "2026-12-15T07:01:53.385731+00:00",
   "totalTeams": 32,
   "withProjectedLines": 32,
-  "currentProjections": 14,
+  "currentProjections": 12,
   "needsFreshProjection": [
     "avalanche",
     "blackhawks",
+    "bruins",
     "canadiens",
     "canucks",
     "capitals",
     "devils",
     "flames",
     "golden knights",
+    "hurricanes",
     "islanders",
     "jets",
     "kings",
@@ -27,12 +29,14 @@
   "olderVerified": [
     "avalanche",
     "blackhawks",
+    "bruins",
     "canadiens",
     "canucks",
     "capitals",
     "devils",
     "flames",
     "golden knights",
+    "hurricanes",
     "islanders",
     "jets",
     "kings",
@@ -123,11 +127,11 @@
         "automatic",
         "archive"
       ],
-      "currentProjection": true,
+      "currentProjection": false,
       "publishedAt": "2026-12-13T18:46:00+00:00",
       "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "needsFreshProjection": false,
-      "status": "recent_verified",
+      "needsFreshProjection": true,
+      "status": "older_verified",
       "specialTeams": {
         "powerplayVerified": false,
         "penaltykillVerified": false
@@ -268,11 +272,11 @@
         "automatic",
         "archive"
       ],
-      "currentProjection": true,
+      "currentProjection": false,
       "publishedAt": "2026-12-13T18:46:00+00:00",
       "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "needsFreshProjection": false,
-      "status": "recent_verified",
+      "needsFreshProjection": true,
+      "status": "older_verified",
       "specialTeams": {
         "powerplayVerified": false,
         "penaltykillVerified": false

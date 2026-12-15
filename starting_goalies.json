@@ -1,7 +1,27 @@
 {
   "date": "2026-12-15",
-  "updatedAt": "2026-12-15T06:26:31.854932+00:00",
+  "updatedAt": "2026-12-15T07:01:56.807086+00:00",
   "teams": {
+    "CAR": {
+      "name": "Pyotr Kochetkov",
+      "status": "projected",
+      "date": "2026-12-15",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8481611",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-15T07:01:56.754633+00:00",
+      "gameId": 2026020541
+    },
+    "DAL": {
+      "name": "Jake Oettinger",
+      "status": "projected",
+      "date": "2026-12-15",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8479979",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-15T07:01:56.754633+00:00",
+      "gameId": 2026020546
+    },
     "FLA": {
       "name": "Jacob Markstrom",
       "status": "confirmed",
@@ -14,6 +34,16 @@
       "gameId": 2026020536,
       "confirmationBasis": "explicit_pregame_report",
       "confirmationEvidence": "Markstrom will defend the road net against Boston on Tuesday, according to George Richards of Florida Hockey Now."
+    },
+    "LAK": {
+      "name": "Darcy Kuemper",
+      "status": "projected",
+      "date": "2026-12-15",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8475311",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-15T07:01:56.754633+00:00",
+      "gameId": 2026020538
     },
     "MIN": {
       "name": "Jesper Wallstedt",
@@ -28,86 +58,6 @@
       "confirmationBasis": "explicit_pregame_report",
       "confirmationEvidence": "Wallstedt will start Tuesday's home game against the Maple Leafs, Michael Russo of The Athletic reports."
     },
-    "BOS": {
-      "name": "Jeremy Swayman",
-      "status": "projected",
-      "date": "2026-12-15",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8480280",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T06:26:31.800709+00:00",
-      "gameId": 2026020536
-    },
-    "BUF": {
-      "name": "Ukko-Pekka Luukkonen",
-      "status": "projected",
-      "date": "2026-12-15",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8480045",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T06:26:31.800709+00:00",
-      "gameId": 2026020537
-    },
-    "CAR": {
-      "name": "Pyotr Kochetkov",
-      "status": "projected",
-      "date": "2026-12-15",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8481611",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T06:26:31.800709+00:00",
-      "gameId": 2026020541
-    },
-    "CBJ": {
-      "name": "Cam Talbot",
-      "status": "projected",
-      "date": "2026-12-15",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8475660",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T06:26:31.800709+00:00",
-      "gameId": 2026020541
-    },
-    "CGY": {
-      "name": "Dustin Wolf",
-      "status": "projected",
-      "date": "2026-12-15",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8481692",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T06:26:31.800709+00:00",
-      "gameId": 2026020537
-    },
-    "DAL": {
-      "name": "Jake Oettinger",
-      "status": "projected",
-      "date": "2026-12-15",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8479979",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T06:26:31.800709+00:00",
-      "gameId": 2026020546
-    },
-    "DET": {
-      "name": "John Gibson",
-      "status": "projected",
-      "date": "2026-12-15",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8476434",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T06:26:31.800709+00:00",
-      "gameId": 2026020538
-    },
-    "LAK": {
-      "name": "Darcy Kuemper",
-      "status": "projected",
-      "date": "2026-12-15",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8475311",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T06:26:31.800709+00:00",
-      "gameId": 2026020538
-    },
     "NJD": {
       "name": "Connor Hellebuyck",
       "status": "projected",
@@ -115,7 +65,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8476945",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T06:26:31.800709+00:00",
+      "checkedAt": "2026-12-15T07:01:56.754633+00:00",
       "gameId": 2026020539
     },
     "NSH": {
@@ -125,7 +75,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8477424",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T06:26:31.800709+00:00",
+      "checkedAt": "2026-12-15T07:01:56.754633+00:00",
       "gameId": 2026020543
     },
     "NYI": {
@@ -135,7 +85,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8478009",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T06:26:31.800709+00:00",
+      "checkedAt": "2026-12-15T07:01:56.754633+00:00",
       "gameId": 2026020545
     },
     "NYR": {
@@ -145,38 +95,8 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8476914",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T06:26:31.800709+00:00",
+      "checkedAt": "2026-12-15T07:01:56.754633+00:00",
       "gameId": 2026020539
-    },
-    "PIT": {
-      "name": "Arturs Silovs",
-      "status": "projected",
-      "date": "2026-12-15",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8481668",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T06:26:31.800709+00:00",
-      "gameId": 2026020540
-    },
-    "SEA": {
-      "name": "Philipp Grubauer",
-      "status": "projected",
-      "date": "2026-12-15",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8475831",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T06:26:31.800709+00:00",
-      "gameId": 2026020543
-    },
-    "STL": {
-      "name": "Joel Hofer",
-      "status": "projected",
-      "date": "2026-12-15",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8480981",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T06:26:31.800709+00:00",
-      "gameId": 2026020542
     },
     "TBL": {
       "name": "Andrei Vasilevskiy",
@@ -185,38 +105,8 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8476883",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T06:26:31.800709+00:00",
+      "checkedAt": "2026-12-15T07:01:56.754633+00:00",
       "gameId": 2026020540
-    },
-    "TOR": {
-      "name": "Anthony Stolarz",
-      "status": "projected",
-      "date": "2026-12-15",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8476932",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T06:26:31.800709+00:00",
-      "gameId": 2026020544
-    },
-    "UTA": {
-      "name": "Sebastian Cossa",
-      "status": "projected",
-      "date": "2026-12-15",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8482657",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T06:26:31.800709+00:00",
-      "gameId": 2026020545
-    },
-    "WPG": {
-      "name": "Stuart Skinner",
-      "status": "projected",
-      "date": "2026-12-15",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8479973",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T06:26:31.800709+00:00",
-      "gameId": 2026020542
     },
     "WSH": {
       "name": "Logan Thompson",
@@ -225,13 +115,100 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8480313",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T06:26:31.800709+00:00",
+      "checkedAt": "2026-12-15T07:01:56.754633+00:00",
       "gameId": 2026020546
     }
   },
-  "conflicts": [],
-  "sourceErrors": [
-    "specialist [missing_current_date]: ValueError: Source does not show today's date"
+  "conflicts": [
+    {
+      "date": "2026-12-15",
+      "team": "BOS",
+      "gameId": 2026020536,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Michael DiPietro",
+      "rotowire": "Jeremy Swayman"
+    },
+    {
+      "date": "2026-12-15",
+      "team": "BUF",
+      "gameId": 2026020537,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Colten Ellis",
+      "rotowire": "Ukko-Pekka Luukkonen"
+    },
+    {
+      "date": "2026-12-15",
+      "team": "CBJ",
+      "gameId": 2026020541,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Jet Greaves",
+      "rotowire": "Cam Talbot"
+    },
+    {
+      "date": "2026-12-15",
+      "team": "CGY",
+      "gameId": 2026020537,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Devin Cooley",
+      "rotowire": "Dustin Wolf"
+    },
+    {
+      "date": "2026-12-15",
+      "team": "DET",
+      "gameId": 2026020538,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Daniil Tarasov",
+      "rotowire": "John Gibson"
+    },
+    {
+      "date": "2026-12-15",
+      "team": "PIT",
+      "gameId": 2026020540,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Sergei Murashov",
+      "rotowire": "Arturs Silovs"
+    },
+    {
+      "date": "2026-12-15",
+      "team": "SEA",
+      "gameId": 2026020543,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Joey Daccord",
+      "rotowire": "Philipp Grubauer"
+    },
+    {
+      "date": "2026-12-15",
+      "team": "STL",
+      "gameId": 2026020542,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Jordan Binnington",
+      "rotowire": "Joel Hofer"
+    },
+    {
+      "date": "2026-12-15",
+      "team": "TOR",
+      "gameId": 2026020544,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Sergei Bobrovsky",
+      "rotowire": "Anthony Stolarz"
+    },
+    {
+      "date": "2026-12-15",
+      "team": "UTA",
+      "gameId": 2026020545,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Karel Vejmelka",
+      "rotowire": "Sebastian Cossa"
+    },
+    {
+      "date": "2026-12-15",
+      "team": "WPG",
+      "gameId": 2026020542,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Nico Daws",
+      "rotowire": "Stuart Skinner"
+    }
   ],
+  "sourceErrors": [],
   "status": "partial"
 }
