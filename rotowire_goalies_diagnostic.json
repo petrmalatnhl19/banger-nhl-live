@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-15T01:12:08.043587+00:00",
+  "checkedAt": "2026-12-15T01:46:42.093628+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
   "candidateCount": 108,
   "matchedCount": 104,
@@ -36,8 +36,8 @@
           "goalie": "Scott Wedgewood",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T10:43:39-08:00",
-          "observedAt": "2026-12-15T01:12:04.548585+00:00",
-          "v2Timing": "observed_by_v2_cutoff",
+          "observedAt": "2026-12-15T01:46:39.855526+00:00",
+          "v2Timing": "observed_after_v2_cutoff",
           "accepted": true
         }
       ],
@@ -93,7 +93,7 @@
           "goalie": "Jacob Markstrom",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T10:08:55-08:00",
-          "observedAt": "2026-12-15T01:12:06.002288+00:00",
+          "observedAt": "2026-12-15T01:46:40.513464+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -114,7 +114,7 @@
           "goalie": "Jesper Wallstedt",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T09:59:45-08:00",
-          "observedAt": "2026-12-15T01:12:06.339864+00:00",
+          "observedAt": "2026-12-15T01:46:40.732713+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -192,7 +192,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-14T11:22:33-08:00",
-          "observedAt": "2026-12-15T01:12:07.744313+00:00",
+          "observedAt": "2026-12-15T01:46:41.690499+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -202,11 +202,22 @@
       "gameId": 2026020534,
       "team": "UTA",
       "goalie": "Karel Vejmelka",
-      "cardStatus": "projected",
+      "cardStatus": "confirmed",
       "v2CutoffAt": "2026-12-15T01:15:00+00:00",
-      "status": "rejected",
-      "attempts": [],
-      "reason": "no_player_headline_link"
+      "status": "accepted",
+      "attempts": [
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/karel-vejmelka-news-facing-avs-on-monday-603668",
+          "goalie": "Karel Vejmelka",
+          "reasons": [],
+          "sourcePublishedAt": "2026-12-14T17:34:20-08:00",
+          "observedAt": "2026-12-15T01:46:41.889551+00:00",
+          "v2Timing": "published_after_v2_cutoff",
+          "accepted": true
+        }
+      ],
+      "reason": "explicit_pregame_report",
+      "resolvedGoalie": "Karel Vejmelka"
     },
     {
       "gameId": 2026020535,
@@ -224,7 +235,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-14T11:25:55-08:00",
-          "observedAt": "2026-12-15T01:12:08.042176+00:00",
+          "observedAt": "2026-12-15T01:46:42.092321+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -1247,11 +1258,14 @@
       "goalie": "Karel Vejmelka",
       "opponent": "COL",
       "venue": "away",
-      "status": "projected",
+      "status": "confirmed",
       "date": "2026-12-14",
       "gameId": 2026020534,
       "startTimeUTC": "2026-12-15T02:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "source": "https://www.rotowire.com/hockey/headlines/karel-vejmelka-news-facing-avs-on-monday-603668",
+      "confirmationBasis": "explicit_pregame_report",
+      "confirmationEvidence": "Vejmelka will defend the road net in Monday's clash against the Avalanche, per Catherine Bogart of the Mammoth's official site.",
+      "sourcePublishedAt": "2026-12-15T01:34:20Z"
     },
     {
       "team": "UTA",
