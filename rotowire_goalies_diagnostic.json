@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-15T17:21:40.885875+00:00",
+  "checkedAt": "2026-12-15T17:56:58.701393+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
   "candidateCount": 107,
   "matchedCount": 103,
@@ -18,7 +18,7 @@
           "goalie": "Jeremy Swayman",
           "reasons": [],
           "sourcePublishedAt": "2026-12-15T09:07:04-08:00",
-          "observedAt": "2026-12-15T17:21:38.859737+00:00",
+          "observedAt": "2026-12-15T17:56:56.367853+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -39,7 +39,7 @@
           "goalie": "Jet Greaves",
           "reasons": [],
           "sourcePublishedAt": "2026-12-15T08:18:24-08:00",
-          "observedAt": "2026-12-15T17:21:39.183335+00:00",
+          "observedAt": "2026-12-15T17:56:56.624701+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -60,13 +60,35 @@
           "goalie": "Dustin Wolf",
           "reasons": [],
           "sourcePublishedAt": "2026-12-15T09:17:14-08:00",
-          "observedAt": "2026-12-15T17:21:39.521235+00:00",
+          "observedAt": "2026-12-15T17:56:56.831005+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
       ],
       "reason": "explicit_pregame_report",
       "resolvedGoalie": "Dustin Wolf"
+    },
+    {
+      "gameId": 2026020546,
+      "team": "DAL",
+      "goalie": "Jake Oettinger",
+      "cardStatus": "confirmed",
+      "v2CutoffAt": "2026-12-16T01:45:00+00:00",
+      "status": "rejected",
+      "attempts": [
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/jake-oettinger-news-set-to-start-tuesday-603718",
+          "goalie": "Jake Oettinger",
+          "reasons": [
+            "unsupported_or_mismatched_start_wording"
+          ],
+          "explicitWordingCandidate": false,
+          "sourcePublishedAt": "2026-12-15T09:42:24-08:00",
+          "observedAt": "2026-12-15T17:56:57.080367+00:00",
+          "v2Timing": "observed_by_v2_cutoff"
+        }
+      ],
+      "reason": "no_eligible_article"
     },
     {
       "gameId": 2026020538,
@@ -81,7 +103,7 @@
           "goalie": "Michal Postava",
           "reasons": [],
           "sourcePublishedAt": "2026-12-15T09:00:10-08:00",
-          "observedAt": "2026-12-15T17:21:39.787672+00:00",
+          "observedAt": "2026-12-15T17:56:57.284368+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -95,20 +117,19 @@
       "goalie": "Jacob Markstrom",
       "cardStatus": "confirmed",
       "v2CutoffAt": "2026-12-15T23:15:00+00:00",
-      "status": "accepted",
-      "attempts": [
-        {
-          "url": "https://www.rotowire.com/hockey/headlines/jacob-markstrom-news-expected-to-start-tuesday-603649",
-          "goalie": "Jacob Markstrom",
-          "reasons": [],
-          "sourcePublishedAt": "2026-12-14T10:08:55-08:00",
-          "observedAt": "2026-12-15T17:21:40.076608+00:00",
-          "v2Timing": "observed_by_v2_cutoff",
-          "accepted": true
-        }
-      ],
-      "reason": "explicit_pregame_report",
-      "resolvedGoalie": "Jacob Markstrom"
+      "status": "rejected",
+      "attempts": [],
+      "reason": "no_player_headline_link"
+    },
+    {
+      "gameId": 2026020538,
+      "team": "LAK",
+      "goalie": "Darcy Kuemper",
+      "cardStatus": "confirmed",
+      "v2CutoffAt": "2026-12-15T23:45:00+00:00",
+      "status": "rejected",
+      "attempts": [],
+      "reason": "no_player_headline_link"
     },
     {
       "gameId": 2026020544,
@@ -116,20 +137,9 @@
       "goalie": "Jesper Wallstedt",
       "cardStatus": "confirmed",
       "v2CutoffAt": "2026-12-16T00:15:00+00:00",
-      "status": "accepted",
-      "attempts": [
-        {
-          "url": "https://www.rotowire.com/hockey/headlines/jesper-wallstedt-news-set-to-start-tuesday-603648",
-          "goalie": "Jesper Wallstedt",
-          "reasons": [],
-          "sourcePublishedAt": "2026-12-14T09:59:45-08:00",
-          "observedAt": "2026-12-15T17:21:40.362660+00:00",
-          "v2Timing": "observed_by_v2_cutoff",
-          "accepted": true
-        }
-      ],
-      "reason": "explicit_pregame_report",
-      "resolvedGoalie": "Jesper Wallstedt"
+      "status": "rejected",
+      "attempts": [],
+      "reason": "no_player_headline_link"
     },
     {
       "gameId": 2026020543,
@@ -144,7 +154,7 @@
           "goalie": "Juuse Saros",
           "reasons": [],
           "sourcePublishedAt": "2026-12-15T09:12:49-08:00",
-          "observedAt": "2026-12-15T17:21:40.613167+00:00",
+          "observedAt": "2026-12-15T17:56:57.494574+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -153,14 +163,36 @@
       "resolvedGoalie": "Juuse Saros"
     },
     {
+      "gameId": 2026020545,
+      "team": "NYI",
+      "goalie": "Ilya Sorokin",
+      "cardStatus": "confirmed",
+      "v2CutoffAt": "2026-12-16T01:15:00+00:00",
+      "status": "rejected",
+      "attempts": [],
+      "reason": "no_player_headline_link"
+    },
+    {
       "gameId": 2026020539,
       "team": "NYR",
       "goalie": "Joonas Korpisalo",
       "cardStatus": "confirmed",
       "v2CutoffAt": "2026-12-15T23:15:00+00:00",
       "status": "rejected",
-      "attempts": [],
-      "reason": "no_player_headline_link"
+      "attempts": [
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/joonas-korpisalo-news-set-to-face-devils-603715",
+          "goalie": "Joonas Korpisalo",
+          "reasons": [
+            "unsupported_or_mismatched_start_wording"
+          ],
+          "explicitWordingCandidate": false,
+          "sourcePublishedAt": "2026-12-15T09:23:24-08:00",
+          "observedAt": "2026-12-15T17:56:57.735544+00:00",
+          "v2Timing": "observed_by_v2_cutoff"
+        }
+      ],
+      "reason": "no_eligible_article"
     },
     {
       "gameId": 2026020540,
@@ -178,8 +210,36 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-15T07:55:09-08:00",
-          "observedAt": "2026-12-15T17:21:40.884548+00:00",
+          "observedAt": "2026-12-15T17:56:57.964244+00:00",
           "v2Timing": "observed_by_v2_cutoff"
+        }
+      ],
+      "reason": "no_eligible_article"
+    },
+    {
+      "gameId": 2026020543,
+      "team": "SEA",
+      "goalie": "Philipp Grubauer",
+      "cardStatus": "confirmed",
+      "v2CutoffAt": "2026-12-16T00:15:00+00:00",
+      "status": "rejected",
+      "attempts": [],
+      "reason": "no_player_headline_link"
+    },
+    {
+      "gameId": 2026020542,
+      "team": "WPG",
+      "goalie": "Stuart Skinner",
+      "cardStatus": "confirmed",
+      "v2CutoffAt": "2026-12-16T00:15:00+00:00",
+      "status": "rejected",
+      "attempts": [
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/stuart-skinner-news-set-to-start-versus-blues-603723",
+          "goalie": "Stuart Skinner",
+          "reasons": [
+            "no_json_ld"
+          ]
         }
       ],
       "reason": "no_eligible_article"
@@ -486,7 +546,7 @@
       "goalie": "Jake Oettinger",
       "opponent": "WSH",
       "venue": "home",
-      "status": "projected",
+      "status": "confirmed",
       "date": "2026-12-15",
       "gameId": 2026020546,
       "startTimeUTC": "2026-12-16T02:30:00Z",
@@ -592,10 +652,7 @@
       "date": "2026-12-15",
       "gameId": 2026020536,
       "startTimeUTC": "2026-12-16T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/headlines/jacob-markstrom-news-expected-to-start-tuesday-603649",
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Markstrom will defend the road net against Boston on Tuesday, according to George Richards of Florida Hockey Now.",
-      "sourcePublishedAt": "2026-12-14T18:08:55Z"
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
       "team": "FLA",
@@ -624,7 +681,7 @@
       "goalie": "Darcy Kuemper",
       "opponent": "DET",
       "venue": "away",
-      "status": "projected",
+      "status": "confirmed",
       "date": "2026-12-15",
       "gameId": 2026020538,
       "startTimeUTC": "2026-12-16T00:30:00Z",
@@ -672,10 +729,7 @@
       "date": "2026-12-15",
       "gameId": 2026020544,
       "startTimeUTC": "2026-12-16T01:00:00Z",
-      "source": "https://www.rotowire.com/hockey/headlines/jesper-wallstedt-news-set-to-start-tuesday-603648",
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Wallstedt will start Tuesday's home game against the Maple Leafs, Michael Russo of The Athletic reports.",
-      "sourcePublishedAt": "2026-12-14T17:59:45Z"
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
       "team": "MIN",
@@ -806,7 +860,7 @@
       "goalie": "Ilya Sorokin",
       "opponent": "UTA",
       "venue": "away",
-      "status": "projected",
+      "status": "confirmed",
       "date": "2026-12-15",
       "gameId": 2026020545,
       "startTimeUTC": "2026-12-16T02:00:00Z",
@@ -982,7 +1036,7 @@
       "goalie": "Philipp Grubauer",
       "opponent": "NSH",
       "venue": "away",
-      "status": "projected",
+      "status": "confirmed",
       "date": "2026-12-15",
       "gameId": 2026020543,
       "startTimeUTC": "2026-12-16T01:00:00Z",
@@ -1290,7 +1344,7 @@
       "goalie": "Stuart Skinner",
       "opponent": "STL",
       "venue": "away",
-      "status": "projected",
+      "status": "confirmed",
       "date": "2026-12-15",
       "gameId": 2026020542,
       "startTimeUTC": "2026-12-16T01:00:00Z",
