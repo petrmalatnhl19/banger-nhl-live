@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-15T16:21:56.149315+00:00",
+  "generatedAt": "2026-12-15T16:56:34.497172+00:00",
   "totalTeams": 32,
   "withProjectedLines": 32,
-  "currentProjections": 7,
+  "currentProjections": 8,
   "needsFreshProjection": [
     "avalanche",
     "blackhawks",
@@ -23,7 +23,6 @@
     "kraken",
     "lightning",
     "maple leafs",
-    "penguins",
     "predators",
     "rangers",
     "red wings",
@@ -51,7 +50,6 @@
     "kraken",
     "lightning",
     "maple leafs",
-    "penguins",
     "predators",
     "rangers",
     "red wings",
@@ -444,11 +442,11 @@
         "automatic",
         "archive"
       ],
-      "currentProjection": false,
-      "publishedAt": "2026-12-13T01:22:00+00:00",
+      "currentProjection": true,
+      "publishedAt": "2026-12-15T16:48:00+00:00",
       "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "needsFreshProjection": true,
-      "status": "older_verified",
+      "needsFreshProjection": false,
+      "status": "recent_verified",
       "specialTeams": {
         "powerplayVerified": false,
         "penaltykillVerified": false
