@@ -1,7 +1,20 @@
 {
   "date": "2026-12-15",
-  "updatedAt": "2026-12-15T17:21:40.931117+00:00",
+  "updatedAt": "2026-12-15T17:56:58.756983+00:00",
   "teams": {
+    "BOS": {
+      "name": "Jeremy Swayman",
+      "status": "confirmed",
+      "date": "2026-12-15",
+      "source": "https://www.rotowire.com/hockey/headlines/jeremy-swayman-news-set-for-rematch-with-florida-603711",
+      "goalieId": "8480280",
+      "sourcePublishedAt": "2026-12-15T17:07:04Z",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-15T17:21:40.885875+00:00",
+      "gameId": 2026020536,
+      "confirmationBasis": "explicit_pregame_report",
+      "confirmationEvidence": "Swayman will guard the home net in Tuesday's clash against the Panthers, per Scott McLaughlin of WEEI."
+    },
     "CAR": {
       "name": "Pyotr Kochetkov",
       "status": "projected",
@@ -9,7 +22,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8481611",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T17:21:40.885875+00:00",
+      "checkedAt": "2026-12-15T17:56:58.701393+00:00",
       "gameId": 2026020541
     },
     "CBJ": {
@@ -25,6 +38,19 @@
       "confirmationBasis": "explicit_pregame_report",
       "confirmationEvidence": "Greaves will patrol the home crease in Tuesday's clash against the Hurricanes, per Aaron Portzline of The Athletic."
     },
+    "CGY": {
+      "name": "Dustin Wolf",
+      "status": "confirmed",
+      "date": "2026-12-15",
+      "source": "https://www.rotowire.com/hockey/headlines/dustin-wolf-news-starting-in-buffalo-603713",
+      "goalieId": "8481692",
+      "sourcePublishedAt": "2026-12-15T17:17:14Z",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-15T17:21:40.885875+00:00",
+      "gameId": 2026020537,
+      "confirmationBasis": "explicit_pregame_report",
+      "confirmationEvidence": "Wolf will defend the road net against the Sabres on Tuesday, according to Derek Wills of QR Calgary 770 AM."
+    },
     "DAL": {
       "name": "Jake Oettinger",
       "status": "projected",
@@ -32,8 +58,34 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8479979",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T17:21:40.885875+00:00",
+      "checkedAt": "2026-12-15T17:56:58.701393+00:00",
       "gameId": 2026020546
+    },
+    "DET": {
+      "name": "Michal Postava",
+      "status": "confirmed",
+      "date": "2026-12-15",
+      "source": "https://www.rotowire.com/hockey/headlines/michal-postava-news-set-to-battle-kings-603709",
+      "goalieId": "8485545",
+      "sourcePublishedAt": "2026-12-15T17:00:10Z",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-15T17:21:40.885875+00:00",
+      "gameId": 2026020538,
+      "confirmationBasis": "explicit_pregame_report",
+      "confirmationEvidence": "Postava will defend the home net in Tuesday's clash against the Kings, per Red Wings' radio broadcaster Ken Kal."
+    },
+    "FLA": {
+      "name": "Jacob Markstrom",
+      "status": "confirmed",
+      "date": "2026-12-15",
+      "source": "https://www.rotowire.com/hockey/headlines/jacob-markstrom-news-expected-to-start-tuesday-603649",
+      "goalieId": "8474593",
+      "sourcePublishedAt": "2026-12-14T18:08:55Z",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-15T00:11:31.325660+00:00",
+      "gameId": 2026020536,
+      "confirmationBasis": "explicit_pregame_report",
+      "confirmationEvidence": "Markstrom will defend the road net against Boston on Tuesday, according to George Richards of Florida Hockey Now."
     },
     "LAK": {
       "name": "Darcy Kuemper",
@@ -42,7 +94,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8475311",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T17:21:40.885875+00:00",
+      "checkedAt": "2026-12-15T17:56:58.701393+00:00",
       "gameId": 2026020538
     },
     "MIN": {
@@ -65,7 +117,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8476945",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T17:21:40.885875+00:00",
+      "checkedAt": "2026-12-15T17:56:58.701393+00:00",
       "gameId": 2026020539
     },
     "NSH": {
@@ -88,7 +140,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8478009",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T17:21:40.885875+00:00",
+      "checkedAt": "2026-12-15T17:56:58.701393+00:00",
       "gameId": 2026020545
     },
     "NYR": {
@@ -98,7 +150,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8476914",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T17:21:40.885875+00:00",
+      "checkedAt": "2026-12-15T17:56:58.701393+00:00",
       "gameId": 2026020539
     },
     "TBL": {
@@ -108,7 +160,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8476883",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T17:21:40.885875+00:00",
+      "checkedAt": "2026-12-15T17:56:58.701393+00:00",
       "gameId": 2026020540
     },
     "WSH": {
@@ -118,60 +170,8 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8480313",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T17:21:40.885875+00:00",
+      "checkedAt": "2026-12-15T17:56:58.701393+00:00",
       "gameId": 2026020546
-    },
-    "FLA": {
-      "name": "Jacob Markstrom",
-      "status": "confirmed",
-      "date": "2026-12-15",
-      "source": "https://www.rotowire.com/hockey/headlines/jacob-markstrom-news-expected-to-start-tuesday-603649",
-      "goalieId": "8474593",
-      "sourcePublishedAt": "2026-12-14T18:08:55Z",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T00:11:31.325660+00:00",
-      "gameId": 2026020536,
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Markstrom will defend the road net against Boston on Tuesday, according to George Richards of Florida Hockey Now."
-    },
-    "BOS": {
-      "name": "Jeremy Swayman",
-      "status": "confirmed",
-      "date": "2026-12-15",
-      "source": "https://www.rotowire.com/hockey/headlines/jeremy-swayman-news-set-for-rematch-with-florida-603711",
-      "goalieId": "8480280",
-      "sourcePublishedAt": "2026-12-15T17:07:04Z",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T17:21:40.885875+00:00",
-      "gameId": 2026020536,
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Swayman will guard the home net in Tuesday's clash against the Panthers, per Scott McLaughlin of WEEI."
-    },
-    "CGY": {
-      "name": "Dustin Wolf",
-      "status": "confirmed",
-      "date": "2026-12-15",
-      "source": "https://www.rotowire.com/hockey/headlines/dustin-wolf-news-starting-in-buffalo-603713",
-      "goalieId": "8481692",
-      "sourcePublishedAt": "2026-12-15T17:17:14Z",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T17:21:40.885875+00:00",
-      "gameId": 2026020537,
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Wolf will defend the road net against the Sabres on Tuesday, according to Derek Wills of QR Calgary 770 AM."
-    },
-    "DET": {
-      "name": "Michal Postava",
-      "status": "confirmed",
-      "date": "2026-12-15",
-      "source": "https://www.rotowire.com/hockey/headlines/michal-postava-news-set-to-battle-kings-603709",
-      "goalieId": "8485545",
-      "sourcePublishedAt": "2026-12-15T17:00:10Z",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T17:21:40.885875+00:00",
-      "gameId": 2026020538,
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Postava will defend the home net in Tuesday's clash against the Kings, per Red Wings' radio broadcaster Ken Kal."
     }
   },
   "conflicts": [
