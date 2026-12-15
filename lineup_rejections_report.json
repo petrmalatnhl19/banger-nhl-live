@@ -3,7 +3,7 @@
   "teams": {
     "avalanche": {
       "team": "COL",
-      "rosterUpdatedAt": "2026-12-15T16:56:15.860816+00:00",
+      "rosterUpdatedAt": "2026-12-15T17:21:06.891548+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -31,7 +31,7 @@
     },
     "canadiens": {
       "team": "MTL",
-      "rosterUpdatedAt": "2026-12-15T16:56:16.229375+00:00",
+      "rosterUpdatedAt": "2026-12-15T17:21:07.747584+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -59,7 +59,7 @@
     },
     "canucks": {
       "team": "VAN",
-      "rosterUpdatedAt": "2026-12-15T16:56:17.299016+00:00",
+      "rosterUpdatedAt": "2026-12-15T17:21:09.615899+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -86,7 +86,7 @@
     },
     "flames": {
       "team": "CGY",
-      "rosterUpdatedAt": "2026-12-15T16:56:15.494763+00:00",
+      "rosterUpdatedAt": "2026-12-15T17:21:06.668951+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -114,7 +114,7 @@
     },
     "jets": {
       "team": "WPG",
-      "rosterUpdatedAt": "2026-12-15T16:56:17.430846+00:00",
+      "rosterUpdatedAt": "2026-12-15T17:21:09.782568+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -142,7 +142,7 @@
     },
     "kraken": {
       "team": "SEA",
-      "rosterUpdatedAt": "2026-12-15T16:56:16.911217+00:00",
+      "rosterUpdatedAt": "2026-12-15T17:21:08.866584+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -170,11 +170,11 @@
     },
     "lightning": {
       "team": "TBL",
-      "rosterUpdatedAt": "2026-12-15T16:56:17.141736+00:00",
+      "rosterUpdatedAt": "2026-12-15T17:21:09.183565+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
-      "validatedForwardLines": 1,
+      "validatedForwardLines": 2,
       "validatedDefensePairs": 3,
       "rejected": [
         {
@@ -210,29 +210,12 @@
               "requiresIndependentGameEvidence": true
             }
           ]
-        },
-        {
-          "group": "forwards",
-          "sourceLineNumber": 4,
-          "sourceLine": [
-            "Nick Abruzzese",
-            "Lucas Mercuri",
-            "Scott Sabourin"
-          ],
-          "unverifiedPlayers": [
-            {
-              "name": "Nick Abruzzese",
-              "reason": "not_in_current_roster",
-              "inLocalCurrentRoster": false,
-              "requiresIndependentGameEvidence": true
-            }
-          ]
         }
       ]
     },
     "red wings": {
       "team": "DET",
-      "rosterUpdatedAt": "2026-12-15T16:56:15.961092+00:00",
+      "rosterUpdatedAt": "2026-12-15T17:21:07.189903+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 3,
       "candidateDefensePairs": 4,
@@ -265,7 +248,7 @@
     },
     "wild": {
       "team": "MIN",
-      "rosterUpdatedAt": "2026-12-15T16:56:16.150667+00:00",
+      "rosterUpdatedAt": "2026-12-15T17:21:07.689349+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
