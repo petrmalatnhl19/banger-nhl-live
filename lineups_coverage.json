@@ -1,16 +1,19 @@
 {
-  "generatedAt": "2026-12-15T09:26:45.572395+00:00",
+  "generatedAt": "2026-12-15T10:01:27.971697+00:00",
   "totalTeams": 32,
   "withProjectedLines": 32,
-  "currentProjections": 12,
+  "currentProjections": 7,
   "needsFreshProjection": [
     "avalanche",
     "blackhawks",
+    "blue jackets",
+    "blues",
     "bruins",
     "canadiens",
     "canucks",
     "capitals",
     "devils",
+    "ducks",
     "flames",
     "golden knights",
     "hurricanes",
@@ -19,8 +22,10 @@
     "kings",
     "kraken",
     "lightning",
+    "maple leafs",
     "penguins",
     "predators",
+    "rangers",
     "red wings",
     "stars",
     "wild"
@@ -29,11 +34,14 @@
   "olderVerified": [
     "avalanche",
     "blackhawks",
+    "blue jackets",
+    "blues",
     "bruins",
     "canadiens",
     "canucks",
     "capitals",
     "devils",
+    "ducks",
     "flames",
     "golden knights",
     "hurricanes",
@@ -42,8 +50,10 @@
     "kings",
     "kraken",
     "lightning",
+    "maple leafs",
     "penguins",
     "predators",
+    "rangers",
     "red wings",
     "stars",
     "wild"
@@ -95,11 +105,11 @@
         "automatic",
         "archive"
       ],
-      "currentProjection": true,
+      "currentProjection": false,
       "publishedAt": "2026-12-13T21:57:00+00:00",
       "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "needsFreshProjection": false,
-      "status": "recent_verified",
+      "needsFreshProjection": true,
+      "status": "older_verified",
       "specialTeams": {
         "powerplayVerified": false,
         "penaltykillVerified": false
@@ -111,11 +121,11 @@
         "automatic",
         "archive"
       ],
-      "currentProjection": true,
+      "currentProjection": false,
       "publishedAt": "2026-12-13T21:57:00+00:00",
       "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "needsFreshProjection": false,
-      "status": "recent_verified",
+      "needsFreshProjection": true,
+      "status": "older_verified",
       "specialTeams": {
         "powerplayVerified": false,
         "penaltykillVerified": false
@@ -208,11 +218,11 @@
         "automatic",
         "archive"
       ],
-      "currentProjection": true,
+      "currentProjection": false,
       "publishedAt": "2026-12-13T21:57:00+00:00",
       "source": "https://www.nhl.com/news/anaheim-ducks-toronto-maple-leafs-game-preview-december-13-2026",
-      "needsFreshProjection": false,
-      "status": "recent_verified",
+      "needsFreshProjection": true,
+      "status": "older_verified",
       "specialTeams": {
         "powerplayVerified": false,
         "penaltykillVerified": false
@@ -386,11 +396,11 @@
         "archive",
         "manual"
       ],
-      "currentProjection": true,
+      "currentProjection": false,
       "publishedAt": "2026-12-13T21:57:00+00:00",
       "source": "https://www.nhl.com/news/anaheim-ducks-toronto-maple-leafs-game-preview-december-13-2026",
-      "needsFreshProjection": false,
-      "status": "recent_verified",
+      "needsFreshProjection": true,
+      "status": "older_verified",
       "specialTeams": {
         "powerplayVerified": false,
         "penaltykillVerified": false
@@ -466,11 +476,11 @@
         "automatic",
         "archive"
       ],
-      "currentProjection": true,
+      "currentProjection": false,
       "publishedAt": "2026-12-13T21:57:00+00:00",
       "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "needsFreshProjection": false,
-      "status": "recent_verified",
+      "needsFreshProjection": true,
+      "status": "older_verified",
       "specialTeams": {
         "powerplayVerified": false,
         "penaltykillVerified": false
