@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-15T17:56:58.701393+00:00",
+  "checkedAt": "2026-12-15T18:21:29.238245+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-  "candidateCount": 107,
-  "matchedCount": 103,
+  "candidateCount": 108,
+  "matchedCount": 104,
   "gameIdentityIssues": [],
   "confirmationDiagnostics": [
     {
@@ -18,13 +18,34 @@
           "goalie": "Jeremy Swayman",
           "reasons": [],
           "sourcePublishedAt": "2026-12-15T09:07:04-08:00",
-          "observedAt": "2026-12-15T17:56:56.367853+00:00",
+          "observedAt": "2026-12-15T18:21:26.458743+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
       ],
       "reason": "explicit_pregame_report",
       "resolvedGoalie": "Jeremy Swayman"
+    },
+    {
+      "gameId": 2026020541,
+      "team": "CAR",
+      "goalie": "Pyotr Kochetkov",
+      "cardStatus": "confirmed",
+      "v2CutoffAt": "2026-12-15T23:15:00+00:00",
+      "status": "accepted",
+      "attempts": [
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/pyotr-kochetkov-news-set-to-duel-blue-jackets-603732",
+          "goalie": "Pyotr Kochetkov",
+          "reasons": [],
+          "sourcePublishedAt": "2026-12-15T10:14:51-08:00",
+          "observedAt": "2026-12-15T18:21:26.715372+00:00",
+          "v2Timing": "observed_by_v2_cutoff",
+          "accepted": true
+        }
+      ],
+      "reason": "explicit_pregame_report",
+      "resolvedGoalie": "Pyotr Kochetkov"
     },
     {
       "gameId": 2026020541,
@@ -39,7 +60,7 @@
           "goalie": "Jet Greaves",
           "reasons": [],
           "sourcePublishedAt": "2026-12-15T08:18:24-08:00",
-          "observedAt": "2026-12-15T17:56:56.624701+00:00",
+          "observedAt": "2026-12-15T18:21:26.907228+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -60,7 +81,7 @@
           "goalie": "Dustin Wolf",
           "reasons": [],
           "sourcePublishedAt": "2026-12-15T09:17:14-08:00",
-          "observedAt": "2026-12-15T17:56:56.831005+00:00",
+          "observedAt": "2026-12-15T18:21:27.120319+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -84,7 +105,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-15T09:42:24-08:00",
-          "observedAt": "2026-12-15T17:56:57.080367+00:00",
+          "observedAt": "2026-12-15T18:21:27.321792+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -103,7 +124,7 @@
           "goalie": "Michal Postava",
           "reasons": [],
           "sourcePublishedAt": "2026-12-15T09:00:10-08:00",
-          "observedAt": "2026-12-15T17:56:57.284368+00:00",
+          "observedAt": "2026-12-15T18:21:27.492356+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -128,8 +149,20 @@
       "cardStatus": "confirmed",
       "v2CutoffAt": "2026-12-15T23:45:00+00:00",
       "status": "rejected",
-      "attempts": [],
-      "reason": "no_player_headline_link"
+      "attempts": [
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/darcy-kuemper-news-slated-to-start-tuesday-603727",
+          "goalie": "Darcy Kuemper",
+          "reasons": [
+            "unsupported_or_mismatched_start_wording"
+          ],
+          "explicitWordingCandidate": false,
+          "sourcePublishedAt": "2026-12-15T10:04:43-08:00",
+          "observedAt": "2026-12-15T18:21:27.686502+00:00",
+          "v2Timing": "observed_by_v2_cutoff"
+        }
+      ],
+      "reason": "no_eligible_article"
     },
     {
       "gameId": 2026020544,
@@ -154,7 +187,7 @@
           "goalie": "Juuse Saros",
           "reasons": [],
           "sourcePublishedAt": "2026-12-15T09:12:49-08:00",
-          "observedAt": "2026-12-15T17:56:57.494574+00:00",
+          "observedAt": "2026-12-15T18:21:27.877594+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -169,8 +202,20 @@
       "cardStatus": "confirmed",
       "v2CutoffAt": "2026-12-16T01:15:00+00:00",
       "status": "rejected",
-      "attempts": [],
-      "reason": "no_player_headline_link"
+      "attempts": [
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/ilya-sorokin-news-defending-crease-tuesday-603725",
+          "goalie": "Ilya Sorokin",
+          "reasons": [
+            "unsupported_or_mismatched_start_wording"
+          ],
+          "explicitWordingCandidate": true,
+          "sourcePublishedAt": "2026-12-15T09:58:03-08:00",
+          "observedAt": "2026-12-15T18:21:28.074015+00:00",
+          "v2Timing": "observed_by_v2_cutoff"
+        }
+      ],
+      "reason": "no_eligible_article"
     },
     {
       "gameId": 2026020539,
@@ -188,7 +233,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-15T09:23:24-08:00",
-          "observedAt": "2026-12-15T17:56:57.735544+00:00",
+          "observedAt": "2026-12-15T18:21:28.262749+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -210,7 +255,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-15T07:55:09-08:00",
-          "observedAt": "2026-12-15T17:56:57.964244+00:00",
+          "observedAt": "2026-12-15T18:21:28.542053+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -223,8 +268,42 @@
       "cardStatus": "confirmed",
       "v2CutoffAt": "2026-12-16T00:15:00+00:00",
       "status": "rejected",
-      "attempts": [],
-      "reason": "no_player_headline_link"
+      "attempts": [
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/philipp-grubauer-news-leaves-ice-first-tuesday-603726",
+          "goalie": "Philipp Grubauer",
+          "reasons": [
+            "unsupported_or_mismatched_start_wording"
+          ],
+          "explicitWordingCandidate": false,
+          "sourcePublishedAt": "2026-12-15T09:59:53-08:00",
+          "observedAt": "2026-12-15T18:21:28.845426+00:00",
+          "v2Timing": "observed_by_v2_cutoff"
+        }
+      ],
+      "reason": "no_eligible_article"
+    },
+    {
+      "gameId": 2026020544,
+      "team": "TOR",
+      "goalie": "Anthony Stolarz",
+      "cardStatus": "confirmed",
+      "v2CutoffAt": "2026-12-16T00:15:00+00:00",
+      "status": "rejected",
+      "attempts": [
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/anthony-stolarz-news-in-goal-tuesday-603729",
+          "goalie": "Anthony Stolarz",
+          "reasons": [
+            "unsupported_or_mismatched_start_wording"
+          ],
+          "explicitWordingCandidate": true,
+          "sourcePublishedAt": "2026-12-15T10:10:55-08:00",
+          "observedAt": "2026-12-15T18:21:29.044571+00:00",
+          "v2Timing": "observed_by_v2_cutoff"
+        }
+      ],
+      "reason": "no_eligible_article"
     },
     {
       "gameId": 2026020542,
@@ -238,8 +317,12 @@
           "url": "https://www.rotowire.com/hockey/headlines/stuart-skinner-news-set-to-start-versus-blues-603723",
           "goalie": "Stuart Skinner",
           "reasons": [
-            "no_json_ld"
-          ]
+            "unsupported_or_mismatched_start_wording"
+          ],
+          "explicitWordingCandidate": false,
+          "sourcePublishedAt": "2026-12-15T09:56:26-08:00",
+          "observedAt": "2026-12-15T18:21:29.236999+00:00",
+          "v2Timing": "observed_by_v2_cutoff"
         }
       ],
       "reason": "no_eligible_article"
@@ -364,11 +447,14 @@
       "goalie": "Pyotr Kochetkov",
       "opponent": "CBJ",
       "venue": "away",
-      "status": "projected",
+      "status": "confirmed",
       "date": "2026-12-15",
       "gameId": 2026020541,
       "startTimeUTC": "2026-12-16T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+      "source": "https://www.rotowire.com/hockey/headlines/pyotr-kochetkov-news-set-to-duel-blue-jackets-603732",
+      "confirmationBasis": "explicit_pregame_report",
+      "confirmationEvidence": "Kochetkov will guard the road net in Tuesday's clash against the Blue Jackets, per Walt Ruff of the Hurricanes' official site.",
+      "sourcePublishedAt": "2026-12-15T18:14:51Z"
     },
     {
       "team": "CAR",
@@ -999,6 +1085,17 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
+      "team": "PHI",
+      "goalie": "Aleksei Kolosov",
+      "opponent": "CBJ",
+      "venue": "home",
+      "status": "projected",
+      "date": "2026-12-21",
+      "gameId": 2026020587,
+      "startTimeUTC": "2026-12-22T00:00:00Z",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
+    },
+    {
       "team": "PIT",
       "goalie": "Arturs Silovs",
       "opponent": "TBL",
@@ -1190,7 +1287,7 @@
       "goalie": "Anthony Stolarz",
       "opponent": "MIN",
       "venue": "away",
-      "status": "projected",
+      "status": "confirmed",
       "date": "2026-12-15",
       "gameId": 2026020544,
       "startTimeUTC": "2026-12-16T01:00:00Z",

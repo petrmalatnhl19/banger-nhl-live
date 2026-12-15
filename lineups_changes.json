@@ -136,20 +136,50 @@
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
     },
     "blues": {
-      "updatedAt": "2026-12-13T16:21:50.263660+00:00",
-      "previousPublishedAt": "2026-12-13T01:22:00+00:00",
-      "publishedAt": "2026-12-13T16:06:00+00:00",
+      "updatedAt": "2026-12-15T18:21:22.984736+00:00",
+      "previousPublishedAt": "2026-12-13T21:57:00+00:00",
+      "publishedAt": "2026-12-15T18:18:00+00:00",
       "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
       "events": [
         {
           "type": "moved",
-          "player": "Colton Parayko",
+          "player": "Pavel Buchnevich",
+          "from": "Útok 3",
+          "to": "Útok 1"
+        },
+        {
+          "type": "moved",
+          "player": "Mason McTavish",
+          "from": "Útok 1",
+          "to": "Útok 2"
+        },
+        {
+          "type": "moved",
+          "player": "Jonatan Berggren",
+          "from": "Útok 3",
+          "to": "Útok 2"
+        },
+        {
+          "type": "moved",
+          "player": "Dylan Holloway",
+          "from": "Útok 2",
+          "to": "Útok 3"
+        },
+        {
+          "type": "moved",
+          "player": "Otto Stenberg",
+          "from": "Útok 2",
+          "to": "Útok 3"
+        },
+        {
+          "type": "moved",
+          "player": "Logan Mailloux",
           "from": "Obrana 2",
           "to": "Obrana 1"
         },
         {
           "type": "moved",
-          "player": "Logan Mailloux",
+          "player": "Colton Parayko",
           "from": "Obrana 1",
           "to": "Obrana 2"
         }
@@ -832,60 +862,46 @@
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
     },
     "islanders": {
-      "updatedAt": "2026-12-10T17:58:52.444916+00:00",
-      "previousPublishedAt": "2026-12-07T16:51:00+00:00",
-      "publishedAt": "2026-12-10T17:33:00+00:00",
+      "updatedAt": "2026-12-15T18:21:22.985055+00:00",
+      "previousPublishedAt": "2026-12-11T17:05:00+00:00",
+      "publishedAt": "2026-12-15T18:18:00+00:00",
       "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
       "events": [
         {
           "type": "moved",
-          "player": "Simon Holmstrom",
+          "player": "Mathew Barzal",
           "from": "Útok 2",
           "to": "Útok 1"
         },
         {
-          "type": "added",
-          "player": "Quinn Finley",
-          "to": "Útok 1"
-        },
-        {
           "type": "moved",
-          "player": "Matias Maccelli",
-          "from": "Útok 1",
+          "player": "Brayden Schenn",
+          "from": "Útok 3",
           "to": "Útok 2"
         },
         {
           "type": "moved",
           "player": "Victor Eklund",
-          "from": "Útok 1",
+          "from": "Útok 3",
+          "to": "Útok 2"
+        },
+        {
+          "type": "moved",
+          "player": "Ondrej Palat",
+          "from": "Útok 4",
           "to": "Útok 3"
         },
         {
-          "type": "added",
-          "player": "Mitchell Chaffee",
+          "type": "moved",
+          "player": "Matias Maccelli",
+          "from": "Útok 2",
+          "to": "Útok 3"
+        },
+        {
+          "type": "moved",
+          "player": "Quinn Finley",
+          "from": "Útok 1",
           "to": "Útok 4"
-        },
-        {
-          "type": "moved",
-          "player": "Logan Stanley",
-          "from": "Obrana 3",
-          "to": "Obrana 1"
-        },
-        {
-          "type": "moved",
-          "player": "Ben Hutton",
-          "from": "Obrana 1",
-          "to": "Obrana 3"
-        },
-        {
-          "type": "removed",
-          "player": "Calum Ritchie",
-          "from": "Útok 3"
-        },
-        {
-          "type": "removed",
-          "player": "Pierre Engvall",
-          "from": "Útok 4"
         }
       ],
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
