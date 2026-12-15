@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-15T20:36:44.632117+00:00",
+  "checkedAt": "2026-12-15T21:11:54.337552+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
   "candidateCount": 108,
   "matchedCount": 104,
@@ -18,7 +18,7 @@
           "goalie": "Jeremy Swayman",
           "reasons": [],
           "sourcePublishedAt": "2026-12-15T09:07:04-08:00",
-          "observedAt": "2026-12-15T20:36:39.395000+00:00",
+          "observedAt": "2026-12-15T21:11:49.859516+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -33,8 +33,20 @@
       "cardStatus": "confirmed",
       "v2CutoffAt": "2026-12-15T23:15:00+00:00",
       "status": "rejected",
-      "attempts": [],
-      "reason": "no_player_headline_link"
+      "attempts": [
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/colten-ellis-news-hangs-on-for-ot-win-in-ottawa-603688",
+          "goalie": "Colten Ellis",
+          "reasons": [
+            "unsupported_or_mismatched_start_wording"
+          ],
+          "explicitWordingCandidate": false,
+          "sourcePublishedAt": "2026-12-15T06:40:18-08:00",
+          "observedAt": "2026-12-15T21:11:50.159292+00:00",
+          "v2Timing": "observed_by_v2_cutoff"
+        }
+      ],
+      "reason": "no_eligible_article"
     },
     {
       "gameId": 2026020541,
@@ -49,7 +61,7 @@
           "goalie": "Pyotr Kochetkov",
           "reasons": [],
           "sourcePublishedAt": "2026-12-15T10:14:51-08:00",
-          "observedAt": "2026-12-15T20:36:39.871869+00:00",
+          "observedAt": "2026-12-15T21:11:50.427087+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -70,7 +82,7 @@
           "goalie": "Jet Greaves",
           "reasons": [],
           "sourcePublishedAt": "2026-12-15T08:18:24-08:00",
-          "observedAt": "2026-12-15T20:36:40.267299+00:00",
+          "observedAt": "2026-12-15T21:11:50.702091+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -91,7 +103,7 @@
           "goalie": "Dustin Wolf",
           "reasons": [],
           "sourcePublishedAt": "2026-12-15T09:17:14-08:00",
-          "observedAt": "2026-12-15T20:36:40.670706+00:00",
+          "observedAt": "2026-12-15T21:11:50.980050+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -115,7 +127,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-15T09:42:24-08:00",
-          "observedAt": "2026-12-15T20:36:41.041723+00:00",
+          "observedAt": "2026-12-15T21:11:51.239551+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -134,7 +146,7 @@
           "goalie": "Michal Postava",
           "reasons": [],
           "sourcePublishedAt": "2026-12-15T09:00:10-08:00",
-          "observedAt": "2026-12-15T20:36:41.401254+00:00",
+          "observedAt": "2026-12-15T21:11:51.467224+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -149,8 +161,16 @@
       "cardStatus": "confirmed",
       "v2CutoffAt": "2026-12-15T23:15:00+00:00",
       "status": "rejected",
-      "attempts": [],
-      "reason": "no_player_headline_link"
+      "attempts": [
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/akira-schmid-news-falls-to-philly-in-shootout-603693",
+          "goalie": "Akira Schmid",
+          "reasons": [
+            "article_modified_or_timezone_missing"
+          ]
+        }
+      ],
+      "reason": "no_eligible_article"
     },
     {
       "gameId": 2026020538,
@@ -168,7 +188,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-15T10:04:43-08:00",
-          "observedAt": "2026-12-15T20:36:41.771736+00:00",
+          "observedAt": "2026-12-15T21:11:52.033464+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -180,6 +200,16 @@
       "goalie": "Jesper Wallstedt",
       "cardStatus": "confirmed",
       "v2CutoffAt": "2026-12-16T00:15:00+00:00",
+      "status": "rejected",
+      "attempts": [],
+      "reason": "no_player_headline_link"
+    },
+    {
+      "gameId": 2026020539,
+      "team": "NJD",
+      "goalie": "Connor Hellebuyck",
+      "cardStatus": "projected",
+      "v2CutoffAt": "2026-12-15T23:15:00+00:00",
       "status": "rejected",
       "attempts": [],
       "reason": "no_player_headline_link"
@@ -197,7 +227,7 @@
           "goalie": "Juuse Saros",
           "reasons": [],
           "sourcePublishedAt": "2026-12-15T09:12:49-08:00",
-          "observedAt": "2026-12-15T20:36:42.169079+00:00",
+          "observedAt": "2026-12-15T21:11:52.306936+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -221,7 +251,7 @@
           ],
           "explicitWordingCandidate": true,
           "sourcePublishedAt": "2026-12-15T09:58:03-08:00",
-          "observedAt": "2026-12-15T20:36:42.446617+00:00",
+          "observedAt": "2026-12-15T21:11:52.602036+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -243,7 +273,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-15T09:23:24-08:00",
-          "observedAt": "2026-12-15T20:36:42.748135+00:00",
+          "observedAt": "2026-12-15T21:11:52.886674+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -265,7 +295,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-15T07:55:09-08:00",
-          "observedAt": "2026-12-15T20:36:43.126450+00:00",
+          "observedAt": "2026-12-15T21:11:53.181458+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -287,7 +317,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-15T09:59:53-08:00",
-          "observedAt": "2026-12-15T20:36:43.452205+00:00",
+          "observedAt": "2026-12-15T21:11:53.493085+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -306,13 +336,23 @@
           "goalie": "Joel Hofer",
           "reasons": [],
           "sourcePublishedAt": "2026-12-15T10:40:30-08:00",
-          "observedAt": "2026-12-15T20:36:43.891791+00:00",
+          "observedAt": "2026-12-15T21:11:53.777969+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
       ],
       "reason": "explicit_pregame_report",
       "resolvedGoalie": "Joel Hofer"
+    },
+    {
+      "gameId": 2026020540,
+      "team": "TBL",
+      "goalie": "Andrei Vasilevskiy",
+      "cardStatus": "projected",
+      "v2CutoffAt": "2026-12-15T23:15:00+00:00",
+      "status": "rejected",
+      "attempts": [],
+      "reason": "no_player_headline_link"
     },
     {
       "gameId": 2026020544,
@@ -330,7 +370,7 @@
           ],
           "explicitWordingCandidate": true,
           "sourcePublishedAt": "2026-12-15T10:10:55-08:00",
-          "observedAt": "2026-12-15T20:36:44.351746+00:00",
+          "observedAt": "2026-12-15T21:11:54.069255+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -352,7 +392,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-15T09:56:26-08:00",
-          "observedAt": "2026-12-15T20:36:44.630935+00:00",
+          "observedAt": "2026-12-15T21:11:54.336461+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
