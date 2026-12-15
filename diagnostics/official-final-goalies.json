@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T21:06:43.205217+00:00",
+  "generatedAt": "2026-12-15T04:51:23.770530+00:00",
   "source": "official_nhl_final_boxscore",
   "historicalPredictionMutation": false,
   "games": [
@@ -2883,13 +2883,185 @@
         "starterVerified": true
       },
       "sourceUrl": "https://www.nhl.com/gamecenter/2026020530/boxscore"
+    },
+    {
+      "gameId": 2026020531,
+      "gameDate": "2026-12-14",
+      "away": {
+        "team": "BUF",
+        "participants": [
+          {
+            "playerId": 8479312,
+            "name": "A. Lyon",
+            "starter": false,
+            "toi": "00:00"
+          },
+          {
+            "playerId": 8481551,
+            "name": "C. Ellis",
+            "starter": true,
+            "toi": "61:55"
+          }
+        ],
+        "startingGoalieId": 8481551,
+        "starterVerified": true
+      },
+      "home": {
+        "team": "OTT",
+        "participants": [
+          {
+            "playerId": 8481035,
+            "name": "S. Ersson",
+            "starter": true,
+            "toi": "62:02"
+          },
+          {
+            "playerId": 8476999,
+            "name": "L. Ullmark",
+            "starter": false,
+            "toi": "00:00"
+          }
+        ],
+        "startingGoalieId": 8481035,
+        "starterVerified": true
+      },
+      "sourceUrl": "https://www.nhl.com/gamecenter/2026020531/boxscore"
+    },
+    {
+      "gameId": 2026020532,
+      "gameDate": "2026-12-14",
+      "away": {
+        "team": "FLA",
+        "participants": [
+          {
+            "playerId": 8474593,
+            "name": "J. Markstrom",
+            "starter": false,
+            "toi": "00:00"
+          },
+          {
+            "playerId": 8481033,
+            "name": "A. Schmid",
+            "starter": true,
+            "toi": "65:00"
+          }
+        ],
+        "startingGoalieId": 8481033,
+        "starterVerified": true
+      },
+      "home": {
+        "team": "PHI",
+        "participants": [
+          {
+            "playerId": 8481707,
+            "name": "E. Portillo",
+            "starter": false,
+            "toi": "00:00"
+          },
+          {
+            "playerId": 8479361,
+            "name": "J. Woll",
+            "starter": true,
+            "toi": "65:00"
+          }
+        ],
+        "startingGoalieId": 8479361,
+        "starterVerified": true
+      },
+      "sourceUrl": "https://www.nhl.com/gamecenter/2026020532/boxscore"
+    },
+    {
+      "gameId": 2026020533,
+      "gameDate": "2026-12-14",
+      "away": {
+        "team": "EDM",
+        "participants": [
+          {
+            "playerId": 8482221,
+            "name": "D. Levi",
+            "starter": true,
+            "toi": "60:00"
+          },
+          {
+            "playerId": 8477465,
+            "name": "T. Jarry",
+            "starter": false,
+            "toi": "00:00"
+          }
+        ],
+        "startingGoalieId": 8482221,
+        "starterVerified": true
+      },
+      "home": {
+        "team": "MTL",
+        "participants": [
+          {
+            "playerId": 8484170,
+            "name": "J. Fowler",
+            "starter": false,
+            "toi": "00:00"
+          },
+          {
+            "playerId": 8482487,
+            "name": "J. Dobes",
+            "starter": true,
+            "toi": "60:00"
+          }
+        ],
+        "startingGoalieId": 8482487,
+        "starterVerified": true
+      },
+      "sourceUrl": "https://www.nhl.com/gamecenter/2026020533/boxscore"
+    },
+    {
+      "gameId": 2026020534,
+      "gameDate": "2026-12-14",
+      "away": {
+        "team": "UTA",
+        "participants": [
+          {
+            "playerId": 8482657,
+            "name": "S. Cossa",
+            "starter": null,
+            "toi": "00:00"
+          },
+          {
+            "playerId": 8478872,
+            "name": "K. Vejmelka",
+            "starter": null,
+            "toi": "61:39"
+          }
+        ],
+        "startingGoalieId": null,
+        "starterVerified": false
+      },
+      "home": {
+        "team": "COL",
+        "participants": [
+          {
+            "playerId": 8484996,
+            "name": "I. Nabokov",
+            "starter": null,
+            "toi": "00:00"
+          },
+          {
+            "playerId": 8475809,
+            "name": "S. Wedgewood",
+            "starter": null,
+            "toi": "61:39"
+          }
+        ],
+        "startingGoalieId": null,
+        "starterVerified": false
+      },
+      "sourceUrl": "https://www.nhl.com/gamecenter/2026020534/boxscore"
     }
   ],
   "failures": [],
   "summary": {
-    "finalGames": 67,
-    "withBothVerifiedStarters": 67,
-    "withBothGoalieParticipants": 67,
+    "finalGames": 71,
+    "withBothVerifiedStarters": 70,
+    "withBothGoalieParticipants": 71,
     "fetchFailures": 0
   }
 }
