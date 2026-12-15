@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-15T01:46:42.093628+00:00",
+  "checkedAt": "2026-12-15T02:11:34.969752+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
   "candidateCount": 108,
   "matchedCount": 104,
@@ -29,20 +29,17 @@
       "goalie": "Scott Wedgewood",
       "cardStatus": "confirmed",
       "v2CutoffAt": "2026-12-15T01:15:00+00:00",
-      "status": "accepted",
+      "status": "rejected",
       "attempts": [
         {
           "url": "https://www.rotowire.com/hockey/headlines/scott-wedgewood-news-defending-home-crease-monday-603654",
           "goalie": "Scott Wedgewood",
-          "reasons": [],
-          "sourcePublishedAt": "2026-12-14T10:43:39-08:00",
-          "observedAt": "2026-12-15T01:46:39.855526+00:00",
-          "v2Timing": "observed_after_v2_cutoff",
-          "accepted": true
+          "reasons": [
+            "observation_at_or_after_kickoff"
+          ]
         }
       ],
-      "reason": "explicit_pregame_report",
-      "resolvedGoalie": "Scott Wedgewood"
+      "reason": "no_eligible_article"
     },
     {
       "gameId": 2026020533,
@@ -93,7 +90,7 @@
           "goalie": "Jacob Markstrom",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T10:08:55-08:00",
-          "observedAt": "2026-12-15T01:46:40.513464+00:00",
+          "observedAt": "2026-12-15T02:11:33.201490+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -114,7 +111,7 @@
           "goalie": "Jesper Wallstedt",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T09:59:45-08:00",
-          "observedAt": "2026-12-15T01:46:40.732713+00:00",
+          "observedAt": "2026-12-15T02:11:33.439341+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -192,7 +189,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-14T11:22:33-08:00",
-          "observedAt": "2026-12-15T01:46:41.690499+00:00",
+          "observedAt": "2026-12-15T02:11:34.474134+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -204,20 +201,17 @@
       "goalie": "Karel Vejmelka",
       "cardStatus": "confirmed",
       "v2CutoffAt": "2026-12-15T01:15:00+00:00",
-      "status": "accepted",
+      "status": "rejected",
       "attempts": [
         {
           "url": "https://www.rotowire.com/hockey/headlines/karel-vejmelka-news-facing-avs-on-monday-603668",
           "goalie": "Karel Vejmelka",
-          "reasons": [],
-          "sourcePublishedAt": "2026-12-14T17:34:20-08:00",
-          "observedAt": "2026-12-15T01:46:41.889551+00:00",
-          "v2Timing": "published_after_v2_cutoff",
-          "accepted": true
+          "reasons": [
+            "observation_at_or_after_kickoff"
+          ]
         }
       ],
-      "reason": "explicit_pregame_report",
-      "resolvedGoalie": "Karel Vejmelka"
+      "reason": "no_eligible_article"
     },
     {
       "gameId": 2026020535,
@@ -235,7 +229,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-14T11:25:55-08:00",
-          "observedAt": "2026-12-15T01:46:42.092321+00:00",
+          "observedAt": "2026-12-15T02:11:34.968408+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -494,10 +488,7 @@
       "date": "2026-12-14",
       "gameId": 2026020534,
       "startTimeUTC": "2026-12-15T02:00:00Z",
-      "source": "https://www.rotowire.com/hockey/headlines/scott-wedgewood-news-defending-home-crease-monday-603654",
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Wedgewood will start Monday's home game against the Mammoth, Aarif Deen of Colorado Hockey Now reports.",
-      "sourcePublishedAt": "2026-12-14T18:43:39Z"
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
       "team": "COL",
@@ -1262,10 +1253,7 @@
       "date": "2026-12-14",
       "gameId": 2026020534,
       "startTimeUTC": "2026-12-15T02:00:00Z",
-      "source": "https://www.rotowire.com/hockey/headlines/karel-vejmelka-news-facing-avs-on-monday-603668",
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Vejmelka will defend the road net in Monday's clash against the Avalanche, per Catherine Bogart of the Mammoth's official site.",
-      "sourcePublishedAt": "2026-12-15T01:34:20Z"
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
       "team": "UTA",
