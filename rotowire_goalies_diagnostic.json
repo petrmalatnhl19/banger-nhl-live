@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-15T00:11:31.325660+00:00",
+  "checkedAt": "2026-12-15T00:46:51.029956+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
   "candidateCount": 108,
   "matchedCount": 104,
@@ -36,7 +36,7 @@
           "goalie": "Scott Wedgewood",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T10:43:39-08:00",
-          "observedAt": "2026-12-15T00:11:29.060887+00:00",
+          "observedAt": "2026-12-15T00:46:48.601131+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -56,7 +56,7 @@
           "url": "https://www.rotowire.com/hockey/headlines/devon-levi-news-tending-twine-against-montreal-603640",
           "goalie": "Devon Levi",
           "reasons": [
-            "article_modified_or_timezone_missing"
+            "observation_at_or_after_kickoff"
           ]
         }
       ],
@@ -93,7 +93,7 @@
           "goalie": "Jacob Markstrom",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T10:08:55-08:00",
-          "observedAt": "2026-12-15T00:11:29.866104+00:00",
+          "observedAt": "2026-12-15T00:46:49.383250+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -114,7 +114,7 @@
           "goalie": "Jesper Wallstedt",
           "reasons": [],
           "sourcePublishedAt": "2026-12-14T09:59:45-08:00",
-          "observedAt": "2026-12-15T00:11:30.089065+00:00",
+          "observedAt": "2026-12-15T00:46:49.670829+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -134,12 +134,8 @@
           "url": "https://www.rotowire.com/hockey/headlines/jakub-dobes-news-poised-to-start-monday-603638",
           "goalie": "Jakub Dobes",
           "reasons": [
-            "unsupported_or_mismatched_start_wording"
-          ],
-          "explicitWordingCandidate": false,
-          "sourcePublishedAt": "2026-12-14T07:58:39-08:00",
-          "observedAt": "2026-12-15T00:11:30.328991+00:00",
-          "v2Timing": "observed_after_v2_cutoff"
+            "observation_at_or_after_kickoff"
+          ]
         }
       ],
       "reason": "no_eligible_article"
@@ -196,7 +192,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-14T11:22:33-08:00",
-          "observedAt": "2026-12-15T00:11:31.044531+00:00",
+          "observedAt": "2026-12-15T00:46:50.758107+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -228,7 +224,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-14T11:25:55-08:00",
-          "observedAt": "2026-12-15T00:11:31.324360+00:00",
+          "observedAt": "2026-12-15T00:46:51.028218+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
