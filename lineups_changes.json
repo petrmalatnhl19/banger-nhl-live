@@ -320,29 +320,31 @@
       "basis": "Rozdíl dvou dostupných projekcí, nikoli potvrzená změna sestavy"
     },
     "flyers": {
-      "updatedAt": "2026-12-14T18:11:48.072342+00:00",
-      "previousPublishedAt": "2026-12-11T17:19:24.755000+00:00",
-      "publishedAt": "2026-12-14T17:53:42.571000+00:00",
-      "source": "https://www.nhl.com/news/florida-panthers-philadelphia-flyers-game-preview-december-14-2026",
+      "updatedAt": "2026-12-16T18:36:20.440984+00:00",
+      "previousPublishedAt": "2026-12-14T22:00:00+00:00",
+      "publishedAt": "2026-12-16T16:53:40.540000+00:00",
+      "source": "https://www.nhl.com/news/new-york-rangers-philadelphia-flyers-game-preview-december-16-2026",
       "events": [
         {
-          "type": "added",
+          "type": "moved",
           "player": "Simon Benoit",
+          "from": "Obrana 3",
+          "to": "Obrana 2"
+        },
+        {
+          "type": "moved",
+          "player": "Cam York",
+          "from": "Obrana 2",
           "to": "Obrana 3"
         },
         {
           "type": "added",
-          "player": "Oliver Bonk",
+          "player": "Nick Seeler",
           "to": "Obrana 3"
         },
         {
           "type": "removed",
-          "player": "Nick Seeler",
-          "from": "Obrana 3"
-        },
-        {
-          "type": "removed",
-          "player": "David Jiricek",
+          "player": "Oliver Bonk",
           "from": "Obrana 3"
         }
       ],

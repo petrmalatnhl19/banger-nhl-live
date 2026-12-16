@@ -3,7 +3,7 @@
   "teams": {
     "avalanche": {
       "team": "COL",
-      "rosterUpdatedAt": "2026-12-16T02:31:13.362368+00:00",
+      "rosterUpdatedAt": "2026-12-16T18:35:42.494591+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -31,7 +31,7 @@
     },
     "canadiens": {
       "team": "MTL",
-      "rosterUpdatedAt": "2026-12-16T02:31:15.050282+00:00",
+      "rosterUpdatedAt": "2026-12-16T18:35:43.930808+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -59,7 +59,7 @@
     },
     "canucks": {
       "team": "VAN",
-      "rosterUpdatedAt": "2026-12-16T02:31:16.873097+00:00",
+      "rosterUpdatedAt": "2026-12-16T18:35:47.835611+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -86,11 +86,11 @@
     },
     "lightning": {
       "team": "TBL",
-      "rosterUpdatedAt": "2026-12-16T02:31:16.627818+00:00",
+      "rosterUpdatedAt": "2026-12-16T18:35:46.755966+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
-      "validatedForwardLines": 2,
+      "validatedForwardLines": 1,
       "validatedDefensePairs": 3,
       "rejected": [
         {
@@ -124,6 +124,29 @@
               "reason": "not_in_current_roster",
               "inLocalCurrentRoster": false,
               "requiresIndependentGameEvidence": true
+            },
+            {
+              "name": "Jakob Pelletier",
+              "reason": "not_in_current_roster",
+              "inLocalCurrentRoster": false,
+              "requiresIndependentGameEvidence": true
+            }
+          ]
+        },
+        {
+          "group": "forwards",
+          "sourceLineNumber": 4,
+          "sourceLine": [
+            "Nick Abruzzese",
+            "Lucas Mercuri",
+            "Scott Sabourin"
+          ],
+          "unverifiedPlayers": [
+            {
+              "name": "Nick Abruzzese",
+              "reason": "not_in_current_roster",
+              "inLocalCurrentRoster": false,
+              "requiresIndependentGameEvidence": true
             }
           ]
         }
@@ -131,7 +154,7 @@
     },
     "red wings": {
       "team": "DET",
-      "rosterUpdatedAt": "2026-12-16T02:31:13.805569+00:00",
+      "rosterUpdatedAt": "2026-12-16T18:35:42.895633+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 3,
       "candidateDefensePairs": 4,
