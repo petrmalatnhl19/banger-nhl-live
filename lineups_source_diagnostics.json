@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T23:36:49.699500+00:00",
+  "generatedAt": "2026-12-16T00:11:45.868549+00:00",
   "teams": {
     "golden knights": {
       "team": "VGK",
@@ -317,7 +317,15 @@
       "publishedRosterVerification": "current_import",
       "publicationDecision": "accepted",
       "retainedPrevious": false,
-      "publishedSourceTimestamp": "2026-12-15T19:07:46.067000+00:00"
+      "publishedSourceTimestamp": "2026-12-15T19:07:46.067000+00:00",
+      "injuryEvidence": [
+        {
+          "player": "Kyle Capobianco",
+          "status": "reported_return",
+          "source": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-15-2026",
+          "publishedAt": "2026-12-16T00:03:00+00:00"
+        }
+      ]
     },
     "rangers": {
       "team": "NYR",
@@ -738,19 +746,18 @@
   },
   "injuryAudit": {
     "mode": "shadow_only",
-    "checkedAt": "2026-12-15T23:36:49.437935+00:00",
+    "checkedAt": "2026-12-16T00:11:45.413217+00:00",
     "sources": [
+      {
+        "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-16-2026",
+        "status": "unavailable",
+        "error": "publication timestamp missing"
+      },
       {
         "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-15-2026",
         "status": "checked",
-        "publishedAt": "2026-12-15T19:06:00+00:00",
-        "teamsWithEvidence": 0
-      },
-      {
-        "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-14-2026",
-        "status": "checked",
-        "publishedAt": "2026-12-15T05:38:00+00:00",
-        "teamsWithEvidence": 0
+        "publishedAt": "2026-12-16T00:03:00+00:00",
+        "teamsWithEvidence": 1
       }
     ]
   }
