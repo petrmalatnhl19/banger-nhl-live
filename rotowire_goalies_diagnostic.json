@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-16T02:07:16.885311+00:00",
+  "checkedAt": "2026-12-16T02:31:48.971384+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
   "candidateCount": 108,
   "matchedCount": 104,
@@ -99,12 +99,8 @@
           "url": "https://www.rotowire.com/hockey/headlines/jake-oettinger-news-set-to-start-tuesday-603718",
           "goalie": "Jake Oettinger",
           "reasons": [
-            "unsupported_or_mismatched_start_wording"
-          ],
-          "explicitWordingCandidate": false,
-          "sourcePublishedAt": "2026-12-15T09:42:24-08:00",
-          "observedAt": "2026-12-16T02:07:11.763182+00:00",
-          "v2Timing": "observed_after_v2_cutoff"
+            "observation_at_or_after_kickoff"
+          ]
         }
       ],
       "reason": "no_eligible_article"
@@ -382,12 +378,8 @@
           "url": "https://www.rotowire.com/hockey/headlines/logan-thompson-news-guarding-road-net-tuesday-603758",
           "goalie": "Logan Thompson",
           "reasons": [
-            "unsupported_or_mismatched_start_wording"
-          ],
-          "explicitWordingCandidate": true,
-          "sourcePublishedAt": "2026-12-15T14:05:52-08:00",
-          "observedAt": "2026-12-16T02:07:16.883484+00:00",
-          "v2Timing": "observed_after_v2_cutoff"
+            "observation_at_or_after_kickoff"
+          ]
         }
       ],
       "reason": "no_eligible_article"
