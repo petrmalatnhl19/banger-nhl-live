@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-16T01:42:21.610171+00:00",
+  "checkedAt": "2026-12-16T02:07:16.885311+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
   "candidateCount": 108,
   "matchedCount": 104,
@@ -103,8 +103,8 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-15T09:42:24-08:00",
-          "observedAt": "2026-12-16T01:42:15.874098+00:00",
-          "v2Timing": "observed_by_v2_cutoff"
+          "observedAt": "2026-12-16T02:07:11.763182+00:00",
+          "v2Timing": "observed_after_v2_cutoff"
         }
       ],
       "reason": "no_eligible_article"
@@ -213,12 +213,8 @@
           "url": "https://www.rotowire.com/hockey/headlines/ilya-sorokin-news-defending-crease-tuesday-603725",
           "goalie": "Ilya Sorokin",
           "reasons": [
-            "unsupported_or_mismatched_start_wording"
-          ],
-          "explicitWordingCandidate": true,
-          "sourcePublishedAt": "2026-12-15T09:58:03-08:00",
-          "observedAt": "2026-12-16T01:42:17.585318+00:00",
-          "v2Timing": "observed_after_v2_cutoff"
+            "observation_at_or_after_kickoff"
+          ]
         }
       ],
       "reason": "no_eligible_article"
@@ -350,12 +346,8 @@
           "url": "https://www.rotowire.com/hockey/headlines/sebastian-cossa-news-tending-twine-against-islanders-603764",
           "goalie": "Sebastian Cossa",
           "reasons": [
-            "unsupported_or_mismatched_start_wording"
-          ],
-          "explicitWordingCandidate": true,
-          "sourcePublishedAt": "2026-12-15T17:32:01-08:00",
-          "observedAt": "2026-12-16T01:42:20.949717+00:00",
-          "v2Timing": "published_after_v2_cutoff"
+            "observation_at_or_after_kickoff"
+          ]
         }
       ],
       "reason": "no_eligible_article"
@@ -394,8 +386,8 @@
           ],
           "explicitWordingCandidate": true,
           "sourcePublishedAt": "2026-12-15T14:05:52-08:00",
-          "observedAt": "2026-12-16T01:42:21.609243+00:00",
-          "v2Timing": "observed_by_v2_cutoff"
+          "observedAt": "2026-12-16T02:07:16.883484+00:00",
+          "v2Timing": "observed_after_v2_cutoff"
         }
       ],
       "reason": "no_eligible_article"
