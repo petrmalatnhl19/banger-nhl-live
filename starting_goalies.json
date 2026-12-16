@@ -1,245 +1,91 @@
 {
-  "date": "2026-12-15",
-  "updatedAt": "2026-12-15T23:36:59.942579+00:00",
+  "date": "2026-12-16",
+  "updatedAt": "2026-12-16T00:11:55.935386+00:00",
   "teams": {
-    "BOS": {
-      "name": "Jeremy Swayman",
-      "status": "confirmed",
-      "date": "2026-12-15",
-      "source": "https://www.rotowire.com/hockey/headlines/jeremy-swayman-news-set-for-rematch-with-florida-603711",
-      "goalieId": "8480280",
-      "sourcePublishedAt": "2026-12-15T17:07:04Z",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T17:21:40.885875+00:00",
-      "gameId": 2026020536,
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Swayman will guard the home net in Tuesday's clash against the Panthers, per Scott McLaughlin of WEEI."
-    },
-    "CAR": {
-      "name": "Pyotr Kochetkov",
-      "status": "confirmed",
-      "date": "2026-12-15",
-      "source": "https://www.rotowire.com/hockey/headlines/pyotr-kochetkov-news-set-to-duel-blue-jackets-603732",
-      "goalieId": "8481611",
-      "sourcePublishedAt": "2026-12-15T18:14:51Z",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T18:21:29.238245+00:00",
-      "gameId": 2026020541,
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Kochetkov will guard the road net in Tuesday's clash against the Blue Jackets, per Walt Ruff of the Hurricanes' official site."
-    },
-    "CBJ": {
-      "name": "Jet Greaves",
-      "status": "confirmed",
-      "date": "2026-12-15",
-      "source": "https://www.rotowire.com/hockey/headlines/jet-greaves-news-facing-defending-champs-603703",
-      "goalieId": "8482982",
-      "sourcePublishedAt": "2026-12-15T16:18:24Z",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T16:21:59.963656+00:00",
-      "gameId": 2026020541,
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Greaves will patrol the home crease in Tuesday's clash against the Hurricanes, per Aaron Portzline of The Athletic."
-    },
-    "CGY": {
-      "name": "Dustin Wolf",
-      "status": "confirmed",
-      "date": "2026-12-15",
-      "source": "https://www.rotowire.com/hockey/headlines/dustin-wolf-news-starting-in-buffalo-603713",
-      "goalieId": "8481692",
-      "sourcePublishedAt": "2026-12-15T17:17:14Z",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T17:21:40.885875+00:00",
-      "gameId": 2026020537,
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Wolf will defend the road net against the Sabres on Tuesday, according to Derek Wills of QR Calgary 770 AM."
-    },
-    "DAL": {
-      "name": "Jake Oettinger",
+    "ANA": {
+      "name": "Lukas Dostal",
       "status": "projected",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8479979",
+      "goalieId": "8480843",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T23:36:59.903489+00:00",
-      "gameId": 2026020546
+      "checkedAt": "2026-12-16T00:11:55.895445+00:00",
+      "gameId": 2026020549
     },
-    "DET": {
-      "name": "Michal Postava",
-      "status": "confirmed",
-      "date": "2026-12-15",
-      "source": "https://www.rotowire.com/hockey/headlines/michal-postava-news-set-to-battle-kings-603709",
-      "goalieId": "8485545",
-      "sourcePublishedAt": "2026-12-15T17:00:10Z",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T17:21:40.885875+00:00",
-      "gameId": 2026020538,
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Postava will defend the home net in Tuesday's clash against the Kings, per Red Wings' radio broadcaster Ken Kal."
-    },
-    "FLA": {
-      "name": "Jacob Markstrom",
-      "status": "confirmed",
-      "date": "2026-12-15",
-      "source": "https://www.rotowire.com/hockey/headlines/jacob-markstrom-news-expected-to-start-tuesday-603649",
-      "goalieId": "8474593",
-      "sourcePublishedAt": "2026-12-14T18:08:55Z",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T00:11:31.325660+00:00",
-      "gameId": 2026020536,
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Markstrom will defend the road net against Boston on Tuesday, according to George Richards of Florida Hockey Now."
-    },
-    "LAK": {
-      "name": "Darcy Kuemper",
+    "COL": {
+      "name": "Scott Wedgewood",
       "status": "projected",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8475311",
+      "goalieId": "8475809",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T23:36:59.903489+00:00",
-      "gameId": 2026020538
-    },
-    "MIN": {
-      "name": "Jesper Wallstedt",
-      "status": "confirmed",
-      "date": "2026-12-15",
-      "source": "https://www.rotowire.com/hockey/headlines/jesper-wallstedt-news-set-to-start-tuesday-603648",
-      "goalieId": "8482661",
-      "sourcePublishedAt": "2026-12-14T17:59:45Z",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T00:11:31.325660+00:00",
-      "gameId": 2026020544,
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Wallstedt will start Tuesday's home game against the Maple Leafs, Michael Russo of The Athletic reports."
-    },
-    "NJD": {
-      "name": "Connor Hellebuyck",
-      "status": "projected",
-      "date": "2026-12-15",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8476945",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T23:36:59.903489+00:00",
-      "gameId": 2026020539
-    },
-    "NSH": {
-      "name": "Juuse Saros",
-      "status": "confirmed",
-      "date": "2026-12-15",
-      "source": "https://www.rotowire.com/hockey/headlines/juuse-saros-news-tending-twine-tuesday-603712",
-      "goalieId": "8477424",
-      "sourcePublishedAt": "2026-12-15T17:12:49Z",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T17:21:40.885875+00:00",
-      "gameId": 2026020543,
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Saros will patrol the home crease against Seattle on Tuesday, per Brooks Bratten of the Predators' official site."
+      "checkedAt": "2026-12-16T00:11:55.895445+00:00",
+      "gameId": 2026020548
     },
     "NYI": {
-      "name": "Ilya Sorokin",
+      "name": "Semyon Varlamov",
       "status": "projected",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8478009",
+      "goalieId": "8473575",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T23:36:59.903489+00:00",
-      "gameId": 2026020545
+      "checkedAt": "2026-12-16T00:11:55.895445+00:00",
+      "gameId": 2026020548
     },
     "NYR": {
-      "name": "Joonas Korpisalo",
+      "name": "Dylan Garand",
       "status": "projected",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8476914",
+      "goalieId": "8482193",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T23:36:59.903489+00:00",
-      "gameId": 2026020539
+      "checkedAt": "2026-12-16T00:11:55.895445+00:00",
+      "gameId": 2026020547
     },
-    "STL": {
-      "name": "Joel Hofer",
-      "status": "confirmed",
-      "date": "2026-12-15",
-      "source": "https://www.rotowire.com/hockey/headlines/joel-hofer-news-battling-jets-on-tuesday-603742",
-      "goalieId": "8480981",
-      "sourcePublishedAt": "2026-12-15T18:40:30Z",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T18:56:51.129743+00:00",
-      "gameId": 2026020542,
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Hofer will patrol the home crease in Tuesday's clash against the Jets, per Lou Korac of The Hockey News."
-    },
-    "TBL": {
-      "name": "Andrei Vasilevskiy",
+    "PHI": {
+      "name": "Joseph Woll",
       "status": "projected",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8476883",
+      "goalieId": "8479361",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T23:36:59.903489+00:00",
-      "gameId": 2026020540
+      "checkedAt": "2026-12-16T00:11:55.895445+00:00",
+      "gameId": 2026020547
     },
-    "WSH": {
-      "name": "Logan Thompson",
+    "SJS": {
+      "name": "Yaroslav Askarov",
       "status": "projected",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8480313",
+      "goalieId": "8482137",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-15T23:36:59.903489+00:00",
-      "gameId": 2026020546
+      "checkedAt": "2026-12-16T00:11:55.895445+00:00",
+      "gameId": 2026020550
+    },
+    "VAN": {
+      "name": "Leevi Meriläinen",
+      "status": "projected",
+      "date": "2026-12-16",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8482447",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-16T00:11:55.895445+00:00",
+      "gameId": 2026020549
+    },
+    "VGK": {
+      "name": "Carter Hart",
+      "status": "projected",
+      "date": "2026-12-16",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8479394",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-16T00:11:55.895445+00:00",
+      "gameId": 2026020550
     }
   },
-  "conflicts": [
-    {
-      "date": "2026-12-15",
-      "gameId": 2026020544,
-      "team": "TOR",
-      "specialist": "Sergei Bobrovsky",
-      "nhl": "Anthony Stolarz",
-      "nhlSource": "https://www.nhl.com/news/toronto-maple-leafs-minnesota-wild-game-preview-december-15-2026"
-    },
-    {
-      "date": "2026-12-15",
-      "team": "BUF",
-      "gameId": 2026020537,
-      "reason": "cross_source_conflicting_goalies",
-      "previous": "Colten Ellis",
-      "rotowire": "Ukko-Pekka Luukkonen"
-    },
-    {
-      "date": "2026-12-15",
-      "team": "PIT",
-      "gameId": 2026020540,
-      "reason": "cross_source_conflicting_goalies",
-      "previous": "Sergei Murashov",
-      "rotowire": "Arturs Silovs"
-    },
-    {
-      "date": "2026-12-15",
-      "team": "SEA",
-      "gameId": 2026020543,
-      "reason": "cross_source_conflicting_goalies",
-      "previous": "Joey Daccord",
-      "rotowire": "Philipp Grubauer"
-    },
-    {
-      "date": "2026-12-15",
-      "team": "UTA",
-      "gameId": 2026020545,
-      "reason": "cross_source_conflicting_goalies",
-      "previous": "Karel Vejmelka",
-      "rotowire": "Sebastian Cossa"
-    },
-    {
-      "date": "2026-12-15",
-      "team": "WPG",
-      "gameId": 2026020542,
-      "reason": "cross_source_conflicting_goalies",
-      "previous": "Nico Daws",
-      "rotowire": "Stuart Skinner"
-    }
+  "conflicts": [],
+  "sourceErrors": [
+    "specialist [missing_current_date]: ValueError: Source does not show today's date"
   ],
-  "sourceErrors": [],
   "status": "partial"
 }

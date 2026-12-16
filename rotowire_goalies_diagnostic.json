@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-15T23:36:59.903489+00:00",
+  "checkedAt": "2026-12-16T00:11:55.895445+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
   "candidateCount": 108,
   "matchedCount": 104,
@@ -11,20 +11,17 @@
       "goalie": "Jeremy Swayman",
       "cardStatus": "confirmed",
       "v2CutoffAt": "2026-12-15T23:15:00+00:00",
-      "status": "accepted",
+      "status": "rejected",
       "attempts": [
         {
           "url": "https://www.rotowire.com/hockey/headlines/jeremy-swayman-news-set-for-rematch-with-florida-603711",
           "goalie": "Jeremy Swayman",
-          "reasons": [],
-          "sourcePublishedAt": "2026-12-15T09:07:04-08:00",
-          "observedAt": "2026-12-15T23:36:54.331035+00:00",
-          "v2Timing": "observed_after_v2_cutoff",
-          "accepted": true
+          "reasons": [
+            "observation_at_or_after_kickoff"
+          ]
         }
       ],
-      "reason": "explicit_pregame_report",
-      "resolvedGoalie": "Jeremy Swayman"
+      "reason": "no_eligible_article"
     },
     {
       "gameId": 2026020537,
@@ -42,20 +39,17 @@
       "goalie": "Pyotr Kochetkov",
       "cardStatus": "confirmed",
       "v2CutoffAt": "2026-12-15T23:15:00+00:00",
-      "status": "accepted",
+      "status": "rejected",
       "attempts": [
         {
           "url": "https://www.rotowire.com/hockey/headlines/pyotr-kochetkov-news-set-to-duel-blue-jackets-603732",
           "goalie": "Pyotr Kochetkov",
-          "reasons": [],
-          "sourcePublishedAt": "2026-12-15T10:14:51-08:00",
-          "observedAt": "2026-12-15T23:36:54.598345+00:00",
-          "v2Timing": "observed_after_v2_cutoff",
-          "accepted": true
+          "reasons": [
+            "observation_at_or_after_kickoff"
+          ]
         }
       ],
-      "reason": "explicit_pregame_report",
-      "resolvedGoalie": "Pyotr Kochetkov"
+      "reason": "no_eligible_article"
     },
     {
       "gameId": 2026020541,
@@ -69,7 +63,7 @@
           "url": "https://www.rotowire.com/hockey/headlines/jet-greaves-news-facing-defending-champs-603703",
           "goalie": "Jet Greaves",
           "reasons": [
-            "article_modified_or_timezone_missing"
+            "observation_at_or_after_kickoff"
           ]
         }
       ],
@@ -81,20 +75,17 @@
       "goalie": "Dustin Wolf",
       "cardStatus": "confirmed",
       "v2CutoffAt": "2026-12-15T23:15:00+00:00",
-      "status": "accepted",
+      "status": "rejected",
       "attempts": [
         {
           "url": "https://www.rotowire.com/hockey/headlines/dustin-wolf-news-starting-in-buffalo-603713",
           "goalie": "Dustin Wolf",
-          "reasons": [],
-          "sourcePublishedAt": "2026-12-15T09:17:14-08:00",
-          "observedAt": "2026-12-15T23:36:55.154316+00:00",
-          "v2Timing": "observed_after_v2_cutoff",
-          "accepted": true
+          "reasons": [
+            "observation_at_or_after_kickoff"
+          ]
         }
       ],
-      "reason": "explicit_pregame_report",
-      "resolvedGoalie": "Dustin Wolf"
+      "reason": "no_eligible_article"
     },
     {
       "gameId": 2026020546,
@@ -112,7 +103,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-15T09:42:24-08:00",
-          "observedAt": "2026-12-15T23:36:55.464165+00:00",
+          "observedAt": "2026-12-16T00:11:52.204112+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -141,8 +132,8 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-15T09:04:49-08:00",
-          "observedAt": "2026-12-15T23:36:55.991461+00:00",
-          "v2Timing": "observed_by_v2_cutoff"
+          "observedAt": "2026-12-16T00:11:52.810321+00:00",
+          "v2Timing": "observed_after_v2_cutoff"
         }
       ],
       "reason": "no_eligible_article"
@@ -154,16 +145,8 @@
       "cardStatus": "confirmed",
       "v2CutoffAt": "2026-12-15T23:15:00+00:00",
       "status": "rejected",
-      "attempts": [
-        {
-          "url": "https://www.rotowire.com/hockey/headlines/akira-schmid-news-falls-to-philly-in-shootout-603693",
-          "goalie": "Akira Schmid",
-          "reasons": [
-            "article_modified_or_timezone_missing"
-          ]
-        }
-      ],
-      "reason": "no_eligible_article"
+      "attempts": [],
+      "reason": "no_player_headline_link"
     },
     {
       "gameId": 2026020538,
@@ -181,8 +164,8 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-15T10:04:43-08:00",
-          "observedAt": "2026-12-15T23:36:56.537054+00:00",
-          "v2Timing": "observed_by_v2_cutoff"
+          "observedAt": "2026-12-16T00:11:53.081683+00:00",
+          "v2Timing": "observed_after_v2_cutoff"
         }
       ],
       "reason": "no_eligible_article"
@@ -209,7 +192,7 @@
           "url": "https://www.rotowire.com/hockey/headlines/connor-hellebuyck-news-between-pipes-tuesday-603761",
           "goalie": "Connor Hellebuyck",
           "reasons": [
-            "no_json_ld"
+            "observation_at_or_after_kickoff"
           ]
         }
       ],
@@ -228,7 +211,7 @@
           "goalie": "Juuse Saros",
           "reasons": [],
           "sourcePublishedAt": "2026-12-15T09:12:49-08:00",
-          "observedAt": "2026-12-15T23:36:57.292011+00:00",
+          "observedAt": "2026-12-16T00:11:53.636806+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -252,7 +235,7 @@
           ],
           "explicitWordingCandidate": true,
           "sourcePublishedAt": "2026-12-15T09:58:03-08:00",
-          "observedAt": "2026-12-15T23:36:57.609837+00:00",
+          "observedAt": "2026-12-16T00:11:53.952680+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -270,12 +253,8 @@
           "url": "https://www.rotowire.com/hockey/headlines/joonas-korpisalo-news-set-to-face-devils-603715",
           "goalie": "Joonas Korpisalo",
           "reasons": [
-            "unsupported_or_mismatched_start_wording"
-          ],
-          "explicitWordingCandidate": false,
-          "sourcePublishedAt": "2026-12-15T09:23:24-08:00",
-          "observedAt": "2026-12-15T23:36:57.876339+00:00",
-          "v2Timing": "observed_after_v2_cutoff"
+            "observation_at_or_after_kickoff"
+          ]
         }
       ],
       "reason": "no_eligible_article"
@@ -292,7 +271,7 @@
           "url": "https://www.rotowire.com/hockey/headlines/arturs-silovs-news-first-goalie-off-tuesday-603699",
           "goalie": "Arturs Silovs",
           "reasons": [
-            "article_modified_or_timezone_missing"
+            "observation_at_or_after_kickoff"
           ]
         }
       ],
@@ -314,7 +293,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-15T09:59:53-08:00",
-          "observedAt": "2026-12-15T23:36:58.485405+00:00",
+          "observedAt": "2026-12-16T00:11:54.687799+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -333,7 +312,7 @@
           "goalie": "Joel Hofer",
           "reasons": [],
           "sourcePublishedAt": "2026-12-15T10:40:30-08:00",
-          "observedAt": "2026-12-15T23:36:58.780007+00:00",
+          "observedAt": "2026-12-16T00:11:54.971635+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -353,12 +332,8 @@
           "url": "https://www.rotowire.com/hockey/headlines/andrei-vasilevskiy-news-tending-twine-in-pittsburgh-603760",
           "goalie": "Andrei Vasilevskiy",
           "reasons": [
-            "unsupported_or_mismatched_start_wording"
-          ],
-          "explicitWordingCandidate": true,
-          "sourcePublishedAt": "2026-12-15T15:32:53-08:00",
-          "observedAt": "2026-12-15T23:36:59.066874+00:00",
-          "v2Timing": "published_after_v2_cutoff"
+            "observation_at_or_after_kickoff"
+          ]
         }
       ],
       "reason": "no_eligible_article"
@@ -379,7 +354,7 @@
           ],
           "explicitWordingCandidate": true,
           "sourcePublishedAt": "2026-12-15T10:10:55-08:00",
-          "observedAt": "2026-12-15T23:36:59.350717+00:00",
+          "observedAt": "2026-12-16T00:11:55.433548+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -411,7 +386,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-15T09:56:26-08:00",
-          "observedAt": "2026-12-15T23:36:59.615468+00:00",
+          "observedAt": "2026-12-16T00:11:55.672074+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -433,7 +408,7 @@
           ],
           "explicitWordingCandidate": true,
           "sourcePublishedAt": "2026-12-15T14:05:52-08:00",
-          "observedAt": "2026-12-15T23:36:59.902296+00:00",
+          "observedAt": "2026-12-16T00:11:55.894242+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -483,10 +458,7 @@
       "date": "2026-12-15",
       "gameId": 2026020536,
       "startTimeUTC": "2026-12-16T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/headlines/jeremy-swayman-news-set-for-rematch-with-florida-603711",
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Swayman will guard the home net in Tuesday's clash against the Panthers, per Scott McLaughlin of WEEI.",
-      "sourcePublishedAt": "2026-12-15T17:07:04Z"
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
       "team": "BOS",
@@ -563,10 +535,7 @@
       "date": "2026-12-15",
       "gameId": 2026020541,
       "startTimeUTC": "2026-12-16T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/headlines/pyotr-kochetkov-news-set-to-duel-blue-jackets-603732",
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Kochetkov will guard the road net in Tuesday's clash against the Blue Jackets, per Walt Ruff of the Hurricanes' official site.",
-      "sourcePublishedAt": "2026-12-15T18:14:51Z"
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
       "team": "CAR",
@@ -654,10 +623,7 @@
       "date": "2026-12-15",
       "gameId": 2026020537,
       "startTimeUTC": "2026-12-16T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/headlines/dustin-wolf-news-starting-in-buffalo-603713",
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Wolf will defend the road net against the Sabres on Tuesday, according to Derek Wills of QR Calgary 770 AM.",
-      "sourcePublishedAt": "2026-12-15T17:17:14Z"
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
       "team": "CGY",

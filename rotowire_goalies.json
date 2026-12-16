@@ -1,77 +1,8 @@
 {
-  "updatedAt": "2026-12-15T23:36:59.942579+00:00",
+  "updatedAt": "2026-12-16T00:11:55.935386+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-  "goalieCount": 104,
+  "goalieCount": 94,
   "games": [
-    {
-      "team": "BOS",
-      "goalie": "Jeremy Swayman",
-      "opponent": "FLA",
-      "venue": "home",
-      "status": "confirmed",
-      "date": "2026-12-15",
-      "gameId": 2026020536,
-      "startTimeUTC": "2026-12-16T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/headlines/jeremy-swayman-news-set-for-rematch-with-florida-603711",
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Swayman will guard the home net in Tuesday's clash against the Panthers, per Scott McLaughlin of WEEI.",
-      "sourcePublishedAt": "2026-12-15T17:07:04Z",
-      "goalieId": "8480280"
-    },
-    {
-      "team": "BUF",
-      "goalie": "Ukko-Pekka Luukkonen",
-      "opponent": "CGY",
-      "venue": "home",
-      "status": "projected",
-      "date": "2026-12-15",
-      "gameId": 2026020537,
-      "startTimeUTC": "2026-12-16T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8480045"
-    },
-    {
-      "team": "CAR",
-      "goalie": "Pyotr Kochetkov",
-      "opponent": "CBJ",
-      "venue": "away",
-      "status": "confirmed",
-      "date": "2026-12-15",
-      "gameId": 2026020541,
-      "startTimeUTC": "2026-12-16T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/headlines/pyotr-kochetkov-news-set-to-duel-blue-jackets-603732",
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Kochetkov will guard the road net in Tuesday's clash against the Blue Jackets, per Walt Ruff of the Hurricanes' official site.",
-      "sourcePublishedAt": "2026-12-15T18:14:51Z",
-      "goalieId": "8481611"
-    },
-    {
-      "team": "CBJ",
-      "goalie": "Jet Greaves",
-      "opponent": "CAR",
-      "venue": "home",
-      "status": "projected",
-      "date": "2026-12-15",
-      "gameId": 2026020541,
-      "startTimeUTC": "2026-12-16T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8482982"
-    },
-    {
-      "team": "CGY",
-      "goalie": "Dustin Wolf",
-      "opponent": "BUF",
-      "venue": "away",
-      "status": "confirmed",
-      "date": "2026-12-15",
-      "gameId": 2026020537,
-      "startTimeUTC": "2026-12-16T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/headlines/dustin-wolf-news-starting-in-buffalo-603713",
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Wolf will defend the road net against the Sabres on Tuesday, according to Derek Wills of QR Calgary 770 AM.",
-      "sourcePublishedAt": "2026-12-15T17:17:14Z",
-      "goalieId": "8481692"
-    },
     {
       "team": "DAL",
       "goalie": "Jake Oettinger",
@@ -97,18 +28,6 @@
       "goalieId": "8485545"
     },
     {
-      "team": "FLA",
-      "goalie": "Jacob Markstrom",
-      "opponent": "BOS",
-      "venue": "away",
-      "status": "projected",
-      "date": "2026-12-15",
-      "gameId": 2026020536,
-      "startTimeUTC": "2026-12-16T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8474593"
-    },
-    {
       "team": "LAK",
       "goalie": "Darcy Kuemper",
       "opponent": "DET",
@@ -131,18 +50,6 @@
       "startTimeUTC": "2026-12-16T01:00:00Z",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8482661"
-    },
-    {
-      "team": "NJD",
-      "goalie": "Connor Hellebuyck",
-      "opponent": "NYR",
-      "venue": "home",
-      "status": "projected",
-      "date": "2026-12-15",
-      "gameId": 2026020539,
-      "startTimeUTC": "2026-12-16T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8476945"
     },
     {
       "team": "NSH",
@@ -172,30 +79,6 @@
       "goalieId": "8478009"
     },
     {
-      "team": "NYR",
-      "goalie": "Joonas Korpisalo",
-      "opponent": "NJD",
-      "venue": "away",
-      "status": "projected",
-      "date": "2026-12-15",
-      "gameId": 2026020539,
-      "startTimeUTC": "2026-12-16T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8476914"
-    },
-    {
-      "team": "PIT",
-      "goalie": "Arturs Silovs",
-      "opponent": "TBL",
-      "venue": "home",
-      "status": "projected",
-      "date": "2026-12-15",
-      "gameId": 2026020540,
-      "startTimeUTC": "2026-12-16T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8481668"
-    },
-    {
       "team": "SEA",
       "goalie": "Philipp Grubauer",
       "opponent": "NSH",
@@ -221,18 +104,6 @@
       "confirmationEvidence": "Hofer will patrol the home crease in Tuesday's clash against the Jets, per Lou Korac of The Hockey News.",
       "sourcePublishedAt": "2026-12-15T18:40:30Z",
       "goalieId": "8480981"
-    },
-    {
-      "team": "TBL",
-      "goalie": "Andrei Vasilevskiy",
-      "opponent": "PIT",
-      "venue": "away",
-      "status": "projected",
-      "date": "2026-12-15",
-      "gameId": 2026020540,
-      "startTimeUTC": "2026-12-16T00:00:00Z",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8476883"
     },
     {
       "team": "TOR",
