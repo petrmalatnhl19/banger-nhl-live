@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-16T00:37:05.066137+00:00",
+  "checkedAt": "2026-12-16T01:06:56.451520+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
   "candidateCount": 108,
   "matchedCount": 104,
@@ -103,7 +103,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-15T09:42:24-08:00",
-          "observedAt": "2026-12-16T00:37:00.859625+00:00",
+          "observedAt": "2026-12-16T01:06:52.813728+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -189,20 +189,17 @@
       "goalie": "Juuse Saros",
       "cardStatus": "confirmed",
       "v2CutoffAt": "2026-12-16T00:15:00+00:00",
-      "status": "accepted",
+      "status": "rejected",
       "attempts": [
         {
           "url": "https://www.rotowire.com/hockey/headlines/juuse-saros-news-tending-twine-tuesday-603712",
           "goalie": "Juuse Saros",
-          "reasons": [],
-          "sourcePublishedAt": "2026-12-15T09:12:49-08:00",
-          "observedAt": "2026-12-16T00:37:02.101381+00:00",
-          "v2Timing": "observed_after_v2_cutoff",
-          "accepted": true
+          "reasons": [
+            "observation_at_or_after_kickoff"
+          ]
         }
       ],
-      "reason": "explicit_pregame_report",
-      "resolvedGoalie": "Juuse Saros"
+      "reason": "no_eligible_article"
     },
     {
       "gameId": 2026020545,
@@ -220,7 +217,7 @@
           ],
           "explicitWordingCandidate": true,
           "sourcePublishedAt": "2026-12-15T09:58:03-08:00",
-          "observedAt": "2026-12-16T00:37:02.648777+00:00",
+          "observedAt": "2026-12-16T01:06:54.253521+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -274,12 +271,8 @@
           "url": "https://www.rotowire.com/hockey/headlines/philipp-grubauer-news-leaves-ice-first-tuesday-603726",
           "goalie": "Philipp Grubauer",
           "reasons": [
-            "unsupported_or_mismatched_start_wording"
-          ],
-          "explicitWordingCandidate": false,
-          "sourcePublishedAt": "2026-12-15T09:59:53-08:00",
-          "observedAt": "2026-12-16T00:37:03.596584+00:00",
-          "v2Timing": "observed_after_v2_cutoff"
+            "observation_at_or_after_kickoff"
+          ]
         }
       ],
       "reason": "no_eligible_article"
@@ -290,20 +283,17 @@
       "goalie": "Joel Hofer",
       "cardStatus": "confirmed",
       "v2CutoffAt": "2026-12-16T00:15:00+00:00",
-      "status": "accepted",
+      "status": "rejected",
       "attempts": [
         {
           "url": "https://www.rotowire.com/hockey/headlines/joel-hofer-news-battling-jets-on-tuesday-603742",
           "goalie": "Joel Hofer",
-          "reasons": [],
-          "sourcePublishedAt": "2026-12-15T10:40:30-08:00",
-          "observedAt": "2026-12-16T00:37:03.895869+00:00",
-          "v2Timing": "observed_after_v2_cutoff",
-          "accepted": true
+          "reasons": [
+            "observation_at_or_after_kickoff"
+          ]
         }
       ],
-      "reason": "explicit_pregame_report",
-      "resolvedGoalie": "Joel Hofer"
+      "reason": "no_eligible_article"
     },
     {
       "gameId": 2026020540,
@@ -335,12 +325,8 @@
           "url": "https://www.rotowire.com/hockey/headlines/anthony-stolarz-news-in-goal-tuesday-603729",
           "goalie": "Anthony Stolarz",
           "reasons": [
-            "unsupported_or_mismatched_start_wording"
-          ],
-          "explicitWordingCandidate": true,
-          "sourcePublishedAt": "2026-12-15T10:10:55-08:00",
-          "observedAt": "2026-12-16T00:37:04.473024+00:00",
-          "v2Timing": "observed_after_v2_cutoff"
+            "observation_at_or_after_kickoff"
+          ]
         }
       ],
       "reason": "no_eligible_article"
@@ -367,12 +353,8 @@
           "url": "https://www.rotowire.com/hockey/headlines/stuart-skinner-news-set-to-start-versus-blues-603723",
           "goalie": "Stuart Skinner",
           "reasons": [
-            "unsupported_or_mismatched_start_wording"
-          ],
-          "explicitWordingCandidate": false,
-          "sourcePublishedAt": "2026-12-15T09:56:26-08:00",
-          "observedAt": "2026-12-16T00:37:04.760536+00:00",
-          "v2Timing": "observed_after_v2_cutoff"
+            "observation_at_or_after_kickoff"
+          ]
         }
       ],
       "reason": "no_eligible_article"
@@ -393,7 +375,7 @@
           ],
           "explicitWordingCandidate": true,
           "sourcePublishedAt": "2026-12-15T14:05:52-08:00",
-          "observedAt": "2026-12-16T00:37:05.064940+00:00",
+          "observedAt": "2026-12-16T01:06:56.450434+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -971,10 +953,7 @@
       "date": "2026-12-15",
       "gameId": 2026020543,
       "startTimeUTC": "2026-12-16T01:00:00Z",
-      "source": "https://www.rotowire.com/hockey/headlines/juuse-saros-news-tending-twine-tuesday-603712",
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Saros will patrol the home crease against Seattle on Tuesday, per Brooks Bratten of the Predators' official site.",
-      "sourcePublishedAt": "2026-12-15T17:12:49Z"
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
       "team": "NSH",
@@ -1260,10 +1239,7 @@
       "date": "2026-12-15",
       "gameId": 2026020542,
       "startTimeUTC": "2026-12-16T01:00:00Z",
-      "source": "https://www.rotowire.com/hockey/headlines/joel-hofer-news-battling-jets-on-tuesday-603742",
-      "confirmationBasis": "explicit_pregame_report",
-      "confirmationEvidence": "Hofer will patrol the home crease in Tuesday's clash against the Jets, per Lou Korac of The Hockey News.",
-      "sourcePublishedAt": "2026-12-15T18:40:30Z"
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams"
     },
     {
       "team": "STL",
