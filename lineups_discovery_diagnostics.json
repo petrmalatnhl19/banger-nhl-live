@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-16T02:31:35.449240+00:00",
-  "checked": 24,
-  "articlesFound": 0,
+  "generatedAt": "2026-12-16T18:36:11.746670+00:00",
+  "checked": 23,
+  "articlesFound": 1,
   "errors": [],
   "fixtures": [
     {
@@ -138,13 +138,12 @@
     },
     {
       "url": "https://www.nhl.com/news/new-york-rangers-philadelphia-flyers-game-preview-december-16-2026",
-      "result": "no_complete_projection",
-      "teams": []
-    },
-    {
-      "url": "https://www.nhl.com/news/philadelphia-flyers-new-york-rangers-game-preview-december-16-2026",
-      "result": "no_complete_projection",
-      "teams": []
+      "result": "parsed",
+      "teams": [
+        "rangers",
+        "flyers"
+      ],
+      "coversBothTeams": true
     },
     {
       "url": "https://www.nhl.com/news/san-jose-sharks-vegas-golden-knights-game-preview-december-16-2026",
@@ -207,42 +206,42 @@
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/anaheim-ducks-minnesota-wild-game-preview-december-18-2026",
+      "url": "https://www.nhl.com/news/montreal-canadiens-buffalo-sabres-game-preview-december-18-2026",
       "result": "no_complete_projection",
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/minnesota-wild-anaheim-ducks-game-preview-december-18-2026",
+      "url": "https://www.nhl.com/news/buffalo-sabres-montreal-canadiens-game-preview-december-18-2026",
       "result": "no_complete_projection",
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/carolina-hurricanes-colorado-avalanche-game-preview-december-18-2026",
+      "url": "https://www.nhl.com/news/new-york-islanders-vegas-golden-knights-game-preview-december-18-2026",
       "result": "no_complete_projection",
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/colorado-avalanche-carolina-hurricanes-game-preview-december-18-2026",
+      "url": "https://www.nhl.com/news/vegas-golden-knights-new-york-islanders-game-preview-december-18-2026",
       "result": "no_complete_projection",
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/chicago-blackhawks-ottawa-senators-game-preview-december-18-2026",
+      "url": "https://www.nhl.com/news/nashville-predators-new-york-rangers-game-preview-december-18-2026",
       "result": "no_complete_projection",
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/ottawa-senators-chicago-blackhawks-game-preview-december-18-2026",
+      "url": "https://www.nhl.com/news/new-york-rangers-nashville-predators-game-preview-december-18-2026",
       "result": "no_complete_projection",
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/detroit-red-wings-philadelphia-flyers-game-preview-december-18-2026",
+      "url": "https://www.nhl.com/news/seattle-kraken-pittsburgh-penguins-game-preview-december-18-2026",
       "result": "no_complete_projection",
       "teams": []
     },
     {
-      "url": "https://www.nhl.com/news/philadelphia-flyers-detroit-red-wings-game-preview-december-18-2026",
+      "url": "https://www.nhl.com/news/pittsburgh-penguins-seattle-kraken-game-preview-december-18-2026",
       "result": "no_complete_projection",
       "teams": []
     }
@@ -251,11 +250,11 @@
   "fixturesSelected": 12,
   "fixturesDeferred": 8,
   "rotation": {
-    "window": 1997098,
+    "window": 1997162,
     "fixed": 8,
     "rotating": 4,
     "remainingPool": 12,
-    "rotationStart": 4
+    "rotationStart": 8
   },
   "selectedFixtures": [
     {
@@ -300,23 +299,23 @@
     },
     {
       "date": "2026-12-18",
-      "away": "ANA",
-      "home": "MIN"
+      "away": "MTL",
+      "home": "BUF"
     },
     {
       "date": "2026-12-18",
-      "away": "CAR",
-      "home": "COL"
+      "away": "NYI",
+      "home": "VGK"
     },
     {
       "date": "2026-12-18",
-      "away": "CHI",
-      "home": "OTT"
+      "away": "NSH",
+      "home": "NYR"
     },
     {
       "date": "2026-12-18",
-      "away": "DET",
-      "home": "PHI"
+      "away": "SEA",
+      "home": "PIT"
     }
   ]
 }

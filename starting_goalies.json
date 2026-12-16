@@ -1,35 +1,25 @@
 {
   "date": "2026-12-16",
-  "updatedAt": "2026-12-16T02:31:49.009883+00:00",
+  "updatedAt": "2026-12-16T18:36:25.678776+00:00",
   "teams": {
     "ANA": {
-      "name": "Lukas Dostal",
+      "name": "Ville Husso",
       "status": "projected",
       "date": "2026-12-16",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8480843",
+      "goalieId": "8478024",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-16T02:31:48.971384+00:00",
+      "checkedAt": "2026-12-16T18:36:25.624947+00:00",
       "gameId": 2026020549
     },
     "COL": {
-      "name": "Scott Wedgewood",
+      "name": "Ilya Nabokov",
       "status": "projected",
       "date": "2026-12-16",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8475809",
+      "goalieId": "8484996",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-16T02:31:48.971384+00:00",
-      "gameId": 2026020548
-    },
-    "NYI": {
-      "name": "Semyon Varlamov",
-      "status": "projected",
-      "date": "2026-12-16",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8473575",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-16T02:31:48.971384+00:00",
+      "checkedAt": "2026-12-16T18:36:25.624947+00:00",
       "gameId": 2026020548
     },
     "NYR": {
@@ -39,7 +29,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8482193",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-16T02:31:48.971384+00:00",
+      "checkedAt": "2026-12-16T18:36:25.624947+00:00",
       "gameId": 2026020547
     },
     "PHI": {
@@ -49,7 +39,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8479361",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-16T02:31:48.971384+00:00",
+      "checkedAt": "2026-12-16T18:36:25.624947+00:00",
       "gameId": 2026020547
     },
     "SJS": {
@@ -59,33 +49,36 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8482137",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-16T02:31:48.971384+00:00",
-      "gameId": 2026020550
-    },
-    "VAN": {
-      "name": "Leevi Meriläinen",
-      "status": "projected",
-      "date": "2026-12-16",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8482447",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-16T02:31:48.971384+00:00",
-      "gameId": 2026020549
-    },
-    "VGK": {
-      "name": "Carter Hart",
-      "status": "projected",
-      "date": "2026-12-16",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8479394",
-      "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-16T02:31:48.971384+00:00",
+      "checkedAt": "2026-12-16T18:36:25.624947+00:00",
       "gameId": 2026020550
     }
   },
-  "conflicts": [],
-  "sourceErrors": [
-    "specialist [missing_current_date]: ValueError: Source does not show today's date"
+  "conflicts": [
+    {
+      "date": "2026-12-16",
+      "team": "NYI",
+      "gameId": 2026020548,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Ilya Sorokin",
+      "rotowire": "Semyon Varlamov"
+    },
+    {
+      "date": "2026-12-16",
+      "team": "VAN",
+      "gameId": 2026020549,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Kevin Lankinen",
+      "rotowire": "Leevi Meriläinen"
+    },
+    {
+      "date": "2026-12-16",
+      "team": "VGK",
+      "gameId": 2026020550,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Adin Hill",
+      "rotowire": "Carter Hart"
+    }
   ],
+  "sourceErrors": [],
   "status": "partial"
 }
