@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T01:06:48.087121+00:00",
+  "generatedAt": "2026-12-16T01:42:09.266177+00:00",
   "teams": {
     "golden knights": {
       "team": "VGK",
@@ -307,23 +307,19 @@
       "candidatePublishedAt": "2026-12-15T19:07:46.067000+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
-      "rosterValidation": "passed",
-      "roleMismatches": [],
-      "rejectedLines": [],
-      "rejectedPlayerReasons": [],
-      "validatedForwardLines": 4,
-      "validatedDefensePairs": 3,
-      "accepted": true,
-      "publishedRosterVerification": "current_import",
-      "publicationDecision": "accepted",
-      "retainedPrevious": false,
+      "rosterValidation": "roster_api_unavailable",
+      "error": "HTTP Error 409: Conflict",
+      "accepted": false,
+      "publishedRosterVerification": "previous_import",
+      "publicationDecision": "candidate_unavailable",
+      "retainedPrevious": true,
       "publishedSourceTimestamp": "2026-12-15T19:07:46.067000+00:00",
       "injuryEvidence": [
         {
           "player": "Kyle Capobianco",
           "status": "reported_return",
           "source": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-15-2026",
-          "publishedAt": "2026-12-16T00:41:00+00:00"
+          "publishedAt": "2026-12-16T01:07:00+00:00"
         }
       ]
     },
@@ -746,7 +742,7 @@
   },
   "injuryAudit": {
     "mode": "shadow_only",
-    "checkedAt": "2026-12-16T01:06:47.538868+00:00",
+    "checkedAt": "2026-12-16T01:42:08.616288+00:00",
     "sources": [
       {
         "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-16-2026",
@@ -756,7 +752,7 @@
       {
         "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-15-2026",
         "status": "checked",
-        "publishedAt": "2026-12-16T00:41:00+00:00",
+        "publishedAt": "2026-12-16T01:07:00+00:00",
         "teamsWithEvidence": 1
       }
     ]
