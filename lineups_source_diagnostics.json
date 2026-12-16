@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T01:42:09.266177+00:00",
+  "generatedAt": "2026-12-16T02:07:05.828380+00:00",
   "teams": {
     "golden knights": {
       "team": "VGK",
@@ -307,12 +307,16 @@
       "candidatePublishedAt": "2026-12-15T19:07:46.067000+00:00",
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
-      "rosterValidation": "roster_api_unavailable",
-      "error": "HTTP Error 409: Conflict",
-      "accepted": false,
-      "publishedRosterVerification": "previous_import",
-      "publicationDecision": "candidate_unavailable",
-      "retainedPrevious": true,
+      "rosterValidation": "passed",
+      "roleMismatches": [],
+      "rejectedLines": [],
+      "rejectedPlayerReasons": [],
+      "validatedForwardLines": 4,
+      "validatedDefensePairs": 3,
+      "accepted": true,
+      "publishedRosterVerification": "current_import",
+      "publicationDecision": "accepted",
+      "retainedPrevious": false,
       "publishedSourceTimestamp": "2026-12-15T19:07:46.067000+00:00",
       "injuryEvidence": [
         {
@@ -742,7 +746,7 @@
   },
   "injuryAudit": {
     "mode": "shadow_only",
-    "checkedAt": "2026-12-16T01:42:08.616288+00:00",
+    "checkedAt": "2026-12-16T02:07:05.208154+00:00",
     "sources": [
       {
         "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-16-2026",
