@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-16T00:11:55.895445+00:00",
+  "checkedAt": "2026-12-16T00:37:05.066137+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
   "candidateCount": 108,
   "matchedCount": 104,
@@ -103,7 +103,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-15T09:42:24-08:00",
-          "observedAt": "2026-12-16T00:11:52.204112+00:00",
+          "observedAt": "2026-12-16T00:37:00.859625+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -121,19 +121,8 @@
           "url": "https://www.rotowire.com/hockey/headlines/michal-postava-news-set-to-battle-kings-603709",
           "goalie": "Michal Postava",
           "reasons": [
-            "article_modified_or_timezone_missing"
+            "observation_at_or_after_kickoff"
           ]
-        },
-        {
-          "url": "https://www.rotowire.com/hockey/headlines/john-gibson-injury-deemed-day-to-day-603710",
-          "goalie": "John Gibson",
-          "reasons": [
-            "unsupported_or_mismatched_start_wording"
-          ],
-          "explicitWordingCandidate": false,
-          "sourcePublishedAt": "2026-12-15T09:04:49-08:00",
-          "observedAt": "2026-12-16T00:11:52.810321+00:00",
-          "v2Timing": "observed_after_v2_cutoff"
         }
       ],
       "reason": "no_eligible_article"
@@ -160,12 +149,8 @@
           "url": "https://www.rotowire.com/hockey/headlines/darcy-kuemper-news-slated-to-start-tuesday-603727",
           "goalie": "Darcy Kuemper",
           "reasons": [
-            "unsupported_or_mismatched_start_wording"
-          ],
-          "explicitWordingCandidate": false,
-          "sourcePublishedAt": "2026-12-15T10:04:43-08:00",
-          "observedAt": "2026-12-16T00:11:53.081683+00:00",
-          "v2Timing": "observed_after_v2_cutoff"
+            "observation_at_or_after_kickoff"
+          ]
         }
       ],
       "reason": "no_eligible_article"
@@ -211,8 +196,8 @@
           "goalie": "Juuse Saros",
           "reasons": [],
           "sourcePublishedAt": "2026-12-15T09:12:49-08:00",
-          "observedAt": "2026-12-16T00:11:53.636806+00:00",
-          "v2Timing": "observed_by_v2_cutoff",
+          "observedAt": "2026-12-16T00:37:02.101381+00:00",
+          "v2Timing": "observed_after_v2_cutoff",
           "accepted": true
         }
       ],
@@ -235,7 +220,7 @@
           ],
           "explicitWordingCandidate": true,
           "sourcePublishedAt": "2026-12-15T09:58:03-08:00",
-          "observedAt": "2026-12-16T00:11:53.952680+00:00",
+          "observedAt": "2026-12-16T00:37:02.648777+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -293,8 +278,8 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-15T09:59:53-08:00",
-          "observedAt": "2026-12-16T00:11:54.687799+00:00",
-          "v2Timing": "observed_by_v2_cutoff"
+          "observedAt": "2026-12-16T00:37:03.596584+00:00",
+          "v2Timing": "observed_after_v2_cutoff"
         }
       ],
       "reason": "no_eligible_article"
@@ -312,8 +297,8 @@
           "goalie": "Joel Hofer",
           "reasons": [],
           "sourcePublishedAt": "2026-12-15T10:40:30-08:00",
-          "observedAt": "2026-12-16T00:11:54.971635+00:00",
-          "v2Timing": "observed_by_v2_cutoff",
+          "observedAt": "2026-12-16T00:37:03.895869+00:00",
+          "v2Timing": "observed_after_v2_cutoff",
           "accepted": true
         }
       ],
@@ -354,8 +339,8 @@
           ],
           "explicitWordingCandidate": true,
           "sourcePublishedAt": "2026-12-15T10:10:55-08:00",
-          "observedAt": "2026-12-16T00:11:55.433548+00:00",
-          "v2Timing": "observed_by_v2_cutoff"
+          "observedAt": "2026-12-16T00:37:04.473024+00:00",
+          "v2Timing": "observed_after_v2_cutoff"
         }
       ],
       "reason": "no_eligible_article"
@@ -386,8 +371,8 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-15T09:56:26-08:00",
-          "observedAt": "2026-12-16T00:11:55.672074+00:00",
-          "v2Timing": "observed_by_v2_cutoff"
+          "observedAt": "2026-12-16T00:37:04.760536+00:00",
+          "v2Timing": "observed_after_v2_cutoff"
         }
       ],
       "reason": "no_eligible_article"
@@ -408,7 +393,7 @@
           ],
           "explicitWordingCandidate": true,
           "sourcePublishedAt": "2026-12-15T14:05:52-08:00",
-          "observedAt": "2026-12-16T00:11:55.894242+00:00",
+          "observedAt": "2026-12-16T00:37:05.064940+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
