@@ -1,82 +1,176 @@
 {
-  "date": "2026-12-16",
-  "updatedAt": "2026-12-16T18:36:25.678776+00:00",
+  "date": "2026-12-17",
+  "updatedAt": "2026-12-17T20:45:19.520398+00:00",
   "teams": {
-    "ANA": {
-      "name": "Ville Husso",
-      "status": "projected",
-      "date": "2026-12-16",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8478024",
+    "BOS": {
+      "name": "Jeremy Swayman",
+      "status": "confirmed",
+      "date": "2026-12-17",
+      "source": "https://www.rotowire.com/hockey/headlines/jeremy-swayman-news-between-pipes-thursday-603964",
+      "goalieId": "8480280",
+      "sourcePublishedAt": "2026-12-17T16:01:07Z",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-16T18:36:25.624947+00:00",
-      "gameId": 2026020549
+      "checkedAt": "2026-12-17T20:45:19.472037+00:00",
+      "gameId": 2026020551,
+      "confirmationBasis": "explicit_pregame_report",
+      "confirmationEvidence": "Swayman will start Thursday's home game against the Blues, Scott McLaughlin of WEEI reports."
     },
-    "COL": {
-      "name": "Ilya Nabokov",
+    "CAR": {
+      "name": "Brandon Bussi",
       "status": "projected",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8484996",
+      "goalieId": "8483548",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-16T18:36:25.624947+00:00",
-      "gameId": 2026020548
+      "checkedAt": "2026-12-17T20:45:19.472037+00:00",
+      "gameId": 2026020558
     },
-    "NYR": {
-      "name": "Dylan Garand",
-      "status": "projected",
-      "date": "2026-12-16",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8482193",
+    "CBJ": {
+      "name": "Cam Talbot",
+      "status": "confirmed",
+      "date": "2026-12-17",
+      "source": "https://www.rotowire.com/hockey/headlines/cam-talbot-news-battling-kraken-on-thursday-603969",
+      "goalieId": "8475660",
+      "sourcePublishedAt": "2026-12-17T16:30:49Z",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-16T18:36:25.624947+00:00",
-      "gameId": 2026020547
+      "checkedAt": "2026-12-17T20:45:19.472037+00:00",
+      "gameId": 2026020556,
+      "confirmationBasis": "explicit_pregame_report",
+      "confirmationEvidence": "Talbot will guard the home net in Thursday's clash against the Kraken, per Dave Maetzold of DMaetz Media."
     },
-    "PHI": {
-      "name": "Joseph Woll",
+    "CGY": {
+      "name": "Dustin Wolf",
       "status": "projected",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8479361",
+      "goalieId": "8481692",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-16T18:36:25.624947+00:00",
-      "gameId": 2026020547
+      "checkedAt": "2026-12-17T20:45:19.472037+00:00",
+      "gameId": 2026020552
     },
-    "SJS": {
-      "name": "Yaroslav Askarov",
-      "status": "projected",
-      "date": "2026-12-16",
-      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
-      "goalieId": "8482137",
+    "DAL": {
+      "name": "Casey DeSmith",
+      "status": "confirmed",
+      "date": "2026-12-17",
+      "source": "https://www.rotowire.com/hockey/headlines/casey-desmith-news-tending-twine-thursday-603984",
+      "goalieId": "8479193",
+      "sourcePublishedAt": "2026-12-17T18:17:28Z",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-16T18:36:25.624947+00:00",
-      "gameId": 2026020550
+      "checkedAt": "2026-12-17T20:45:19.472037+00:00",
+      "gameId": 2026020557,
+      "confirmationBasis": "explicit_pregame_report",
+      "confirmationEvidence": "DeSmith will start Thursday's road game against the Oilers, Jason Gregor of Sports 1440 Edmonton reports."
+    },
+    "DET": {
+      "name": "Michal Postava",
+      "status": "projected",
+      "date": "2026-12-17",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8485545",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-17T20:45:19.472037+00:00",
+      "gameId": 2026020555
+    },
+    "EDM": {
+      "name": "Devon Levi",
+      "status": "confirmed",
+      "date": "2026-12-17",
+      "source": "https://www.rotowire.com/hockey/headlines/devon-levi-news-battling-stars-603983",
+      "goalieId": "8482221",
+      "sourcePublishedAt": "2026-12-17T18:15:30Z",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-17T20:45:19.472037+00:00",
+      "gameId": 2026020557,
+      "confirmationBasis": "explicit_pregame_report",
+      "confirmationEvidence": "Levi will defend the home net in Thursday's clash against the Stars."
+    },
+    "LAK": {
+      "name": "Darcy Kuemper",
+      "status": "projected",
+      "date": "2026-12-17",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8475311",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-17T20:45:19.472037+00:00",
+      "gameId": 2026020554
+    },
+    "NJD": {
+      "name": "Connor Hellebuyck",
+      "status": "projected",
+      "date": "2026-12-17",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8476945",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-17T20:45:19.472037+00:00",
+      "gameId": 2026020553
+    },
+    "PIT": {
+      "name": "Sergei Murashov",
+      "status": "projected",
+      "date": "2026-12-17",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8483703",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-17T20:45:19.472037+00:00",
+      "gameId": 2026020554
+    },
+    "SEA": {
+      "name": "Philipp Grubauer",
+      "status": "projected",
+      "date": "2026-12-17",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8475831",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-17T20:45:19.472037+00:00",
+      "gameId": 2026020556
+    },
+    "TOR": {
+      "name": "Anthony Stolarz",
+      "status": "projected",
+      "date": "2026-12-17",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8476932",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-17T20:45:19.472037+00:00",
+      "gameId": 2026020553
+    },
+    "UTA": {
+      "name": "Karel Vejmelka",
+      "status": "projected",
+      "date": "2026-12-17",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8478872",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-17T20:45:19.472037+00:00",
+      "gameId": 2026020558
+    },
+    "WSH": {
+      "name": "Logan Thompson",
+      "status": "projected",
+      "date": "2026-12-17",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8480313",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-17T20:45:19.472037+00:00",
+      "gameId": 2026020555
     }
   },
   "conflicts": [
     {
-      "date": "2026-12-16",
-      "team": "NYI",
-      "gameId": 2026020548,
+      "date": "2026-12-17",
+      "team": "STL",
+      "gameId": 2026020551,
       "reason": "cross_source_conflicting_goalies",
-      "previous": "Ilya Sorokin",
-      "rotowire": "Semyon Varlamov"
+      "previous": "Jordan Binnington",
+      "rotowire": "Joel Hofer"
     },
     {
-      "date": "2026-12-16",
-      "team": "VAN",
-      "gameId": 2026020549,
+      "date": "2026-12-17",
+      "team": "TBL",
+      "gameId": 2026020552,
       "reason": "cross_source_conflicting_goalies",
-      "previous": "Kevin Lankinen",
-      "rotowire": "Leevi Meriläinen"
-    },
-    {
-      "date": "2026-12-16",
-      "team": "VGK",
-      "gameId": 2026020550,
-      "reason": "cross_source_conflicting_goalies",
-      "previous": "Adin Hill",
-      "rotowire": "Carter Hart"
+      "previous": "Andrei Vasilevskiy",
+      "rotowire": "Dennis Hildeby"
     }
   ],
   "sourceErrors": [],
