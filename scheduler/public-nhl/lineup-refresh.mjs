@@ -72,6 +72,63 @@ async function currentWork(read, recovery) {
     ? null : 'lineup_recovery_pr_changed';
 }
 
+// An automated PR can be updated by a later import, replacing its source marker.
+// Release only after independently proving a newer successful publication. An
+// absent marker, a timeout or a successful workflow alone is never sufficient.
+function sourceRunId(pr) {
+  const markers = typeof pr?.body === 'string'
+    ? pr.body.split(/\r?\n/).filter(line => line.startsWith('Source workflow run:')) : [];
+  if (markers.length !== 1 || !/^Source workflow run: [1-9]\d*$/.test(markers[0])) return null;
+  const id = Number(markers[0].slice('Source workflow run: '.length));
+  return positive(id) ? id : null;
+}
+
+async function reconcileSuperseded({ pending, observation, now, clock, read, save, prs }) {
+  const waiting = { status: 'publication_delayed', runId: pending.runId };
+  const times = seenFeedTimes(observation, now);
+  const checkedAt = Date.parse(observation?.checkedAt);
+  if (!times || !['current','refresh_due','stale'].includes(observation?.state) ||
+      !Number.isFinite(checkedAt) || checkedAt > now || now - checkedAt > minute ||
+      !Array.isArray(pending.before) || pending.before.length !== feeds.length ||
+      !pending.before.every(t => Number.isSafeInteger(t) && t <= pending.requestedAt) ||
+      times.some((stamp, i) => stamp <= pending.before[i] || stamp < pending.requestedAt)) return waiting;
+
+  // Newest closed candidate only; bounded history is not proof of absence.
+  // Never authorize release on an unknown, foreign or still-open PR.
+  const newer = prs.filter(pr => pr.state === 'closed' && positive(sourceRunId(pr)) &&
+    sourceRunId(pr) !== pending.runId).sort((a,b) => b.number-a.number)[0];
+  if (!newer) return waiting;
+  const id = sourceRunId(newer);
+  if (prs.filter(pr => sourceRunId(pr) === id).length !== 1) return blocked('ambiguous_lineup_replacement');
+  const details = await read('/pulls/' + newer.number);
+  const mergedAt = Date.parse(details?.merged_at);
+  if (!ownPR(details) || details.number !== newer.number || details.state !== 'closed' ||
+      details.merged !== true || sourceRunId(details) !== id || !validSHA(details.merge_commit_sha) ||
+      !Number.isFinite(mergedAt) || mergedAt < pending.requestedAt || mergedAt > now) return waiting;
+  const run = await read('/actions/runs/' + id);
+  const created = Date.parse(run?.created_at), updated = Date.parse(run?.updated_at);
+  if (run?.id !== id || run.repository?.full_name !== REPO || run.head_repository?.full_name !== REPO ||
+      run.head_branch !== 'main' || !['workflow_dispatch','schedule','push'].includes(run.event) ||
+      !['', '@main', '@refs/heads/main'].some(s => run.path === '.github/workflows/' + workflow + s) ||
+      run.status !== 'completed' || run.conclusion !== 'success' ||
+      !Number.isFinite(created) || !Number.isFinite(updated) ||
+      created <= pending.requestedAt || created > mergedAt || updated < created || updated > now ||
+      times.some(stamp => stamp < created)) return waiting;
+  const busy = await currentWork(read);
+  if (busy) return blocked(busy);
+  const closedAt = clock();
+  if (!Number.isSafeInteger(closedAt) || closedAt < now || closedAt - checkedAt > minute)
+    return blocked('lineup_observation_expired');
+  // Explicitly classify supersession, not successful publication of the old run.
+  // Preserve evidence; no new dispatch on this tick.
+  await save({ pending: null, closedAt, lastSupersession: {
+    runId: pending.runId, replacementRunId: id, pr: details.number,
+    mergeSha: details.merge_commit_sha, observedAt: checkedAt
+  } });
+  return { status: 'superseded_by_verified_publication', runId: pending.runId,
+    replacementRunId: id, pr: details.number };
+}
+
 async function reconcile({ pending, observation, now, clock, read, save, actorId }) {
   if (!positive(pending.runId)) return { status: 'uncertain', reason: 'dispatch_not_acknowledged' };
   const id = pending.runId;
@@ -91,7 +148,11 @@ async function reconcile({ pending, observation, now, clock, read, save, actorId
   if (candidates.length > 1) return blocked('ambiguous_lineup_pr');
   const pr = candidates[0];
   const waiting = now - pending.requestedAt >= publicationTimeout ? 'publication_delayed' : 'awaiting_publication';
-  if (!pr) return { status: waiting, runId: id };
+  if (!pr) {
+    if (waiting === 'publication_delayed')
+      return reconcileSuperseded({ pending, observation, now, clock, read, save, prs });
+    return { status: waiting, runId: id };
+  }
   const details = await read('/pulls/' + pr.number);
   if (!ownPR(details) || details.number !== pr.number ||
       typeof details.body !== 'string' || !details.body.split(/\r?\n/).includes(marker)) {
