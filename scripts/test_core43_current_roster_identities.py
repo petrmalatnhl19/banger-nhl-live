@@ -33,6 +33,18 @@ class RosterIdentityTests(unittest.TestCase):
             names=["Example Goalie", "Other Goalie"],
             ids={"Example Goalie": 1234567, "Other Goalie": 1234567}), NOW), [])
 
+    def test_cross_club_conflict(self):
+        data = catalog()
+        data["teams"]["other"] = catalog(code="OTT")["teams"]["example"]
+        self.assertEqual(current_roster_identities(data, NOW), [])
+
+    def test_stale_previous_club(self):
+        data = catalog()
+        data["teams"]["other"] = catalog(code="OTT", age=16)["teams"]["example"]
+        rows = current_roster_identities(data, NOW)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["team_code"], "VAN")
+
     def test_invalid_team(self):
         self.assertEqual(current_roster_identities(catalog(code="van"), NOW), [])
 
