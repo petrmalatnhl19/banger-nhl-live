@@ -47,6 +47,32 @@ def live_roster_rows(catalog, feed, now):
     return list(rows.values())
 
 
+def current_roster_identities(catalog, now):
+    """Record fresh roster identities without inferring starter status."""
+    rows = {}
+    for team in catalog.get("teams", {}).values():
+        code = team.get("abbrev", "")
+        if not isinstance(code, str) or not re.fullmatch(r"[A-Z]{3}", code):
+            continue
+        try:
+            checked = dt.datetime.fromisoformat(team["updatedAt"])
+            if not now - dt.timedelta(minutes=15) <= checked <= now:
+                continue
+        except (KeyError, TypeError, ValueError):
+            continue
+        for name in team.get("goalies", []):
+            if not isinstance(name, str) or not name.strip():
+                continue
+            gid = team.get("playerIds", {}).get(name)
+            if type(gid) is not int or gid <= 0:
+                continue
+            rows.setdefault((code, gid), []).append(name)
+    return [{"goalie_id": str(gid), "team_code": code,
+             "goalie_name": names[0], "normalized_name": " ".join(names[0].lower().split()),
+             "observed_at": now.isoformat(), "source": "official_nhl_roster"}
+            for (code, gid), names in rows.items() if len(set(names)) == 1]
+
+
 def absent_identities(url, key, rows):
     """Avoid adding the same name/ID/team mapping on every pregame tick."""
     for row in rows:
