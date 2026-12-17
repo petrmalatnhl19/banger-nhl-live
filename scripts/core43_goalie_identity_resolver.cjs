@@ -23,4 +23,4 @@ function buildIdentityResolver(identities=[]){
   return {goalieId:ids.size===1?[...ids][0]:null,reason:ids.size===0?"identity_missing_asof":ids.size>1?"identity_ambiguous":null};
  };
 }
-module.exports={buildIdentityResolver};
+module.exports={buildIdentityResolver,normalizeGoalieName:normalize,validGoalieId:validId};
