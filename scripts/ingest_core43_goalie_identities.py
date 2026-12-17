@@ -80,7 +80,7 @@ def absent_identities(url, key, rows):
     """Avoid adding the same name/ID/team mapping on every pregame tick."""
     for row in rows:
         params = urlencode({"select": "goalie_id", "limit": 1,
-                            **{field: "eq." + row[field] for field in ("goalie_id", "team_code", "goalie_name")}})
+                            **{field: "eq." + row[field] for field in ("goalie_id", "team_code", "goalie_name", "source")}})
         request = urllib.request.Request(url + "/rest/v1/nhl_core43_goalie_identity_map?" + params,
                                          headers={"apikey": key, "Authorization": "Bearer " + key})
         with urllib.request.urlopen(request, timeout=15) as response:
@@ -102,11 +102,12 @@ def main():
     if p.scheme!="https" or not p.hostname or not p.hostname.endswith(".supabase.co") or p.path or p.query or p.fragment:
         raise ValueError("Unexpected Supabase URL")
     if args.nhl_rosters:
-        roster = json.loads(Path("nhl_rosters.json").read_text())
-        feed = json.loads(Path("rotowire_goalies.json").read_text())
-        rows = list(absent_identities(url, key, live_roster_rows(roster, feed, dt.datetime.now(dt.timezone.utc))))
+        roster = json.loads(Path("nhl_rosters.json").read_text(encoding="utf-8"))
+        candidates = current_roster_identities(roster, dt.datetime.now(dt.timezone.utc))
+        print(f"Fresh unambiguous NHL roster identities: {len(candidates)}")
+        rows = list(absent_identities(url, key, candidates))
         if not rows:
-            print("No new official NHL goalie identities for the confirmed pregame reports")
+            print("No new official NHL goalie identities")
             return
         label = "official NHL"
     else:
