@@ -486,3 +486,77 @@ test('real workerd: RotoWire recovery remains independent, shadow-only by defaul
     assert.equal((await mf().dispatchFetch('https://public-nhl-coordinator.invalid/rotowire-refresh',{method:'POST'})).status,404);
   });
 });
+
+test('lineup refresh releases a superseded reservation only after a newer merged publication and all three public feeds',async()=>{
+  // Reproduce Dec 16–17: the old PR marker was overwritten by a newer run.
+  const started=Date.parse('2026-12-16T03:05:57Z');
+  const newerStart=Date.parse('2026-12-17T20:44:34Z');
+  const mergedAt=Date.parse('2026-12-17T20:49:19Z');
+  const now=Date.parse('2026-12-17T21:00:56Z');
+  const stamp=t=>new Date(t).toISOString();
+  const oldId=49707092616,newId=50153444207;
+  const pr={number:1069,state:'closed',merged:true,merged_at:stamp(mergedAt),
+    merge_commit_sha:'f'.repeat(40),body:'Source workflow run: '+newId,
+    head:{ref:'automation/refresh-nhl-lineups',repo:{full_name:REPO}},
+    base:{ref:'main',repo:{full_name:REPO}}};
+  const oldRun={id:oldId,event:'workflow_dispatch',run_attempt:1,head_branch:'main',
+    path:'.github/workflows/lineups.yml',actor:{id:ACTOR},triggering_actor:{id:ACTOR},
+    repository:{full_name:REPO},head_repository:{full_name:REPO},created_at:stamp(started),
+    status:'completed',conclusion:'success'};
+  const newRun={...oldRun,id:newId,created_at:stamp(newerStart),updated_at:stamp(newerStart+MIN)};
+  const original={pending:{runId:oldId,requestedAt:started,before:Array(3).fill(started-40*MIN)},closedAt:null};
+  const observation={state:'current',checkedAt:stamp(now),feeds:Object.fromEntries(
+    ['lineups','starters','goalieCheck'].map(k=>[k,{timestamp:stamp(newerStart+30_000)}]))};
+
+  async function scenario({list=[pr],detail=pr,replacement=newRun,obs=observation,active=false,open=[],old=oldRun}={}){
+    let stored=structuredClone(original),writes=0,posts=0;
+    const storage={get:async()=>structuredClone(stored),put:async(_,x)=>{writes++;stored=structuredClone(x);}};
+    const read=async path=>{
+      if(path==='/actions/runs/'+oldId)return old;
+      if(path==='/actions/runs/'+newId)return replacement;
+      if(path==='/pulls/1069')return detail;
+      if(path.startsWith('/pulls?'))return path.includes('state=open')?open:list;
+      if(path.includes('/workflows/lineups.yml/runs'))return {total_count:+active,workflow_runs:active?[{}]:[]};
+      throw Error('unexpected path '+path);
+    };
+    const r=await lineupRefreshTick({observation:obs,storage,read,actorId:ACTOR,clock:()=>now,
+      send:async()=>{posts++;throw Error('must never dispatch during reconciliation');}});
+    assert.equal(posts,0);
+    return {r,stored,writes};
+  }
+  const ok=await scenario();
+  assert.equal(ok.r.status,'superseded_by_verified_publication');
+  assert.equal(ok.r.replacementRunId,newId);
+  assert.equal(ok.stored.pending,null);
+  assert.equal(ok.stored.closedAt,now);
+  assert.deepEqual(ok.stored.lastSupersession,{runId:oldId,replacementRunId:newId,pr:1069,
+    mergeSha:pr.merge_commit_sha,observedAt:now});
+  assert.equal(ok.writes,1);
+
+  const oneOld=structuredClone(observation);
+  oneOld.feeds.starters.timestamp=stamp(started-1);
+  const oldForReplacement=structuredClone(observation);
+  oldForReplacement.feeds.goalieCheck.timestamp=stamp(newerStart-1);
+  for(const opts of [
+    {list:[]},{detail:{...pr,merged:false}},{detail:{...pr,merge_commit_sha:null}},
+    {detail:{...pr,body:'Source workflow run: 50153444208'}},
+    {detail:{...pr,body:pr.body+'\nSource workflow run: 50153444208'}},
+    {detail:{...pr,merged_at:stamp(now+MIN)}},
+    {detail:{...pr,head:{...pr.head,repo:{full_name:'foreign/repo'}}}},
+    {list:[pr,{...pr,number:1070}]},
+    {replacement:{...newRun,conclusion:'failure'}},
+    {replacement:{...newRun,head_branch:'other'}},
+    {replacement:{...newRun,path:'.github/workflows/other.yml'}},
+    {replacement:{...newRun,created_at:stamp(started-MIN)}},
+    {replacement:{...newRun,created_at:stamp(mergedAt+MIN)}},
+    {obs:oneOld},{obs:oldForReplacement},
+    {obs:{...observation,checkedAt:stamp(now-2*MIN)}},
+    {active:true},{open:[{...pr,state:'open'}]},
+    {old:{...oldRun,actor:{id:ACTOR+1}}}
+  ]){
+    const denied=await scenario(opts);
+    assert.notEqual(denied.r.status,'superseded_by_verified_publication');
+    assert.equal(denied.writes,0);
+    assert.equal(denied.stored.pending.runId,oldId);
+  }
+});
