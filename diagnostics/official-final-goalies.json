@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T06:01:36.858148+00:00",
+  "generatedAt": "2026-12-17T13:20:27.832504+00:00",
   "source": "official_nhl_final_boxscore",
   "historicalPredictionMutation": false,
   "games": [
@@ -2764,18 +2764,18 @@
           {
             "playerId": 8482137,
             "name": "Y. Askarov",
-            "starter": null,
+            "starter": true,
             "toi": "65:00"
           },
           {
             "playerId": 8477968,
             "name": "A. Nedeljkovic",
-            "starter": null,
+            "starter": false,
             "toi": "00:00"
           }
         ],
-        "startingGoalieId": null,
-        "starterVerified": false
+        "startingGoalieId": 8482137,
+        "starterVerified": true
       },
       "home": {
         "team": "VGK",
@@ -2783,18 +2783,18 @@
           {
             "playerId": 8478499,
             "name": "A. Hill",
-            "starter": null,
+            "starter": true,
             "toi": "64:46"
           },
           {
             "playerId": 8479394,
             "name": "C. Hart",
-            "starter": null,
+            "starter": false,
             "toi": "00:00"
           }
         ],
-        "startingGoalieId": null,
-        "starterVerified": false
+        "startingGoalieId": 8478499,
+        "starterVerified": true
       },
       "sourceUrl": "https://www.nhl.com/gamecenter/2026020550/boxscore"
     }
@@ -2802,7 +2802,7 @@
   "failures": [],
   "summary": {
     "finalGames": 65,
-    "withBothVerifiedStarters": 64,
+    "withBothVerifiedStarters": 65,
     "withBothGoalieParticipants": 65,
     "fetchFailures": 0
   }
