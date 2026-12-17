@@ -67,10 +67,13 @@ def current_roster_identities(catalog, now):
             if type(gid) is not int or gid <= 0:
                 continue
             rows.setdefault((code, gid), []).append(name)
+    clubs_by_id = {}
+    for code, gid in rows:
+        clubs_by_id.setdefault(gid, set()).add(code)
     return [{"goalie_id": str(gid), "team_code": code,
              "goalie_name": names[0], "normalized_name": " ".join(names[0].lower().split()),
              "observed_at": now.isoformat(), "source": "official_nhl_roster"}
-            for (code, gid), names in rows.items() if len(set(names)) == 1]
+            for (code, gid), names in rows.items() if len(set(names)) == 1 and len(clubs_by_id[gid]) == 1]
 
 
 def absent_identities(url, key, rows):
