@@ -1,0 +1,17 @@
+# RotoWire scheduler recovery — controlled rollout
+Scope: reliable execution of the existing roster/observation import, not changes to forecast models or archive policy.
+
+## Evidence and design
+On 2026-12-17, the last native observation run was created at 16:49:13 UTC (50105752644); the next manually dispatched run was created at 18:33:47 UTC (50127500204) and archived 74 official roster identities and 96 observations. Nominal schedule is every 15 minutes. This establishes a concrete execution gap, not an exact seven-day missed-slot count. Native Actions cron is not the only scheduler in the project: the existing public NHL Worker has a 5-minute configured trigger, while the separate CORE43 failover targets the starter feed rather than this workflow.
+
+Reuse banger-public-nhl-scheduler and its existing Durable Object binding with a separate object identity rotowire-refresh-v1. No new service, cron, or credential. The default is disabled if the RotoWire-specific mode is absent. Native scheduling stays enabled as a fallback. The coordinator checks actual workflow history, rejects incomplete observations, refuses active work, and uses a 20-minute completion grace/cooldown (not a guaranteed 15-minute delivery SLA). It reserves a correlated attempt before the only fixed dispatch to main. An ambiguous response is reconciled by exact title, actor, workflow, branch and time; never blindly retried. Workflow concurrency serializes same-ref executions but cannot guarantee that a native schedule race will never enqueue a redundant run. No inferred starter confirmation and no production SQL changes.
+
+## Deployment gates
+1. Verify draft PR on current main: unit contracts, isolated workerd cron, persistent reservation across restart, existing CI. Do not merge on a failed or missing check.
+2. Inspect real Cloudflare deployment, existing trigger and authorization settings, existing token scopes and account usage/runner budget. Do not create a new paid service, print secrets, or change other scheduler switches. Code in Git is not proof of a deployed Worker.
+3. Deploy reviewed Worker with all existing vars preserved; set ROTOWIRE_SCHEDULER_MODE=shadow, leave ROTOWIRE_SCHEDULER_ENABLED absent/no. Confirm actual logs ROTOWIRE_SCHEDULER_TICK and no dispatches; compare with Actions history. Missing/unknown history blocks.
+4. Only after explicit production validation, use existing controlled authorization plus ROTOWIRE_SCHEDULER_MODE=controlled, ROTOWIRE_SCHEDULER_ENABLED=yes and ROTOWIRE_SCHEDULER_POLICY=rotowire-recovery-v1. Existing GitHub read/write credentials must remain separate, and existing public-scheduler authorization must be valid. Native cron remains enabled initially. Review usage and queue before activation. Stop if unexpected activity or cost.
+5. Verify the correlated workflow run ID, actual import logs, source freshness receipt and database rows separately. Observe for 24 hours, then seven days. Target: no manual dispatch needed in normal operation, no duplicate concurrent imports, no unexpected costs, 95% of observed intervals within 30 minutes. This is an acceptance target, not a measured result.
+6. Roll back by setting ROTOWIRE_SCHEDULER_ENABLED=no and mode to shadow (or disabled). Do not clear an unresolved reservation or blindly repeat a dispatch. Reconcile with exact Actions history and manually review uncertain attempts before any ledger recovery.
+
+No production Worker deployment, mode change, or dispatch is performed by this PR. No changes to CORE parameters or activation of experimental archives.
