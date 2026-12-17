@@ -428,3 +428,61 @@ test('lineup refresh regenerates only the exact overdue data PR behind main afte
   assert.equal(stored.pending.runId, 1235);
   assert.equal(posts, 2);
 });
+
+test('real workerd: RotoWire recovery remains independent, shadow-only by default and durable',async t=>{
+  const f=fixture();
+  const original=f.outbound;
+  const calls=[];
+  let requested=null,attempt=null,completed=false;
+  f.outbound=async req=>{
+    const url=new URL(req.url);
+    const workflow='/actions/workflows/core43-rotowire-observations.yml';
+    const own=url.pathname.includes(workflow)||url.pathname.endsWith('/actions/runs/9091');
+    if(!own)return original(req);
+    calls.push({method:req.method,path:url.pathname});
+    assert.ok(req.url.startsWith(API+'/'));
+    if(req.method==='POST'){
+      assert.ok(url.pathname.endsWith(workflow+'/dispatches'));
+      assert.equal(req.headers.get('authorization'),'Bearer write-fixture');
+      const body=await req.json();
+      assert.equal(body.ref,'main');
+      assert.match(body.inputs.scheduler_attempt_id,/^\d{13}$/);
+      assert.deepEqual(Object.keys(body.inputs),['scheduler_attempt_id']);
+      requested=new Date().toISOString();attempt=body.inputs.scheduler_attempt_id;
+      return Response.json({workflow_run_id:9091});
+    }
+    assert.equal(req.method,'GET');
+    assert.equal(req.headers.get('authorization'),'Bearer read-fixture');
+    if(url.pathname.endsWith('/actions/runs/9091')){
+      assert.ok(requested&&attempt);
+      return Response.json({id:9091,repository:{full_name:REPO},head_repository:{full_name:REPO},
+        head_branch:'main',path:'.github/workflows/core43-rotowire-observations.yml',
+        event:'workflow_dispatch',display_title:'RotoWire scheduler '+attempt,
+        actor:{id:ACTOR},triggering_actor:{id:ACTOR},run_attempt:1,
+        created_at:requested,updated_at:requested,status:completed?'completed':'in_progress',
+        conclusion:completed?'success':null});
+    }
+    if(url.searchParams.has('status'))return Response.json({total_count:0,workflow_runs:[]});
+    return Response.json({total_count:1,workflow_runs:[{id:9090,repository:{full_name:REPO},head_repository:{full_name:REPO},
+      head_branch:'main',path:'.github/workflows/core43-rotowire-observations.yml',
+      event:'schedule',status:'completed',conclusion:'success',created_at:when(26),updated_at:when(25)}]});
+  };
+  const writes=()=>calls.filter(x=>x.method==='POST').length;
+  const shadow={...inputs,ROTOWIRE_SCHEDULER_MODE:'shadow'};
+  const control={...inputs,ROTOWIRE_SCHEDULER_MODE:'controlled',ROTOWIRE_SCHEDULER_ENABLED:'yes',
+    ROTOWIRE_SCHEDULER_POLICY:'rotowire-recovery-v1'};
+  await isolated(t,f,shadow,async({start,mf,tick})=>{
+    assert.equal((await tick()).outcome,'ok');
+    assert.ok(calls.length>0);assert.equal(writes(),0);
+    await start({...control,ROTOWIRE_SCHEDULER_ENABLED:'no'});
+    assert.equal((await tick()).outcome,'ok');assert.equal(writes(),0);
+    await start(control);
+    assert.equal((await tick()).outcome,'ok');assert.equal(writes(),1);
+    await start(control);
+    assert.equal((await tick()).outcome,'ok');assert.equal(writes(),1);
+    completed=true;
+    assert.equal((await tick()).outcome,'ok');assert.equal(writes(),1);
+    assert.equal((await tick()).outcome,'ok');assert.equal(writes(),1);
+    assert.equal((await mf().dispatchFetch('https://public-nhl-coordinator.invalid/rotowire-refresh',{method:'POST'})).status,404);
+  });
+});

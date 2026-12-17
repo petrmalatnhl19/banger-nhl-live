@@ -6,10 +6,12 @@ import {controlledTick} from './controlled-tick.mjs';
 import {dispatchRequest} from './dispatch-pilot.mjs';
 import {observeLineupFreshness} from './lineup-freshness.mjs';
 import {lineupRefreshTick} from './lineup-refresh.mjs';
+import {planRotowireRefresh,rotowireRefreshTick,createRotowireSender} from './rotowire-refresh.mjs';
 
 const internalURL='https://public-nhl-coordinator.invalid/tick';
 const observationURL='https://public-nhl-coordinator.invalid/observe';
 const lineupURL='https://public-nhl-coordinator.invalid/lineup-refresh';
+const rotowireURL='https://public-nhl-coordinator.invalid/rotowire-refresh';
 const unavailable=reason=>({status:'blocked',reason});
 function authorization(env){
   return {mode:env.MODE,enabled:env.PUBLIC_NHL_DISPATCH_ENABLED==='yes',
@@ -29,6 +31,10 @@ function authorized(env){
 }
 function lineupAuthorized(env){
   return env.LINEUP_FRESHNESS_MODE==='controlled'&&env.LINEUP_NATIVE_SCHEDULES_DISABLED==='yes'&&authorized(env);
+}
+function rotowireAuthorized(env){
+  return env.ROTOWIRE_SCHEDULER_MODE==='controlled'&&env.ROTOWIRE_SCHEDULER_ENABLED==='yes'&&
+    env.ROTOWIRE_SCHEDULER_POLICY==='rotowire-recovery-v1'&&authorized(env);
 }
 function tickValid(time,now){
   return Number.isFinite(time)&&Number.isFinite(now)&&time<=now+120_000&&now-time<=600_000;
@@ -88,6 +94,7 @@ export class PublicNHLCoordinator {
   constructor(ctx,env){this.env=env;this.storage=ctx.storage;this.busy=false;}
   async fetch(request){
     if(request.url===lineupURL&&request.method==='POST')return this.refreshLineups(request);
+    if(request.url===rotowireURL&&request.method==='POST')return this.refreshRotowire(request);
     if(request.url===observationURL&&request.method==='POST')return this.readObservation(request);
     if(request.url!==internalURL||request.method!=='POST')return new Response('Not found',{status:404});
     if(!authorized(this.env))return Response.json(unavailable('authorization_required'));
@@ -130,6 +137,25 @@ export class PublicNHLCoordinator {
       return Response.json(unavailable(observationReason(error)??'lineup_coordinator_error'));
     }finally{this.busy=false;}
   }
+  async refreshRotowire(request){
+    const shadowMode=this.env.MODE!=='disabled'&&this.env.ROTOWIRE_SCHEDULER_MODE==='shadow';
+    if(!shadowMode&&!rotowireAuthorized(this.env))return Response.json(unavailable('rotowire_authorization_required'));
+    if(this.busy)return Response.json(unavailable('rotowire_coordinator_busy'));
+    this.busy=true;
+    try{
+      const {scheduledTime}=await request.json();
+      const now=Date.now();
+      if(!Number.isSafeInteger(scheduledTime)||scheduledTime>now||now-scheduledTime>300_000)
+        return Response.json(unavailable('invalid_or_delayed_tick'));
+      const read=createReader(this.env.GITHUB_READ_TOKEN);
+      if(shadowMode)return Response.json(await planRotowireRefresh(read,now));
+      return Response.json(await rotowireRefreshTick({read,
+        send:createRotowireSender(this.env.GITHUB_DISPATCH_TOKEN),storage:this.storage,
+        actorId:authorization(this.env).actorId,scheduledTime}));
+    }catch{
+      return Response.json(unavailable('rotowire_coordinator_error'));
+    }finally{this.busy=false;}
+  }
   async readObservation(request){
     const shadowMode=this.env.MODE==='shadow';
     if(!shadowMode&&!authorized(this.env))
@@ -159,6 +185,18 @@ function safeRuntimeReason(error){
   return 'runtime_unclassified';
 }
 export default {fetch:shadow.fetch,scheduled(event,env,ctx){
+  if(env.MODE!=='disabled'&&['shadow','controlled'].includes(env.ROTOWIRE_SCHEDULER_MODE)&&
+     Number.isSafeInteger(event.scheduledTime)&&event.scheduledTime<=Date.now()&&Date.now()-event.scheduledTime<=300_000){
+    ctx.waitUntil((async()=>{
+      if(!env.PUBLIC_NHL_COORDINATOR)throw new Error('missing_coordinator');
+      const stub=env.PUBLIC_NHL_COORDINATOR.get(env.PUBLIC_NHL_COORDINATOR.idFromName('rotowire-refresh-v1'));
+      const response=await stub.fetch(rotowireURL,{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({scheduledTime:event.scheduledTime})});
+      if(!response.ok)throw new Error('rotowire_coordinator_failed');
+      console.log(JSON.stringify({kind:'ROTOWIRE_SCHEDULER_TICK',mode:env.ROTOWIRE_SCHEDULER_MODE,
+        scheduledAt:new Date(event.scheduledTime).toISOString(),checkedAt:new Date().toISOString(),result:await response.json()}));
+    })().catch(()=>console.error(JSON.stringify({kind:'ROTOWIRE_SCHEDULER_ERROR'}))));
+  }
   if(env.MODE!=='disabled'&&['shadow','controlled'].includes(env.LINEUP_FRESHNESS_MODE)&&tickValid(event.scheduledTime,Date.now())){
     ctx.waitUntil(observeLineupFreshness(event.scheduledTime).then(async observation=>{
       console.log(JSON.stringify(observation));
