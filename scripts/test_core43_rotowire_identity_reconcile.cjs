@@ -16,4 +16,13 @@ assert.equal(check([{...observations[0],observed_status:"projected"}]).goalieId,
 assert.equal(check([{...observations[0],observed_status:"projected"}]).verifiedStarter,false);
 assert.equal(check([{...observations[0],goalie_name:"Goalie B"}]).identityResolved,false);
 assert.throws(()=>run({observations,identities,asOf:"nonsense"}),/invalid_asof/);
+// Shared resolver preserves safe accent equivalence but never guesses deleted letters.
+const accented=[{...identities[0],goalie_name:"Example Meriläinen",normalized_name:"example meriläinen"}];
+const named=name=>[{...observations[0],goalie_name:name}];
+assert.equal(check(named("Example Merilainen"),accented).goalieId,"8471234");
+assert.equal(check(named("Example Merilinen"),accented).goalieId,null);
+assert.equal(check(observations,[{...identities[0],goalie_id:"0"}]).goalieId,null);
+assert.equal(check(observations,[{...identities[0],goalie_id:"9007199254740993"}]).goalieId,null);
+assert.equal(check(observations,[{...identities[0],team_code:"OTT"}]).goalieId,null);
+assert.equal(check(observations,[{...identities[0],goalie_name:"Different Name"}]).goalieId,null);
 console.log("CORE 4.3 as-of identity reconciliation tests passed");
