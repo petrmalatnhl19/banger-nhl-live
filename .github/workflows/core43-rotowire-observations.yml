@@ -1,11 +1,23 @@
 name: CORE 4.3 RotoWire observations
+run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.scheduler_attempt_id != '' && format('RotoWire scheduler {0}', inputs.scheduler_attempt_id) || 'CORE 4.3 RotoWire observations' }}
 on:
   workflow_dispatch:
+    inputs:
+      scheduler_attempt_id:
+        description: Optional correlation ID from the controlled roster scheduler
+        required: false
+        type: string
   schedule:
     - cron: '*/15 * * * *'
+# Serialize manual, native scheduled and external recovery runs on the same ref.
+concurrency:
+  group: core43-rotowire-observations-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   archive:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:
