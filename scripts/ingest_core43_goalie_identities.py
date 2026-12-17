@@ -47,11 +47,40 @@ def live_roster_rows(catalog, feed, now):
     return list(rows.values())
 
 
+def current_roster_identities(catalog, now):
+    """Record fresh roster identities without inferring starter status."""
+    rows = {}
+    for team in catalog.get("teams", {}).values():
+        code = team.get("abbrev", "")
+        if not isinstance(code, str) or not re.fullmatch(r"[A-Z]{3}", code):
+            continue
+        try:
+            checked = dt.datetime.fromisoformat(team["updatedAt"])
+            if not now - dt.timedelta(minutes=15) <= checked <= now:
+                continue
+        except (KeyError, TypeError, ValueError):
+            continue
+        for name in team.get("goalies", []):
+            if not isinstance(name, str) or not name.strip():
+                continue
+            gid = team.get("playerIds", {}).get(name)
+            if type(gid) is not int or gid <= 0:
+                continue
+            rows.setdefault((code, gid), []).append(name)
+    clubs_by_id = {}
+    for code, gid in rows:
+        clubs_by_id.setdefault(gid, set()).add(code)
+    return [{"goalie_id": str(gid), "team_code": code,
+             "goalie_name": names[0], "normalized_name": " ".join(names[0].lower().split()),
+             "observed_at": now.isoformat(), "source": "official_nhl_roster"}
+            for (code, gid), names in rows.items() if len(set(names)) == 1 and len(clubs_by_id[gid]) == 1]
+
+
 def absent_identities(url, key, rows):
     """Avoid adding the same name/ID/team mapping on every pregame tick."""
     for row in rows:
         params = urlencode({"select": "goalie_id", "limit": 1,
-                            **{field: "eq." + row[field] for field in ("goalie_id", "team_code", "goalie_name")}})
+                            **{field: "eq." + row[field] for field in ("goalie_id", "team_code", "goalie_name", "source")}})
         request = urllib.request.Request(url + "/rest/v1/nhl_core43_goalie_identity_map?" + params,
                                          headers={"apikey": key, "Authorization": "Bearer " + key})
         with urllib.request.urlopen(request, timeout=15) as response:
@@ -73,11 +102,12 @@ def main():
     if p.scheme!="https" or not p.hostname or not p.hostname.endswith(".supabase.co") or p.path or p.query or p.fragment:
         raise ValueError("Unexpected Supabase URL")
     if args.nhl_rosters:
-        roster = json.loads(Path("nhl_rosters.json").read_text())
-        feed = json.loads(Path("rotowire_goalies.json").read_text())
-        rows = list(absent_identities(url, key, live_roster_rows(roster, feed, dt.datetime.now(dt.timezone.utc))))
+        roster = json.loads(Path("nhl_rosters.json").read_text(encoding="utf-8"))
+        candidates = current_roster_identities(roster, dt.datetime.now(dt.timezone.utc))
+        print(f"Fresh unambiguous NHL roster identities: {len(candidates)}")
+        rows = list(absent_identities(url, key, candidates))
         if not rows:
-            print("No new official NHL goalie identities for the confirmed pregame reports")
+            print("No new official NHL goalie identities")
             return
         label = "official NHL"
     else:

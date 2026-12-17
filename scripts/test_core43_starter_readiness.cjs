@@ -14,4 +14,11 @@ assert.equal(inspect({observations:[{...observation,source_snapshot_at:"2026-11-
 assert.equal(inspect({observations:[{...observation,goalie_name:"Other Goalie"}]}).reason,"goalie_identity_mismatch");
 assert.equal(inspect({observations:[observation,{...observation,goalie_name:"Other Goalie"}]}).reason,"conflicting_latest_observations");
 assert.equal(inspect({observations:[observation]}).persistable,false);
+assert.equal(inspect({evidence:[evidence],observations:[observation,{...observation,goalie_name:"Other Goalie",observed_at:"2026-11-09T14:00:00+01:00"}]}).reason,"conflicting_latest_observations");
+assert.equal(inspect({evidence:[evidence,{...evidence,goalie_id:"456"}]}).reason,"conflicting_verified_starter_evidence");
+assert.equal(inspect({evidence:[{...evidence,goalie_id:"456"}],observations:[observation]}).reason,"goalie_identity_mismatch");
+assert.equal(inspect({evidence:[{...evidence,source_published_at:"2026-11-09T13:30:00Z"}]}).status,"unavailable");
+assert.equal(inspect({observations:[{...observation,source_snapshot_at:"2026-11-09T13:30:00Z"}]}).status,"unavailable");
+assert.equal(inspect({goalieId:"0",evidence:[evidence]}).status,"unavailable");
+assert.equal(inspect({observations:[{...observation,goalie_name:"Example Goalíe"}]}).status,"ready_projected");
 console.log("CORE 4.3 projected/confirmed starter readiness tests passed");

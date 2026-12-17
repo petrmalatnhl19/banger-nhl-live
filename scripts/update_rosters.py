@@ -15,6 +15,20 @@ for abbr,key in teams.items():
   req=urllib.request.Request("https://api-web.nhle.com/v1/roster/"+abbr+"/current",headers={"User-Agent":"BangerNHL/1.0","Accept":"application/json"})
   with urllib.request.urlopen(req,timeout=12) as r:raw=json.load(r)
   record={"forwards":[player_name(p) for p in raw.get("forwards",[])],"defense":[player_name(p) for p in raw.get("defensemen",[])],"goalies":[player_name(p) for p in raw.get("goalies",[])],"playerIds":{player_name(p):p["id"] for p in raw.get("forwards",[])+raw.get("defensemen",[])+raw.get("goalies",[]) if player_name(p) and isinstance(p.get("id"),int)},"updatedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"abbrev":abbr}
+  # Reject incomplete or ambiguous goalie identities before replacing cached data.
+  goalies=raw.get("goalies",[])
+  players=raw.get("forwards",[])+raw.get("defensemen",[])+goalies
+  goalie_names=[player_name(p) for p in goalies]
+  goalie_ids=[p.get("id") for p in goalies]
+  valid_goalies=(bool(goalies) and all(goalie_names)
+   and all(type(gid) is int and gid>0 for gid in goalie_ids)
+   and len(set(goalie_names))==len(goalie_names)
+   and len(set(goalie_ids))==len(goalie_ids)
+   and all(sum(player_name(p)==name for p in players)==1 for name in goalie_names)
+   and all(sum(p.get("id")==gid for p in players)==1 for gid in goalie_ids))
+  if not valid_goalies:
+   print("Roster rejected: incomplete or ambiguous goalie identities",abbr)
+   continue
   if len(record["forwards"])>=8 and len(record["defense"])>=4:
    out["teams"][key]=record;ok+=1
  except Exception as e:print("Roster unavailable",abbr,str(e))

@@ -89,6 +89,30 @@ jobs:
       - uses: actions/checkout@v4
       - name: Test simultaneous evidence inserts in disposable PostgreSQL
         run: bash scripts/sql/test_core43_dual_writer_concurrent.sh
+  identity-temporal-sql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: isolated_test
+          POSTGRES_DB: core43_identity_test
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: isolated_test
+      PGDATABASE: core43_identity_test
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test temporal view replacement, privileges and rollback
+        run: psql -X -v ON_ERROR_STOP=1 -f scripts/sql/test_core43_identity_temporal.sql
   cloudflare-runtime:
     permissions:
       contents: read

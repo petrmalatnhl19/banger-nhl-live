@@ -54,9 +54,24 @@ on:
       - 'scripts/test_core43_gsax_bridge.cjs'
       - 'scripts/test_core43_moneypuck.cjs'
       - 'scripts/test_core43_starter_reports.cjs'
+      - 'scripts/ingest_core43_goalie_identities.py'
+      - 'scripts/test_core43_current_roster_identities.py'
+      - 'scripts/core43_goalie_identity_resolver.cjs'
+      - 'scripts/core43_rotowire_identity_reconcile.cjs'
+      - 'scripts/test_core43_rotowire_identity_reconcile.cjs'
+      - 'scripts/core43_goalie_readiness_diagnostics.cjs'
+      - 'scripts/core43_goalie_readiness_diagnostics.test.cjs'
+      - 'scripts/test_core43_starter_readiness.cjs'
+      - 'scripts/core43_starter_readiness.cjs'
+      - 'scripts/test_core43_game_starter_diagnostic.cjs'
+      - 'scripts/core43_game_starter_diagnostic.cjs'
+      - 'scripts/update_rosters.py'
+      - 'scripts/test_core43_roster_source.py'
+      - 'scripts/core43_article_provenance.py'
       - '.github/workflows/core43-inputs-test.yml'
   pull_request:
     paths:
+      - 'scripts/update_rosters.py'
       - 'core43-*.js'
       - 'scripts/*core43*.cjs'
       - 'scripts/*core43*.py'
@@ -105,3 +120,8 @@ jobs:
       - run: node scripts/test_core43_starter_source_adapter.cjs
       - run: node scripts/test_core43_rotowire_coverage.cjs
       - run: node scripts/test_core43_rotowire_identity_reconcile.cjs
+      - run: python -m unittest discover -s scripts -p 'test_core43_current_roster_identities.py' -v
+      - run: python -m unittest discover -s scripts -p 'test_core43_roster_source.py' -v
+      - run: node scripts/core43_goalie_readiness_diagnostics.test.cjs
+      - run: node scripts/test_core43_game_starter_diagnostic.cjs
+      - run: node scripts/test_core43_starter_readiness.cjs
