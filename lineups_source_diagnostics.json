@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T20:45:12.610994+00:00",
+  "generatedAt": "2026-12-17T21:36:28.225347+00:00",
   "teams": {
     "golden knights": {
       "team": "VGK",
@@ -195,7 +195,15 @@
       "publishedRosterVerification": "current_import",
       "publicationDecision": "accepted",
       "retainedPrevious": false,
-      "publishedSourceTimestamp": "2026-12-17T19:42:00+00:00"
+      "publishedSourceTimestamp": "2026-12-17T19:42:00+00:00",
+      "injuryEvidence": [
+        {
+          "player": "Jonathan Huberdeau",
+          "status": "reported_return",
+          "source": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-17-2026",
+          "publishedAt": "2026-12-17T21:21:00+00:00"
+        }
+      ]
     },
     "sharks": {
       "team": "SJS",
@@ -466,7 +474,7 @@
           "player": "Andrei Vasilevskiy",
           "status": "reported_out",
           "source": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-17-2026",
-          "publishedAt": "2026-12-17T19:10:47.649000+00:00"
+          "publishedAt": "2026-12-17T21:21:00+00:00"
         },
         {
           "player": "Andrei Vasilevskiy",
@@ -588,7 +596,15 @@
       "publishedRosterVerification": "current_import",
       "publicationDecision": "accepted",
       "retainedPrevious": false,
-      "publishedSourceTimestamp": "2026-12-16T20:04:14.090000+00:00"
+      "publishedSourceTimestamp": "2026-12-16T20:04:14.090000+00:00",
+      "injuryEvidence": [
+        {
+          "player": "Jeff Malott",
+          "status": "reported_ir",
+          "source": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-17-2026",
+          "publishedAt": "2026-12-17T21:21:00+00:00"
+        }
+      ]
     },
     "kings": {
       "team": "LAK",
@@ -763,13 +779,13 @@
   },
   "injuryAudit": {
     "mode": "shadow_only",
-    "checkedAt": "2026-12-17T20:45:12.387113+00:00",
+    "checkedAt": "2026-12-17T21:36:27.937000+00:00",
     "sources": [
       {
         "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-17-2026",
         "status": "checked",
-        "publishedAt": "2026-12-17T19:10:47.649000+00:00",
-        "teamsWithEvidence": 1
+        "publishedAt": "2026-12-17T21:21:00+00:00",
+        "teamsWithEvidence": 3
       },
       {
         "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-16-2026",

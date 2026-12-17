@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-17T20:45:19.472037+00:00",
+  "checkedAt": "2026-12-17T21:36:35.299193+00:00",
   "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
   "candidateCount": 100,
   "matchedCount": 96,
@@ -18,7 +18,7 @@
           "goalie": "Jeremy Swayman",
           "reasons": [],
           "sourcePublishedAt": "2026-12-17T08:01:07-08:00",
-          "observedAt": "2026-12-17T20:45:17.110655+00:00",
+          "observedAt": "2026-12-17T21:36:32.487335+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -57,7 +57,7 @@
           "goalie": "Cam Talbot",
           "reasons": [],
           "sourcePublishedAt": "2026-12-17T08:30:49-08:00",
-          "observedAt": "2026-12-17T20:45:17.578882+00:00",
+          "observedAt": "2026-12-17T21:36:32.874811+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -96,7 +96,7 @@
           "goalie": "Casey DeSmith",
           "reasons": [],
           "sourcePublishedAt": "2026-12-17T10:17:28-08:00",
-          "observedAt": "2026-12-17T20:45:17.928360+00:00",
+          "observedAt": "2026-12-17T21:36:33.313367+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -127,7 +127,7 @@
           "goalie": "Devon Levi",
           "reasons": [],
           "sourcePublishedAt": "2026-12-17T10:15:30-08:00",
-          "observedAt": "2026-12-17T20:45:18.137651+00:00",
+          "observedAt": "2026-12-17T21:36:33.521430+00:00",
           "v2Timing": "observed_by_v2_cutoff",
           "accepted": true
         }
@@ -190,6 +190,16 @@
       "reason": "no_eligible_article"
     },
     {
+      "gameId": 2026020553,
+      "team": "NJD",
+      "goalie": "Connor Hellebuyck",
+      "cardStatus": "projected",
+      "v2CutoffAt": "2026-12-17T23:45:00+00:00",
+      "status": "rejected",
+      "attempts": [],
+      "reason": "no_player_headline_link"
+    },
+    {
       "gameId": 2026020554,
       "team": "PIT",
       "goalie": "Sergei Murashov",
@@ -205,11 +215,31 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-17T08:06:00-08:00",
-          "observedAt": "2026-12-17T20:45:18.902707+00:00",
+          "observedAt": "2026-12-17T21:36:34.304853+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
       "reason": "no_eligible_article"
+    },
+    {
+      "gameId": 2026020556,
+      "team": "SEA",
+      "goalie": "Philipp Grubauer",
+      "cardStatus": "projected",
+      "v2CutoffAt": "2026-12-17T23:15:00+00:00",
+      "status": "rejected",
+      "attempts": [],
+      "reason": "no_player_headline_link"
+    },
+    {
+      "gameId": 2026020551,
+      "team": "STL",
+      "goalie": "Joel Hofer",
+      "cardStatus": "projected",
+      "v2CutoffAt": "2026-12-17T23:15:00+00:00",
+      "status": "rejected",
+      "attempts": [],
+      "reason": "no_player_headline_link"
     },
     {
       "gameId": 2026020552,
@@ -227,11 +257,39 @@
           ],
           "explicitWordingCandidate": true,
           "sourcePublishedAt": "2026-12-17T07:53:49-08:00",
-          "observedAt": "2026-12-17T20:45:19.093615+00:00",
+          "observedAt": "2026-12-17T21:36:34.518904+00:00",
           "v2Timing": "observed_by_v2_cutoff"
+        },
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/mads-sogaard-news-set-to-be-called-up-603962",
+          "goalie": "Mads Sogaard",
+          "reasons": [
+            "unsupported_or_mismatched_start_wording"
+          ],
+          "explicitWordingCandidate": true,
+          "sourcePublishedAt": "2026-12-17T07:56:40-08:00",
+          "observedAt": "2026-12-17T21:36:34.717704+00:00",
+          "v2Timing": "observed_by_v2_cutoff"
+        },
+        {
+          "url": "https://www.rotowire.com/hockey/headlines/andrei-vasilevskiy-injury-facing-short-term-absence-603963",
+          "goalie": "Andrei Vasilevskiy",
+          "reasons": [
+            "article_modified_or_timezone_missing"
+          ]
         }
       ],
       "reason": "no_eligible_article"
+    },
+    {
+      "gameId": 2026020553,
+      "team": "TOR",
+      "goalie": "Anthony Stolarz",
+      "cardStatus": "projected",
+      "v2CutoffAt": "2026-12-17T23:45:00+00:00",
+      "status": "rejected",
+      "attempts": [],
+      "reason": "no_player_headline_link"
     },
     {
       "gameId": 2026020558,
@@ -249,7 +307,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-17T10:20:05-08:00",
-          "observedAt": "2026-12-17T20:45:19.259312+00:00",
+          "observedAt": "2026-12-17T21:36:35.084614+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
@@ -271,7 +329,7 @@
           ],
           "explicitWordingCandidate": false,
           "sourcePublishedAt": "2026-12-17T07:45:48-08:00",
-          "observedAt": "2026-12-17T20:45:19.470654+00:00",
+          "observedAt": "2026-12-17T21:36:35.297801+00:00",
           "v2Timing": "observed_by_v2_cutoff"
         }
       ],
