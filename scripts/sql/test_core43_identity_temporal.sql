@@ -45,6 +45,60 @@ INSERT INTO public.nhl_core43_goalie_snapshots VALUES
  (1,'103','DAL',2,100,'2026-12-17 10:00Z'),
  (2,'105','DAL',3,100,'2026-12-17 10:00Z');
 \ir ../../diagnostics/core43-identity-temporal-rollback-proposal.sql
+CREATE TABLE public.nhl_core43_schedule_snapshots (
+ game_id bigint, away_team text, home_team text, kickoff_at timestamptz, fetched_at timestamptz
+);
+INSERT INTO public.nhl_core43_schedule_snapshots
+ SELECT game_id,away_team,home_team,kickoff_at,'2026-12-17 09:00Z'::timestamptz FROM public.core43_matchup_inputs;
+-- Actual dependent view definition captured from production for compatibility testing.
+CREATE VIEW public.core43_rotowire_pregame_gsax WITH (security_invoker=true) AS
+WITH schedule AS (
+         SELECT DISTINCT ON (nhl_core43_schedule_snapshots.game_id) nhl_core43_schedule_snapshots.game_id,
+            nhl_core43_schedule_snapshots.away_team,
+            nhl_core43_schedule_snapshots.home_team,
+            nhl_core43_schedule_snapshots.kickoff_at
+           FROM public.nhl_core43_schedule_snapshots
+          ORDER BY nhl_core43_schedule_snapshots.game_id, nhl_core43_schedule_snapshots.fetched_at DESC
+        ), latest_observation AS (
+         SELECT DISTINCT ON (r.game_id, r.team_code) r.game_id,
+            r.team_code,
+            r.goalie_name,
+            r.observed_status,
+            r.observed_at,
+            r.goalie_id,
+            r.identity_status
+           FROM public.core43_rotowire_identity_matches r
+             JOIN schedule s_1 ON s_1.game_id = r.game_id
+          WHERE r.observed_at < s_1.kickoff_at AND (r.team_code = s_1.away_team OR r.team_code = s_1.home_team)
+          ORDER BY r.game_id, r.team_code, r.observed_at DESC
+        )
+ SELECT o.game_id,
+    o.team_code,
+    o.goalie_name,
+    o.observed_status,
+    o.observed_at,
+    o.identity_status,
+    o.goalie_id,
+    s.kickoff_at,
+    g.gsax,
+    g.shots_against,
+    g.fetched_at AS gsax_observed_at,
+        CASE
+            WHEN o.identity_status <> 'matched_unique'::text THEN 'identity_unmatched'::text
+            WHEN o.observed_status <> 'confirmed'::text THEN 'starter_projected'::text
+            WHEN g.goalie_id IS NULL THEN 'pregame_gsax_missing'::text
+            ELSE 'observed_confirmed_with_pregame_gsax_unverified_source_publication'::text
+        END AS readiness
+   FROM latest_observation o
+     JOIN schedule s ON s.game_id = o.game_id
+     LEFT JOIN LATERAL ( SELECT x.goalie_id,
+            x.gsax,
+            x.shots_against,
+            x.fetched_at
+           FROM public.nhl_core43_goalie_snapshots x
+          WHERE x.goalie_id = o.goalie_id AND x.team_code = o.team_code AND x.shots_against >= 30 AND x.fetched_at < o.observed_at AND x.fetched_at < s.kickoff_at
+          ORDER BY x.fetched_at DESC, x.id DESC
+         LIMIT 1) g ON true;
 CREATE ROLE identity_fixture_reader NOLOGIN;
 CREATE ROLE identity_fixture_denied NOLOGIN;
 REVOKE ALL ON public.core43_rotowire_identity_matches,public.core43_goalie_experiment_inputs FROM PUBLIC;
@@ -93,6 +147,12 @@ DO $$ BEGIN
  IF (SELECT count(*) FROM public.identity_fixture_dependent) <> 5 THEN
   RAISE EXCEPTION 'dependent view broken';
  END IF;
+ IF (SELECT count(*) FROM public.core43_rotowire_pregame_gsax) <> 5
+ OR (SELECT readiness FROM public.core43_rotowire_pregame_gsax WHERE game_id=1) IS DISTINCT FROM 'identity_unmatched'
+ OR (SELECT readiness FROM public.core43_rotowire_pregame_gsax WHERE game_id=2) IS DISTINCT FROM 'starter_projected'
+ OR (SELECT gsax FROM public.core43_rotowire_pregame_gsax WHERE game_id=3) IS DISTINCT FROM 2::numeric THEN
+  RAISE EXCEPTION 'actual pregame GSAx dependent view failed';
+ END IF;
 END $$;
 SET ROLE identity_fixture_reader;
 DO $$ BEGIN
@@ -107,6 +167,8 @@ RESET ROLE;
 DO $$ BEGIN
  IF (SELECT goalie_id FROM public.core43_rotowire_identity_matches WHERE game_id=1) IS DISTINCT FROM '101'
  OR (SELECT identity_status FROM public.core43_rotowire_identity_matches WHERE game_id=2) IS DISTINCT FROM 'ambiguous'
+ OR (SELECT count(*) FROM public.core43_rotowire_pregame_gsax) <> 5
+ OR (SELECT goalie_id FROM public.core43_rotowire_pregame_gsax WHERE game_id=1) IS DISTINCT FROM '101'
  OR (SELECT count(*) FROM public.identity_fixture_dependent) <> 5 THEN
   RAISE EXCEPTION 'rollback failed';
  END IF;
