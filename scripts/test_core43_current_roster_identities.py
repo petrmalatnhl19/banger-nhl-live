@@ -1,6 +1,12 @@
 import datetime as dt
 import unittest
-from ingest_core43_goalie_identities import current_roster_identities
+import io
+import json
+import os
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
+from unittest.mock import patch
+from ingest_core43_goalie_identities import current_roster_identities, main
 
 NOW = dt.datetime(2026, 12, 17, 8, tzinfo=dt.timezone.utc)
 
@@ -53,6 +59,34 @@ class RosterIdentityTests(unittest.TestCase):
         rows = current_roster_identities(catalog(names=[name], ids={name: 1234567}), NOW)
         self.assertEqual(rows[0]["goalie_name"], name)
         self.assertEqual(rows[0]["normalized_name"], name.lower())
+
+    def test_import_independent_of_starter_feed(self):
+        for existing in ([], [{"goalie_id": "1234567"}]):
+            with self.subTest(existing=existing):
+                data = catalog(names=["Example Meriläinen"], ids={"Example Meriläinen": 1234567})
+                data["teams"]["example"]["updatedAt"] = dt.datetime.now(dt.timezone.utc).isoformat()
+                requests = []
+                def response(req, **kwargs):
+                    requests.append(req)
+                    result = io.BytesIO(json.dumps(existing).encode() if req.get_method() == "GET" else b"")
+                    result.status = 201
+                    return result
+                with patch.dict(os.environ, {"SUPABASE_URL": "https://fixture.supabase.co",
+                                             "SUPABASE_SERVICE_ROLE_KEY": "fixture-only"}), \
+                     patch("sys.argv", ["ingest", "--nhl-rosters"]), \
+                     patch.object(Path, "read_text", autospec=True, return_value=json.dumps(data)) as read, \
+                     patch("urllib.request.urlopen", side_effect=response):
+                    main()
+                read.assert_called_once_with(Path("nhl_rosters.json"), encoding="utf-8")
+                self.assertEqual(len(requests), 1 if existing else 2)
+                query = parse_qs(urlsplit(requests[0].full_url).query)
+                self.assertEqual(query["source"], ["eq.official_nhl_roster"])
+                if not existing:
+                    rows = json.loads(requests[1].data)
+                    self.assertEqual(len(rows), 1)
+                    self.assertEqual(rows[0]["goalie_name"], "Example Meriläinen")
+                    self.assertEqual(rows[0]["source"], "official_nhl_roster")
+                    self.assertNotIn("confirmed", rows[0])
 
 if __name__ == "__main__":
     unittest.main()
