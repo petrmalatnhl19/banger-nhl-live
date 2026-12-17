@@ -61,6 +61,10 @@ on:
       - 'scripts/test_core43_rotowire_identity_reconcile.cjs'
       - 'scripts/core43_goalie_readiness_diagnostics.cjs'
       - 'scripts/core43_goalie_readiness_diagnostics.test.cjs'
+      - 'scripts/test_core43_starter_readiness.cjs'
+      - 'scripts/core43_starter_readiness.cjs'
+      - 'scripts/test_core43_game_starter_diagnostic.cjs'
+      - 'scripts/core43_game_starter_diagnostic.cjs'
       - 'scripts/update_rosters.py'
       - 'scripts/test_core43_roster_source.py'
       - 'scripts/core43_article_provenance.py'
@@ -119,3 +123,5 @@ jobs:
       - run: python -m unittest discover -s scripts -p 'test_core43_current_roster_identities.py' -v
       - run: python -m unittest discover -s scripts -p 'test_core43_roster_source.py' -v
       - run: node scripts/core43_goalie_readiness_diagnostics.test.cjs
+      - run: node scripts/test_core43_game_starter_diagnostic.cjs
+      - run: node scripts/test_core43_starter_readiness.cjs
