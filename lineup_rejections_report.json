@@ -3,19 +3,19 @@
   "teams": {
     "avalanche": {
       "team": "COL",
-      "rosterUpdatedAt": "2026-12-16T18:35:42.494591+00:00",
+      "rosterUpdatedAt": "2026-12-17T20:44:48.145977+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
-      "validatedForwardLines": 3,
+      "validatedForwardLines": 2,
       "validatedDefensePairs": 3,
       "rejected": [
         {
           "group": "forwards",
-          "sourceLineNumber": 3,
+          "sourceLineNumber": 2,
           "sourceLine": [
-            "Jaden Schwartz",
-            "Fedor Svechkov",
+            "Gabriel Landeskog",
+            "Nazem Kadri",
             "Nicholas Roy"
           ],
           "unverifiedPlayers": [
@@ -26,12 +26,29 @@
               "requiresIndependentGameEvidence": true
             }
           ]
+        },
+        {
+          "group": "forwards",
+          "sourceLineNumber": 4,
+          "sourceLine": [
+            "Zachary L’Heureux",
+            "Parker Kelly",
+            "Matthew DiMarsico"
+          ],
+          "unverifiedPlayers": [
+            {
+              "name": "Matthew DiMarsico",
+              "reason": "not_in_current_roster",
+              "inLocalCurrentRoster": false,
+              "requiresIndependentGameEvidence": true
+            }
+          ]
         }
       ]
     },
     "canadiens": {
       "team": "MTL",
-      "rosterUpdatedAt": "2026-12-16T18:35:43.930808+00:00",
+      "rosterUpdatedAt": "2026-12-17T20:44:49.341115+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -59,7 +76,7 @@
     },
     "canucks": {
       "team": "VAN",
-      "rosterUpdatedAt": "2026-12-16T18:35:47.835611+00:00",
+      "rosterUpdatedAt": "2026-12-17T20:44:51.012474+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
@@ -84,18 +101,46 @@
         }
       ]
     },
-    "lightning": {
-      "team": "TBL",
-      "rosterUpdatedAt": "2026-12-16T18:35:46.755966+00:00",
+    "golden knights": {
+      "team": "VGK",
+      "rosterUpdatedAt": "2026-12-17T20:44:51.114018+00:00",
       "rosterSnapshotPresent": true,
       "candidateForwardLines": 4,
       "candidateDefensePairs": 3,
-      "validatedForwardLines": 1,
+      "validatedForwardLines": 3,
       "validatedDefensePairs": 3,
       "rejected": [
         {
           "group": "forwards",
-          "sourceLineNumber": 2,
+          "sourceLineNumber": 3,
+          "sourceLine": [
+            "Braedan Bowman",
+            "Tomas Hertl",
+            "Raphael Lavoie"
+          ],
+          "unverifiedPlayers": [
+            {
+              "name": "Braedan Bowman",
+              "reason": "not_in_current_roster",
+              "inLocalCurrentRoster": false,
+              "requiresIndependentGameEvidence": true
+            }
+          ]
+        }
+      ]
+    },
+    "lightning": {
+      "team": "TBL",
+      "rosterUpdatedAt": "2026-12-17T20:44:50.747447+00:00",
+      "rosterSnapshotPresent": true,
+      "candidateForwardLines": 4,
+      "candidateDefensePairs": 3,
+      "validatedForwardLines": 2,
+      "validatedDefensePairs": 3,
+      "rejected": [
+        {
+          "group": "forwards",
+          "sourceLineNumber": 3,
           "sourceLine": [
             "Ilya Mikheyev",
             "Zemgus Girgensons",
@@ -112,73 +157,17 @@
         },
         {
           "group": "forwards",
-          "sourceLineNumber": 3,
+          "sourceLineNumber": 4,
           "sourceLine": [
             "Jeff Viel",
             "Yanni Gourde",
-            "Jakob Pelletier"
+            "Lucas Mercuri"
           ],
           "unverifiedPlayers": [
             {
               "name": "Jeff Viel",
               "reason": "not_in_current_roster",
               "inLocalCurrentRoster": false,
-              "requiresIndependentGameEvidence": true
-            },
-            {
-              "name": "Jakob Pelletier",
-              "reason": "not_in_current_roster",
-              "inLocalCurrentRoster": false,
-              "requiresIndependentGameEvidence": true
-            }
-          ]
-        },
-        {
-          "group": "forwards",
-          "sourceLineNumber": 4,
-          "sourceLine": [
-            "Nick Abruzzese",
-            "Lucas Mercuri",
-            "Scott Sabourin"
-          ],
-          "unverifiedPlayers": [
-            {
-              "name": "Nick Abruzzese",
-              "reason": "not_in_current_roster",
-              "inLocalCurrentRoster": false,
-              "requiresIndependentGameEvidence": true
-            }
-          ]
-        }
-      ]
-    },
-    "red wings": {
-      "team": "DET",
-      "rosterUpdatedAt": "2026-12-16T18:35:42.895633+00:00",
-      "rosterSnapshotPresent": true,
-      "candidateForwardLines": 3,
-      "candidateDefensePairs": 4,
-      "validatedForwardLines": 3,
-      "validatedDefensePairs": 3,
-      "rejected": [
-        {
-          "group": "defense",
-          "sourceLineNumber": 1,
-          "sourceLine": [
-            "Kirby Dach",
-            "Keegan Kolesar"
-          ],
-          "unverifiedPlayers": [
-            {
-              "name": "Kirby Dach",
-              "reason": "other_position_group",
-              "inLocalCurrentRoster": true,
-              "requiresIndependentGameEvidence": true
-            },
-            {
-              "name": "Keegan Kolesar",
-              "reason": "other_position_group",
-              "inLocalCurrentRoster": true,
               "requiresIndependentGameEvidence": true
             }
           ]
