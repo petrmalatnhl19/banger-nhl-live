@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T12:57:00.221380+00:00",
+  "generatedAt": "2026-12-18T22:07:44.198847+00:00",
   "source": "official_nhl_final_boxscore",
   "historicalPredictionMutation": false,
   "games": [
@@ -2711,13 +2711,56 @@
         "starterVerified": true
       },
       "sourceUrl": "https://www.nhl.com/gamecenter/2026020558/boxscore"
+    },
+    {
+      "gameId": 2026020560,
+      "gameDate": "2026-12-18",
+      "away": {
+        "team": "CHI",
+        "participants": [
+          {
+            "playerId": 8481519,
+            "name": "S. Knight",
+            "starter": false,
+            "toi": "00:00"
+          },
+          {
+            "playerId": 8482123,
+            "name": "D. Commesso",
+            "starter": true,
+            "toi": "59:41"
+          }
+        ],
+        "startingGoalieId": 8482123,
+        "starterVerified": true
+      },
+      "home": {
+        "team": "OTT",
+        "participants": [
+          {
+            "playerId": 8481035,
+            "name": "S. Ersson",
+            "starter": false,
+            "toi": "00:00"
+          },
+          {
+            "playerId": 8476999,
+            "name": "L. Ullmark",
+            "starter": true,
+            "toi": "59:40"
+          }
+        ],
+        "startingGoalieId": 8476999,
+        "starterVerified": true
+      },
+      "sourceUrl": "https://www.nhl.com/gamecenter/2026020560/boxscore"
     }
   ],
   "failures": [],
   "summary": {
-    "finalGames": 63,
-    "withBothVerifiedStarters": 63,
-    "withBothGoalieParticipants": 63,
+    "finalGames": 64,
+    "withBothVerifiedStarters": 64,
+    "withBothGoalieParticipants": 64,
     "fetchFailures": 0
   }
 }
