@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T12:25:32.385278+00:00",
+  "generatedAt": "2026-12-19T21:26:30.599969+00:00",
   "source": "official_nhl_final_boxscore",
   "historicalPredictionMutation": false,
   "games": [
@@ -2926,13 +2926,99 @@
         "starterVerified": true
       },
       "sourceUrl": "https://www.nhl.com/gamecenter/2026020566/boxscore"
+    },
+    {
+      "gameId": 2026020567,
+      "gameDate": "2026-12-19",
+      "away": {
+        "team": "BOS",
+        "participants": [
+          {
+            "playerId": 8480280,
+            "name": "J. Swayman",
+            "starter": false,
+            "toi": "00:00"
+          },
+          {
+            "playerId": 8480022,
+            "name": "M. DiPietro",
+            "starter": true,
+            "toi": "58:28"
+          }
+        ],
+        "startingGoalieId": 8480022,
+        "starterVerified": true
+      },
+      "home": {
+        "team": "NJD",
+        "participants": [
+          {
+            "playerId": 8474596,
+            "name": "J. Allen",
+            "starter": true,
+            "toi": "60:00"
+          },
+          {
+            "playerId": 8476945,
+            "name": "C. Hellebuyck",
+            "starter": false,
+            "toi": "00:00"
+          }
+        ],
+        "startingGoalieId": 8474596,
+        "starterVerified": true
+      },
+      "sourceUrl": "https://www.nhl.com/gamecenter/2026020567/boxscore"
+    },
+    {
+      "gameId": 2026020568,
+      "gameDate": "2026-12-19",
+      "away": {
+        "team": "CGY",
+        "participants": [
+          {
+            "playerId": 8482445,
+            "name": "D. Cooley",
+            "starter": true,
+            "toi": "20:00"
+          },
+          {
+            "playerId": 8481692,
+            "name": "D. Wolf",
+            "starter": false,
+            "toi": "40:00"
+          }
+        ],
+        "startingGoalieId": 8482445,
+        "starterVerified": true
+      },
+      "home": {
+        "team": "FLA",
+        "participants": [
+          {
+            "playerId": 8474593,
+            "name": "J. Markstrom",
+            "starter": true,
+            "toi": "60:00"
+          },
+          {
+            "playerId": 8481033,
+            "name": "A. Schmid",
+            "starter": false,
+            "toi": "00:00"
+          }
+        ],
+        "startingGoalieId": 8474593,
+        "starterVerified": true
+      },
+      "sourceUrl": "https://www.nhl.com/gamecenter/2026020568/boxscore"
     }
   ],
   "failures": [],
   "summary": {
-    "finalGames": 68,
-    "withBothVerifiedStarters": 68,
-    "withBothGoalieParticipants": 68,
+    "finalGames": 70,
+    "withBothVerifiedStarters": 70,
+    "withBothGoalieParticipants": 70,
     "fetchFailures": 0
   }
 }
