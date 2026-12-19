@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T05:23:39.963751+00:00",
+  "generatedAt": "2026-12-19T12:25:32.385278+00:00",
   "source": "official_nhl_final_boxscore",
   "historicalPredictionMutation": false,
   "games": [
@@ -2850,18 +2850,18 @@
           {
             "playerId": 8483548,
             "name": "B. Bussi",
-            "starter": null,
+            "starter": false,
             "toi": "00:00"
           },
           {
             "playerId": 8481611,
             "name": "P. Kochetkov",
-            "starter": null,
+            "starter": true,
             "toi": "64:46"
           }
         ],
-        "startingGoalieId": null,
-        "starterVerified": false
+        "startingGoalieId": 8481611,
+        "starterVerified": true
       },
       "home": {
         "team": "COL",
@@ -2869,27 +2869,70 @@
           {
             "playerId": 8484996,
             "name": "I. Nabokov",
-            "starter": null,
+            "starter": false,
             "toi": "00:00"
           },
           {
             "playerId": 8475809,
             "name": "S. Wedgewood",
-            "starter": null,
+            "starter": true,
             "toi": "62:37"
           }
         ],
-        "startingGoalieId": null,
-        "starterVerified": false
+        "startingGoalieId": 8475809,
+        "starterVerified": true
       },
       "sourceUrl": "https://www.nhl.com/gamecenter/2026020565/boxscore"
+    },
+    {
+      "gameId": 2026020566,
+      "gameDate": "2026-12-18",
+      "away": {
+        "team": "NYI",
+        "participants": [
+          {
+            "playerId": 8478009,
+            "name": "I. Sorokin",
+            "starter": true,
+            "toi": "62:13"
+          },
+          {
+            "playerId": 8473575,
+            "name": "S. Varlamov",
+            "starter": false,
+            "toi": "00:00"
+          }
+        ],
+        "startingGoalieId": 8478009,
+        "starterVerified": true
+      },
+      "home": {
+        "team": "VGK",
+        "participants": [
+          {
+            "playerId": 8478499,
+            "name": "A. Hill",
+            "starter": false,
+            "toi": "00:00"
+          },
+          {
+            "playerId": 8479394,
+            "name": "C. Hart",
+            "starter": true,
+            "toi": "62:41"
+          }
+        ],
+        "startingGoalieId": 8479394,
+        "starterVerified": true
+      },
+      "sourceUrl": "https://www.nhl.com/gamecenter/2026020566/boxscore"
     }
   ],
   "failures": [],
   "summary": {
-    "finalGames": 67,
-    "withBothVerifiedStarters": 66,
-    "withBothGoalieParticipants": 67,
+    "finalGames": 68,
+    "withBothVerifiedStarters": 68,
+    "withBothGoalieParticipants": 68,
     "fetchFailures": 0
   }
 }
