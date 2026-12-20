@@ -85,6 +85,23 @@ const matchWinner=g=>{if(!settled(g))return "";const a=g.awayTeam?.score,h=g.hom
 // Never write live results back into the published snapshot or model inputs.
 const liveDays=new Map(), LIVE_POLL_MS=30000, LIVE_STALE_MS=90000;
 let liveBusy=false,renderedLiveKey='';
+let homePublicDay=null;
+// Public home-only display. Never add these rows to the published snapshot, match details or model inputs.
+function validateHomePublicSchedule(games,day){
+  if(!Array.isArray(games))throw Error('Invalid public schedule');
+  const seen=new Set();
+  return games.map(g=>{
+    const id=String(g?.id??'');
+    const away=g?.awayTeam?.abbrev,home=g?.homeTeam?.abbrev;
+    if(!/^\d{10}$/.test(id)||seen.has(id)||!Object.hasOwn(colors,away)||!Object.hasOwn(colors,home)||away===home||g.gameDate!==day||!Number.isFinite(Date.parse(g.startTimeUTC))||!['FUT','PRE','LIVE','CRIT','FINAL','OFF'].includes(g.gameState))throw Error('Invalid public game');
+    if(liveRank(g)>0&&![g.awayTeam.score,g.homeTeam.score].every(n=>Number.isSafeInteger(n)&&n>=0))throw Error('Invalid public score');
+    seen.add(id);
+    return mergeLiveGame({id:g.id,startTimeUTC:g.startTimeUTC,gameState:g.gameState,awayTeam:{abbrev:away},homeTeam:{abbrev:home}},g);
+  }).sort((a,b)=>Date.parse(a.startTimeUTC)-Date.parse(b.startTimeUTC));
+}
+function homePublicFallback(day,base){
+  return !localDataOnly&&!base.length&&homePublicDay?.day===day?homePublicDay.games:null;
+}
 const liveRank=g=>settled(g)?2:playing(g)?1:0;
 function mergeLiveGame(base, incoming){
   if(!incoming||String(incoming.id)!==String(base.id)||incoming.awayTeam?.abbrev!==base.awayTeam.abbrev||incoming.homeTeam?.abbrev!==base.homeTeam.abbrev)return base;
@@ -143,6 +160,7 @@ async function refreshLiveScores(){
         const result=await get('https://api-web.nhle.com/v1/score/'+day);
         const expected=snapshot?.scores?.[day]||[];
         if(!Array.isArray(result?.games)||(!result.games.length&&expected.length))throw Error('Invalid scoreboard');
+        const publicHomeGames=view==='home'&&day===today()&&!expected.length?validateHomePublicSchedule(result.games,day):null;
         const games=new Map(previous?.games||[]);
         const ids=new Set();
         for(const game of result.games){
@@ -157,6 +175,7 @@ async function refreshLiveScores(){
         }
         if(expected.some(g=>!ids.has(String(g.id))))throw Error('Incomplete scoreboard');
         liveDays.set(day,{games,at:Date.now(),attempt,failed:false});
+        if(publicHomeGames!==null)homePublicDay={day,games:publicHomeGames};
       }catch{liveDays.set(day,{games:previous?.games||new Map(),at:previous?.at||0,attempt,failed:true})}
     }));
     for(const day of liveDays.keys())if(![today(),shift(today(),-1)].includes(day))liveDays.delete(day);
@@ -170,6 +189,9 @@ function miniLiveStatus(g){
   return '<span class="live-pill-label">ŽIVĚ</span>'+(period?'<span class="live-pill-period">'+esc(period)+'</span>':'')+(detail?'<span class="live-pill-clock">'+esc(detail)+'</span>':'');
 }
 function miniGame(g,d){return `<button class="match-row" data-winner="${matchWinner(g)}" data-live="${playing(g)}" ${gameStyle(g)} data-match-id="${esc(g.id)}"><span class="status-pill"${playing(g)?' aria-label="'+esc(liveStatus(g))+'"':''}>${settled(g)?'✓ KONEC':playing(g)?miniLiveStatus(g):esc(time(g))}</span><span class="club">${logo(g.awayTeam.abbrev)} ${esc(g.awayTeam.abbrev)}</span><b class="score-box">${esc(score(g))}</b><span class="club">${esc(g.homeTeam.abbrev)} ${logo(g.homeTeam.abbrev)}</span><span class="chevron">›</span></button>`}
+function homePublicRow(g){
+  return `<div class="match-row" data-winner="${matchWinner(g)}" data-live="${playing(g)}" ${gameStyle(g)}><span class="status-pill">${settled(g)?'✓ KONEC':playing(g)?miniLiveStatus(g):esc(time(g))}</span><span class="club">${logo(g.awayTeam.abbrev)} ${esc(g.awayTeam.abbrev)}</span><b class="score-box">${esc(score(g))}</b><span class="club">${esc(g.homeTeam.abbrev)} ${logo(g.homeTeam.abbrev)}</span><span></span></div>`;
+}
 function fullGame(g){return `<article class="game-card compact-scoreboard" data-winner="${matchWinner(g)}" data-live="${playing(g)}" ${gameStyle(g)}><div class="game-top"><div class="game-team game-away">${logo(g.awayTeam.abbrev)}<span aria-hidden="true">${esc(g.awayTeam.abbrev)}</span></div><div class="game-result"><div class="big-score">${score(g)==='VS'?esc(time(g)):esc(score(g))}</div><p class="match-info">${esc(liveStatus(g))}</p></div><div class="game-team game-home">${logo(g.homeTeam.abbrev)}<span aria-hidden="true">${esc(g.homeTeam.abbrev)}</span></div></div><button type="button" class="mc-open" data-match-id="${esc(g.id)}" aria-label="Detail zápasu ${esc(g.awayTeam.abbrev)} – ${esc(g.homeTeam.abbrev)}">Detail zápasu <span aria-hidden="true">›</span></button></article>`}
 function headshot(p,roster){const group=Object.values(roster?.teams||{}).find(t=>t.abbrev===p.team);const id=group?.playerIds?.[p.name];const year=new Date().getFullYear()-(new Date().getMonth()<7?1:0);return Number.isInteger(id)?`<img class="player-face" src="https://assets.nhle.com/mugs/nhl/${year}${year+1}/${esc(p.team)}/${id}.png" loading="lazy" decoding="async" alt="">`:logo(p.team,'player-face player-face--fallback')}
 const leader=(p,i,r)=>`<div class="leader-row" data-rank="${i+1}" style="--club:${color(p.team)}"><span class="rank">${i+1}</span><span class="leader-portrait"><img class="leader-watermark" alt="" aria-hidden="true" loading="lazy" src="https://assets.nhle.com/logos/nhl/svg/${esc(p.team)}_dark.svg">${headshot(p,r)}</span><span class="leader-player"><span class="player-name">${esc(p.name)}</span>${logo(p.team)}</span><span class="value">${esc(p.value)} <small class="point-unit">B</small></span></div>`;
@@ -197,7 +219,7 @@ function patchHomePart(id,part,html){
   while(header.nextSibling)header.nextSibling.remove();
   header.insertAdjacentHTML('afterend',html);
 }
-function home(d,r=rosters,n=articles){const now=today(),y=shift(now,-1),games=d.scores[now]||[],currentIds=new Set(games.map(g=>String(g.id))),previous=(d.scores[y]||[]).filter(g=>!currentIds.has(String(g.id))),yesterday=previous.filter(settled),overnight=previous.filter(g=>['FUT','PRE','LIVE','CRIT'].includes(g.gameState)).sort((a,b)=>Number(playing(b))-Number(playing(a))||Date.parse(a.startTimeUTC)-Date.parse(b.startTimeUTC));return `<div class="home-grid">${overnight.length?section('⚡ Noční zápasy z předchozího hracího dne','<p class="section-sub">'+esc(pretty(y))+' · '+overnight.filter(playing).length+' živě · '+overnight.filter(g=>!playing(g)).length+' čeká'+esc(liveNote(y))+'</p>'+overnight.map(g=>miniGame(g,y)).join(''),'<button data-game-day="'+esc(y)+'">Zápasy ↗</button>',true,'overnight'):''}${section('⚡ Dnešní zápasy',`<p class="section-sub">${esc(pretty(now))} · hrací den NHL · ${games.length} zápasů · ${games.filter(playing).length} živě${esc(liveNote(now))}</p>`+(games.length?games.map(g=>miniGame(g,now)).join(''):empty('Dnes nejsou dostupné zápasy.')),onward('Zápasy','games'),true)}${section('🏒 Lídři produktivity',homeLeaders(d,r),onward('Statistiky','stats'),false,'leaders')}${section('🏆 Nejlepší týmy','<div class="standing-labels"><span>#</span><span>Tým</span><span>Z</span><span>B</span></div>'+d.standings.slice(0,5).map(standing).join(''),onward('Tabulky','standings'))}${section('◷ Včerejší výsledky',yesterday.length?yesterday.map(g=>miniGame(g,y)).join(''):empty('Výsledky nejsou dostupné.'),'',true)}${section('▤ Novinky z NHL',homeNews(n),onward('Všechny novinky','news'),true,'news')}</div>`}
+function home(d,r=rosters,n=articles){const now=today(),y=shift(now,-1),baseGames=d.scores[now]||[],publicGames=homePublicFallback(now,baseGames),games=publicGames??baseGames,currentIds=new Set(games.map(g=>String(g.id))),previous=(d.scores[y]||[]).filter(g=>!currentIds.has(String(g.id))),yesterday=previous.filter(settled),overnight=previous.filter(g=>['FUT','PRE','LIVE','CRIT'].includes(g.gameState)).sort((a,b)=>Number(playing(b))-Number(playing(a))||Date.parse(a.startTimeUTC)-Date.parse(b.startTimeUTC));return `<div class="home-grid">${overnight.length?section('⚡ Noční zápasy z předchozího hracího dne','<p class="section-sub">'+esc(pretty(y))+' · '+overnight.filter(playing).length+' živě · '+overnight.filter(g=>!playing(g)).length+' čeká'+esc(liveNote(y))+'</p>'+overnight.map(g=>miniGame(g,y)).join(''),'<button data-game-day="'+esc(y)+'">Zápasy ↗</button>',true,'overnight'):''}${section('⚡ Dnešní zápasy',`<p class="section-sub">${esc(pretty(now))} · hrací den NHL · ${games.length||publicGames!==null?games.length+' zápasů · '+games.filter(playing).length+' živě':'rozpis zatím neověřen'}${publicGames!==null?' · oficiální rozpis NHL':''}${esc(liveNote(now))}</p>`+(games.length?games.map(g=>publicGames!==null?homePublicRow(g):miniGame(g,now)).join(''):empty(publicGames!==null?'Dnes nejsou naplánované zápasy.':'Rozpis dnešních zápasů zatím není dostupný.')),onward('Zápasy','games'),true)}${section('🏒 Lídři produktivity',homeLeaders(d,r),onward('Statistiky','stats'),false,'leaders')}${section('🏆 Nejlepší týmy','<div class="standing-labels"><span>#</span><span>Tým</span><span>Z</span><span>B</span></div>'+d.standings.slice(0,5).map(standing).join(''),onward('Tabulky','standings'))}${section('◷ Včerejší výsledky',yesterday.length?yesterday.map(g=>miniGame(g,y)).join(''):empty('Výsledky nejsou dostupné.'),'',true)}${section('▤ Novinky z NHL',homeNews(n),onward('Všechny novinky','news'),true,'news')}</div>`}
 async function games(d){const items=d.scores[date];let entries=items;if(!Array.isArray(entries)){try{entries=(await request('https://api-web.nhle.com/v1/score/'+date)).games}catch{entries=null}}const all=entries||[],counts={all:all.length,live:all.filter(playing).length,wait:all.filter(g=>!settled(g)&&!playing(g)).length,done:all.filter(settled).length};const tabs=[['Všechny','all'],['Živě','live'],['Čekají','wait'],['Dohráno','done']];const visible=all.filter(g=>filter==='all'||filter==='live'&&playing(g)||filter==='wait'&&!playing(g)&&!settled(g)||filter==='done'&&settled(g));const rail=Object.keys(d.scores).sort().map(day=>`<button data-date="${day}" class="${day===date?'active':''}">${esc(new Date(day+'T12:00Z').toLocaleDateString('cs-CZ',{weekday:'short'}))}<span>${esc(new Date(day+'T12:00Z').toLocaleDateString('cs-CZ',{day:'numeric',month:'numeric'}))}</span></button>`).join('');return '<div class="games-calendar">'+section('Kalendář zápasů',`<div class="control-line">${chip('‹','data-step="-1"')}<input type="date" id="date" aria-label="Datum" value="${esc(date)}">${chip('›','data-step="1"')}${chip('Dnes','data-date="'+today()+'"')}</div><div class="date-rail">${rail}</div><div class="filters">${tabs.map(([l,k])=>chip(l+' '+counts[k],`data-filter="${k}"`,filter===k)).join('')}</div>`)+`</div><p class="section-sub games-summary">${all.length} zápasů · ${esc(pretty(date))}${esc(liveNote(date))}</p><div class="game-list">${entries?(visible.length?visible.map(fullGame).join(''):empty('Žádné zápasy v tomto filtru.')):empty('Datum je mimo dostupný datový snímek.')}</div>`}
 const leaderMap=(groups)=>{const m=new Map();for(const [key,list] of Object.entries(groups||{}))for(const p of list){const k=p.name+'|'+p.team;if(!m.has(k))m.set(k,{name:p.name,team:p.team});m.get(k)[key]=p.value}return [...m.values()]};
 const format=(v,k)=>v==null?'–':k==='savePctg'?(v<=1?v*100:v).toFixed(1)+' %':k==='goalsAgainstAverage'?v.toFixed(2):v;
