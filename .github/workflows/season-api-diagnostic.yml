@@ -1,0 +1,39 @@
+name: Season API diagnostic
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/season-api-diagnostic.yml'
+permissions:
+  contents: read
+jobs:
+  probe:
+    if: github.head_ref == 'diagnostics/season-api-http400'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Probe public NHL endpoint
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.parse, urllib.error, json, time
+          base = 'https://api.nhle.com/stats/rest/en/skater/summary'
+          original = dict(isAggregate='false', isGame='false', start='0', limit='200', sort=json.dumps([dict(property='playerId',direction='ASC')],separators=(',',':')), cayenneExp='seasonId=20262027 and gameTypeId=2', factCayenneExp='gamesPlayed>=1')
+          variants = [('original',original)]
+          for key in ('sort','factCayenneExp','isAggregate','isGame'):
+              variants.append(('without '+key,{k:v for k,v in original.items() if k!=key}))
+          variants.append(('limit 1',dict(original,limit='1')))
+          variants.append(('minimal',dict(start='0',limit='1',cayenneExp=original['cayenneExp'])))
+          for label, params in variants:
+              req=urllib.request.Request(base+'?'+urllib.parse.urlencode(params),headers={'Accept':'application/json'})
+              try:
+                  with urllib.request.urlopen(req,timeout=15) as response:
+                      data=json.load(response)
+                      print(label, response.status, 'total',data.get('total'),flush=True)
+              except urllib.error.HTTPError as e:
+                  print(label,e.code,repr(e.read(1000).decode('utf-8','replace')),flush=True)
+                  if e.code in (403,429,503): break
+              except Exception as e:
+                  print(label,type(e).__name__,str(e),flush=True)
+                  break
+              time.sleep(2)
+          PY
