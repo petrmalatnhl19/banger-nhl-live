@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {normalize,seasonId,fetchReportPage} from '../scripts/refresh-player-stats.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import {normalize,seasonId,fetchReportPage,collect} from '../scripts/refresh-player-stats.mjs';
 const a={playerId:1,skaterFullName:'Test Skater',teamAbbrevs:'DAL',gamesPlayed:5,points:7,goals:3,assists:4,shots:20,timeOnIcePerGame:1200,plusMinus:2};
 const rt={playerId:1,hits:4,blockedShots:6};const bio={playerId:1,birthCountryCode:'CZE'};
 const g={playerId:2,goalieFullName:'Test Goalie',teamAbbrevs:'COL',gamesPlayed:3,wins:2,savePct:.91,goalsAgainstAverage:2.5,shutouts:0};
@@ -27,4 +27,13 @@ test('long Retry-After and permanent errors are not retried',async()=>{
  let calls=0;const r=await fetchReportPage(async()=>{calls++;return new Response(null,{status,headers:{'Retry-After':'120'}})},'https://example.invalid',async()=>assert.fail('unexpected wait'));
  assert.equal(r.status,status);assert.equal(calls,1);
  }
+});
+
+test('collector reports bounded HTTP 400 detail without retry',async()=>{
+ let calls=0;
+ await assert.rejects(collect(async()=>{calls++;return new Response('invalid filter '+ 'x'.repeat(2000),{status:400})},new Date('2026-12-25')),e=>{
+  assert.match(e.message,/skater\/summary HTTP 400 season=20262027 start=0 limit=200 detail=invalid filter/);
+  assert.ok(e.message.length<1200);return true;
+ });
+ assert.equal(calls,1);
 });
