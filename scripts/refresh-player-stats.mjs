@@ -42,17 +42,12 @@ export async function collect(fetcher=fetch,now=new Date()){
    const q=new URLSearchParams({isAggregate:'false',isGame:'false',start:String(start),limit:'200',sort:JSON.stringify([{property:'playerId',direction:'ASC'}]),cayenneExp:'seasonId='+season+' and gameTypeId=2',factCayenneExp:'gamesPlayed>=1'});
    const response=await fetchReportPage(fetcher,BASE+path+'?'+q);
    if(!response.ok){
-    let detail='';
-    try {
-     const reader=response.body?.getReader();
-     if(reader){
-      try {
-       const {value}=await reader.read();
-       detail=new TextDecoder().decode(value?.subarray(0,1024)).replace(/[\x00-\x1f\x7f]/g,' ').replace(/::/g,': :');
-      } finally { await reader.cancel().catch(()=>{}); }
-     }
-    } catch { detail='response body unavailable'; }
-    throw Error(path+' HTTP '+response.status+' season='+season+' start='+start+' limit=200'+(detail?' detail='+detail:''));
+    const type=(response.headers.get('content-type')||'').split(';')[0].trim();
+    const format=['application/json','application/problem+json','text/html','text/plain'].includes(type)?type:'unknown';
+    const ray=response.headers.get('cf-ray')||'';
+    const requestId=/^[a-f0-9]{16}(?:-[A-Z]{3})?$/.test(ray)?' cfRay='+ray:'';
+    await response.body?.cancel().catch(()=>{});
+    throw Error(path+' HTTP '+response.status+' season='+season+' start='+start+' limit=200 format='+format+requestId);
    }
    const p=await response.json();
    if(!Array.isArray(p.data)||!Number.isInteger(p.total)||p.total<=0||p.total>3000||total!==null&&p.total!==total)throw Error('Invalid page '+path);
