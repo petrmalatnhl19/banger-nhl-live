@@ -41,7 +41,19 @@ export async function collect(fetcher=fetch,now=new Date()){
   for(let start=0;start<3000;){
    const q=new URLSearchParams({isAggregate:'false',isGame:'false',start:String(start),limit:'200',sort:JSON.stringify([{property:'playerId',direction:'ASC'}]),cayenneExp:'seasonId='+season+' and gameTypeId=2',factCayenneExp:'gamesPlayed>=1'});
    const response=await fetchReportPage(fetcher,BASE+path+'?'+q);
-   if(!response.ok)throw Error(path+' HTTP '+response.status);
+   if(!response.ok){
+    let detail='';
+    try {
+     const reader=response.body?.getReader();
+     if(reader){
+      try {
+       const {value}=await reader.read();
+       detail=new TextDecoder().decode(value?.subarray(0,1024)).replace(/[\x00-\x1f\x7f]/g,' ').replace(/::/g,': :');
+      } finally { await reader.cancel().catch(()=>{}); }
+     }
+    } catch { detail='response body unavailable'; }
+    throw Error(path+' HTTP '+response.status+' season='+season+' start='+start+' limit=200'+(detail?' detail='+detail:''));
+   }
    const p=await response.json();
    if(!Array.isArray(p.data)||!Number.isInteger(p.total)||p.total<=0||p.total>3000||total!==null&&p.total!==total)throw Error('Invalid page '+path);
    total=p.total;all.push(...p.data);start+=p.data.length;
