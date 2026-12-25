@@ -68,7 +68,7 @@ test('historical recovery does not wait six hours after a candidate loses ancest
   o.prs=[];o.candidates=[];
   assert.equal(decide(o,NOW).action,null);
 });
-test('unknown or unfinished candidate evidence still blocks other collectors',()=>{
+test('identified candidate CI issues quarantine only its collector',()=>{
   for(const variant of ['pending','missing-required','unknown-mergeability','current-failed']){
     const o=obs(),p=pr('season');
     const entry=evidence(p,stamp(5),{status:'diverged',behind_by:2});
@@ -83,7 +83,9 @@ test('unknown or unfinished candidate evidence still blocks other collectors',()
       entry.comparison={status:'ahead',behind_by:0};
       entry.checks[0].conclusion='failure';
     }
-    assert.equal(decide(o,NOW).action,null,variant);
+    assert.deepEqual(decide(o,NOW),{action:'basic',reason:'snapshot_due'},variant);
+    o.latest.basic=run(1);
+    assert.deepEqual(decide(o,NOW),{action:null,reason:'ci_not_ready'},variant);
   }
 });
 test('dispatcher only permits four named workflows and main',()=>{for(const [key,job] of Object.entries(JOBS)){const d=dispatchRequest(key);assert.equal(d.url,API+'/actions/workflows/'+job.file+'/dispatches');assert.deepEqual(d.body,{ref:'main',inputs:{[job.input]:true}})}assert.throws(()=>dispatchRequest('core43-starter-feed.yml'));assert.throws(()=>dispatchRequest('constructor'))});
@@ -259,7 +261,7 @@ test('a current green candidate can be reviewed despite another stale branch',()
   o.snapshots.season=stamp(1080);
   assert.equal(decide(o,NOW).action,'review');assert.equal(decide(o,NOW).pr,540);
 });
-test('unknown ancestry, missing evidence, foreign identity and pending checks prevent regeneration',()=>{
+test('global evidence failures block; pending CI isolates its own candidate',()=>{
   for(const variant of ['unknown','missing','foreign','pending','missing-required','changed-head']){
     const o=ready(),p=pr('season',541,'c'.repeat(40),'d'.repeat(40));
     o.prs.push(p);o.candidates[0].comparison={status:'diverged',behind_by:1};
@@ -271,7 +273,7 @@ test('unknown ancestry, missing evidence, foreign identity and pending checks pr
     if(variant==='pending')o.candidates[1].checks[0].status='in_progress';
     if(variant==='missing-required'){o.candidates[0].checks.pop();o.candidates[1].checks.pop();}
     if(variant==='changed-head')o.candidates[1].head='e'.repeat(40);
-    assert.equal(decide(o,NOW).action,null,variant);
+    assert.equal(decide(o,NOW).action,variant==='pending'?'basic':null,variant);
   }
 });
 test('bounded observer reads every exact candidate and remains within worst-case request budget',async()=>{
