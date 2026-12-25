@@ -62,7 +62,7 @@ export function decide(obs, now) {
     runAges[key]=a;
   }
   if(!Array.isArray(obs.prs)) return stop('unknown_pull_requests');
-  let occupied=[];
+  let occupied=[], blockedCI=false;
   if(obs.prs.length){
     // All candidates must be independently identified and observed. A duplicate,
     // foreign or incomplete candidate never authorizes a refresh or review.
@@ -107,12 +107,11 @@ export function decide(obs, now) {
       reviewable.sort((a,b)=>IMPORTS.indexOf(a.key)-IMPORTS.indexOf(b.key));
       const {key,...plan}=reviewable[0];return plan;
     }
-    // Do not refresh any candidate while another has unresolved CI.
-    if(obs.candidates.some(e=>!e.checks.length||e.checks.some(c=>c.status!=='completed')))return stop('ci_not_ready');
+    // Unresolved CI quarantines its own identified category, not independent collectors.
+    blockedCI=heldCandidates+reviewable.length!==keys.length;
     if(refreshable.length){
       const {overdue,...plan}=chooseImport(refreshable,obs.latest);return plan;
     }
-    if(heldCandidates!==keys.length)return stop('ci_not_ready');
     // Verified stale candidates stay in quarantine. While their own collectors
     // are cooling down, another category may collect without touching them.
     occupied=keys;
@@ -128,5 +127,5 @@ export function decide(obs, now) {
       due.push({action:key,overdue:a-JOBS[key].interval});
   }
   if(due.length)return {action:chooseImport(due,obs.latest).action,reason:'snapshot_due'};
-  return stop(occupied.length?'candidate_refresh_cooldown':'current_or_cooldown');
+  return stop(blockedCI?'ci_not_ready':occupied.length?'candidate_refresh_cooldown':'current_or_cooldown');
 }
