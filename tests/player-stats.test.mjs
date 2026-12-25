@@ -29,11 +29,11 @@ test('long Retry-After and permanent errors are not retried',async()=>{
  }
 });
 
-test('collector reports bounded HTTP 400 detail without retry',async()=>{
+test('collector reports safe HTTP 400 metadata without retry',async()=>{
  let calls=0;
  await assert.rejects(collect(async()=>{calls++;return new Response('invalid filter '+ 'x'.repeat(2000),{status:400})},new Date('2026-12-25')),e=>{
-  assert.match(e.message,/skater\/summary HTTP 400 season=20262027 start=0 limit=200 detail=invalid filter/);
-  assert.ok(e.message.length<1200);return true;
+  assert.match(e.message,/skater\/summary HTTP 400 season=20262027 start=0 limit=200 format=text\/plain/);
+  assert.ok(!e.message.includes('invalid filter'));assert.ok(e.message.length<300);return true;
  });
  assert.equal(calls,1);
 });
