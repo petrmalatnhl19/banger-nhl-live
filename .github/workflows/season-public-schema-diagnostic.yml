@@ -1,0 +1,90 @@
+name: Public season schema diagnostic
+on:
+  push:
+    branches:
+      - diagnostics/season-public-schema-20261226
+    paths:
+      - '.github/workflows/season-public-schema-diagnostic.yml'
+permissions: {}
+jobs:
+  inspect-public-schema:
+    if: github.ref == 'refs/heads/diagnostics/season-public-schema-20261226'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check public club responses (no raw player data retained)
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import time
+          import urllib.request
+          import urllib.error
+          from pathlib import Path
+          from datetime import datetime, timezone
+          
+          teams = "ANA BOS BUF CAR CBJ CGY CHI COL DAL DET EDM FLA LAK MIN MTL NJD NSH NYI NYR OTT PHI PIT SEA SJS STL TBL TOR UTA VAN VGK WPG WSH".split()
+          season = "20262027"
+          fields = {
+              "skaters": ["playerId", "firstName", "lastName", "positionCode", "gamesPlayed", "goals", "assists", "points", "shots", "plusMinus", "avgTimeOnIcePerGame", "hits", "blockedShots", "birthCountry"],
+              "goalies": ["playerId", "firstName", "lastName", "gamesPlayed", "wins", "savePercentage", "goalsAgainstAverage", "shutouts", "birthCountry"],
+          }
+          report = {"season": season, "gameType": 2, "startedAt": datetime.now(timezone.utc).isoformat(), "clubs": []}
+          stop_reason = None
+          for club in teams:
+              result = {"club": club, "status": "not_attempted"}
+              report["clubs"].append(result)
+              if stop_reason:
+                  result["reason"] = stop_reason
+                  continue
+              try:
+                  url = f"https://api-web.nhle.com/v1/club-stats/{club}/{season}/2"
+                  request = urllib.request.Request(url, headers={"Accept": "application/json"})
+                  with urllib.request.urlopen(request, timeout=10) as response:
+                      result["httpStatus"] = response.status
+                      body = response.read(2_000_001)
+                  if len(body) > 2_000_000:
+                      raise ValueError("body_limit")
+                  data = json.loads(body)
+                  if not isinstance(data, dict) or str(data.get("season")) != season or str(data.get("gameType")) != "2":
+                      raise ValueError("season_or_game_type")
+                  for group, keys in fields.items():
+                      rows = data.get(group)
+                      if not isinstance(rows, list) or not rows or any(not isinstance(row, dict) for row in rows):
+                          raise ValueError("missing_or_invalid_group")
+                      ids = [row.get("playerId") for row in rows]
+                      valid_ids = [i for i in ids if type(i) is int and i > 0]
+                      result[group] = {
+                          "count": len(rows),
+                          "validIds": len(valid_ids),
+                          "duplicateIds": len(valid_ids) - len(set(valid_ids)),
+                          "nonNullFields": {key: sum(key in row and row[key] is not None and row[key] != "" for row in rows) for key in keys},
+                      }
+                  result["status"] = "received" if all(result[g]["validIds"] == result[g]["count"] and result[g]["duplicateIds"] == 0 for g in fields) else "invalid_ids"
+              except urllib.error.HTTPError as error:
+                  result.update(status="http_error", httpStatus=error.code)
+                  if error.code in (401, 403, 429):
+                      stop_reason = f"upstream_http_{error.code}"
+              except (ValueError, TypeError, urllib.error.URLError, TimeoutError, OSError) as error:
+                  result.update(status="invalid_or_unavailable", errorType=type(error).__name__)
+              if not stop_reason:
+                  time.sleep(1)
+          report["finishedAt"] = datetime.now(timezone.utc).isoformat()
+          report["received"] = sum(row["status"] == "received" for row in report["clubs"])
+          report["expected"] = len(teams)
+          report["attempted"] = sum(row["status"] != "not_attempted" for row in report["clubs"])
+          report["stopReason"] = stop_reason
+          Path("diagnostic-output").mkdir(exist_ok=True)
+          Path("diagnostic-output/season-schema-report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps({"expected": report["expected"], "attempted": report["attempted"], "received": report["received"], "stopReason": stop_reason}, indent=2))
+          if report["received"] != report["expected"]:
+              raise SystemExit(1)
+          PY
+      - name: Retain diagnostic summary
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: season-public-schema-report
+          path: diagnostic-output/season-schema-report.json
+          if-no-files-found: error
+          retention-days: 3
