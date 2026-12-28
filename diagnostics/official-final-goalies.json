@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T19:51:41.135709+00:00",
+  "generatedAt": "2026-12-28T22:36:58.828106+00:00",
   "source": "official_nhl_final_boxscore",
   "historicalPredictionMutation": false,
   "games": [
@@ -2238,13 +2238,56 @@
         "starterVerified": true
       },
       "sourceUrl": "https://www.nhl.com/gamecenter/2026020618/boxscore"
+    },
+    {
+      "gameId": 2026020619,
+      "gameDate": "2026-12-28",
+      "away": {
+        "team": "VGK",
+        "participants": [
+          {
+            "playerId": 8478499,
+            "name": "A. Hill",
+            "starter": false,
+            "toi": "00:00"
+          },
+          {
+            "playerId": 8479394,
+            "name": "C. Hart",
+            "starter": true,
+            "toi": "60:32"
+          }
+        ],
+        "startingGoalieId": 8479394,
+        "starterVerified": true
+      },
+      "home": {
+        "team": "MIN",
+        "participants": [
+          {
+            "playerId": 8482661,
+            "name": "J. Wallstedt",
+            "starter": false,
+            "toi": "00:00"
+          },
+          {
+            "playerId": 8479406,
+            "name": "F. Gustavsson",
+            "starter": true,
+            "toi": "60:32"
+          }
+        ],
+        "startingGoalieId": 8479406,
+        "starterVerified": true
+      },
+      "sourceUrl": "https://www.nhl.com/gamecenter/2026020619/boxscore"
     }
   ],
   "failures": [],
   "summary": {
-    "finalGames": 52,
-    "withBothVerifiedStarters": 52,
-    "withBothGoalieParticipants": 52,
+    "finalGames": 53,
+    "withBothVerifiedStarters": 53,
+    "withBothGoalieParticipants": 53,
     "fetchFailures": 0
   }
 }
