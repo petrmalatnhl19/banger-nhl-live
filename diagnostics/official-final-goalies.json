@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T05:21:51.887115+00:00",
+  "generatedAt": "2026-12-29T07:19:09.504014+00:00",
   "source": "official_nhl_final_boxscore",
   "historicalPredictionMutation": false,
   "games": [
@@ -2119,18 +2119,18 @@
           {
             "playerId": 8476341,
             "name": "A. Forsberg",
-            "starter": null,
+            "starter": true,
             "toi": "60:00"
           },
           {
             "playerId": 8484857,
             "name": "C. George",
-            "starter": null,
+            "starter": false,
             "toi": "00:00"
           }
         ],
-        "startingGoalieId": null,
-        "starterVerified": false
+        "startingGoalieId": 8476341,
+        "starterVerified": true
       },
       "home": {
         "team": "VAN",
@@ -2138,18 +2138,18 @@
           {
             "playerId": 8482447,
             "name": "L. Meriläinen",
-            "starter": null,
+            "starter": false,
             "toi": "00:00"
           },
           {
             "playerId": 8480947,
             "name": "K. Lankinen",
-            "starter": null,
+            "starter": true,
             "toi": "57:39"
           }
         ],
-        "startingGoalieId": null,
-        "starterVerified": false
+        "startingGoalieId": 8480947,
+        "starterVerified": true
       },
       "sourceUrl": "https://www.nhl.com/gamecenter/2026020625/boxscore"
     }
@@ -2157,7 +2157,7 @@
   "failures": [],
   "summary": {
     "finalGames": 50,
-    "withBothVerifiedStarters": 49,
+    "withBothVerifiedStarters": 50,
     "withBothGoalieParticipants": 50,
     "fetchFailures": 0
   }
