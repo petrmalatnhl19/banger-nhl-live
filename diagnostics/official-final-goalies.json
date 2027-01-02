@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T19:58:11.407693+00:00",
+  "generatedAt": "2027-01-02T06:39:09.654390+00:00",
   "source": "official_nhl_final_boxscore",
   "historicalPredictionMutation": false,
   "games": [
@@ -2109,13 +2109,228 @@
         "starterVerified": true
       },
       "sourceUrl": "https://www.nhl.com/gamecenter/2026020649/boxscore"
+    },
+    {
+      "gameId": 2026020650,
+      "gameDate": "2027-01-01",
+      "away": {
+        "team": "FLA",
+        "participants": [
+          {
+            "playerId": 8474593,
+            "name": "J. Markstrom",
+            "starter": false,
+            "toi": "00:00"
+          },
+          {
+            "playerId": 8481033,
+            "name": "A. Schmid",
+            "starter": true,
+            "toi": "64:37"
+          }
+        ],
+        "startingGoalieId": 8481033,
+        "starterVerified": true
+      },
+      "home": {
+        "team": "NSH",
+        "participants": [
+          {
+            "playerId": 8481020,
+            "name": "J. Annunen",
+            "starter": true,
+            "toi": "65:00"
+          },
+          {
+            "playerId": 8477424,
+            "name": "J. Saros",
+            "starter": false,
+            "toi": "00:00"
+          }
+        ],
+        "startingGoalieId": 8481020,
+        "starterVerified": true
+      },
+      "sourceUrl": "https://www.nhl.com/gamecenter/2026020650/boxscore"
+    },
+    {
+      "gameId": 2026020651,
+      "gameDate": "2027-01-01",
+      "away": {
+        "team": "BOS",
+        "participants": [
+          {
+            "playerId": 8480280,
+            "name": "J. Swayman",
+            "starter": true,
+            "toi": "58:28"
+          },
+          {
+            "playerId": 8480022,
+            "name": "M. DiPietro",
+            "starter": false,
+            "toi": "00:00"
+          }
+        ],
+        "startingGoalieId": 8480280,
+        "starterVerified": true
+      },
+      "home": {
+        "team": "CHI",
+        "participants": [
+          {
+            "playerId": 8481519,
+            "name": "S. Knight",
+            "starter": false,
+            "toi": "00:00"
+          },
+          {
+            "playerId": 8482123,
+            "name": "D. Commesso",
+            "starter": true,
+            "toi": "60:00"
+          }
+        ],
+        "startingGoalieId": 8482123,
+        "starterVerified": true
+      },
+      "sourceUrl": "https://www.nhl.com/gamecenter/2026020651/boxscore"
+    },
+    {
+      "gameId": 2026020652,
+      "gameDate": "2027-01-01",
+      "away": {
+        "team": "NJD",
+        "participants": [
+          {
+            "playerId": 8474596,
+            "name": "J. Allen",
+            "starter": false,
+            "toi": "00:00"
+          },
+          {
+            "playerId": 8476945,
+            "name": "C. Hellebuyck",
+            "starter": true,
+            "toi": "58:17"
+          }
+        ],
+        "startingGoalieId": 8476945,
+        "starterVerified": true
+      },
+      "home": {
+        "team": "ANA",
+        "participants": [
+          {
+            "playerId": 8480843,
+            "name": "L. Dostal",
+            "starter": false,
+            "toi": "00:00"
+          },
+          {
+            "playerId": 8476316,
+            "name": "L. Brossoit",
+            "starter": true,
+            "toi": "60:00"
+          }
+        ],
+        "startingGoalieId": 8476316,
+        "starterVerified": true
+      },
+      "sourceUrl": "https://www.nhl.com/gamecenter/2026020652/boxscore"
+    },
+    {
+      "gameId": 2026020653,
+      "gameDate": "2027-01-01",
+      "away": {
+        "team": "PHI",
+        "participants": [
+          {
+            "playerId": 8479361,
+            "name": "J. Woll",
+            "starter": true,
+            "toi": "60:00"
+          },
+          {
+            "playerId": 8478435,
+            "name": "D. Vladar",
+            "starter": false,
+            "toi": "00:00"
+          }
+        ],
+        "startingGoalieId": 8479361,
+        "starterVerified": true
+      },
+      "home": {
+        "team": "SJS",
+        "participants": [
+          {
+            "playerId": 8482137,
+            "name": "Y. Askarov",
+            "starter": false,
+            "toi": "00:00"
+          },
+          {
+            "playerId": 8477968,
+            "name": "A. Nedeljkovic",
+            "starter": true,
+            "toi": "57:41"
+          }
+        ],
+        "startingGoalieId": 8477968,
+        "starterVerified": true
+      },
+      "sourceUrl": "https://www.nhl.com/gamecenter/2026020653/boxscore"
+    },
+    {
+      "gameId": 2026020654,
+      "gameDate": "2027-01-01",
+      "away": {
+        "team": "MIN",
+        "participants": [
+          {
+            "playerId": 8482661,
+            "name": "J. Wallstedt",
+            "starter": true,
+            "toi": "60:00"
+          },
+          {
+            "playerId": 8479406,
+            "name": "F. Gustavsson",
+            "starter": false,
+            "toi": "00:00"
+          }
+        ],
+        "startingGoalieId": 8482661,
+        "starterVerified": true
+      },
+      "home": {
+        "team": "PIT",
+        "participants": [
+          {
+            "playerId": 8483703,
+            "name": "S. Murashov",
+            "starter": true,
+            "toi": "59:31"
+          },
+          {
+            "playerId": 8481668,
+            "name": "A. Silovs",
+            "starter": false,
+            "toi": "00:00"
+          }
+        ],
+        "startingGoalieId": 8483703,
+        "starterVerified": true
+      },
+      "sourceUrl": "https://www.nhl.com/gamecenter/2026020654/boxscore"
     }
   ],
   "failures": [],
   "summary": {
-    "finalGames": 49,
-    "withBothVerifiedStarters": 49,
-    "withBothGoalieParticipants": 49,
+    "finalGames": 54,
+    "withBothVerifiedStarters": 54,
+    "withBothGoalieParticipants": 54,
     "fetchFailures": 0
   }
 }
